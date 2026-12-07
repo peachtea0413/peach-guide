@@ -1,0 +1,705 @@
+html
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>有毒多汁水蜜桃的星布谷地攻略 🍑💜 完整互動百科</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface-soft: #faf7ff;
+      --card: #ffffff;
+      --purple-main: #7c3aed;
+      --purple-dark: #5b21b6;
+      --purple-light: #f3e8ff;
+      --purple-border: #e9d5ff;
+      --pink-accent: #ec4899;
+      --done-green: #059669;
+      --done-bg: #f0fdf4;
+      --text: #1f1635;
+      --muted: #6b5b8c;
+      --rare-normal: #71717a;
+      --rare-purple: #8b5cf6;
+      --rare-gold: #d97706;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(#e9d5ff 1.2px, transparent 1.2px);
+      background-size: 24px 24px;
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    /* 頂部純白毛玻璃導覽列 */
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--purple-border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--purple-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      border: 1.5px solid var(--purple-border);
+      background: #ffffff;
+      color: var(--purple-dark);
+      padding: 7px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: linear-gradient(135deg, #7c3aed, #9333ea);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.28);
+    }
+
+    /* 紫白主題 Hero 看板 */
+    .hero {
+      max-width: 1160px;
+      margin: 22px auto 18px;
+      padding: 26px;
+      background: linear-gradient(130deg, #5b21b6 0%, #7c3aed 55%, #a855f7 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      box-shadow: 0 12px 28px rgba(124, 58, 237, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "🍑";
+      position: absolute;
+      right: 26px;
+      bottom: -14px;
+      font-size: 6.5rem;
+      opacity: 0.18;
+      filter: hue-rotate(270deg);
+      pointer-events: none;
+    }
+    .hero h1 { font-size: 1.62rem; margin-bottom: 6px; letter-spacing: 0.5px; }
+    .hero p { opacity: 0.94; font-size: 0.94rem; margin-bottom: 16px; }
+    .stats-bar { display: flex; flex-wrap: wrap; gap: 10px; }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    main { max-width: 1160px; margin: 0 auto 60px; padding: 0 20px; }
+
+    /* 篩選與面板容器 */
+    .panel {
+      background: var(--card);
+      border: 2px solid var(--purple-border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.06);
+    }
+    .filter-panel { display: flex; flex-direction: column; gap: 12px; }
+    .filter-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-label {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--purple-dark);
+      min-width: 78px;
+    }
+    .chip {
+      border: 1.5px solid var(--purple-border);
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 4px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .chip:hover { border-color: var(--purple-main); }
+    .chip.active {
+      background: var(--purple-main);
+      border-color: var(--purple-main);
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .search-sort-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1.5px dashed var(--purple-border);
+    }
+    input[type="text"], select, textarea {
+      padding: 8px 14px;
+      border: 1.5px solid var(--purple-border);
+      border-radius: 12px;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: #ffffff;
+      outline: none;
+    }
+    input[type="text"]:focus, select:focus, textarea:focus { border-color: var(--purple-main); }
+
+    /* 圖鑑卡片網格 */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 2px solid var(--purple-border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(124, 58, 237, 0.12);
+    }
+    .card.collected {
+      border-color: var(--done-green);
+      background: var(--done-bg);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .card-title { font-size: 1.06rem; font-weight: 800; color: var(--text); }
+    .badge {
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: #ffffff;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge.普通 { background: var(--rare-normal); }
+    .badge.特優 { background: var(--rare-purple); }
+    .badge.頂級 { background: var(--rare-gold); }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .tag {
+      background: var(--purple-light);
+      color: var(--purple-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 8px;
+    }
+    .meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .desc {
+      font-size: 0.85rem;
+      color: #4b3f66;
+      margin-bottom: 14px;
+      border-top: 1px dashed var(--purple-border);
+      padding-top: 8px;
+    }
+    .btn-group { display: flex; gap: 8px; }
+    .btn {
+      flex: 1;
+      padding: 8px 10px;
+      border: 1.5px solid var(--purple-main);
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--purple-dark);
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.83rem;
+      transition: 0.15s;
+      text-align: center;
+    }
+    .btn:hover { background: var(--purple-light); }
+    .btn.primary {
+      background: var(--purple-main);
+      color: #ffffff;
+    }
+    .btn.primary:hover { background: var(--purple-dark); }
+    .card.collected .btn-collect {
+      background: var(--done-green);
+      color: #ffffff;
+      border-color: var(--done-green);
+    }
+
+    /* 備料計算機區塊 */
+    .planner-bar {
+      background: var(--surface-soft);
+      border: 2px dashed var(--purple-main);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* 每日任務與計時器 */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 0;
+      border-bottom: 1px dashed var(--purple-border);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--purple-main);
+    }
+    .timer-display {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--purple-dark);
+      margin: 12px 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <div class="brand">🍑💜 有毒多汁水蜜桃的星布谷地攻略</div>
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('recipes', this)">💜 食譜圖鑑</button>
+      <button class="tab-btn" onclick="switchTab('creatures', this)">🦋 生物＆家具</button>
+      <button class="tab-btn" onclick="switchTab('gifts', this)">💌 友鄰送禮</button>
+      <button class="tab-btn" onclick="switchTab('tools', this)">✨ 每日清單＆工具</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>🍑💜 有毒多汁水蜜桃的星布谷地攻略</h1>
+  <p>紫白配色專屬星布谷地互動百科！支援多條件篩選、備料材料加總、出沒時段查詢與自動存檔。</p>
+  <div class="stats-bar">
+    <span class="stat-pill" id="stat-recipes">食譜進度：0 / 6</span>
+    <span class="stat-pill" id="stat-creatures">生物家具：0 / 4</span>
+    <span class="stat-pill" id="stat-daily">今日任務：0 / 4</span>
+  </div>
+</section>
+
+<main>
+  <!-- 分頁 1：食譜圖鑑 -->
+  <section id="tab-recipes">
+    <!-- 備料清單加總器 -->
+    <div class="planner-bar">
+      <div>
+        <div style="font-weight:800; color:var(--purple-dark); margin-bottom:4px;">🛒 烹飪備料計算機（點擊卡片「+備料」自動加總食材）</div>
+        <div id="planner-summary" style="font-size:0.88rem; color:var(--muted);">尚未加入任何想做的料理</div>
+      </div>
+      <button class="btn" style="flex:0 0 auto;" onclick="clearPlanner()">清空備料清單</button>
+    </div>
+
+    <div class="panel filter-panel">
+      <div class="filter-row" id="filter-category">
+        <span class="filter-label">料理分類</span>
+        <button class="chip active" data-val="全部">全部</button>
+        <button class="chip" data-val="簡單">簡單</button>
+請謹慎使用程式碼。
+招牌
+宴客
+
+
+品質等級
+全部
+普通
+特優
+頂級
+
+
+我有食材
+水蜜桃
+水果類
+魚類
+蔬菜類
+稻米
+
+
+
+
+
+
+預設排序
+體力 高 → 低
+售價 高 → 低
+
+
+
+圖鑑類別
+全部
+魚類
+昆蟲
+家具擺設
+
+
+出沒/取得
+全部
+全天
+夜晚限定
+雨天限定
+
+
+💜 星布谷地每日必做清單
+
+🔄 重置今日任務勾選
+⏱️ 採收＆體力恢復倒數計時器
+掛機採收多汁水蜜桃或等體力恢復時，可一鍵啟動倒數提醒：
+15:00
+
+5 分鐘
+15 分鐘(蜜桃)
+30 分鐘
+
+
+▶ 開始倒數
+歸零
+
+
+💾 攻略進度備份與跨裝置轉移
+你的所有收集紀錄都存在目前瀏覽器中，可匯出代碼保存，或在別台裝置貼上還原：
+📤 匯出進度代碼
+📥 貼上代碼還原
+
+
+
+// 1. 食譜資料庫
+const RECIPES = [
+{ id: "r1", name: "紫霧爆汁蜜桃氣泡飲", category: "簡單", rarity: "特優", stamina: 65, price: 25, level: "Lv.2", effect: "採集速度提升一階", ingredients: ["水蜜桃", "水果類"], desc: "滿滿鮮甜水蜜桃果肉搭配微醺紫蘇氣泡，喝一口立刻充滿活力！" },
+{ id: "r2", name: "晨露花果茶", category: "簡單", rarity: "普通", stamina: 30, price: 10, level: "Lv.1", effect: "無特殊效果", ingredients: ["水果類", "鮮花"], desc: "用清晨採摘的鮮花與果實沖泡，散發淡淡甜香。" },
+{ id: "r3", name: "蜜桃果香清蒸魚", category: "簡單", rarity: "特優", stamina: 75, price: 22, level: "Lv.3", effect: "釣魚之力一階", ingredients: ["水蜜桃", "魚類"], desc: "微酸蜜桃果香滲入鮮嫩魚肉，能提升垂釣時的專注力。" },
+{ id: "r4", name: "翠玉鮮蔬手卷", category: "招牌", rarity: "特優", stamina: 90, price: 28, level: "Lv.5", effect: "快速翻土二階", ingredients: ["魚類", "蔬菜類", "稻米"], desc: "飽滿米飯包裹爽脆時蔬與魚肉，一口咬下超滿足。" },
+{ id: "r5", name: "夢幻紫桃舒芙蕾", category: "宴客", rarity: "頂級", stamina: 165, price: 55, level: "Lv.7", effect: "好感度加成二階", ingredients: ["水蜜桃", "水果類", "鮮奶"], desc: "蓬鬆軟綿的雲朵口感，淋上多汁蜜桃醬，送禮大受歡迎。" },
+{ id: "r6", name: "極鮮壽司拼盤", category: "宴客", rarity: "頂級", stamina: 180, price: 60, level: "Lv.8", effect: "釣魚之力三階", ingredients: ["魚類", "稻米", "蔬菜類"], desc: "保留食材最純粹的本味，是宴請星布谷地賓客的頂級佳餚。" }
+];
+// 2. 生物＆家具資料庫
+const CREATURES = [
+{ id: "c1", name: "紫晶月光蝶", type: "昆蟲", time: "夜晚", rarity: "特優", location: "星光花海", price: 120, desc: "只在滿月與夜晚飛舞的紫色蝴蝶，翅膀會灑落微光鱗粉。" },
+{ id: "c2", name: "蜜桃泡泡魚", type: "魚類", time: "全天", rarity: "普通", location: "果園溪流", price: 45, desc: "因為常吃掉落水中的水蜜桃，魚鱗呈現可愛的粉紫色。" },
+{ id: "c3", name: "雨夜琉璃蛙", type: "昆蟲", time: "雨天", rarity: "頂級", location: "迷霧沼澤", price: 260, desc: "下雨天才會現身的稀有兩棲生物，叫聲清脆如風鈴。" },
+{ id: "c4", name: "紫藤水蜜桃鞦韆", type: "家具", time: "全天", rarity: "頂級", location: "木工台製作", price: 500, desc: "垂掛著紫藤花與水蜜桃吊飾的雙人鞦韆，擺在庭院超夢幻。" }
+];
+// 3. 友鄰送禮資料庫
+const GIFTS = [
+{ npc: "莫白", role: "星布谷地管理員", favorite: "紫霧爆汁蜜桃氣泡飲、古籍書籤", liked: "茶飲類、木製家具", dislike: "辛辣料理" },
+{ npc: "雲果", role: "蜜桃果園園藝師", favorite: "夢幻紫桃舒芙蕾、竹香蘋果冰", liked: "水蜜桃、水果甜點", dislike: "生冷海鮮" },
+{ npc: "海風", role: "資深垂釣客", favorite: "極鮮壽司拼盤、蜜桃果香清蒸魚", liked: "魚類料理、貝殼飾品", dislike: "純素沙拉" },
+{ npc: "星璃", role: "占星與裁縫師", favorite: "紫晶月光蝶標本、紫藤水蜜桃鞦韆", liked: "紫色飾品、花茶", dislike: "泥土與雜草" }
+];
+const DAILY_TASKS = [
+"拜訪星布谷地友鄰並贈送最愛禮物（好感度 +300%）",
+"前往果園採收多汁水蜜桃並幫農田澆水",
+"檢查海灘漂流瓶與今日限定獎勵",
+"完成料理研發委託賺取星幣"
+];
+// 本地狀態管理
+let state = {
+category: "全部",
+rarity: "全部",
+ingredients: [],
+ctype: "全部",
+ctime: "全部",
+collectedRecipes: JSON.parse(localStorage.getItem("pp_recipes_v2") || "[]"),
+collectedCreatures: JSON.parse(localStorage.getItem("pp_creatures_v2") || "[]"),
+dailyDone: JSON.parse(localStorage.getItem("pp_daily_v2") || "[]"),
+planner: JSON.parse(localStorage.getItem("pp_planner_v2") || "{}")
+};
+function saveAll() {
+localStorage.setItem("pp_recipes_v2", JSON.stringify(state.collectedRecipes));
+localStorage.setItem("pp_creatures_v2", JSON.stringify(state.collectedCreatures));
+localStorage.setItem("pp_daily_v2", JSON.stringify(state.dailyDone));
+localStorage.setItem("pp_planner_v2", JSON.stringify(state.planner));
+updateStats();
+}
+function updateStats() {
+document.getElementById("stat-recipes").textContent = 食譜進度：${state.collectedRecipes.length} / ${RECIPES.length};
+document.getElementById("stat-creatures").textContent = 生物家具：${state.collectedCreatures.length} / ${CREATURES.length};
+document.getElementById("stat-daily").textContent = 今日任務：${state.dailyDone.length} / ${DAILY_TASKS.length};
+}
+// 綁定食譜篩選按鈕
+document.querySelectorAll("#filter-category .chip").forEach(btn => {
+btn.onclick = () => {
+document.querySelectorAll("#filter-category .chip").forEach(b => b.classList.remove("active"));
+btn.classList.add("active");
+state.category = btn.dataset.val;
+renderRecipes();
+};
+});
+document.querySelectorAll("#filter-rarity .chip").forEach(btn => {
+btn.onclick = () => {
+document.querySelectorAll("#filter-rarity .chip").forEach(b => b.classList.remove("active"));
+btn.classList.add("active");
+state.rarity = btn.dataset.val;
+renderRecipes();
+};
+});
+document.querySelectorAll("#filter-ingredient .chip").forEach(btn => {
+btn.onclick = () => {
+const val = btn.dataset.val;
+btn.classList.toggle("active");
+state.ingredients = state.ingredients.includes(val)
+? state.ingredients.filter(i => i !== val)
+: [...state.ingredients, val];
+renderRecipes();
+};
+});
+// 綁定生物家具篩選按鈕
+document.querySelectorAll("#filter-ctype .chip").forEach(btn => {
+btn.onclick = () => {
+document.querySelectorAll("#filter-ctype .chip").forEach(b => b.classList.remove("active"));
+btn.classList.add("active");
+state.ctype = btn.dataset.val;
+renderCreatures();
+};
+});
+document.querySelectorAll("#filter-ctime .chip").forEach(btn => {
+btn.onclick = () => {
+document.querySelectorAll("#filter-ctime .chip").forEach(b => b.classList.remove("active"));
+btn.classList.add("active");
+state.ctime = btn.dataset.val;
+renderCreatures();
+};
+});
+// 食譜收集切換
+function toggleRecipe(id) {
+state.collectedRecipes = state.collectedRecipes.includes(id)
+? state.collectedRecipes.filter(i => i !== id)
+: [...state.collectedRecipes, id];
+saveAll();
+renderRecipes();
+}
+// 備料清單功能
+function addToPlanner(id) {
+state.planner[id] = (state.planner[id] || 0) + 1;
+saveAll();
+renderPlanner();
+}
+function clearPlanner() {
+state.planner = {};
+saveAll();
+renderPlanner();
+}
+function renderPlanner() {
+const entries = Object.entries(state.planner);
+const box = document.getElementById("planner-summary");
+if (entries.length === 0) {
+box.textContent = "尚未加入任何想做的料理（點擊下方卡片「+備料」即可自動計算所需總食材）";
+return;
+}
+const dishList = [];
+const totalIng = {};
+entries.forEach(([id, count]) => {
+const recipe = RECIPES.find(r => r.id === id);
+if (recipe) {
+dishList.push(${recipe.name} ×${count});
+recipe.ingredients.forEach(ing => {
+totalIng[ing] = (totalIng[ing] || 0) + count;
+});
+}
+});
+const ingText = Object.entries(totalIng).map(([k, v]) => ${k} ×${v}).join("、");
+box.innerHTML = <strong>預定料理：</strong>${dishList.join("、")}<br><strong style="color:var(--purple-main);">需要準備總食材：</strong>${ingText};
+}
+function renderRecipes() {
+const keyword = document.getElementById("search-input").value.trim().toLowerCase();
+const sortBy = document.getElementById("sort-select").value;
+let filtered = RECIPES.filter(item => {
+if (state.category !== "全部" && item.category !== state.category) return false;
+if (state.rarity !== "全部" && item.rarity !== state.rarity) return false;
+if (state.ingredients.length > 0 && !state.ingredients.every(ing => item.ingredients.includes(ing))) return false;
+if (keyword) {
+const text = ${item.name} ${item.effect} ${item.ingredients.join(" ")}.toLowerCase();
+if (!text.includes(keyword)) return false;
+}
+return true;
+});
+if (sortBy === "stamina-desc") filtered.sort((a, b) => b.stamina - a.stamina);
+if (sortBy === "price-desc") filtered.sort((a, b) => b.price - a.price);
+document.getElementById("result-count").textContent = 符合條件：${filtered.length} 道;
+document.getElementById("recipe-grid").innerHTML = filtered.map(item => {
+const isDone = state.collectedRecipes.includes(item.id);
+return <div class="card ${isDone ? "collected" : ""}"> <div> <div class="card-header"> <div class="card-title">${item.name}</div> <span class="badge ${item.rarity}">${item.category}・${item.rarity}</span> </div> <div class="tags"> ${item.ingredients.map(i =>${i === "水蜜桃" ? "🍑 水蜜桃" : i}).join("")} </div> <div class="meta">⚡ 體力 +${item.stamina} ｜ 💰 售價 ${item.price} ｜ 👨‍🍳 ${item.level}</div> <div class="meta" style="color:var(--purple-main); font-weight:700;">✦ ${item.effect}</div> <div class="desc">${item.desc}</div> </div> <div class="btn-group"> <button class="btn btn-collect" onclick="toggleRecipe('${item.id}')"> ${isDone ? "✓ 已解鎖" : "💜 標記收集"} </button> <button class="btn" onclick="addToPlanner('${item.id}')">+ 備料</button> </div> </div> ;
+}).join("");
+}
+// 生物家具渲染
+function toggleCreature(id) {
+state.collectedCreatures = state.collectedCreatures.includes(id)
+? state.collectedCreatures.filter(i => i !== id)
+: [...state.collectedCreatures, id];
+saveAll();
+renderCreatures();
+}
+function renderCreatures() {
+const filtered = CREATURES.filter(c => {
+if (state.ctype !== "全部" && c.type !== state.ctype) return false;
+if (state.ctime !== "全部" && c.time !== state.ctime) return false;
+return true;
+});
+document.getElementById("creature-grid").innerHTML = filtered.map(c => {
+const isDone = state.collectedCreatures.includes(c.id);
+return <div class="card ${isDone ? "collected" : ""}"> <div> <div class="card-header"> <div class="card-title">${c.name}</div> <span class="badge ${c.rarity}">${c.type}・${c.rarity}</span> </div> <div class="tags"> <span class="tag">📍 ${c.location}</span> <span class="tag">🕒 ${c.time}</span> </div> <div class="meta">💰 參考價值：${c.price} 星幣</div> <div class="desc">${c.desc}</div> </div> <button class="btn btn-collect" onclick="toggleCreature('${c.id}')"> ${isDone ? "✓ 已登錄圖鑑" : "💜 標記已獲得"} </button> </div>;
+}).join("");
+}
+// 友鄰送禮渲染
+function renderGifts() {
+const kw = (document.getElementById("gift-search")?.value || "").trim().toLowerCase();
+const list = GIFTS.filter(g => !kw || ${g.npc} ${g.role} ${g.favorite} ${g.liked}.toLowerCase().includes(kw));
+document.getElementById("gift-grid").innerHTML = list.map(g => <div class="card"> <div> <div class="card-header"> <div class="card-title">${g.npc}</div> <span class="badge 特優">${g.role}</span> </div> <div class="meta" style="color:var(--purple-main); font-weight:800;">🍑 最愛（300%）：${g.favorite}</div> <div class="meta">💜 喜歡：${g.liked}</div> <div class="desc">💦 討厭：${g.dislike}</div> </div> </div>).join("");
+}
+// 每日清單功能
+function renderDaily() {
+document.getElementById("daily-list").innerHTML = DAILY_TASKS.map((task, idx) => {
+const checked = state.dailyDone.includes(idx);
+return `
+`;
+}).join("");
+}
+function toggleDaily(idx) {
+state.dailyDone = state.dailyDone.includes(idx)
+? state.dailyDone.filter(i => i !== idx)
+: [...state.dailyDone, idx];
+saveAll();
+renderDaily();
+}
+function resetDaily() {
+state.dailyDone = [];
+saveAll();
+renderDaily();
+}
+// 倒數計時器功能
+let timerSeconds = 15 * 60;
+let timerInterval = null;
+function updateTimerDisplay() {
+const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+const s = String(timerSeconds % 60).padStart(2, "0");
+document.getElementById("timer-display").textContent = ${m}:${s};
+}
+function setTimer(mins) {
+clearInterval(timerInterval);
+timerInterval = null;
+document.getElementById("timer-toggle-btn").textContent = "▶ 開始倒數";
+timerSeconds = mins * 60;
+updateTimerDisplay();
+}
+function toggleTimer() {
+const btn = document.getElementById("timer-toggle-btn");
+if (timerInterval) {
+clearInterval(timerInterval);
+timerInterval = null;
+btn.textContent = "▶ 繼續倒數";
+} else {
+btn.textContent = "⏸ 暫停";
+timerInterval = setInterval(() => {
+if (timerSeconds > 0) {
+timerSeconds--;
+updateTimerDisplay();
+} else {
+clearInterval(timerInterval);
+timerInterval = null;
+btn.textContent = "▶ 開始倒數";
+alert("🍑💜 星布谷地提醒：倒數時間到囉！快去採收多汁水蜜桃吧！");
+}
+}, 1000);
+}
+}
+function resetTimer() {
+setTimer(15);
+}
+// 匯出與匯入進度
+function exportSave() {
+const payload = btoa(encodeURIComponent(JSON.stringify({
+r: state.collectedRecipes,
+c: state.collectedCreatures,
+d: state.dailyDone
+})));
+document.getElementById("save-code-box").value = payload;
+}
+function importSave() {
+try {
+const raw = document.getElementById("save-code-box").value.trim();
+if (!raw) return;
+const parsed = JSON.parse(decodeURIComponent(atob(raw)));
+state.collectedRecipes = parsed.r || [];
+state.collectedCreatures = parsed.c || [];
+state.dailyDone = parsed.d || [];
+saveAll();
+renderRecipes();
+renderCreatures();
+renderDaily();
+alert("💜 攻略進度已成功還原！");
+} catch (e) {
+alert("代碼格式不正確，請確認是否完整複製！");
+}
+}
+// 分頁切換
+function switchTab(tabName, btn) {
+document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+btn.classList.add("active");
+["recipes", "creatures", "gifts", "tools"].forEach(t => {
+document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName);
+});
+}
+// 初始化畫面
+updateStats();
+renderPlanner();
+renderRecipes();
+renderCreatures();
+renderGifts();
+renderDaily();
