@@ -1,0 +1,2416 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>有毒多汁水蜜桃的星布谷地攻略</title>
+<style>
+/* ===== 變數與主題 ===== */
+:root{
+  --purple:#7c3aed;
+  --purple-deep:#5b21b6;
+  --purple-dark:#3b0764;
+  --purple-soft:#f5f0ff;
+  --purple-line:#e6d8ff;
+  --bg:#ffffff;
+  --card:#ffffff;
+  --topbar:rgba(255,255,255,.86);
+  --text:#211332;
+  --muted:#6d5b8c;
+  --dot:rgba(124,58,237,.13);
+  --shadow:0 14px 34px rgba(91,33,182,.12);
+  --shadow-soft:0 4px 14px rgba(91,33,182,.08);
+  --chip:#f3e9ff;
+  --btn-a:#7c3aed;
+  --btn-b:#5b21b6;
+  --ok:#16a34a;
+  --warn:#c2410c;
+}
+[data-theme="dark"]{
+  --purple:#a78bfa;
+  --purple-deep:#8b5cf6;
+  --purple-dark:#2a1550;
+  --purple-soft:#241442;
+  --purple-line:#3b2463;
+  --bg:#140a26;
+  --card:#1d1135;
+  --topbar:rgba(20,10,38,.86);
+  --text:#f4edff;
+  --muted:#b6a3d8;
+  --dot:rgba(196,155,255,.16);
+  --shadow:0 16px 40px rgba(0,0,0,.5);
+  --shadow-soft:0 4px 16px rgba(0,0,0,.35);
+  --chip:#2b1850;
+  --btn-a:#7c3aed;
+  --btn-b:#4c1d95;
+  --ok:#4ade80;
+  --warn:#fb923c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Segoe UI",system-ui,sans-serif;
+  color:var(--text);
+  background-color:var(--bg);
+  background-image:radial-gradient(var(--dot) 1.5px, transparent 1.6px);
+  background-size:22px 22px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--purple);text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:14px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+
+/* ===== 頂部工具列 ===== */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:12px clamp(14px,3vw,28px);
+  background:var(--topbar);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--purple-line);
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px;min-width:0}
+.brand .logo{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px;
+  background:linear-gradient(135deg,var(--btn-a),var(--btn-b));
+  box-shadow:0 6px 16px rgba(124,58,237,.3);flex:none;
+}
+.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+  border:0;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;
+  background:linear-gradient(135deg,var(--btn-a),var(--btn-b));color:#fff;
+  box-shadow:0 6px 16px rgba(124,58,237,.28);
+  transition:transform .15s ease,box-shadow .2s ease,filter .2s ease;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.ghost{
+  background:transparent;color:var(--purple);border:1.5px solid var(--purple-line);
+  box-shadow:none;
+}
+.btn.ghost:hover{background:var(--purple-soft)}
+.btn.small{padding:6px 12px;font-size:13px;box-shadow:none}
+.btn.icon{padding:9px 12px}
+
+/* ===== Hero ===== */
+main{max-width:1180px;margin:0 auto;padding:0 clamp(14px,3vw,28px) 70px}
+.hero{
+  position:relative;overflow:hidden;isolation:isolate;
+  margin:24px 0 22px;border-radius:30px;
+  padding:clamp(28px,4vw,52px);
+  background:linear-gradient(135deg,#8b5cf6 0%,#7c3aed 35%,#5b21b6 70%,#3b0764 100%);
+  color:#fff;
+  box-shadow:0 24px 50px rgba(76,29,149,.32);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:
+    radial-gradient(circle at 18% 20%,rgba(255,255,255,.18),transparent 42%),
+    radial-gradient(circle at 82% 78%,rgba(244,114,182,.22),transparent 45%);
+}
+.hero-art{
+  position:absolute;right:clamp(8px,4vw,40px);top:50%;transform:translateY(-50%);
+  width:clamp(150px,22vw,250px);opacity:.9;pointer-events:none;z-index:0;
+  filter:drop-shadow(0 12px 28px rgba(0,0,0,.18));
+}
+.hero-content{position:relative;z-index:2;max-width:720px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  padding:5px 12px;border-radius:999px;margin-bottom:14px;
+}
+.hero h1{
+  font-size:clamp(28px,4.4vw,46px);line-height:1.2;margin:0 0 14px;font-weight:900;
+  letter-spacing:.5px;text-shadow:0 3px 18px rgba(0,0,0,.22);
+}
+.hero p.lead{margin:0 0 22px;color:rgba(255,255,255,.9);font-size:clamp(14px,1.4vw,16px);max-width:640px}
+.stats{display:flex;flex-wrap:wrap;gap:9px;position:relative;z-index:2}
+.pill{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);
+  color:#fff;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;
+  backdrop-filter:blur(6px);transition:background .2s ease,transform .15s ease;
+}
+.pill b{font-size:15px;font-weight:900}
+.pill:hover{background:rgba(255,255,255,.26);transform:translateY(-2px)}
+
+/* ===== 分頁導覽 ===== */
+.tab-nav{
+  position:sticky;top:63px;z-index:50;
+  display:flex;flex-wrap:wrap;gap:8px;padding:10px 2px 12px;
+  background:var(--bg);
+  border-bottom:1px solid var(--purple-line);
+  max-width:1180px;margin:0 auto;
+}
+@media (max-width:860px){
+  .topbar{position:static}
+  .tab-nav{top:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--purple-line) transparent;}
+}
+.tab-nav::-webkit-scrollbar{height:6px}
+.tab-nav::-webkit-scrollbar-thumb{background:var(--purple-line);border-radius:9px}
+.tab{
+  flex:none;border:1.5px solid var(--purple-line);background:var(--card);color:var(--text);
+  padding:9px 15px;border-radius:14px;font-size:13.5px;font-weight:700;white-space:nowrap;
+  transition:all .18s ease;box-shadow:var(--shadow-soft);
+}
+.tab:hover{border-color:var(--purple);color:var(--purple);transform:translateY(-1px)}
+.tab.active{
+  background:linear-gradient(135deg,var(--btn-a),var(--btn-b));color:#fff;
+  border-color:transparent;box-shadow:0 8px 20px rgba(124,58,237,.32);
+}
+.view{display:none;animation:fadeUp .3s ease}
+.view.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.section-head{margin:14px 0 18px}
+.section-head h2{font-size:clamp(22px,2.6vw,28px);margin:0 0 6px;font-weight:900}
+.section-head h2 em{font-style:normal;color:var(--purple)}
+.section-head p{margin:0;color:var(--muted);font-size:14px}
+.section-note{
+  font-size:13px;color:var(--muted);background:var(--purple-soft);
+  border-left:4px solid var(--purple);border-radius:10px;padding:10px 14px;margin:0 0 18px;
+}
+
+/* ===== 卡片與網格 ===== */
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(258px,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--purple-line);border-radius:18px;
+  padding:16px 18px;box-shadow:var(--shadow-soft);
+  transition:transform .18s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--purple)}
+.card h3{margin:0;font-size:16px;display:flex;align-items:center;gap:6px;line-height:1.35}
+.card .sub{color:var(--muted);font-size:12.5px;margin:3px 0 10px}
+.badge{
+  display:inline-block;font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px;
+  background:var(--chip);color:var(--purple);border:1px solid var(--purple-line);
+}
+.badge.gold{background:#fef3c7;color:#92400e;border-color:#fcd34d}
+.badge.red{background:#ffe4e6;color:#be123c;border-color:#fda4af}
+.badge.blue{background:#dbeafe;color:#1d4ed8;border-color:#93c5fd}
+[data-theme="dark"] .badge.gold{background:#4a3410;color:#fcd34d}
+[data-theme="dark"] .badge.red{background:#4c1020;color:#fda4af}
+[data-theme="dark"] .badge.blue{background:#122349;color:#93c5fd}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.card-body{font-size:13.5px;color:var(--muted)}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dashed var(--purple-line);font-size:13px}
+.kv:last-child{border-bottom:0}
+.kv span{color:var(--muted)}
+.kv b{font-weight:700;color:var(--text);text-align:right}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.tag{
+  font-size:12px;padding:2px 9px;border-radius:999px;background:var(--purple-soft);
+  color:var(--purple);border:1px solid var(--purple-line);font-weight:600;
+}
+.mats{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.7}
+.card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.icon-btn{
+  border:1px solid var(--purple-line);background:var(--chip);color:var(--purple);
+  border-radius:10px;padding:5px 10px;font-size:12.5px;font-weight:700;transition:all .15s;
+}
+.icon-btn:hover{background:var(--purple);color:#fff;border-color:var(--purple)}
+.icon-btn.danger:hover{background:#e11d48;border-color:#e11d48}
+.empty{
+  grid-column:1/-1;text-align:center;padding:44px 16px;color:var(--muted);
+  border:1.5px dashed var(--purple-line);border-radius:18px;background:var(--card);
+}
+.empty .big{font-size:34px;display:block;margin-bottom:6px}
+
+/* ===== 篩選器 ===== */
+.filter-panel{margin-bottom:16px;padding:16px}
+.filter-row{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:10px}
+.filter-row:last-child{margin-bottom:0}
+.filter-row input[type="text"],.filter-row input[type="search"],.filter-row select,.filter-row input[type="number"]{
+  border:1.5px solid var(--purple-line);background:var(--bg);color:var(--text);
+  border-radius:11px;padding:9px 12px;outline:none;transition:border-color .15s,box-shadow .15s;
+}
+.filter-row input:focus,.filter-row select:focus,textarea:focus{
+  border-color:var(--purple);box-shadow:0 0 0 3px rgba(124,58,237,.16);
+}
+.filter-row input#recipeSearch{flex:1 1 240px;min-width:180px}
+.filter-label{font-size:12.5px;font-weight:800;color:var(--purple);letter-spacing:.04em}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{
+  display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--purple-line);
+  background:var(--card);border-radius:999px;padding:5px 11px;font-size:12.5px;
+  color:var(--text);cursor:pointer;user-select:none;transition:all .15s;font-weight:600;
+}
+.chip input{display:none}
+.chip.on,.chip:has(input:checked){background:var(--purple);border-color:var(--purple);color:#fff}
+.chip:hover{border-color:var(--purple)}
+.prep-panel{padding:16px 18px;margin-bottom:16px}
+.prep-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.prep-head h3{margin:0;font-size:16px}
+.prep-head .spacer{margin-left:auto}
+.prep-list{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.prep-item{
+  display:inline-flex;align-items:center;gap:6px;background:var(--chip);border:1px solid var(--purple-line);
+  border-radius:999px;padding:4px 6px 4px 11px;font-size:12.5px;
+}
+.prep-item .n{font-weight:700}
+.prep-item button{
+  border:0;background:transparent;color:var(--purple);font-weight:900;border-radius:50%;
+  width:20px;height:20px;line-height:1;display:grid;place-items:center;font-size:13px;
+}
+.prep-item button:hover{background:var(--purple);color:#fff}
+.prep-total{display:flex;flex-wrap:wrap;gap:7px;align-items:center;font-size:13px;color:var(--muted)}
+.total-chip{
+  background:var(--card);border:1.5px dashed var(--purple);color:var(--purple);
+  border-radius:999px;padding:3px 11px;font-weight:800;font-size:12.5px;
+}
+.list-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+.list-meta b{color:var(--purple);font-size:16px}
+
+/* ===== 表格 ===== */
+.table-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--purple-line);border-radius:18px;box-shadow:var(--shadow-soft)}
+table{width:100%;border-collapse:collapse;min-width:620px;font-size:13.5px}
+thead th{
+  text-align:left;padding:12px 14px;background:var(--purple-soft);color:var(--purple-deep);
+  font-weight:800;font-size:12.5px;letter-spacing:.04em;white-space:nowrap;
+  border-bottom:1px solid var(--purple-line);
+}
+[data-theme="dark"] thead th{color:var(--text)}
+tbody td{padding:11px 14px;border-bottom:1px solid var(--purple-line);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:var(--purple-soft)}
+td .mini{display:block;font-size:11.5px;color:var(--muted)}
+
+/* ===== 兌換碼 ===== */
+.code-card{display:flex;flex-direction:column;gap:8px}
+.code-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.code-text{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:900;
+  letter-spacing:.08em;font-size:15px;color:var(--purple);background:var(--chip);
+  border:1.5px dashed var(--purple);border-radius:10px;padding:6px 12px;
+}
+
+/* ===== 抽卡 ===== */
+.gacha-banner{
+  border-radius:22px;padding:24px;margin-bottom:18px;color:#fff;position:relative;overflow:hidden;
+  background:linear-gradient(120deg,#5b21b6,#7c3aed 45%,#c026d3 100%);
+  box-shadow:0 18px 38px rgba(124,58,237,.32);
+}
+.gacha-banner h2{margin:0 0 6px;font-size:24px}
+.gacha-banner p{margin:0;color:rgba(255,255,255,.88);font-size:13.5px}
+.gacha-banner .pity{margin-top:14px;display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700}
+.gacha-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.gacha-note{font-size:12.5px;color:var(--muted)}
+.pull-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin-bottom:18px}
+.pull{
+  border-radius:14px;padding:12px 8px;text-align:center;border:1.5px solid var(--purple-line);
+  background:var(--card);animation:pop .35s ease both;font-size:12.5px;font-weight:700;
+  position:relative;overflow:hidden;
+}
+@keyframes pop{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+.pull .emoji{font-size:30px;display:block;line-height:1.4}
+.pull .rar{font-size:11px;letter-spacing:.08em;font-weight:900;margin-top:2px}
+.pull.SSR{border-color:#f59e0b;background:linear-gradient(160deg,#fff7e6,#ffe9b8);box-shadow:0 8px 22px rgba(245,158,11,.3)}
+.pull.SR{border-color:#a855f7;background:linear-gradient(160deg,#faf5ff,#efe2ff)}
+.pull.R{opacity:.92}
+[data-theme="dark"] .pull.SSR{background:linear-gradient(160deg,#3b2a08,#5c420c)}
+[data-theme="dark"] .pull.SR{background:linear-gradient(160deg,#2a1548,#3b1f63)}
+.pull.SSR .rar{color:#b45309}
+.pull.SR .rar{color:#7c3aed}
+.pull.R .rar{color:var(--muted)}
+[data-theme="dark"] .pull.SSR .rar{color:#fbbf24}
+[data-theme="dark"] .pull.SR .rar{color:#c4b5fd}
+.history{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px}
+.history span{background:var(--purple-soft);border-radius:8px;padding:2px 8px}
+
+/* ===== 每日清單 ===== */
+.daily-panel{padding:18px}
+.daily-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.daily-top h3{margin:0;font-size:17px}
+.daily-top .spacer{margin-left:auto}
+.bar{height:9px;border-radius:999px;background:var(--purple-soft);overflow:hidden;border:1px solid var(--purple-line)}
+.bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--purple-deep));border-radius:999px;transition:width .3s ease}
+.daily-list{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));margin-top:14px}
+.check{
+  display:flex;align-items:center;gap:10px;border:1.5px solid var(--purple-line);
+  border-radius:12px;padding:9px 12px;background:var(--card);font-size:13.5px;transition:all .15s;
+}
+.check:hover{border-color:var(--purple)}
+.check input{width:17px;height:17px;accent-color:var(--purple);flex:none}
+.check.done{background:var(--purple-soft);border-color:var(--purple);text-decoration:line-through;color:var(--muted)}
+
+/* ===== 收集進度 ===== */
+.progress-head{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:20px;margin-bottom:16px}
+.ring{
+  --p:0;width:126px;height:126px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:conic-gradient(var(--purple) calc(var(--p) * 1%), var(--purple-soft) 0);
+  position:relative;border:1px solid var(--purple-line);
+}
+.ring::before{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--card)}
+.ring b{position:relative;font-size:26px;font-weight:900;color:var(--purple);display:inline-flex;align-items:baseline;gap:2px}
+.ring b small{font-size:13px;color:var(--muted);font-weight:700}
+.progress-meta{flex:1;min-width:220px}
+.progress-meta h3{margin:0 0 6px;font-size:18px}
+.progress-meta p{margin:0;color:var(--muted);font-size:13px}
+.prog-cat{border:1px solid var(--purple-line);border-radius:14px;margin-bottom:10px;background:var(--card);overflow:hidden}
+.prog-cat summary{
+  cursor:pointer;padding:12px 16px;display:flex;align-items:center;gap:10px;font-weight:800;
+  list-style:none;font-size:14px;
+}
+.prog-cat summary::-webkit-details-marker{display:none}
+.prog-cat summary .arrow{margin-left:auto;color:var(--muted);transition:transform .2s}
+.prog-cat[open] summary .arrow{transform:rotate(90deg)}
+.prog-cat summary .cnt{font-size:12px;color:var(--purple);background:var(--chip);border-radius:999px;padding:2px 9px}
+.prog-body{padding:0 16px 16px;display:flex;flex-wrap:wrap;gap:6px}
+.prog-body .chip{font-size:12px}
+.prog-body .chip.on{opacity:.95}
+.prog-body .chip.on::after{content:"✓";font-weight:900}
+.backup{margin-top:18px;padding:18px}
+.backup h3{margin:0 0 8px;font-size:17px}
+.backup p{color:var(--muted);font-size:13px;margin:0 0 10px}
+.backup textarea{
+  width:100%;min-height:76px;border:1.5px solid var(--purple-line);border-radius:12px;
+  background:var(--bg);color:var(--text);padding:10px 12px;resize:vertical;font-family:ui-monospace,monospace;font-size:12px;
+}
+.backup-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+/* ===== Modal ===== */
+.modal{
+  position:fixed;inset:0;z-index:120;display:flex;align-items:flex-start;justify-content:center;
+  padding:clamp(12px,4vh,60px) 14px;overflow-y:auto;
+  background:rgba(30,10,60,.5);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+}
+.modal[hidden]{display:none}
+.modal-card{
+  width:min(680px,100%);background:var(--card);border:1px solid var(--purple-line);
+  border-radius:22px;padding:24px;position:relative;box-shadow:0 30px 70px rgba(30,10,60,.35);
+  animation:pop .25s ease both;
+}
+.modal-card.wide{width:min(760px,100%)}
+.modal-close{
+  position:absolute;right:14px;top:14px;border:0;background:var(--chip);color:var(--purple);
+  width:32px;height:32px;border-radius:50%;font-size:16px;font-weight:900;display:grid;place-items:center;
+}
+.modal-close:hover{background:var(--purple);color:#fff}
+.modal-card h2{margin:0 0 14px;font-size:22px}
+.form-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:12px}
+label.field{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:700;color:var(--muted)}
+label.field input,label.field select,label.field textarea{
+  border:1.5px solid var(--purple-line);border-radius:10px;padding:9px 11px;
+  background:var(--bg);color:var(--text);outline:none;font-size:13.5px;width:100%;
+}
+label.field textarea{min-height:64px;resize:vertical}
+.form-actions{display:flex;gap:9px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}
+.search-results{display:flex;flex-direction:column;gap:8px;max-height:56vh;overflow-y:auto;margin-top:8px}
+.result{
+  display:flex;gap:10px;align-items:center;text-align:left;width:100%;
+  background:var(--card);border:1px solid var(--purple-line);border-radius:12px;padding:10px 12px;
+  color:var(--text);transition:all .15s;
+}
+.result:hover{border-color:var(--purple);background:var(--purple-soft);transform:translateX(2px)}
+.result .r-icon{font-size:20px;flex:none}
+.result .r-text{min-width:0}
+.result .r-text b{display:block;font-size:13.5px}
+.result .r-text small{color:var(--muted);font-size:11.5px}
+.result .r-type{margin-left:auto;flex:none;font-size:11px;color:var(--purple);background:var(--chip);border-radius:999px;padding:2px 8px;font-weight:800}
+
+/* ===== Toast ===== */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);z-index:200;
+  background:var(--purple-dark);color:#fff;padding:11px 20px;border-radius:999px;
+  font-size:13.5px;font-weight:700;opacity:0;pointer-events:none;transition:all .25s ease;
+  box-shadow:0 14px 34px rgba(0,0,0,.28);max-width:90vw;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ===== 其他 ===== */
+.footer{
+  border-top:1px solid var(--purple-line);margin-top:30px;padding:26px 0 10px;
+  color:var(--muted);font-size:12.5px;text-align:center;line-height:1.8;
+}
+.footer b{color:var(--purple)}
+.is-picked{outline:3px solid var(--purple);outline-offset:2px;animation:shake .5s ease}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.steps{counter-reset:step;display:grid;gap:10px}
+.step{
+  counter-increment:step;display:flex;gap:13px;background:var(--card);border:1px solid var(--purple-line);
+  border-radius:16px;padding:14px 16px;box-shadow:var(--shadow-soft);
+}
+.step .num{
+  flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--btn-a),var(--btn-b));color:#fff;font-weight:900;font-size:14px;
+}
+.step h3{margin:0 0 2px;font-size:15px}
+.step p{margin:0;color:var(--muted);font-size:13px}
+.two-col{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.tip{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);padding:6px 0}
+.tip .ico{font-size:18px;flex:none}
+.tip b{color:var(--text)}
+
+@media (max-width:720px){
+  .hero{padding:26px 20px;border-radius:22px}
+  .hero-art{opacity:.32;right:-30px;width:190px}
+  .hero-content{max-width:none}
+  .brand span{font-size:13px;max-width:46vw}
+  .top-actions{gap:6px}
+  .top-actions .btn{padding:8px 11px;font-size:12.5px}
+  .tab-nav{top:0}
+  .grid{grid-template-columns:1fr}
+  .daily-list{grid-template-columns:1fr}
+  .progress-head{gap:16px}
+  .ring{width:104px;height:104px}
+  main{padding-left:12px;padding-right:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 頂部懸浮工具列 ===== -->
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">🍑</div>
+    <span>有毒多汁水蜜桃的星布谷地攻略</span>
+  </div>
+  <div class="top-actions">
+    <button class="btn ghost" type="button" data-action="open-search">🔍 全站搜尋</button>
+    <button class="btn" type="button" data-action="open-add">➕ 自訂新增圖鑑</button>
+    <button class="btn ghost icon" type="button" id="themeBtn" data-action="theme" aria-label="切換主題">🌙 黑夜紫模式</button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ===== Hero ===== -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <svg class="hero-art" viewBox="0 0 260 260" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="peachGrad" cx="35%" cy="30%" r="78%">
+          <stop offset="0%" stop-color="#ffe4f6"></stop>
+          <stop offset="55%" stop-color="#ff9ad5"></stop>
+          <stop offset="100%" stop-color="#e854a8"></stop>
+        </radialGradient>
+        <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#bbf7d0"></stop>
+          <stop offset="100%" stop-color="#22c55e"></stop>
+        </linearGradient>
+      </defs>
+      <circle cx="132" cy="146" r="58" fill="url(#peachGrad)"></circle>
+      <path d="M132 92 C 136 66 152 52 178 48 C 176 72 158 88 132 92" fill="url(#leafGrad)"></path>
+      <path d="M132 50 C 136 36 148 28 162 26" stroke="#d9f99d" stroke-width="4" fill="none"></path>
+      <path d="M132 96 C 150 116 150 174 132 202" stroke="#ffffff" stroke-opacity=".42" stroke-width="3" fill="none"></path>
+      <g fill="#ffffff" opacity=".88">
+        <path d="M40 62 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"></path>
+        <path d="M212 152 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"></path>
+        <circle cx="58" cy="196" r="3"></circle>
+        <circle cx="206" cy="62" r="2.5"></circle>
+        <circle cx="94" cy="24" r="2"></circle>
+        <circle cx="230" cy="104" r="1.8"></circle>
+      </g>
+    </svg>
+
+    <div class="hero-content">
+      <div class="eyebrow">🍑 Peach Valley Guide · 2026</div>
+      <h1 id="heroTitle">星布谷地<br>蜜桃級攻略手冊</h1>
+      <p class="lead">把所有食譜、友鄰、生物、花色、家具與穿搭收進同一個抽屜：可搜尋、可篩選、可備料計算，還能隨手新增自己的圖鑑筆記。所有進度都存在你的瀏覽器裡。</p>
+      <div class="stats" id="statPills"></div>
+    </div>
+  </section>
+
+  <!-- ===== 15 個分頁導覽 ===== -->
+  <nav class="tab-nav" aria-label="圖鑑分頁">
+    <button class="tab active" type="button" data-action="tab" data-tab="guide">🧭 新手攻略</button>
+    <button class="tab" type="button" data-action="tab" data-tab="wiki">🪙 遊戲百科</button>
+    <button class="tab" type="button" data-action="tab" data-tab="codes">🎁 兌換碼</button>
+    <button class="tab" type="button" data-action="tab" data-tab="events">📣 活動</button>
+    <button class="tab" type="button" data-action="tab" data-tab="recipes">🍲 食譜查詢</button>
+    <button class="tab" type="button" data-action="tab" data-tab="gifts">💌 友鄰送禮</button>
+    <button class="tab" type="button" data-action="tab" data-tab="reverse">🔄 送禮反查</button>
+    <button class="tab" type="button" data-action="tab" data-tab="creatures">🐟 生物圖鑑</button>
+    <button class="tab" type="button" data-action="tab" data-tab="plants">🌱 種植</button>
+    <button class="tab" type="button" data-action="tab" data-tab="furniture">🪑 家具</button>
+    <button class="tab" type="button" data-action="tab" data-tab="outfits">👗 穿搭</button>
+    <button class="tab" type="button" data-action="tab" data-tab="boat">⛵ 星海喚舟</button>
+    <button class="tab" type="button" data-action="tab" data-tab="ingredients">🍑 食材對照</button>
+    <button class="tab" type="button" data-action="tab" data-tab="daily">📋 每日清單</button>
+    <button class="tab" type="button" data-action="tab" data-tab="progress">🏆 收集進度</button>
+  </nav>
+
+  <!-- ===== 視圖：新手攻略 ===== -->
+  <section class="view active" id="view-guide" data-view="guide">
+    <div class="section-head">
+      <h2>🧭 新手攻略 <em>· 前 7 日路線</em></h2>
+      <p>剛落地的谷地居民，照這個順序走就不會卡體力。</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <div><h3>先開果園，再談夢想</h3><p>第一天把初始果園的清碎石與雜草清完，種下 3 顆蜜桃種子。蜜桃是前期最穩定的現金流，也是 12 位友鄰的萬能禮物。</p></div>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <div><h3>解鎖料理台與煮鍋</h3><p>完成「第一頓晚餐」任務後會拿到煮鍋藍圖。優先做「蜜桃果醬」與「田園蔬菜湯」，前期體力增益非常划算。</p></div>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <div><h3>每天先送禮，再出門</h3><p>友鄰好感度每天只能送一次禮。出門前把手上多餘的果醬、魚乾送給對應的友鄰，回程就能收到回禮與藍圖碎片。</p></div>
+      </div>
+      <div class="step">
+        <div class="num">4</div>
+        <div><h3>存 800 金幣開星海喚舟</h3><p>船塢在第三日開放。單抽 80 金幣、十連 760 金幣，十連至少保底 1 個 SR，是家具與穿搭的主要來源。</p></div>
+      </div>
+      <div class="step">
+        <div class="num">5</div>
+        <div><h3>把體力花在「有增益」的料理上</h3><p>大力鼓伐、大力播灑、快速翻土三種增益各自對應採礦、播種、翻土。出門前吃一份，體力消耗直接打折。</p></div>
+      </div>
+      <div class="step">
+        <div class="num">6</div>
+        <div><h3>晚上留 30 體力給釣魚</h3><p>星海淺灘在 18:00 後出現稀有魚群。釣魚之力增益可讓稀有魚上鉤率提高約 20%，別把體力全用完。</p></div>
+      </div>
+      <div class="step">
+        <div class="num">7</div>
+        <div><h3>用本頁的每日清單收尾</h3><p>每天勾完清單再下線，收集進度會自動存進 LocalStorage。需要換裝置時，用「收集進度」頁的備份代碼搬運。</p></div>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:26px"><h2>小提醒</h2></div>
+    <div class="two-col">
+      <div class="card">
+        <h3>💡 體力分配建議</h3>
+        <div class="tip"><span class="ico">🌅</span><div><b>早上：</b>採集與播種，優先吃「快速翻土」或「大力播灑」料理。</div></div>
+        <div class="tip"><span class="ico">🌤️</span><div><b>午後：</b>跑友鄰送禮與商店補貨，順便解每日委託。</div></div>
+        <div class="tip"><span class="ico">🌙</span><div><b>晚上：</b>釣魚、採礦，吃「釣魚之力」或「大力鼓伐」再出門。</div></div>
+      </div>
+      <div class="card">
+        <h3>🎁 送禮不踩雷</h3>
+        <div class="tip"><span class="ico">🍑</span><div>水蜜桃是泛用禮物，但送給「最愛」才會加倍好感。</div></div>
+        <div class="tip"><span class="ico">🔄</span><div>不確定手上的東西送誰？到「送禮反查」輸入名稱即可。</div></div>
+        <div class="tip"><span class="ico">📅</span><div>友鄰生日當天送最愛禮物，好感度約為平日的 3 倍。</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 視圖：遊戲百科 ===== -->
+  <section class="view" id="view-wiki" data-view="wiki">
+    <div class="section-head">
+      <h2>🪙 遊戲百科 <em>· 核心系統速查</em></h2>
+      <p>把常被問到的機制整理成一張卡片，不用再翻論壇。</p>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <div class="card-head"><h3>⏰ 時間與季節</h3><span class="badge">基礎</span></div>
+        <p class="sub">谷地一年 4 季，每季 28 天</p>
+        <div class="card-body">一天從 06:00 走到隔日 02:00。商店 10:00 開門、18:00 換夜間庫存；錯過就要等明天。</div>
+      </article>
+      <article class="card">
+        <div class="card-head"><h3>⚡ 體力系統</h3><span class="badge">基礎</span></div>
+        <p class="sub">上限 200，睡眠回復</p>
+        <div class="card-body">採集 2 點、翻土 3 點、釣魚 4 點、採礦 5 點。料理增益可降低 20%–35% 消耗，效果持續到隔日 02:00。</div>
+      </article>
+      <article class="card">
+        <div class="card-head"><h3>💜 友鄰好感</h3><span class="badge">社交</span></div>
+        <p class="sub">每位友鄰 10 顆心</p>
+        <div class="card-body">每天可送 1 次禮物、聊天 1 次。最愛禮物 +3 心、喜歡 +1 心；生日最愛 +10 心。滿 5 心會送專屬藍圖。</div>
+      </article>
+      <article class="card">
+        <div class="card-head"><h3>🍳 料理與增益</h3><span class="badge">生產</span></div>
+        <p class="sub">4 種廚具、5 種食譜分類</p>
+        <div class="card-body">料理分簡單／招牌／宴客／秘製／什錦。廚師等級越高，秘製與宴客料理的解鎖越多，售價也越高。</div>
+      </article>
+      <article class="card">
+        <div class="card-head"><h3>⛵ 星海喚舟</h3><span class="badge">抽卡</span></div>
+        <p class="sub">家具、穿搭、船隻部件</p>
+        <div class="card-body">單抽 80 金幣、十連 760 金幣。SSR 基礎率 5%、SR 20%，60 抽內必出 SSR；十連保底 1 個 SR 以上。</div>
+      </article>
+      <article class="card">
+        <div class="card-head"><h3>🌱 花卉雜交</h3><span class="badge">園藝</span></div>
+        <p class="sub">母本 ＋ 父本 → 新花色</p>
+        <div class="card-body">把兩株花種在相鄰格，隔天有機率結果。夜晚（18:00 後）成功率較高，灑「花粉」可再提升 10%。</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== 視圖：兌換碼 ===== -->
+  <section class="view" id="view-codes" data-view="codes">
+    <div class="section-head">
+      <h2>🎁 兌換碼 <em>· 一鍵複製</em></h2>
+      <p>點「複製」後到遊戲內設定頁貼上即可。兌換碼有時效，逾期不補。</p>
+    </div>
+    <p class="section-note">⚠️ 兌換碼為玩家整理之示例資料，實際有效性請以遊戲內公告為準；每個帳號每組限領一次。</p>
+    <div class="grid" id="code-list"></div>
+  </section>
+
+  <!-- ===== 視圖：活動 ===== -->
+  <section class="view" id="view-events" data-view="events">
+    <div class="section-head">
+      <h2>📣 活動 <em>· 本季行事曆</em></h2>
+      <p>限時活動通常綁定限定家具與花色，先看獎勵再決定要不要肝。</p>
+    </div>
+    <div class="grid" id="event-grid"></div>
+  </section>
+
+  <!-- ===== 視圖：食譜查詢 ===== -->
+  <section class="view" id="view-recipes" data-view="recipes">
+    <div class="section-head">
+      <h2>🍲 食譜查詢 <em>· 多層級精準篩選</em></h2>
+      <p>關鍵字、廚具、分類、等級、增益、材料一次篩到底；還能加入備料計算機。</p>
+    </div>
+
+    <div class="filter-panel card">
+      <div class="filter-row">
+        <input type="search" id="recipeSearch" placeholder="🔍 搜尋食譜名稱或材料，例如：蜜桃、鱸魚" aria-label="食譜關鍵字">
+        <select id="fTool" data-filter aria-label="廚具">
+          <option value="">全部廚具</option>
+          <option value="煮鍋">煮鍋</option>
+          <option value="烤箱">烤箱</option>
+          <option value="榨汁機">榨汁機</option>
+          <option value="料理台">料理台</option>
+        </select>
+        <select id="fCat" data-filter aria-label="食譜分類">
+          <option value="">全部分類</option>
+          <option value="簡單">簡單</option>
+          <option value="招牌">招牌</option>
+          <option value="宴客">宴客</option>
+          <option value="秘製">秘製</option>
+          <option value="什錦">什錦</option>
+        </select>
+        <select id="fLv" data-filter aria-label="廚師等級">
+          <option value="">不限等級</option>
+          <option value="1">Lv.1</option>
+          <option value="2">Lv.2</option>
+          <option value="3">Lv.3</option>
+          <option value="4">Lv.4</option>
+          <option value="5">Lv.5</option>
+          <option value="6">Lv.6</option>
+          <option value="7">Lv.7</option>
+          <option value="8">Lv.8</option>
+          <option value="9">Lv.9</option>
+        </select>
+        <select id="fEffect" data-filter aria-label="增益效果">
+          <option value="">全部增益</option>
+          <option value="大力鼓伐">大力鼓伐</option>
+          <option value="大力播灑">大力播灑</option>
+          <option value="快速翻土">快速翻土</option>
+          <option value="輕盈潛行">輕盈潛行</option>
+          <option value="釣魚之力">釣魚之力</option>
+          <option value="快樂傳遞">快樂傳遞</option>
+        </select>
+      </div>
+
+      <div class="filter-row">
+        <span class="filter-label">我有材料（可多選）</span>
+        <div class="chips" id="matChips"></div>
+      </div>
+
+      <div class="filter-row">
+        <select id="fSort" data-filter aria-label="排序">
+          <option value="">預設排序</option>
+          <option value="stamina-asc">體力 低 → 高</option>
+          <option value="stamina-desc">體力 高 → 低</option>
+          <option value="price-asc">售價 低 → 高</option>
+          <option value="price-desc">售價 高 → 低</option>
+        </select>
+        <button class="btn" type="button" data-action="random-recipe">🎲 隨機推薦料理</button>
+        <button class="btn ghost" type="button" data-action="reset-filters">↺ 清除篩選</button>
+      </div>
+    </div>
+
+    <div class="prep-panel card" id="prep-panel">
+      <div class="prep-head">
+        <h3>🧺 烹飪備料計算機</h3>
+        <span class="badge" id="prep-count">0 道</span>
+        <span class="spacer"></span>
+        <button class="btn ghost small" type="button" data-action="prep-clear">清空備料</button>
+      </div>
+      <div class="prep-list" id="prep-list"></div>
+      <div class="prep-total" id="prep-total"></div>
+    </div>
+
+    <div class="list-meta">
+      <span>目前顯示 <b id="recipe-count">0</b> 道食譜</span>
+      <span>提示：點卡片上的「＋備料」會自動加總所有預定料理的食材。</span>
+    </div>
+    <div class="grid" id="grid-recipes"></div>
+  </section>
+
+  <!-- ===== 視圖：友鄰送禮 ===== -->
+  <section class="view" id="view-gifts" data-view="gifts">
+    <div class="section-head">
+      <h2>💌 友鄰送禮 <em>· 12 位谷地居民</em></h2>
+      <p>最愛 +3 心、喜歡 +1 心；生日當天送最愛，好感度直接翻三倍。</p>
+    </div>
+    <p class="section-note">💡 不知道手上的物品該送誰？切到「🔄 送禮反查」輸入名稱，會列出所有喜歡它的友鄰。</p>
+    <div class="grid" id="gift-grid"></div>
+  </section>
+
+  <!-- ===== 視圖：送禮反查 ===== -->
+  <section class="view" id="view-reverse" data-view="reverse">
+    <div class="section-head">
+      <h2>🔄 送禮反查 <em>· 手上有什麼就送什麼</em></h2>
+      <p>輸入物品名稱（支援部分比對），立刻知道你手上的東西誰最愛。</p>
+    </div>
+    <div class="filter-panel card">
+      <div class="filter-row">
+        <input type="search" id="reverseInput" placeholder="例如：蜜桃、果醬、鱸魚、星光壽司…" aria-label="送禮反查關鍵字" style="flex:1 1 300px">
+        <button class="btn ghost" type="button" data-action="clear-reverse">清空</button>
+      </div>
+    </div>
+    <div class="grid" id="reverse-results"></div>
+  </section>
+
+  <!-- ===== 視圖：生物圖鑑 ===== -->
+  <section class="view" id="view-creatures" data-view="creatures">
+    <div class="section-head">
+      <h2>🐟 生物圖鑑 <em>· 出沒時間與地點</em></h2>
+      <p>魚類、昆蟲、鳥類與海洋生物；稀有度越高，售價與捐贈價值越高。</p>
+    </div>
+    <div class="filter-row" style="margin-bottom:16px">
+      <select id="cType" data-filter aria-label="生物類型">
+        <option value="">全部類型</option>
+        <option value="魚類">魚類</option>
+        <option value="昆蟲">昆蟲</option>
+        <option value="鳥類">鳥類</option>
+        <option value="海洋生物">海洋生物</option>
+      </select>
+      <select id="cTime" data-filter aria-label="出沒時段">
+        <option value="">全部時段</option>
+        <option value="全天">全天</option>
+        <option value="白天">白天</option>
+        <option value="夜晚">夜晚</option>
+      </select>
+    </div>
+    <div class="grid" id="creature-grid"></div>
+  </section>
+
+  <!-- ===== 視圖：種植 ===== -->
+  <section class="view" id="view-plants" data-view="plants">
+    <div class="section-head">
+      <h2>🌱 種植 <em>· 作物與花卉雜交</em></h2>
+      <p>先顧好作物，再玩花色；稀有花色是後期最值錢的收集品。</p>
+    </div>
+
+    <h3 style="margin:4px 0 10px;font-size:17px">🌾 作物種植速查</h3>
+    <div class="table-wrap" style="margin-bottom:26px">
+      <table>
+        <thead><tr><th>作物</th><th>種子</th><th>生長天數</th><th>收成量</th><th>適合季節</th><th>售價</th></tr></thead>
+        <tbody id="crop-table"></tbody>
+      </table>
+    </div>
+
+    <h3 style="margin:4px 0 10px;font-size:17px">🌸 花卉雜交配方</h3>
+    <p class="section-note">將母本與父本相鄰種植，隔天結果；夜晚成功率較高，使用「花粉」可再 +10%。</p>
+    <div class="grid" id="flower-grid"></div>
+  </section>
+
+  <!-- ===== 視圖：家具 ===== -->
+  <section class="view" id="view-furniture" data-view="furniture">
+    <div class="section-head">
+      <h2>🪑 家具 <em>· 佈置你的谷地小屋</em></h2>
+      <p>價格為商店售價；抽卡限定家具不會出現在商店，只能靠星海喚舟。</p>
+    </div>
+    <div class="grid" id="furniture-grid"></div>
+  </section>
+
+  <!-- ===== 視圖：穿搭 ===== -->
+  <section class="view" id="view-outfits" data-view="outfits">
+    <div class="section-head">
+      <h2>👗 穿搭 <em>· 風格與取得方式</em></h2>
+      <p>穿搭只影響外觀與部分友鄰對話，不影響數值，放心穿自己喜歡的。</p>
+    </div>
+    <div class="grid" id="outfit-grid"></div>
+  </section>
+
+  <!-- ===== 視圖：星海喚舟 ===== -->
+  <section class="view" id="view-boat" data-view="boat">
+    <div class="gacha-banner">
+      <h2>⛵ 星海喚舟</h2>
+      <p>啟航一次，帶回一件星海寶物。SSR 5% · SR 20% · R 75%，十連保底 1 個 SR 以上。</p>
+      <div class="pity">🌠 <span id="gachaPity">距離 SSR 保底還有 60 抽</span></div>
+    </div>
+
+    <div class="gacha-controls">
+      <button class="btn" type="button" data-action="gacha1">🎣 單抽（80 金幣）</button>
+      <button class="btn" type="button" data-action="gacha10">🛳️ 十連（760 金幣）</button>
+      <span class="gacha-note">※ 本頁為模擬抽卡，不消耗遊戲內金幣；結果僅供參考。</span>
+    </div>
+
+    <div class="pull-grid" id="gachaResults"></div>
+
+    <div class="card" style="margin-top:6px">
+      <h3>📜 最近抽卡紀錄</h3>
+      <div class="history" id="gachaHistory" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <!-- ===== 視圖：食材對照 ===== -->
+  <section class="view" id="view-ingredients" data-view="ingredients">
+    <div class="section-head">
+      <h2>🍑 食材對照 <em>· 取得方式與用途</em></h2>
+      <p>採集前先看這張表，避免把稀有食材當雜物賣掉。</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>食材</th><th>類型</th><th>取得方式</th><th>主要用途</th><th>售價</th></tr></thead>
+        <tbody id="ingredient-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== 視圖：每日清單 ===== -->
+  <section class="view" id="view-daily" data-view="daily">
+    <div class="section-head">
+      <h2>📋 每日清單 <em>· 勾完就下線</em></h2>
+      <p>勾選狀態會自動存進瀏覽器，關掉頁面再回來也不會消失。</p>
+    </div>
+    <div class="daily-panel card">
+      <div class="daily-top">
+        <h3>今日進度</h3>
+        <span class="badge" id="dailyCount">0 / 0</span>
+        <span class="spacer"></span>
+        <button class="btn ghost small" type="button" data-action="daily-reset">重設今日清單</button>
+      </div>
+      <div class="bar"><i id="dailyBar" style="width:0%"></i></div>
+      <div class="daily-list" id="daily-list"></div>
+    </div>
+  </section>
+
+  <!-- ===== 視圖：收集進度 ===== -->
+  <section class="view" id="view-progress" data-view="progress">
+    <div class="section-head">
+      <h2>🏆 收集進度 <em>· 全站完成度</em></h2>
+      <p>點一下項目即可標記收集；資料自動存在本地，也能用備份代碼搬家。</p>
+    </div>
+
+    <div class="progress-head card">
+      <div class="ring" id="progressRing"><b id="progressPct">0<small>%</small></b></div>
+      <div class="progress-meta">
+        <h3>星布谷地收集冊</h3>
+        <p id="progressSummary">已收集 0 / 0 項</p>
+        <p style="margin-top:6px;font-size:12.5px">包含食譜、生物、家具、穿搭、友鄰、花色與兌換碼。</p>
+      </div>
+    </div>
+
+    <div id="progressCats"></div>
+
+    <div class="backup card">
+      <h3>💾 備份與移轉</h3>
+      <p>匯出會把收集進度、每日清單與自訂圖鑑壓成一段 Base64 代碼；貼到另一台裝置即可還原。</p>
+      <textarea id="export-box" placeholder="按「匯出備份」產生代碼…" readonly></textarea>
+      <div class="backup-actions">
+        <button class="btn" type="button" data-action="export-backup">⬇️ 匯出備份</button>
+        <button class="btn ghost" type="button" data-action="copy-backup">📋 複製代碼</button>
+      </div>
+      <textarea id="import-box" placeholder="貼上備份代碼後按「匯入備份」…" style="margin-top:12px"></textarea>
+      <div class="backup-actions">
+        <button class="btn ghost" type="button" data-action="import-backup">⬆️ 匯入備份</button>
+        <button class="btn ghost" type="button" data-action="reset-all">🗑️ 重設全部資料</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    <b>🍑 有毒多汁水蜜桃的星布谷地攻略</b><br>
+    玩家自製整理網站 · 資料為示例內容，實際數值與活動請以遊戲內為準。<br>
+    所有進度僅存在你的瀏覽器 LocalStorage，不會上傳到任何伺服器。
+  </div>
+</main>
+
+<!-- ===== Modal：全站搜尋 ===== -->
+<div class="modal" id="searchModal" hidden>
+  <div class="modal-card wide" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+    <button class="modal-close" type="button" data-action="close-modal" data-target="searchModal" aria-label="關閉搜尋">✕</button>
+    <h2 id="searchTitle">🔍 全站跨分類搜尋</h2>
+    <input type="search" id="globalSearch" placeholder="輸入關鍵字：蜜桃、星光壽司、星斑鱸魚、星願燈…" aria-label="全站搜尋" style="width:100%;border:1.5px solid var(--purple-line);border-radius:12px;padding:11px 14px;background:var(--bg);color:var(--text);outline:none">
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- ===== Modal：自訂新增 ===== -->
+<div class="modal" id="addModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+    <button class="modal-close" type="button" data-action="close-modal" data-target="addModal" aria-label="關閉新增">✕</button>
+    <h2 id="addTitle">➕ 自訂新增圖鑑</h2>
+    <form id="addForm">
+      <div class="form-grid">
+        <label class="field">分類
+          <select id="addType">
+            <option value="食譜">🍲 食譜</option>
+            <option value="生物">🐟 生物</option>
+            <option value="家具">🪑 家具</option>
+            <option value="穿搭">👗 穿搭</option>
+            <option value="友鄰送禮">💌 友鄰送禮</option>
+          </select>
+        </label>
+        <label class="field">名稱（必填）
+          <input type="text" id="addName" maxlength="24" placeholder="例如：蜜桃星願蛋糕" required>
+        </label>
+      </div>
+      <div id="addFields"></div>
+      <label class="field" style="margin-top:10px">備註
+        <textarea id="addNote" maxlength="160" placeholder="想記下的來源、注意事項或個人心得…"></textarea>
+      </label>
+      <div class="form-actions">
+        <button class="btn ghost" type="button" data-action="close-modal" data-target="addModal">取消</button>
+        <button class="btn" type="submit">儲存到圖鑑</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+
+/* =========================================================
+   1. 資料層
+   ========================================================= */
+
+const LS_KEY = 'peach_valley_guide_v1';
+const EFFECTS = ['大力鼓伐','大力播灑','快速翻土','輕盈潛行','釣魚之力','快樂傳遞'];
+const TOOLS = ['煮鍋','烤箱','榨汁機','料理台'];
+const RECIPE_CATS = ['簡單','招牌','宴客','秘製','什錦'];
+
+const MAT_GROUPS = {
+  '水蜜桃': ['水蜜桃'],
+  '水果類': ['藍莓','草莓','柑橘','蘋果','奇異果','櫻桃'],
+  '魚類': ['鱸魚','鯉魚','鯖魚','章魚','星斑鱸魚'],
+  '蔬菜類': ['番茄','南瓜','胡蘿蔔','玉米','蘑菇','菠菜'],
+  '稻米': ['稻米'],
+  '鮮奶': ['鮮奶']
+};
+
+const RECIPES = [
+  {id:'r1', name:'水蜜桃冰沙', tool:'榨汁機', cat:'簡單', lv:1, effect:'大力鼓伐', stamina:5, price:120, mats:{'水蜜桃':2,'鮮奶':1}},
+  {id:'r2', name:'蜜桃氣泡飲', tool:'榨汁機', cat:'簡單', lv:1, effect:'快樂傳遞', stamina:4, price:100, mats:{'水蜜桃':1,'藍莓':1}},
+  {id:'r3', name:'星空蜜桃塔', tool:'烤箱', cat:'招牌', lv:3, effect:'快樂傳遞', stamina:18, price:420, mats:{'水蜜桃':3,'稻米':1,'鮮奶':2}},
+  {id:'r4', name:'蜜桃奶油蛋糕', tool:'烤箱', cat:'宴客', lv:5, effect:'快樂傳遞', stamina:25, price:680, mats:{'水蜜桃':2,'稻米':2,'鮮奶':3}},
+  {id:'r5', name:'香煎鱸魚', tool:'煮鍋', cat:'簡單', lv:2, effect:'釣魚之力', stamina:12, price:260, mats:{'鱸魚':2,'番茄':1}},
+  {id:'r6', name:'蜜桃果醬', tool:'煮鍋', cat:'簡單', lv:1, effect:'大力播灑', stamina:6, price:150, mats:{'水蜜桃':3}},
+  {id:'r7', name:'田園蔬菜湯', tool:'煮鍋', cat:'簡單', lv:2, effect:'快速翻土', stamina:10, price:210, mats:{'番茄':1,'胡蘿蔔':1,'玉米':1}},
+  {id:'r8', name:'南瓜濃湯', tool:'煮鍋', cat:'招牌', lv:4, effect:'快速翻土', stamina:14, price:320, mats:{'南瓜':2,'鮮奶':1}},
+  {id:'r9', name:'蜜桃燉飯', tool:'煮鍋', cat:'招牌', lv:4, effect:'大力播灑', stamina:16, price:360, mats:{'稻米':2,'水蜜桃':2,'鮮奶':1}},
+  {id:'r10', name:'星海海鮮鍋', tool:'煮鍋', cat:'宴客', lv:6, effect:'釣魚之力', stamina:28, price:760, mats:{'鱸魚':2,'章魚':1,'番茄':2}},
+  {id:'r11', name:'蜜桃烤雞', tool:'烤箱', cat:'宴客', lv:7, effect:'大力鼓伐', stamina:30, price:820, mats:{'水蜜桃':2,'南瓜':1,'胡蘿蔔':2}},
+  {id:'r12', name:'藍莓乳酪派', tool:'烤箱', cat:'招牌', lv:4, effect:'快樂傳遞', stamina:15, price:380, mats:{'藍莓':3,'稻米':1,'鮮奶':2}},
+  {id:'r13', name:'蜜桃可麗餅', tool:'料理台', cat:'簡單', lv:2, effect:'快樂傳遞', stamina:8, price:190, mats:{'水蜜桃':1,'稻米':1,'鮮奶':1}},
+  {id:'r14', name:'水果拼盤', tool:'料理台', cat:'簡單', lv:1, effect:'大力播灑', stamina:5, price:130, mats:{'水蜜桃':1,'藍莓':1,'草莓':1}},
+  {id:'r15', name:'蜜桃沙拉', tool:'料理台', cat:'簡單', lv:2, effect:'快速翻土', stamina:7, price:170, mats:{'水蜜桃':2,'菠菜':1}},
+  {id:'r16', name:'星光壽司', tool:'料理台', cat:'秘製', lv:8, effect:'輕盈潛行', stamina:32, price:980, mats:{'稻米':3,'鱸魚':2,'章魚':1}},
+  {id:'r17', name:'蜜桃慕斯', tool:'料理台', cat:'秘製', lv:7, effect:'快樂傳遞', stamina:26, price:900, mats:{'水蜜桃':3,'鮮奶':2,'稻米':1}},
+  {id:'r18', name:'秘製蜜桃果茶', tool:'榨汁機', cat:'秘製', lv:6, effect:'輕盈潛行', stamina:20, price:720, mats:{'水蜜桃':2,'藍莓':2,'草莓':1}},
+  {id:'r19', name:'深海魚露', tool:'榨汁機', cat:'秘製', lv:6, effect:'釣魚之力', stamina:18, price:640, mats:{'鯖魚':2,'章魚':1}},
+  {id:'r20', name:'田園濃湯罐', tool:'煮鍋', cat:'什錦', lv:5, effect:'快速翻土', stamina:22, price:520, mats:{'南瓜':1,'玉米':1,'蘑菇':1,'鮮奶':1}},
+  {id:'r21', name:'蜜桃雜燴鍋', tool:'煮鍋', cat:'什錦', lv:6, effect:'大力鼓伐', stamina:24, price:610, mats:{'水蜜桃':2,'南瓜':1,'番茄':1,'鱸魚':1}},
+  {id:'r22', name:'星塵炒飯', tool:'煮鍋', cat:'什錦', lv:7, effect:'輕盈潛行', stamina:27, price:700, mats:{'稻米':2,'玉米':1,'胡蘿蔔':1,'藍莓':1}},
+  {id:'r23', name:'蜜桃千層', tool:'烤箱', cat:'秘製', lv:9, effect:'快樂傳遞', stamina:35, price:1200, mats:{'水蜜桃':4,'稻米':2,'鮮奶':3}},
+  {id:'r24', name:'焦糖蜜桃布丁', tool:'烤箱', cat:'招牌', lv:3, effect:'快樂傳遞', stamina:13, price:300, mats:{'水蜜桃':2,'鮮奶':2}},
+  {id:'r25', name:'香草烤蘑菇', tool:'烤箱', cat:'簡單', lv:2, effect:'快速翻土', stamina:9, price:180, mats:{'蘑菇':2,'番茄':1}},
+  {id:'r26', name:'蜜桃果凍', tool:'料理台', cat:'簡單', lv:1, effect:'輕盈潛行', stamina:6, price:140, mats:{'水蜜桃':2,'藍莓':1}},
+  {id:'r27', name:'海鹽烤魚', tool:'烤箱', cat:'招牌', lv:5, effect:'釣魚之力', stamina:17, price:400, mats:{'鱸魚':1,'鯖魚':1,'番茄':1}},
+  {id:'r28', name:'蜜桃奶昔', tool:'榨汁機', cat:'招牌', lv:3, effect:'大力鼓伐', stamina:11, price:240, mats:{'水蜜桃':1,'鮮奶':2,'稻米':1}},
+  {id:'r29', name:'田園沙拉捲', tool:'料理台', cat:'什錦', lv:4, effect:'快速翻土', stamina:15, price:330, mats:{'菠菜':1,'胡蘿蔔':1,'玉米':1,'水蜜桃':1}},
+  {id:'r30', name:'星海蜜桃船', tool:'料理台', cat:'宴客', lv:8, effect:'輕盈潛行', stamina:29, price:880, mats:{'水蜜桃':3,'藍莓':2,'櫻桃':1,'鮮奶':1}},
+  {id:'r31', name:'蜜桃燉肉', tool:'煮鍋', cat:'宴客', lv:7, effect:'大力鼓伐', stamina:30, price:840, mats:{'水蜜桃':2,'南瓜':2,'蘑菇':1}},
+  {id:'r32', name:'晨光果麥粥', tool:'煮鍋', cat:'簡單', lv:1, effect:'大力播灑', stamina:6, price:125, mats:{'稻米':1,'鮮奶':1,'藍莓':1}}
+];
+
+const NPCS = [
+  {id:'n1', name:'桃桃', emoji:'🍑', birthday:'春 3 日', place:'果園小屋', loves:['水蜜桃','蜜桃冰沙','蜜桃果醬'], likes:['藍莓','草莓','蜜桃氣泡飲']},
+  {id:'n2', name:'阿星', emoji:'🌟', birthday:'春 12 日', place:'星海燈塔', loves:['星光壽司','星海海鮮鍋','星斑鱸魚'], likes:['香煎鱸魚','海鹽烤魚']},
+  {id:'n3', name:'露露', emoji:'🫐', birthday:'夏 5 日', place:'藍莓坡', loves:['藍莓乳酪派','藍莓','蜜桃慕斯'], likes:['蜜桃果凍','水果拼盤']},
+  {id:'n4', name:'老園丁', emoji:'🌾', birthday:'夏 18 日', place:'中央農田', loves:['田園蔬菜湯','南瓜濃湯','玉米'], likes:['胡蘿蔔','番茄','香草烤蘑菇']},
+  {id:'n5', name:'小漁', emoji:'🎣', birthday:'夏 27 日', place:'星海淺灘', loves:['香煎鱸魚','海鹽烤魚','深海魚露'], likes:['鯖魚','章魚','星海海鮮鍋']},
+  {id:'n6', name:'甜點師傅', emoji:'🍰', birthday:'秋 4 日', place:'甜點坊', loves:['蜜桃千層','焦糖蜜桃布丁','蜜桃奶油蛋糕'], likes:['藍莓乳酪派','蜜桃可麗餅']},
+  {id:'n7', name:'船長', emoji:'⛵', birthday:'秋 11 日', place:'舊船塢', loves:['星海蜜桃船','秘製蜜桃果茶','章魚'], likes:['星海海鮮鍋','深海魚露']},
+  {id:'n8', name:'花匠', emoji:'🌸', birthday:'秋 20 日', place:'花房', loves:['蜜桃沙拉','田園沙拉捲','草莓'], likes:['水果拼盤','蜜桃果凍']},
+  {id:'n9', name:'旅人', emoji:'🎒', birthday:'冬 2 日', place:'谷地車站', loves:['晨光果麥粥','水果拼盤','蜜桃可麗餅'], likes:['蜜桃奶昔','田園濃湯罐']},
+  {id:'n10', name:'星光歌姬', emoji:'🎤', birthday:'冬 9 日', place:'星空廣場', loves:['蜜桃氣泡飲','星空蜜桃塔','櫻桃'], likes:['秘製蜜桃果茶','蜜桃冰沙']},
+  {id:'n11', name:'廚神', emoji:'👨‍🍳', birthday:'冬 15 日', place:'料理學院', loves:['蜜桃燉肉','星塵炒飯','秘製蜜桃果茶'], likes:['星光壽司','蜜桃千層']},
+  {id:'n12', name:'小鎮店長', emoji:'🏪', birthday:'冬 22 日', place:'雜貨鋪', loves:['蜜桃奶昔','蜜桃果凍','鮮奶'], likes:['蜜桃果醬','蜜桃冰沙']}
+];
+
+const CREATURES = [
+  {id:'c1', name:'星斑鱸魚', emoji:'🐟', ctype:'魚類', rarity:'稀有', place:'星海淺灘', time:'夜晚', price:320},
+  {id:'c2', name:'蜜桃鯉魚', emoji:'🐠', ctype:'魚類', rarity:'普通', place:'果園小溪', time:'全天', price:90},
+  {id:'c3', name:'銀鱗鯖魚', emoji:'🐟', ctype:'魚類', rarity:'普通', place:'星海淺灘', time:'白天', price:110},
+  {id:'c4', name:'幽藍章魚', emoji:'🐙', ctype:'海洋生物', rarity:'稀有', place:'深海礁石', time:'夜晚', price:420},
+  {id:'c5', name:'星願海馬', emoji:'🌊', ctype:'海洋生物', rarity:'傳說', place:'星海深處', time:'夜晚', price:880},
+  {id:'c6', name:'蜜桃蝶', emoji:'🦋', ctype:'昆蟲', rarity:'普通', place:'花房周邊', time:'白天', price:70},
+  {id:'c7', name:'星光螢蟲', emoji:'✨', ctype:'昆蟲', rarity:'稀有', place:'星空草原', time:'夜晚', price:260},
+  {id:'c8', name:'紫晶甲蟲', emoji:'🪲', ctype:'昆蟲', rarity:'稀有', place:'舊礦坑', time:'全天', price:300},
+  {id:'c9', name:'谷地麻雀', emoji:'🐦', ctype:'鳥類', rarity:'普通', place:'中央農田', time:'白天', price:60},
+  {id:'c10', name:'夜羽貓頭鷹', emoji:'🦉', ctype:'鳥類', rarity:'稀有', place:'古樹林', time:'夜晚', price:340},
+  {id:'c11', name:'蜜桃蜂鳥', emoji:'🐤', ctype:'鳥類', rarity:'傳說', place:'花房溫室', time:'白天', price:760},
+  {id:'c12', name:'星塵水母', emoji:'🪼', ctype:'海洋生物', rarity:'稀有', place:'星海深處', time:'夜晚', price:450},
+  {id:'c13', name:'彩虹鯉', emoji:'🌈', ctype:'魚類', rarity:'傳說', place:'星海淺灘', time:'白天', price:920},
+  {id:'c14', name:'苔蘚蝸牛', emoji:'🐌', ctype:'昆蟲', rarity:'普通', place:'潮濕石牆', time:'全天', price:50},
+  {id:'c15', name:'月光蛾', emoji:'🌙', ctype:'昆蟲', rarity:'稀有', place:'星空草原', time:'夜晚', price:280},
+  {id:'c16', name:'海風信天翁', emoji:'🕊️', ctype:'鳥類', rarity:'稀有', place:'燈塔崖邊', time:'白天', price:310},
+  {id:'c17', name:'蜜桃海星', emoji:'⭐', ctype:'海洋生物', rarity:'普通', place:'星海淺灘', time:'全天', price:120},
+  {id:'c18', name:'深淵燈魚', emoji:'🔦', ctype:'魚類', rarity:'稀有', place:'深海礁石', time:'夜晚', price:390}
+];
+
+const FLOWERS = [
+  {id:'fl1', name:'蜜桃星花', p1:'粉晶花', p2:'星塵花', rate:'18%', season:'春', price:220},
+  {id:'fl2', name:'紫羅蘭星', p1:'紫羅蘭', p2:'星光草', rate:'15%', season:'春', price:260},
+  {id:'fl3', name:'藍莓繡球', p1:'繡球花', p2:'藍莓花', rate:'12%', season:'夏', price:300},
+  {id:'fl4', name:'月光百合', p1:'白百合', p2:'月光草', rate:'10%', season:'夏', price:360},
+  {id:'fl5', name:'星願玫瑰', p1:'紅玫瑰', p2:'星塵花', rate:'8%', season:'秋', price:480},
+  {id:'fl6', name:'蜜桃牡丹', p1:'牡丹', p2:'蜜桃花', rate:'9%', season:'秋', price:440},
+  {id:'fl7', name:'霜藍風信子', p1:'風信子', p2:'霜藍草', rate:'14%', season:'冬', price:280},
+  {id:'fl8', name:'極光鬱金香', p1:'鬱金香', p2:'極光草', rate:'6%', season:'冬', price:620},
+  {id:'fl9', name:'彩虹向日葵', p1:'向日葵', p2:'彩虹花', rate:'5%', season:'夏', price:700},
+  {id:'fl10', name:'星光鈴蘭', p1:'鈴蘭', p2:'星塵花', rate:'7%', season:'春', price:560}
+];
+
+const CROPS = [
+  {name:'水蜜桃', seed:'蜜桃種子', days:'2 天', yield:'3–5 顆', season:'春', price:60},
+  {name:'藍莓', seed:'藍莓種子', days:'3 天', yield:'4–6 顆', season:'夏', price:45},
+  {name:'草莓', seed:'草莓種子', days:'4 天', yield:'3–5 顆', season:'春', price:80},
+  {name:'稻米', seed:'稻米種子', days:'5 天', yield:'5–8 束', season:'夏', price:35},
+  {name:'番茄', seed:'番茄種子', days:'3 天', yield:'4–6 顆', season:'夏', price:40},
+  {name:'南瓜', seed:'南瓜種子', days:'6 天', yield:'2–3 顆', season:'秋', price:120},
+  {name:'玉米', seed:'玉米種子', days:'4 天', yield:'4–6 根', season:'秋', price:55},
+  {name:'蘑菇', seed:'蘑菇菌包', days:'2 天', yield:'3–5 朵', season:'冬', price:70}
+];
+
+const FURNITURE = [
+  {id:'fu1', name:'蜜桃圓桌', emoji:'🪑', ftype:'桌子', price:680, size:'2×2', from:'谷地家具店'},
+  {id:'fu2', name:'星願吊燈', emoji:'💡', ftype:'照明', price:1200, size:'1×1', from:'星海喚舟（SSR）'},
+  {id:'fu3', name:'紫絨單人沙發', emoji:'🛋️', ftype:'沙發', price:980, size:'2×1', from:'谷地家具店'},
+  {id:'fu4', name:'蜜桃地毯', emoji:'🧶', ftype:'地毯', price:420, size:'4×3', from:'甜點坊活動'},
+  {id:'fu5', name:'星塵書架', emoji:'📚', ftype:'收納', price:760, size:'2×1', from:'雜貨鋪'},
+  {id:'fu6', name:'花房溫室架', emoji:'🌿', ftype:'園藝', price:1350, size:'3×2', from:'花匠 5 心獎勵'},
+  {id:'fu7', name:'蜜桃壁爐', emoji:'🔥', ftype:'取暖', price:1600, size:'2×2', from:'冬季限定商店'},
+  {id:'fu8', name:'星海船舵掛飾', emoji:'⚓', ftype:'牆飾', price:0, size:'1×1', from:'星海喚舟（SR）'},
+  {id:'fu9', name:'藍莓抱枕', emoji:'🫐', ftype:'小物', price:180, size:'1×1', from:'雜貨鋪'},
+  {id:'fu10', name:'月光梳妝台', emoji:'🪞', ftype:'桌子', price:1450, size:'2×1', from:'星海喚舟（SSR）'},
+  {id:'fu11', name:'谷地木長凳', emoji:'🪵', ftype:'椅子', price:260, size:'2×1', from:'自製（木材 20）'},
+  {id:'fu12', name:'蜜桃鞦韆', emoji:'🍑', ftype:'庭園', price:2200, size:'3×2', from:'蜜桃星祭限定'},
+  {id:'fu13', name:'星圖地毯', emoji:'🌌', ftype:'地毯', price:880, size:'4×4', from:'星海喚舟（SR）'},
+  {id:'fu14', name:'復古唱片機', emoji:'🎶', ftype:'擺飾', price:1980, size:'1×1', from:'旅人 7 心獎勵'}
+];
+
+const OUTFITS = [
+  {id:'o1', name:'星塵蜜桃帽', emoji:'🎀', part:'頭飾', price:420, style:'甜美', from:'星海喚舟（SR）'},
+  {id:'o2', name:'紫絨星海斗篷', emoji:'🧥', part:'外套', price:980, style:'華麗', from:'星海喚舟（SSR）'},
+  {id:'o3', name:'蜜桃圍裙', emoji:'👗', part:'套裝', price:360, style:'田園', from:'甜點坊'},
+  {id:'o4', name:'谷地工作靴', emoji:'🥾', part:'鞋子', price:240, style:'實用', from:'雜貨鋪'},
+  {id:'o5', name:'星圖長裙', emoji:'👘', part:'套裝', price:1280, style:'優雅', from:'星海喚舟（SSR）'},
+  {id:'o6', name:'藍莓髮夾', emoji:'🫐', part:'頭飾', price:150, style:'可愛', from:'露露 3 心獎勵'},
+  {id:'o7', name:'花匠草帽', emoji:'👒', part:'頭飾', price:220, style:'田園', from:'花匠 5 心獎勵'},
+  {id:'o8', name:'船長短外套', emoji:'⚓', part:'外套', price:640, style:'帥氣', from:'船長 5 心獎勵'},
+  {id:'o9', name:'夜巡斗篷', emoji:'🌙', part:'外套', price:890, style:'神秘', from:'星海喚舟（SR）'},
+  {id:'o10', name:'蜜桃拖鞋', emoji:'🩴', part:'鞋子', price:120, style:'居家', from:'雜貨鋪'},
+  {id:'o11', name:'星光歌姬禮服', emoji:'✨', part:'套裝', price:1680, style:'華麗', from:'星光歌姬 8 心獎勵'},
+  {id:'o12', name:'旅人背包', emoji:'🎒', part:'配件', price:520, style:'休閒', from:'旅人 3 心獎勵'}
+];
+
+const INGREDIENTS = [
+  {id:'i1', name:'水蜜桃', emoji:'🍑', itype:'水果', from:'果園採摘／種植', use:'食譜、送禮', price:60},
+  {id:'i2', name:'藍莓', emoji:'🫐', itype:'水果', from:'藍莓坡採集／種植', use:'甜點、送禮', price:45},
+  {id:'i3', name:'草莓', emoji:'🍓', itype:'水果', from:'花房溫室／種植', use:'甜點、送禮', price:80},
+  {id:'i4', name:'櫻桃', emoji:'🍒', itype:'水果', from:'秋日果樹', use:'宴客料理', price:110},
+  {id:'i5', name:'稻米', emoji:'🌾', itype:'穀物', from:'稻田種植', use:'主食、壽司', price:35},
+  {id:'i6', name:'鮮奶', emoji:'🥛', itype:'乳製品', from:'谷地牧場購買', use:'甜點、濃湯', price:90},
+  {id:'i7', name:'鱸魚', emoji:'🐟', itype:'魚類', from:'星海淺灘釣魚', use:'海鮮料理、送禮', price:130},
+  {id:'i8', name:'鯖魚', emoji:'🐠', itype:'魚類', from:'星海淺灘釣魚', use:'烤魚、魚露', price:90},
+  {id:'i9', name:'章魚', emoji:'🐙', itype:'海鮮', from:'深海礁石釣魚', use:'宴客料理、送禮', price:210},
+  {id:'i10', name:'番茄', emoji:'🍅', itype:'蔬菜', from:'農田種植', use:'湯品、沙拉', price:40},
+  {id:'i11', name:'南瓜', emoji:'🎃', itype:'蔬菜', from:'農田種植', use:'濃湯、燉肉', price:120},
+  {id:'i12', name:'胡蘿蔔', emoji:'🥕', itype:'蔬菜', from:'農田種植', use:'湯品、沙拉捲', price:45},
+  {id:'i13', name:'玉米', emoji:'🌽', itype:'蔬菜', from:'農田種植', use:'濃湯、炒飯', price:55},
+  {id:'i14', name:'蘑菇', emoji:'🍄', itype:'蔬菜', from:'蘑菇菌包／礦坑', use:'烤蘑菇、燉肉', price:70},
+  {id:'i15', name:'菠菜', emoji:'🥬', itype:'蔬菜', from:'農田種植', use:'沙拉、沙拉捲', price:50},
+  {id:'i16', name:'奇異果', emoji:'🥝', itype:'水果', from:'果園採集', use:'水果拼盤', price:65}
+];
+
+const CODES = [
+  {code:'PEACH2026', reward:'水蜜桃×5、金幣×500', expire:'2026-12-31'},
+  {code:'STARVALLEY', reward:'星塵×20、家具抽卡券×1', expire:'2026-12-20'},
+  {code:'MILKDESSERT', reward:'鮮奶×3、稻米×2', expire:'2026-12-15'},
+  {code:'FISHINGDAY', reward:'釣魚餌×10、金幣×300', expire:'2026-12-18'},
+  {code:'HELLO VALLEY', reward:'新手禮包×1（木材×20、石頭×10）', expire:'2027-01-31'},
+  {code:'LUMIERE', reward:'星願吊燈（限定家具）×1', expire:'2026-12-25'},
+  {code:'PEACHYDAY', reward:'蜜桃果醬×2、體力藥水×1', expire:'2026-12-12'},
+  {code:'MOONLIGHT', reward:'月光梳妝台抽卡券×1', expire:'2026-12-31'}
+];
+
+const EVENTS = [
+  {title:'蜜桃星祭', date:'12/12 – 12/26', desc:'全谷地換上蜜桃燈飾，收集星願碎片可兌換限定家具與花色。', reward:'限定家具「蜜桃鞦韆」、花色「蜜桃星花」'},
+  {title:'星海夜釣大賽', date:'12/18 – 12/21', desc:'夜晚到星海淺灘釣魚，依魚種與重量排名，前三名可獲得星海船部件。', reward:'星海船舵掛飾、金幣×2000'},
+  {title:'甜點週', date:'12/08 – 12/14', desc:'甜點坊限定食譜「蜜桃千層」限時解鎖，提交甜點可換取抽卡券。', reward:'抽卡券×2、蜜桃奶油蛋糕×3'},
+  {title:'花房交換會', date:'12/22 – 12/28', desc:'帶上兩株同稀有度花卉，可與花匠交換隨機稀有花色種子。', reward:'稀有花色種子×1、花粉×5'},
+  {title:'冬夜星空電影院', date:'12/29 – 01/03', desc:'星空廣場每晚播放短片，與友鄰一起觀看可提升全體好感度。', reward:'全友鄰好感 +1 心、星圖地毯'},
+  {title:'新年倒數煙火', date:'12/31 23:30', desc:'跨年夜在星海燈塔集合，倒數後全服發放新年禮盒。', reward:'新年禮盒、限定穿搭「星圖長裙」抽卡券'}
+];
+
+const GACHA_POOL = [
+  {name:'星海蜜桃船', rarity:'SSR', emoji:'⛵'},
+  {name:'紫絨星海斗篷', rarity:'SSR', emoji:'🧥'},
+  {name:'星願吊燈', rarity:'SSR', emoji:'💡'},
+  {name:'月光梳妝台', rarity:'SSR', emoji:'🪞'},
+  {name:'星圖長裙', rarity:'SSR', emoji:'👘'},
+  {name:'星塵蜜桃帽', rarity:'SR', emoji:'🎀'},
+  {name:'星海船舵掛飾', rarity:'SR', emoji:'⚓'},
+  {name:'星圖地毯', rarity:'SR', emoji:'🌌'},
+  {name:'夜巡斗篷', rarity:'SR', emoji:'🌙'},
+  {name:'星塵花盆', rarity:'SR', emoji:'🪴'},
+  {name:'蜜桃抱枕', rarity:'SR', emoji:'🍑'},
+  {name:'星海玻璃瓶', rarity:'SR', emoji:'🫙'},
+  {name:'蜜桃木凳', rarity:'R', emoji:'🪑'},
+  {name:'藤編收納籃', rarity:'R', emoji:'🧺'},
+  {name:'小麥花瓶', rarity:'R', emoji:'🏺'},
+  {name:'條紋野餐布', rarity:'R', emoji:'🧺'},
+  {name:'木雕小鴨', rarity:'R', emoji:'🦆'},
+  {name:'貝殼風鈴', rarity:'R', emoji:'🐚'},
+  {name:'手寫食譜本', rarity:'R', emoji:'📖'},
+  {name:'星砂小袋', rarity:'R', emoji:'✨'}
+];
+
+const DAILY_TASKS = [
+  {key:'d1', text:'採收果園作物 3 次'},
+  {key:'d2', text:'澆水 5 塊農田'},
+  {key:'d3', text:'送禮給 3 位友鄰'},
+  {key:'d4', text:'與 2 位友鄰聊天'},
+  {key:'d5', text:'釣魚 5 次'},
+  {key:'d6', text:'煮一道新料理'},
+  {key:'d7', text:'完成 1 個每日委託'},
+  {key:'d8', text:'到雜貨鋪補貨'},
+  {key:'d9', text:'澆灌花房的花'},
+  {key:'d10', text:'採集野果或蘑菇 5 次'},
+  {key:'d11', text:'檢查兌換碼與信箱'},
+  {key:'d12', text:'領取星海喚舟每日免費一抽'}
+];
+
+/* =========================================================
+   2. 狀態與工具
+   ========================================================= */
+
+const $ = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+
+function defaultState(){
+  return {
+    theme:'light',
+    custom:[],
+    prep:[],
+    daily:{},
+    collected:{},
+    gacha:{pulls:0, sinceSSR:0, history:[]}
+  };
+}
+
+function loadState(){
+  const def = defaultState();
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(!raw) return def;
+    const saved = JSON.parse(raw);
+    return {
+      theme: saved.theme === 'dark' ? 'dark' : 'light',
+      custom: Array.isArray(saved.custom) ? saved.custom : [],
+      prep: Array.isArray(saved.prep) ? saved.prep : [],
+      daily: (saved.daily && typeof saved.daily === 'object') ? saved.daily : {},
+      collected: (saved.collected && typeof saved.collected === 'object') ? saved.collected : {},
+      gacha: {
+        pulls: Number(saved.gacha && saved.gacha.pulls) || 0,
+        sinceSSR: Number(saved.gacha && saved.gacha.sinceSSR) || 0,
+        history: Array.isArray(saved.gacha && saved.gacha.history) ? saved.gacha.history : []
+      }
+    };
+  }catch(e){
+    return def;
+  }
+}
+
+let state = loadState();
+
+function saveState(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+  catch(e){ toast('瀏覽器儲存空間不足，暫時無法保存'); }
+}
+
+function esc(str){
+  return String(str == null ? '' : str).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+
+let toastTimer = null;
+function toast(msg){
+  const el = $('#toast');
+  if(!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+function copyText(text, label){
+  const done = () => toast(label ? '已複製' + label : '已複製：' + text);
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  }else{
+    fallbackCopy(text, done);
+  }
+}
+
+function fallbackCopy(text, done){
+  try{
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    done();
+  }catch(e){
+    toast('複製失敗，請手動選取文字');
+  }
+}
+
+function customOf(type){
+  return state.custom.filter(function(x){ return x && x.type === type; });
+}
+
+function allRecipes(){ return RECIPES.concat(customOf('食譜')); }
+function allNpcs(){ return NPCS.concat(customOf('友鄰送禮')); }
+function allCreatures(){ return CREATURES.concat(customOf('生物')); }
+function allFurniture(){ return FURNITURE.concat(customOf('家具')); }
+function allOutfits(){ return OUTFITS.concat(customOf('穿搭')); }
+
+function matsToText(mats){
+  return Object.keys(mats).map(function(k){ return k + '×' + mats[k]; }).join('、');
+}
+
+function isCollected(id){ return !!state.collected[id]; }
+
+/* =========================================================
+   3. 頂部統計與主題
+   ========================================================= */
+
+function renderStats(){
+  const stats = [
+    {tab:'recipes', icon:'🍲', label:'食譜', count:allRecipes().length},
+    {tab:'gifts', icon:'💌', label:'友鄰送禮', count:allNpcs().length},
+    {tab:'creatures', icon:'🐟', label:'生物', count:allCreatures().length},
+    {tab:'plants', icon:'🌸', label:'花色', count:FLOWERS.length},
+    {tab:'furniture', icon:'🪑', label:'家具', count:allFurniture().length},
+    {tab:'outfits', icon:'👗', label:'穿搭', count:allOutfits().length}
+  ];
+  const box = $('#statPills');
+  box.innerHTML = stats.map(function(s){
+    return '<button class="pill" type="button" data-action="tab" data-tab="' + s.tab + '">' +
+      '<span>' + s.icon + ' ' + s.label + '</span><b>' + s.count + '</b></button>';
+  }).join('');
+}
+
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme', state.theme);
+  const btn = $('#themeBtn');
+  if(btn) btn.textContent = state.theme === 'dark' ? '☀️ 晝白紫模式' : '🌙 黑夜紫模式';
+}
+
+function toggleTheme(){
+  state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  applyTheme();
+  saveState();
+  toast(state.theme === 'dark' ? '已切換為黑夜紫模式' : '已切換為晝白紫模式');
+}
+
+/* =========================================================
+   4. 分頁切換
+   ========================================================= */
+
+function switchTab(tab){
+  const view = $('#view-' + tab);
+  if(!view) return;
+  $$('.view').forEach(function(v){ v.classList.toggle('active', v === view); });
+  $$('.tab').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-tab') === tab); });
+  const nav = $('.tab-nav');
+  const btn = $('.tab[data-tab="' + tab + '"]');
+  if(nav && btn){
+    const left = btn.offsetLeft - 100;
+    nav.scrollTo({left: Math.max(0, left), behavior:'smooth'});
+  }
+  closeModal('searchModal');
+  scrollViewIntoPlace(view);
+  if(tab === 'progress') renderProgress();
+  if(tab === 'daily') renderDaily();
+}
+
+function scrollViewIntoPlace(view){
+  requestAnimationFrame(function(){
+    const topbar = $('.topbar');
+    const nav = $('.tab-nav');
+    const stickyTopbar = topbar && getComputedStyle(topbar).position === 'sticky';
+    const offset = (stickyTopbar ? topbar.offsetHeight : 0) + (nav ? nav.offsetHeight : 0) + 10;
+    const top = view.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({top: Math.max(0, top), behavior:'smooth'});
+  });
+}
+
+function flash(id){
+  const el = document.querySelector('[data-id="' + id + '"]');
+  if(!el) return;
+  el.scrollIntoView({behavior:'smooth', block:'center'});
+  el.classList.add('is-picked');
+  setTimeout(function(){ el.classList.remove('is-picked'); }, 1400);
+}
+
+/* =========================================================
+   5. 食譜查詢
+   ========================================================= */
+
+function buildMatChips(){
+  const box = $('#matChips');
+  box.innerHTML = Object.keys(MAT_GROUPS).map(function(key){
+    return '<label class="chip"><input type="checkbox" value="' + esc(key) + '"><span>' + esc(key) + '</span></label>';
+  }).join('');
+}
+
+function getRecipeFilters(){
+  return {
+    q: ($('#recipeSearch') ? $('#recipeSearch').value : '').trim().toLowerCase(),
+    tool: $('#fTool') ? $('#fTool').value : '',
+    cat: $('#fCat') ? $('#fCat').value : '',
+    lv: $('#fLv') ? $('#fLv').value : '',
+    effect: $('#fEffect') ? $('#fEffect').value : '',
+    mats: $$('#matChips input:checked').map(function(i){ return i.value; }),
+    sort: $('#fSort') ? $('#fSort').value : ''
+  };
+}
+
+function recipeMatches(r, f){
+  if(f.q){
+    const hay = (r.name + ' ' + Object.keys(r.mats || {}).join(' ')).toLowerCase();
+    if(hay.indexOf(f.q) === -1) return false;
+  }
+  if(f.tool && r.tool !== f.tool) return false;
+  if(f.cat && r.cat !== f.cat) return false;
+  if(f.lv && Number(r.lv) !== Number(f.lv)) return false;
+  if(f.effect && r.effect !== f.effect) return false;
+  if(f.mats.length){
+    for(let i = 0; i < f.mats.length; i++){
+      const group = MAT_GROUPS[f.mats[i]] || [f.mats[i]];
+      const owned = Object.keys(r.mats || {}).some(function(k){ return group.indexOf(k) !== -1; });
+      if(!owned) return false;
+    }
+  }
+  return true;
+}
+
+function filterRecipes(){
+  const f = getRecipeFilters();
+  let list = allRecipes().filter(function(r){ return recipeMatches(r, f); });
+  if(f.sort === 'stamina-asc') list = list.slice().sort(function(a,b){ return a.stamina - b.stamina; });
+  if(f.sort === 'stamina-desc') list = list.slice().sort(function(a,b){ return b.stamina - a.stamina; });
+  if(f.sort === 'price-asc') list = list.slice().sort(function(a,b){ return a.price - b.price; });
+  if(f.sort === 'price-desc') list = list.slice().sort(function(a,b){ return b.price - a.price; });
+  return list;
+}
+
+function renderRecipes(){
+  const grid = $('#grid-recipes');
+  if(!grid) return;
+  const list = filterRecipes();
+  const countEl = $('#recipe-count');
+  if(countEl) countEl.textContent = list.length;
+
+  if(!list.length){
+    grid.innerHTML = '<div class="empty"><span class="big">🍑</span>沒有符合條件的食譜<br>試著放寬材料或清除篩選。</div>';
+    return;
+  }
+
+  grid.innerHTML = list.map(function(r){
+    const on = isCollected(r.id);
+    const eff = r.effect ? r.effect : '無增益';
+    return '<article class="card recipe-card" data-id="' + esc(r.id) + '">' +
+      '<div class="card-head"><h3>🍲 ' + esc(r.name) + (r.custom ? ' <span class="badge">自訂</span>' : '') + '</h3>' +
+      '<span class="badge blue">Lv.' + Number(r.lv) + '</span></div>' +
+      '<p class="sub">' + esc(r.tool) + ' · ' + esc(r.cat) + ' · ' + esc(eff) + '</p>' +
+      '<div class="kv"><span>⚡ 體力</span><b>' + Number(r.stamina) + '</b></div>' +
+      '<div class="kv"><span>🪙 售價</span><b>' + Number(r.price) + '</b></div>' +
+      '<div class="mats">🧺 材料：' + esc(matsToText(r.mats || {})) + '</div>' +
+      (r.note ? '<div class="mats">📝 ' + esc(r.note) + '</div>' : '') +
+      '<div class="card-actions">' +
+        '<button class="icon-btn" type="button" data-action="prep-add" data-id="' + esc(r.id) + '">＋備料</button>' +
+        '<button class="icon-btn" type="button" data-action="toggle-collect" data-id="' + esc(r.id) + '">' + (on ? '★ 已收集' : '☆ 標記收集') + '</button>' +
+        (r.custom ? '<button class="icon-btn danger" type="button" data-action="del-custom" data-id="' + esc(r.id) + '">刪除</button>' : '') +
+      '</div>' +
+    '</article>';
+  }).join('');
+}
+
+function addPrep(id){
+  const recipe = allRecipes().filter(function(r){ return r.id === id; })[0];
+  if(!recipe){ toast('找不到這道食譜'); return; }
+  const entry = state.prep.filter(function(p){ return p.id === id; })[0];
+  if(entry){ entry.qty += 1; }
+  else{ state.prep.push({id:id, qty:1}); }
+  saveState();
+  renderPrep();
+  toast('已加入備料：' + recipe.name);
+}
+
+function renderPrep(){
+  const listEl = $('#prep-list');
+  const totalEl = $('#prep-total');
+  const countEl = $('#prep-count');
+  if(!listEl || !totalEl) return;
+
+  if(!state.prep.length){
+    listEl.innerHTML = '<span style="color:var(--muted);font-size:13px">尚未加入任何料理，點食譜卡片上的「＋備料」開始計算。</span>';
+    totalEl.innerHTML = '';
+    if(countEl) countEl.textContent = '0 道';
+    return;
+  }
+
+  const rows = state.prep.map(function(p){
+    const r = allRecipes().filter(function(x){ return x.id === p.id; })[0];
+    return {p:p, r:r};
+  }).filter(function(x){ return !!x.r; });
+
+  listEl.innerHTML = rows.map(function(x){
+    return '<span class="prep-item"><span class="n">' + esc(x.r.name) + ' ×' + x.p.qty + '</span>' +
+      '<button type="button" data-action="prep-dec" data-id="' + esc(x.p.id) + '" title="減少">−</button>' +
+      '<button type="button" data-action="prep-inc" data-id="' + esc(x.p.id) + '" title="增加">＋</button>' +
+      '<button type="button" data-action="prep-del" data-id="' + esc(x.p.id) + '" title="移除">✕</button></span>';
+  }).join('');
+
+  const totals = {};
+  rows.forEach(function(x){
+    Object.keys(x.r.mats || {}).forEach(function(k){
+      totals[k] = (totals[k] || 0) + x.r.mats[k] * x.p.qty;
+    });
+  });
+
+  const totalKeys = Object.keys(totals);
+  totalEl.innerHTML = '<span>🧮 總食材：</span>' + (totalKeys.length
+    ? totalKeys.map(function(k){ return '<span class="total-chip">' + esc(k) + '×' + totals[k] + '</span>'; }).join('')
+    : '<span style="color:var(--muted)">這些料理不需要材料</span>');
+
+  if(countEl){
+    const totalDishes = rows.reduce(function(sum, x){ return sum + x.p.qty; }, 0);
+    countEl.textContent = totalDishes + ' 道';
+  }
+}
+
+function resetFilters(){
+  if($('#recipeSearch')) $('#recipeSearch').value = '';
+  if($('#fTool')) $('#fTool').value = '';
+  if($('#fCat')) $('#fCat').value = '';
+  if($('#fLv')) $('#fLv').value = '';
+  if($('#fEffect')) $('#fEffect').value = '';
+  if($('#fSort')) $('#fSort').value = '';
+  $$('#matChips input:checked').forEach(function(i){ i.checked = false; });
+  $$('#matChips .chip').forEach(function(c){ c.classList.remove('on'); });
+  renderRecipes();
+  toast('已清除所有篩選條件');
+}
+
+function randomRecipe(){
+  const list = filterRecipes();
+  if(!list.length){ toast('目前沒有符合條件的食譜'); return; }
+  const pick = list[Math.floor(Math.random() * list.length)];
+  flash(pick.id);
+  toast('今天吃：' + pick.name + '（' + pick.tool + '）');
+}
+
+/* =========================================================
+   6. 友鄰與送禮反查
+   ========================================================= */
+
+function renderGifts(){
+  const grid = $('#gift-grid');
+  if(!grid) return;
+  const list = allNpcs();
+  grid.innerHTML = list.map(function(n){
+    return '<article class="card" data-id="' + esc(n.id) + '">' +
+      '<div class="card-head"><h3>' + esc(n.emoji || '💜') + ' ' + esc(n.name) + (n.custom ? ' <span class="badge">自訂</span>' : '') + '</h3>' +
+      '<span class="badge gold">生日 ' + esc(n.birthday || '未定') + '</span></div>' +
+      '<p class="sub">📍 ' + esc(n.place || '谷地各處') + '</p>' +
+      '<div class="mats"><b style="color:var(--purple)">最愛（+3 心）</b><br>' +
+        (n.loves || []).map(function(x){ return '<span class="tag">' + esc(x) + '</span>'; }).join(' ') +
+      '</div>' +
+      '<div class="mats" style="margin-top:8px"><b>喜歡（+1 心）</b><br>' +
+        (n.likes || []).map(function(x){ return '<span class="tag">' + esc(x) + '</span>'; }).join(' ') +
+      '</div>' +
+      '<div class="card-actions">' +
+        '<button class="icon-btn" type="button" data-action="toggle-collect" data-id="' + esc(n.id) + '">' + (isCollected(n.id) ? '★ 已認識' : '☆ 標記認識') + '</button>' +
+        (n.custom ? '<button class="icon-btn danger" type="button" data-action="del-custom" data-id="' + esc(n.id) + '">刪除</button>' : '') +
+      '</div>' +
+    '</article>';
+  }).join('');
+}
+
+function renderReverse(){
+  const input = $('#reverseInput');
+  const box = $('#reverse-results');
+  if(!input || !box) return;
+  const q = input.value.trim();
+  if(!q){
+    box.innerHTML = '<div class="empty"><span class="big">🔄</span>輸入你手上的物品名稱<br>例如「蜜桃」、「果醬」、「鱸魚」。</div>';
+    return;
+  }
+  const kw = q.toLowerCase();
+  const hits = allNpcs().map(function(n){
+    const loves = (n.loves || []).filter(function(x){ return x.toLowerCase().indexOf(kw) !== -1; });
+    const likes = (n.likes || []).filter(function(x){ return x.toLowerCase().indexOf(kw) !== -1; });
+    return {n:n, loves:loves, likes:likes};
+  }).filter(function(x){ return x.loves.length || x.likes.length; });
+
+  if(!hits.length){
+    box.innerHTML = '<div class="empty"><span class="big">🫥</span>沒有友鄰喜歡「' + esc(q) + '」<br>換個關鍵字，或到「友鄰送禮」看看大家的最愛。</div>';
+    return;
+  }
+
+  box.innerHTML = hits.map(function(h){
+    const best = h.loves.length ? '最愛 +3 心' : '喜歡 +1 心';
+    return '<article class="card" data-id="' + esc(h.n.id) + '">' +
+      '<div class="card-head"><h3>' + esc(h.n.emoji || '💜') + ' ' + esc(h.n.name) + '</h3>' +
+      '<span class="badge ' + (h.loves.length ? 'gold' : '') + '">' + best + '</span></div>' +
+      '<p class="sub">📍 ' + esc(h.n.place || '谷地各處') + ' · 生日 ' + esc(h.n.birthday || '未定') + '</p>' +
+      (h.loves.length ? '<div class="mats"><b>最愛：</b> ' + h.loves.map(function(x){ return '<span class="tag">' + esc(x) + '</span>'; }).join(' ') + '</div>' : '') +
+      (h.likes.length ? '<div class="mats"><b>喜歡：</b> ' + h.likes.map(function(x){ return '<span class="tag">' + esc(x) + '</span>'; }).join(' ') + '</div>' : '') +
+      '<div class="card-actions"><button class="icon-btn" type="button" data-action="goto-npc" data-id="' + esc(h.n.id) + '">查看完整送禮表</button></div>' +
+    '</article>';
+  }).join('');
+}
+
+/* =========================================================
+   7. 生物、種植、家具、穿搭、食材
+   ========================================================= */
+
+function renderCreatures(){
+  const grid = $('#creature-grid');
+  if(!grid) return;
+  const type = $('#cType') ? $('#cType').value : '';
+  const time = $('#cTime') ? $('#cTime').value : '';
+  let list = allCreatures();
+  if(type) list = list.filter(function(c){ return c.ctype === type; });
+  if(time) list = list.filter(function(c){ return c.time === time; });
+
+  if(!list.length){
+    grid.innerHTML = '<div class="empty"><span class="big">🐟</span>沒有符合條件的生物</div>';
+    return;
+  }
+
+  grid.innerHTML = list.map(function(c){
+    const cls = c.rarity === '傳說' ? 'red' : (c.rarity === '稀有' ? 'gold' : '');
+    return '<article class="card" data-id="' + esc(c.id) + '">' +
+      '<div class="card-head"><h3>' + esc(c.emoji || '🐾') + ' ' + esc(c.name) + (c.custom ? ' <span class="badge">自訂</span>' : '') + '</h3>' +
+      '<span class="badge ' + cls + '">' + esc(c.rarity) + '</span></div>' +
+      '<p class="sub">' + esc(c.ctype) + '</p>' +
+      '<div class="kv"><span>📍 出沒地點</span><b>' + esc(c.place) + '</b></div>' +
+      '<div class="kv"><span>🕒 時間</span><b>' + esc(c.time) + '</b></div>' +
+      '<div class="kv"><span>🪙 售價</span><b>' + Number(c.price) + '</b></div>' +
+      '<div class="card-actions">' +
+        '<button class="icon-btn" type="button" data-action="toggle-collect" data-id="' + esc(c.id) + '">' + (isCollected(c.id) ? '★ 已收集' : '☆ 標記收集') + '</button>' +
+        (c.custom ? '<button class="icon-btn danger" type="button" data-action="del-custom" data-id="' + esc(c.id) + '">刪除</button>' : '') +
+      '</div>' +
+    '</article>';
+  }).join('');
+}
+
+function renderPlants(){
+  const cropBody = $('#crop-table');
+  if(cropBody){
+    cropBody.innerHTML = CROPS.map(function(c){
+      return '<tr><td><b>' + esc(c.name) + '</b></td><td>' + esc(c.seed) + '</td><td>' + esc(c.days) +
+        '</td><td>' + esc(c.yield) + '</td><td>' + esc(c.season) + '</td><td>🪙 ' + Number(c.price) + '</td></tr>';
+    }).join('');
+  }
+
+  const grid = $('#flower-grid');
+  if(grid){
+    grid.innerHTML = FLOWERS.map(function(f){
+      return '<article class="card" data-id="' + esc(f.id) + '">' +
+        '<div class="card-head"><h3>🌸 ' + esc(f.name) + '</h3><span class="badge">' + esc(f.season) + '</span></div>' +
+        '<p class="sub">雜交成功率約 ' + esc(f.rate) + '</p>' +
+        '<div class="kv"><span>母本</span><b>' + esc(f.p1) + '</b></div>' +
+        '<div class="kv"><span>父本</span><b>' + esc(f.p2) + '</b></div>' +
+        '<div class="kv"><span>售價</span><b>🪙 ' + Number(f.price) + '</b></div>' +
+        '<div class="card-actions"><button class="icon-btn" type="button" data-action="toggle-collect" data-id="' + esc(f.id) + '">' +
+          (isCollected(f.id) ? '★ 已收集' : '☆ 標記收集') + '</button></div>' +
+      '</article>';
+    }).join('');
+  }
+}
+
+function renderFurniture(){
+  const grid = $('#furniture-grid');
+  if(!grid) return;
+  grid.innerHTML = allFurniture().map(function(f){
+    return '<article class="card" data-id="' + esc(f.id) + '">' +
+      '<div class="card-head"><h3>' + esc(f.emoji || '🪑') + ' ' + esc(f.name) + (f.custom ? ' <span class="badge">自訂</span>' : '') + '</h3>' +
+      '<span class="badge">' + esc(f.ftype) + '</span></div>' +
+      '<div class="kv"><span>尺寸</span><b>' + esc(f.size) + '</b></div>' +
+      '<div class="kv"><span>價格</span><b>' + (Number(f.price) ? '🪙 ' + Number(f.price) : '限定') + '</b></div>' +
+      '<div class="kv"><span>取得</span><b>' + esc(f.from) + '</b></div>' +
+      '<div class="card-actions">' +
+        '<button class="icon-btn" type="button" data-action="toggle-collect" data-id="' + esc(f.id) + '">' + (isCollected(f.id) ? '★ 已收集' : '☆ 標記收集') + '</button>' +
+        (f.custom ? '<button class="icon-btn danger" type="button" data-action="del-custom" data-id="' + esc(f.id) + '">刪除</button>' : '') +
+      '</div>' +
+    '</article>';
+  }).join('');
+}
+
+function renderOutfits(){
+  const grid = $('#outfit-grid');
+  if(!grid) return;
+  grid.innerHTML = allOutfits().map(function(o){
+    return '<article class="card" data-id="' + esc(o.id) + '">' +
+      '<div class="card-head"><h3>' + esc(o.emoji || '👗') + ' ' + esc(o.name) + (o.custom ? ' <span class="badge">自訂</span>' : '') + '</h3>' +
+      '<span class="badge blue">' + esc(o.part) + '</span></div>' +
+      '<p class="sub">風格：' + esc(o.style) + '</p>' +
+      '<div class="kv"><span>價格</span><b>🪙 ' + Number(o.price) + '</b></div>' +
+      '<div class="kv"><span>取得</span><b>' + esc(o.from) + '</b></div>' +
+      '<div class="card-actions">' +
+        '<button class="icon-btn" type="button" data-action="toggle-collect" data-id="' + esc(o.id) + '">' + (isCollected(o.id) ? '★ 已擁有' : '☆ 標記擁有') + '</button>' +
+        (o.custom ? '<button class="icon-btn danger" type="button" data-action="del-custom" data-id="' + esc(o.id) + '">刪除</button>' : '') +
+      '</div>' +
+    '</article>';
+  }).join('');
+}
+
+function renderIngredients(){
+  const body = $('#ingredient-body');
+  if(!body) return;
+  body.innerHTML = INGREDIENTS.map(function(i){
+    return '<tr><td>' + esc(i.emoji) + ' <b>' + esc(i.name) + '</b></td><td>' + esc(i.itype) + '</td><td>' +
+      esc(i.from) + '</td><td>' + esc(i.use) + '</td><td>🪙 ' + Number(i.price) + '</td></tr>';
+  }).join('');
+}
+
+/* =========================================================
+   8. 兌換碼與活動
+   ========================================================= */
+
+function renderCodes(){
+  const grid = $('#code-list');
+  if(!grid) return;
+  grid.innerHTML = CODES.map(function(c){
+    return '<article class="card code-card" data-id="' + esc(c.code) + '">' +
+      '<div class="card-head"><h3>🎁 兌換碼</h3><span class="badge gold">期限 ' + esc(c.expire) + '</span></div>' +
+      '<div class="code-line"><code class="code-text">' + esc(c.code) + '</code>' +
+      '<button class="btn small" type="button" data-action="copy-code" data-code="' + esc(c.code) + '">📋 一鍵複製</button></div>' +
+      '<div class="mats">🎀 獎勵：' + esc(c.reward) + '</div>' +
+    '</article>';
+  }).join('');
+}
+
+function renderEvents(){
+  const grid = $('#event-grid');
+  if(!grid) return;
+  grid.innerHTML = EVENTS.map(function(e){
+    return '<article class="card">' +
+      '<div class="card-head"><h3>📣 ' + esc(e.title) + '</h3><span class="badge blue">' + esc(e.date) + '</span></div>' +
+      '<p class="sub">' + esc(e.desc) + '</p>' +
+      '<div class="mats">🏆 獎勵：' + esc(e.reward) + '</div>' +
+    '</article>';
+  }).join('');
+}
+
+/* =========================================================
+   9. 星海喚舟（模擬抽卡）
+   ========================================================= */
+
+function pickGachaItem(rarity){
+  const pool = GACHA_POOL.filter(function(x){ return x.rarity === rarity; });
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function rollRarity(forceMinSR){
+  const g = state.gacha;
+  if(g.sinceSSR + 1 >= 60) return 'SSR';
+  const r = Math.random();
+  if(r < 0.05) return 'SSR';
+  if(r < 0.25) return 'SR';
+  return forceMinSR ? 'SR' : 'R';
+}
+
+function drawOnce(forceMinSR){
+  const rarity = rollRarity(forceMinSR);
+  const item = pickGachaItem(rarity);
+  state.gacha.pulls += 1;
+  if(rarity === 'SSR') state.gacha.sinceSSR = 0;
+  else state.gacha.sinceSSR += 1;
+  state.gacha.history.unshift({name:item.name, rarity:rarity});
+  state.gacha.history = state.gacha.history.slice(0, 24);
+  return item;
+}
+
+function doGacha(count){
+  const results = [];
+  if(count === 10){
+    for(let i = 0; i < 10; i++){
+      results.push(drawOnce(false));
+    }
+    const hasSRPlus = results.some(function(x){ return x.rarity === 'SSR' || x.rarity === 'SR'; });
+    if(!hasSRPlus){
+      const idx = 9;
+      results[idx] = pickGachaItem('SR');
+      state.gacha.history[0] = {name:results[idx].name, rarity:'SR'};
+    }
+  }else{
+    results.push(drawOnce(false));
+  }
+  saveState();
+  renderBoat(results);
+  const best = results.some(function(x){ return x.rarity === 'SSR'; }) ? '✨ 抽到 SSR！' :
+    (results.some(function(x){ return x.rarity === 'SR'; }) ? '💜 抽到 SR！' : '🌙 這次是 R，再接再厲');
+  toast(best);
+}
+
+function renderBoat(results){
+  const grid = $('#gachaResults');
+  const hist = $('#gachaHistory');
+  const pity = $('#gachaPity');
+  if(pity){
+    const left = Math.max(0, 60 - state.gacha.sinceSSR);
+    pity.textContent = left === 0 ? '下一抽必定 SSR！' : '距離 SSR 保底還有 ' + left + ' 抽';
+  }
+  if(grid){
+    if(results && results.length){
+      grid.innerHTML = results.map(function(item, i){
+        return '<div class="pull ' + esc(item.rarity) + '" style="animation-delay:' + (i * 0.04) + 's">' +
+          '<span class="emoji">' + esc(item.emoji) + '</span>' +
+          '<span class="rar">' + esc(item.rarity) + '</span>' +
+          '<div>' + esc(item.name) + '</div>' +
+        '</div>';
+      }).join('');
+    }else{
+      grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><span class="big">⛵</span>點上方按鈕啟航，帶一件星海寶物回家。</div>';
+    }
+  }
+  if(hist){
+    hist.innerHTML = state.gacha.history.length
+      ? state.gacha.history.map(function(h){
+          const color = h.rarity === 'SSR' ? '--warn' : (h.rarity === 'SR' ? '--purple' : '--muted');
+          return '<span style="color:var(' + color + ')">' + esc(h.rarity) + ' · ' + esc(h.name) + '</span>';
+        }).join('')
+      : '<span style="color:var(--muted)">還沒有抽卡紀錄。</span>';
+  }
+}
+
+/* =========================================================
+   10. 每日清單
+   ========================================================= */
+
+function renderDaily(){
+  const list = $('#daily-list');
+  if(!list) return;
+  const done = DAILY_TASKS.filter(function(t){ return !!state.daily[t.key]; }).length;
+  const pct = Math.round((done / DAILY_TASKS.length) * 100);
+  const count = $('#dailyCount');
+  if(count) count.textContent = done + ' / ' + DAILY_TASKS.length;
+  const bar = $('#dailyBar');
+  if(bar) bar.style.width = pct + '%';
+
+  list.innerHTML = DAILY_TASKS.map(function(t){
+    const checked = !!state.daily[t.key];
+    return '<label class="check' + (checked ? ' done' : '') + '">' +
+      '<input type="checkbox" data-daily="' + esc(t.key) + '"' + (checked ? ' checked' : '') + '>' +
+      '<span>' + esc(t.text) + '</span></label>';
+  }).join('');
+}
+
+/* =========================================================
+   11. 收集進度與備份
+   ========================================================= */
+
+function progressCats(){
+  return [
+    {key:'recipes', label:'🍲 食譜', items:function(){ return allRecipes().map(function(r){ return {id:r.id, name:r.name}; }); }},
+    {key:'creatures', label:'🐟 生物', items:function(){ return allCreatures().map(function(c){ return {id:c.id, name:c.name}; }); }},
+    {key:'furniture', label:'🪑 家具', items:function(){ return allFurniture().map(function(f){ return {id:f.id, name:f.name}; }); }},
+    {key:'outfits', label:'👗 穿搭', items:function(){ return allOutfits().map(function(o){ return {id:o.id, name:o.name}; }); }},
+    {key:'npcs', label:'💌 友鄰', items:function(){ return allNpcs().map(function(n){ return {id:n.id, name:n.name}; }); }},
+    {key:'flowers', label:'🌸 花色', items:function(){ return FLOWERS.map(function(f){ return {id:f.id, name:f.name}; }); }},
+    {key:'codes', label:'🎁 兌換碼', items:function(){ return CODES.map(function(c){ return {id:'code_' + c.code, name:c.code}; }); }}
+  ];
+}
+
+function renderProgress(){
+  const openKeys = new Set($$('.prog-cat[open]').map(function(d){ return d.getAttribute('data-key'); }));
+  const cats = progressCats();
+  let total = 0;
+  let got = 0;
+  cats.forEach(function(c){
+    c.list = c.items();
+    total += c.list.length;
+    got += c.list.filter(function(x){ return isCollected(x.id); }).length;
+  });
+
+  const pct = total ? Math.round((got / total) * 100) : 0;
+  const ring = $('#progressRing');
+  if(ring) ring.style.setProperty('--p', pct);
+  const pctEl = $('#progressPct');
+  if(pctEl) pctEl.innerHTML = pct + '<small>%</small>';
+  const sum = $('#progressSummary');
+  if(sum) sum.textContent = '已收集 ' + got + ' / ' + total + ' 項';
+
+  const box = $('#progressCats');
+  if(!box) return;
+  box.innerHTML = cats.map(function(c){
+    const n = c.list.filter(function(x){ return isCollected(x.id); }).length;
+    const isOpen = openKeys.size ? openKeys.has(c.key) : c.key === 'recipes';
+    return '<details class="prog-cat" data-key="' + c.key + '"' + (isOpen ? ' open' : '') + '>' +
+      '<summary><span>' + c.label + '</span><span class="cnt">' + n + ' / ' + c.list.length + '</span><span class="arrow">▸</span></summary>' +
+      '<div class="prog-body">' +
+        c.list.map(function(x){
+          const on = isCollected(x.id);
+          return '<button class="chip' + (on ? ' on' : '') + '" type="button" data-action="toggle-collect" data-id="' + esc(x.id) + '">' + esc(x.name) + '</button>';
+        }).join('') +
+      '</div></details>';
+  }).join('');
+}
+
+function toggleCollect(id){
+  if(state.collected[id]) delete state.collected[id];
+  else state.collected[id] = true;
+  saveState();
+  renderProgress();
+}
+
+function exportBackup(){
+  const payload = {
+    v: 1,
+    exportedAt: new Date().toISOString(),
+    collected: state.collected,
+    daily: state.daily,
+    custom: state.custom
+  };
+  let code = '';
+  try{
+    code = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+  }catch(e){
+    toast('匯出失敗，請稍後再試');
+    return;
+  }
+  const box = $('#export-box');
+  if(box) box.value = code;
+  copyText(code, '備份代碼');
+}
+
+function importBackup(){
+  const box = $('#import-box');
+  if(!box || !box.value.trim()){ toast('請先貼上備份代碼'); return; }
+  try{
+    const json = decodeURIComponent(escape(atob(box.value.trim())));
+    const data = JSON.parse(json);
+    if(!data || typeof data !== 'object') throw new Error('bad payload');
+    if(data.collected && typeof data.collected === 'object') state.collected = data.collected;
+    if(data.daily && typeof data.daily === 'object') state.daily = data.daily;
+    if(Array.isArray(data.custom)) state.custom = data.custom;
+    saveState();
+    renderAll();
+    renderProgress();
+    toast('備份匯入成功，已更新收集進度');
+  }catch(e){
+    toast('備份代碼格式錯誤，請確認是否完整複製');
+  }
+}
+
+function resetAll(){
+  if(!window.confirm('確定要清除所有本機資料嗎？收集進度、每日清單與自訂圖鑑都會消失。')) return;
+  state = defaultState();
+  saveState();
+  applyTheme();
+  renderAll();
+  toast('已重設所有資料');
+}
+
+/* =========================================================
+   12. 搜尋
+   ========================================================= */
+
+function searchAll(q){
+  const kw = q.trim().toLowerCase();
+  if(!kw) return [];
+  const out = [];
+
+  allRecipes().forEach(function(r){
+    const hay = (r.name + ' ' + (r.tool || '') + ' ' + (r.cat || '') + ' ' + Object.keys(r.mats || {}).join(' ')).toLowerCase();
+    if(hay.indexOf(kw) !== -1){
+      out.push({tab:'recipes', id:r.id, icon:'🍲', title:r.name, sub:(r.tool || '') + ' · Lv.' + r.lv, type:'食譜'});
+    }
+  });
+  allNpcs().forEach(function(n){
+    const hay = (n.name + ' ' + (n.loves || []).join(' ') + ' ' + (n.likes || []).join(' ')).toLowerCase();
+    if(hay.indexOf(kw) !== -1){
+      out.push({tab:'gifts', id:n.id, icon:n.emoji || '💌', title:n.name, sub:'友鄰 · ' + (n.birthday || '生日未定'), type:'友鄰'});
+    }
+  });
+  allCreatures().forEach(function(c){
+    const hay = (c.name + ' ' + (c.ctype || '') + ' ' + (c.place || '')).toLowerCase();
+    if(hay.indexOf(kw) !== -1){
+      out.push({tab:'creatures', id:c.id, icon:c.emoji || '🐟', title:c.name, sub:(c.ctype || '') + ' · ' + (c.place || ''), type:'生物'});
+    }
+  });
+  FLOWERS.forEach(function(f){
+    const hay = (f.name + ' ' + f.p1 + ' ' + f.p2).toLowerCase();
+    if(hay.indexOf(kw) !== -1){
+      out.push({tab:'plants', id:f.id, icon:'🌸', title:f.name, sub:f.p1 + ' ＋ ' + f.p2, type:'花色'});
+    }
+  });
+  allFurniture().forEach(function(f){
+    if((f.name + ' ' + (f.ftype || '')).toLowerCase().indexOf(kw) !== -1){
+      out.push({tab:'furniture', id:f.id, icon:f.emoji || '🪑', title:f.name, sub:(f.ftype || '') + ' · ' + (f.from || ''), type:'家具'});
+    }
+  });
+  allOutfits().forEach(function(o){
+    if((o.name + ' ' + (o.style || '')).toLowerCase().indexOf(kw) !== -1){
+      out.push({tab:'outfits', id:o.id, icon:o.emoji || '👗', title:o.name, sub:(o.part || '') + ' · ' + (o.style || ''), type:'穿搭'});
+    }
+  });
+  CODES.forEach(function(c){
+    if((c.code + ' ' + c.reward).toLowerCase().indexOf(kw) !== -1){
+      out.push({tab:'codes', id:c.code, icon:'🎁', title:c.code, sub:c.reward, type:'兌換碼'});
+    }
+  });
+
+  return out.slice(0, 36);
+}
+
+function renderSearch(){
+  const input = $('#globalSearch');
+  const box = $('#searchResults');
+  if(!input || !box) return;
+  const q = input.value;
+  if(!q.trim()){
+    box.innerHTML = '<div class="empty"><span class="big">🔍</span>輸入關鍵字，一次搜遍全站 15 個分頁。<br>例如「蜜桃」、「星光壽司」、「星願吊燈」。</div>';
+    return;
+  }
+  const results = searchAll(q);
+  if(!results.length){
+    box.innerHTML = '<div class="empty"><span class="big">🫥</span>找不到「' + esc(q) + '」<br>換個關鍵字試試，或使用「自訂新增圖鑑」補上。</div>';
+    return;
+  }
+  box.innerHTML = results.map(function(r){
+    return '<button class="result" type="button" data-action="goto-result" data-tab="' + esc(r.tab) + '" data-id="' + esc(r.id) + '">' +
+      '<span class="r-icon">' + esc(r.icon) + '</span>' +
+      '<span class="r-text"><b>' + esc(r.title) + '</b><small>' + esc(r.sub) + '</small></span>' +
+      '<span class="r-type">' + esc(r.type) + '</span></button>';
+  }).join('');
+}
+
+/* =========================================================
+   13. Modal 與自訂新增
+   ========================================================= */
+
+function openModal(id){
+  const modal = document.getElementById(id);
+  if(!modal) return;
+  modal.hidden = false;
+  document.body.style.overflow = 'hidden';
+  if(id === 'searchModal'){
+    renderSearch();
+    setTimeout(function(){ const i = $('#globalSearch'); if(i) i.focus(); }, 60);
+  }
+  if(id === 'addModal'){
+    renderAddFields();
+    setTimeout(function(){ const i = $('#addName'); if(i) i.focus(); }, 60);
+  }
+}
+
+function closeModal(id){
+  const modal = document.getElementById(id);
+  if(!modal) return;
+  modal.hidden = true;
+  if(!document.querySelector('.modal:not([hidden])')) document.body.style.overflow = '';
+}
+
+function closeAllModals(){
+  $$('.modal').forEach(function(m){ m.hidden = true; });
+  document.body.style.overflow = '';
+}
+
+function renderAddFields(){
+  const type = $('#addType') ? $('#addType').value : '食譜';
+  const box = $('#addFields');
+  if(!box) return;
+
+  if(type === '食譜'){
+    box.innerHTML =
+      '<div class="form-grid">' +
+        '<label class="field">廚具<select id="addTool">' + TOOLS.map(function(t){ return '<option value="' + t + '">' + t + '</option>'; }).join('') + '</select></label>' +
+        '<label class="field">分類<select id="addCat">' + RECIPE_CATS.map(function(c){ return '<option value="' + c + '">' + c + '</option>'; }).join('') + '</select></label>' +
+        '<label class="field">廚師等級<input type="number" id="addLv" min="1" max="9" value="3"></label>' +
+        '<label class="field">增益效果<select id="addEffect"><option value="">無增益</option>' + EFFECTS.map(function(e){ return '<option value="' + e + '">' + e + '</option>'; }).join('') + '</select></label>' +
+        '<label class="field">體力消耗<input type="number" id="addStamina" min="1" max="60" value="10"></label>' +
+        '<label class="field">售價<input type="number" id="addPrice" min="0" max="5000" value="200"></label>' +
+      '</div>' +
+      '<label class="field">材料（格式：水蜜桃×2、鮮奶×1）<input type="text" id="addMats" placeholder="水蜜桃×2、鮮奶×1"></label>';
+  }else if(type === '生物'){
+    box.innerHTML =
+      '<div class="form-grid">' +
+        '<label class="field">生物類型<select id="addCtype"><option>魚類</option><option>昆蟲</option><option>鳥類</option><option>海洋生物</option></select></label>' +
+        '<label class="field">稀有度<select id="addRarity"><option>普通</option><option>稀有</option><option>傳說</option></select></label>' +
+        '<label class="field">出沒地點<input type="text" id="addPlace" placeholder="例如：星海淺灘"></label>' +
+        '<label class="field">出沒時間<select id="addTime"><option>全天</option><option>白天</option><option>夜晚</option></select></label>' +
+        '<label class="field">售價<input type="number" id="addPrice" min="0" max="5000" value="100"></label>' +
+      '</div>';
+  }else if(type === '家具'){
+    box.innerHTML =
+      '<div class="form-grid">' +
+        '<label class="field">家具類型<input type="text" id="addFtype" placeholder="例如：桌子"></label>' +
+        '<label class="field">價格<input type="number" id="addPrice" min="0" max="5000" value="600"></label>' +
+        '<label class="field">尺寸<input type="text" id="addSize" placeholder="例如：2×2"></label>' +
+        '<label class="field">取得方式<input type="text" id="addFrom" placeholder="例如：谷地家具店"></label>' +
+      '</div>';
+  }else if(type === '穿搭'){
+    box.innerHTML =
+      '<div class="form-grid">' +
+        '<label class="field">部位<select id="addPart"><option>頭飾</option><option>外套</option><option>套裝</option><option>鞋子</option><option>配件</option></select></label>' +
+        '<label class="field">風格<input type="text" id="addStyle" placeholder="例如：甜美"></label>' +
+        '<label class="field">價格<input type="number" id="addPrice" min="0" max="5000" value="300"></label>' +
+        '<label class="field">取得方式<input type="text" id="addFrom" placeholder="例如：星海喚舟"></label>' +
+      '</div>';
+  }else{
+    box.innerHTML =
+      '<div class="form-grid">' +
+        '<label class="field">生日<input type="text" id="addBirthday" placeholder="例如：春 3 日"></label>' +
+        '<label class="field">出沒地點<input type="text" id="addPlace" placeholder="例如：果園小屋"></label>' +
+      '</div>' +
+      '<label class="field">最愛禮物（逗號分隔）<input type="text" id="addLoves" placeholder="水蜜桃、蜜桃冰沙"></label>' +
+      '<label class="field" style="margin-top:10px">喜歡禮物（逗號分隔）<input type="text" id="addLikes" placeholder="藍莓、草莓"></label>';
+  }
+}
+
+function parseMats(str){
+  const out = {};
+  String(str || '').split(/[,，、\s]+/).forEach(function(seg){
+    if(!seg) return;
+    const parts = seg.split(/[×xX*:：]/).map(function(s){ return s.trim(); });
+    if(!parts[0]) return;
+    const qty = Number(parts[1]);
+    out[parts[0]] = qty > 0 ? qty : 1;
+  });
+  return out;
+}
+
+function splitList(str){
+  return String(str || '').split(/[,，、\s]+/).map(function(s){ return s.trim(); }).filter(Boolean);
+}
+
+function addCustomEntry(){
+  const type = $('#addType').value;
+  const name = ($('#addName').value || '').trim();
+  if(!name){ toast('請填寫名稱'); return; }
+
+  const note = ($('#addNote').value || '').trim();
+  const id = 'cr' + Date.now() + Math.floor(Math.random() * 99);
+  let entry = null;
+
+  if(type === '食譜'){
+    entry = {
+      id:id, type:'食譜', custom:true, name:name, note:note,
+      tool: $('#addTool') ? $('#addTool').value : '煮鍋',
+      cat: $('#addCat') ? $('#addCat').value : '簡單',
+      lv: Number($('#addLv') ? $('#addLv').value : 1) || 1,
+      effect: $('#addEffect') ? $('#addEffect').value : '',
+      stamina: Number($('#addStamina') ? $('#addStamina').value : 10) || 10,
+      price: Number($('#addPrice') ? $('#addPrice').value : 200) || 0,
+      mats: parseMats($('#addMats') ? $('#addMats').value : '')
+    };
+  }else if(type === '生物'){
+    entry = {
+      id:id, type:'生物', custom:true, name:name, note:note, emoji:'🐾',
+      ctype: $('#addCtype') ? $('#addCtype').value : '魚類',
+      rarity: $('#addRarity') ? $('#addRarity').value : '普通',
+      place: $('#addPlace') ? $('#addPlace').value : '谷地各處',
+      time: $('#addTime') ? $('#addTime').value : '全天',
+      price: Number($('#addPrice') ? $('#addPrice').value : 100) || 0
+    };
+  }else if(type === '家具'){
+    entry = {
+      id:id, type:'家具', custom:true, name:name, note:note, emoji:'🪑',
+      ftype: $('#addFtype') ? ($('#addFtype').value || '擺飾') : '擺飾',
+      price: Number($('#addPrice') ? $('#addPrice').value : 600) || 0,
+      size: $('#addSize') ? ($('#addSize').value || '1×1') : '1×1',
+      from: $('#addFrom') ? ($('#addFrom').value || '自訂') : '自訂'
+    };
+  }else if(type === '穿搭'){
+    entry = {
+      id:id, type:'穿搭', custom:true, name:name, note:note, emoji:'👗',
+      part: $('#addPart') ? $('#addPart').value : '套裝',
+      style: $('#addStyle') ? ($('#addStyle').value || '自訂') : '自訂',
+      price: Number($('#addPrice') ? $('#addPrice').value : 300) || 0,
+      from: $('#addFrom') ? ($('#addFrom').value || '自訂') : '自訂'
+    };
+  }else{
+    entry = {
+      id:id, type:'友鄰送禮', custom:true, name:name, note:note, emoji:'💜',
+      birthday: $('#addBirthday') ? ($('#addBirthday').value || '未定') : '未定',
+      place: $('#addPlace') ? ($('#addPlace').value || '谷地各處') : '谷地各處',
+      loves: splitList($('#addLoves') ? $('#addLoves').value : ''),
+      likes: splitList($('#addLikes') ? $('#addLikes').value : '')
+    };
+  }
+
+  state.custom.push(entry);
+  saveState();
+  closeModal('addModal');
+
+  if(type === '食譜') switchTab('recipes');
+  else if(type === '生物') switchTab('creatures');
+  else if(type === '家具') switchTab('furniture');
+  else if(type === '穿搭') switchTab('outfits');
+  else switchTab('gifts');
+
+  renderStats();
+  renderRecipes();
+  renderGifts();
+  renderCreatures();
+  renderFurniture();
+  renderOutfits();
+  renderProgress();
+  toast('已新增「' + name + '」到' + type + '圖鑑');
+  $('#addForm').reset();
+}
+
+function deleteCustom(id){
+  const entry = state.custom.filter(function(c){ return c.id === id; })[0];
+  if(!entry) return;
+  if(!window.confirm('確定要刪除「' + entry.name + '」嗎？')) return;
+  state.custom = state.custom.filter(function(c){ return c.id !== id; });
+  state.prep = state.prep.filter(function(p){ return p.id !== id; });
+  delete state.collected[id];
+  saveState();
+  renderAll();
+  renderProgress();
+  toast('已刪除「' + entry.name + '」');
+}
+
+/* =========================================================
+   14. 事件委派
+   ========================================================= */
+
+document.addEventListener('click', function(e){
+  const el = e.target.closest('[data-action]');
+  if(!el) return;
+  const act = el.getAttribute('data-action');
+
+  switch(act){
+    case 'tab':
+      switchTab(el.getAttribute('data-tab'));
+      break;
+    case 'open-search':
+      openModal('searchModal');
+      break;
+    case 'open-add':
+      openModal('addModal');
+      break;
+    case 'close-modal':
+      closeModal(el.getAttribute('data-target') || 'addModal');
+      break;
+    case 'theme':
+      toggleTheme();
+      break;
+    case 'copy-code':
+      copyText(el.getAttribute('data-code') || '', '兌換碼');
+      break;
+    case 'prep-add':
+      addPrep(el.getAttribute('data-id'));
+      break;
+    case 'prep-inc': {
+      const id = el.getAttribute('data-id');
+      const p = state.prep.filter(function(x){ return x.id === id; })[0];
+      if(p){ p.qty += 1; saveState(); renderPrep(); }
+      break;
+    }
+    case 'prep-dec': {
+      const id = el.getAttribute('data-id');
+      const p = state.prep.filter(function(x){ return x.id === id; })[0];
+      if(p){ p.qty -= 1; if(p.qty <= 0) state.prep = state.prep.filter(function(x){ return x.id !== id; }); saveState(); renderPrep(); }
+      break;
+    }
+    case 'prep-del': {
+      const id = el.getAttribute('data-id');
+      state.prep = state.prep.filter(function(x){ return x.id !== id; });
+      saveState();
+      renderPrep();
+      break;
+    }
+    case 'prep-clear':
+      state.prep = [];
+      saveState();
+      renderPrep();
+      toast('已清空備料清單');
+      break;
+    case 'random-recipe':
+      randomRecipe();
+      break;
+    case 'reset-filters':
+      resetFilters();
+      break;
+    case 'goto-result': {
+      const tab = el.getAttribute('data-tab');
+      const id = el.getAttribute('data-id');
+      closeModal('searchModal');
+      switchTab(tab);
+      setTimeout(function(){ flash(id); }, 180);
+      break;
+    }
+    case 'goto-npc': {
+      const id = el.getAttribute('data-id');
+      switchTab('gifts');
+      setTimeout(function(){ flash(id); }, 180);
+      break;
+    }
+    case 'clear-reverse': {
+      const input = $('#reverseInput');
+      if(input){ input.value = ''; }
+      renderReverse();
+      break;
+    }
+    case 'toggle-collect': {
+      const id = el.getAttribute('data-id');
+      toggleCollect(id);
+      const activeTab = $('.view.active');
+      if(activeTab){
+        const tabName = activeTab.getAttribute('data-view');
+        if(tabName === 'recipes') renderRecipes();
+        if(tabName === 'gifts') renderGifts();
+        if(tabName === 'creatures') renderCreatures();
+        if(tabName === 'plants') renderPlants();
+        if(tabName === 'furniture') renderFurniture();
+        if(tabName === 'outfits') renderOutfits();
+      }
+      if($('#view-progress').classList.contains('active')) renderProgress();
+      break;
+    }
+    case 'del-custom':
+      deleteCustom(el.getAttribute('data-id'));
+      break;
+    case 'gacha1':
+      doGacha(1);
+      break;
+    case 'gacha10':
+      doGacha(10);
+      break;
+    case 'daily-reset':
+      DAILY_TASKS.forEach(function(t){ delete state.daily[t.key]; });
+      saveState();
+      renderDaily();
+      toast('已重設今日清單');
+      break;
+    case 'export-backup':
+      exportBackup();
+      break;
+    case 'copy-backup': {
+      const box = $('#export-box');
+      if(box && box.value.trim()) copyText(box.value.trim(), '備份代碼');
+      else toast('請先按「匯出備份」產生代碼');
+      break;
+    }
+    case 'import-backup':
+      importBackup();
+      break;
+    case 'reset-all':
+      resetAll();
+      break;
+    default:
+      break;
+  }
+});
+
+document.addEventListener('input', function(e){
+  const t = e.target;
+  if(t.id === 'recipeSearch') renderRecipes();
+  if(t.id === 'reverseInput') renderReverse();
+  if(t.id === 'globalSearch') renderSearch();
+});
+
+document.addEventListener('change', function(e){
+  const t = e.target;
+
+  if(t.matches('[data-daily]')){
+    const key = t.getAttribute('data-daily');
+    state.daily[key] = t.checked;
+    saveState();
+    renderDaily();
+    return;
+  }
+
+  if(t.matches('[data-collect]')){
+    toggleCollect(t.getAttribute('data-collect'));
+    return;
+  }
+
+  if(t.id === 'addType'){
+    renderAddFields();
+    return;
+  }
+
+  if(t.closest('#matChips')){
+    renderRecipes();
+    return;
+  }
+
+  if(t.matches('[data-filter]')){
+    if(t.id === 'cType' || t.id === 'cTime') renderCreatures();
+    else renderRecipes();
+  }
+});
+
+document.addEventListener('submit', function(e){
+  if(e.target && e.target.id === 'addForm'){
+    e.preventDefault();
+    addCustomEntry();
+  }
+});
+
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){
+    closeAllModals();
+  }
+});
+
+document.addEventListener('click', function(e){
+  if(e.target.classList && e.target.classList.contains('modal')){
+    closeAllModals();
+  }
+});
+
+/* =========================================================
+   15. 初始化
+   ========================================================= */
+
+function renderAll(){
+  renderStats();
+  renderRecipes();
+  renderPrep();
+  renderGifts();
+  renderReverse();
+  renderCreatures();
+  renderPlants();
+  renderFurniture();
+  renderOutfits();
+  renderIngredients();
+  renderCodes();
+  renderEvents();
+  renderBoat();
+  renderDaily();
+  renderProgress();
+  applyTheme();
+}
+
+buildMatChips();
+renderAll();
+
+// 初始反查提示
+renderReverse();
+</script>
+</body>
+</html>
+<!-- (註：內容由 AI 生成) -->
