@@ -201,7 +201,8 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(12px,2.5vw,26px) 64px}
   position:sticky;top:61px;z-index:80;
   display:flex;flex-wrap:wrap;gap:7px;padding:10px 2px 11px;
   background:var(--bg);border-bottom:1px solid var(--line);
-  max-width:1240px;margin:0 auto;
+  max-width:1240px;margin:0 auto 1.5rem;
+  height:auto; overflow:visible;
 }
 .tab{
   flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
@@ -2317,7 +2318,7 @@ const EVENTS = [
   ['種星成長禮','常駐 2026/12/04 公測開服後永久開放','活動中心｜條件：完成「奇蹟花車廣播」故事備忘。露卡樹升到指定等級領免費獎勵；30 級累積可領「小海哨」×10，用以換「小星線」奇兌當季服飾。','小海哨 ×10 累積（露卡樹等級里程碑）'],
   ['樹下七日七盞茶','常駐 2026/12/04 公測開服後永久開放','活動中心｜條件：完成「奇蹟花車廣播」故事備忘。累積登入 7 天領「奇物海哨」×10 用於「星海喚舟」；每日 6:00 重置。','奇物海哨 ×10（7 天合計）']
 ];
-EVENTS.forEachEVENTS.forEach((e, i) => DB.events.push({id:'ev-'+(i+1), name:e[0], date:e[1], desc:e[2], reward:e[3], status:i<3?'進行中':(i<6?'即將開始':'預告')}));
+EVENTS.forEach((e, i) => DB.events.push({id:'ev-'+(i+1), name:e[0], date:e[1], desc:e[2], reward:e[3], status:i<3?'進行中':(i<6?'即將開始':'預告')}));
 
 // ---------- 遊戲百科 231 ----------
 const WIKI_CAT_COUNTS = {'物品介紹':67,'基礎功能':15,'生態玩法':10,'生活玩法':27,'友鄰社交':42,'社交功能':35,'種植玩法':18,'裝修建設':17};
@@ -4349,31 +4350,36 @@ function bindEvents(){
 
 // ---------- 初始化 ----------
 document.addEventListener('DOMContentLoaded', () => {
-  document.addEventListener('error', function(ev){
-    const t = ev.target;
-    if (t && t.tagName === 'IMG' && t.dataset && t.dataset.fallback){
-      const fb = t.dataset.fallback;
-      t.dataset.fallback = '';
-      if (fb) t.src = fb;
-    }
-  }, true);
+  try {
+    document.addEventListener('error', function(ev){
+      const t = ev.target;
+      if (t && t.tagName === 'IMG' && t.dataset && t.dataset.fallback){
+        const fb = t.dataset.fallback;
+        t.dataset.fallback = '';
+        if (fb) t.src = fb;
+      }
+    }, true);
 
-  bindEvents();
-  maybeResetDaily();
-  if (!state.lang) state.lang = 'zh-TW';
-  if (!state.fontSize) state.fontSize = 100;
-  applyTheme(state.theme);
-  setFontSize(state.fontSize || 100);
-  applyI18n();
-  renderStats();
-  rebuildSearchIndex();
-  const initial = ['guide','wiki','codes','events','recipes','gifts','creatures','plants','furniture','outfits','boat','ingredients','daily','progress'].includes(state.activeTab) ? state.activeTab : 'guide';
-  switchTab(initial, false);
-  updateCountdowns();
-  setInterval(() => { maybeResetDaily(); updateCountdowns(); }, 30000);
-  if (location.hash && location.hash.length > 1){
-    const target = location.hash.slice(1);
-    if (document.getElementById('view-' + target)) setTimeout(() => switchTab(target, true), 100);
+    bindEvents();
+    maybeResetDaily();
+    if (!state.lang) state.lang = 'zh-TW';
+    if (!state.fontSize) state.fontSize = 100;
+    applyTheme(state.theme);
+    setFontSize(state.fontSize || 100);
+    applyI18n();
+    renderStats();
+    rebuildSearchIndex();
+    const initial = ['guide','wiki','codes','events','recipes','gifts','creatures','plants','furniture','outfits','boat','ingredients','daily','progress'].includes(state.activeTab) ? state.activeTab : 'guide';
+    switchTab(initial, false);
+    updateCountdowns();
+    setInterval(() => { maybeResetDaily(); updateCountdowns(); }, 30000);
+    if (location.hash && location.hash.length > 1){
+      const target = location.hash.slice(1);
+      if (document.getElementById('view-' + target)) setTimeout(() => switchTab(target, true), 100);
+    }
+  } catch (err) {
+    console.error('[星布谷地攻略] 初始化錯誤:', err);
+    try { toast && toast('頁面初始化出現問題，部分功能可能異常，請重新整理。'); } catch(_){}
   }
 });
 
