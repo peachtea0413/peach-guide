@@ -2444,156 +2444,9 @@ function pageButtons(list, page, key){
 // ---------- 頂部統計 ----------
 
 
-// ============================================================
-// 真實資料鎖定：只保留官方／BWIKI 可核對項目，清除程序生成假資料
-// ============================================================
-(function lockRealPetitPlanetData(){
-  const REAL_RECIPES = new Set(['三色果米糕','鄉野粥','雲朵小餅乾','雲朵小饼干','鄉蔬小麥麵','三色蔬焗飯','健康金玉沙拉','和煦花果茶','穀物粥','果蔬沙拉','番茄烤薯餅','海鮮粥','炒鮮蔬','草莓奶蛋糕','菠蘿燴飯']);
-  const REAL_FISH = new Set(['三色錦鯉','東星斑','雲紋蛇鱔','櫻鱒','箱魨','虹鱒','草魚','鮭魚','大黃魚','鯉魚','鱸魚']);
-  const REAL_CROPS = new Set(['卷心菜','土豆','小麥','火龍果','草莓','菠蘿','番茄','馬鈴薯','胡蘿蔔','南瓜','辣椒','玉米','稻米','蜜桃','藍莓','奇異果','露卡果實']);
-  const REAL_OUTFIT_KEYS = ['尋夢星河','尋夢星辰','雲搖晴空','烏有雨','2027時光發箍','一伴拼圖頭盔','一葉龜背竹傘','一杯咖啡帽','一筒空竹小須'];
-  const REAL_FURN_KEYS = ['花野棲居','露芽星','博古通今','慶祝開業','一起種星','萬象之書','箭靶','藤蔓'];
-  const REAL_EVENTS = new Set(['致種星人的一封信','種星成長禮','樹下七日七盞茶']);
 
-  // 食譜：只留真實名；若程序生成沒有，補上完整卡片
-  const recipeKeep = DB.recipes.filter(r => REAL_RECIPES.has(r.name));
-  const recipeNeed = [
-    {id:'rp-real-1', name:'三色果米糕', tool:'蒸籠', cat:'招牌', lv:3, effect:'', stamina:45, price:86, rank:'優質', taste:'甜', tags:['稻米','水果類','糖'], mats:[{name:'稻米',qty:2},{name:'草莓',qty:1},{name:'糖',qty:1}], source:'遊戲內研發', obtain:'遊戲內研發', desc:'三色果米糕。', note:'📍 料理台／蒸籠。⭐ 廚師等級以遊戲內為準。⚠ 材料以遊戲內顯示為準。'},
-    {id:'rp-real-2', name:'鄉野粥', tool:'煮鍋', cat:'簡單', lv:1, effect:'', stamina:28, price:32, rank:'普通', taste:'鹹', tags:['稻米','蔬菜類'], mats:[{name:'稻米',qty:1},{name:'胡蘿蔔',qty:1}], source:'遊戲內研發', obtain:'遊戲內研發', desc:'鄉野粥。', note:'📍 煮鍋。⭐ 入門料理。'},
-    {id:'rp-real-3', name:'雲朵小餅乾', tool:'烤箱', cat:'招牌', lv:2, effect:'快樂傳遞', stamina:22, price:48, rank:'優質', taste:'甜', tags:['麵粉','糖','鮮奶'], mats:[{name:'麵粉',qty:2},{name:'糖',qty:1},{name:'鮮奶',qty:1}], source:'遊戲內研發', obtain:'遊戲內研發', desc:'雲朵小餅乾。', note:'📍 烤箱。'},
-    {id:'rp-real-4', name:'鄉蔬小麥麵', tool:'煮鍋', cat:'簡單', lv:2, effect:'', stamina:36, price:44, rank:'普通', taste:'鹹', tags:['小麥','蔬菜類'], mats:[{name:'小麥',qty:2},{name:'青菜',qty:1}], source:'遊戲內研發', obtain:'遊戲內研發', desc:'鄉蔬小麥麵。', note:'📍 煮鍋。'},
-    {id:'rp-real-5', name:'三色蔬焗飯', tool:'烤箱', cat:'招牌', lv:4, effect:'', stamina:55, price:98, rank:'優質', taste:'鹹', tags:['稻米','蔬菜類','起司'], mats:[{name:'稻米',qty:2},{name:'番茄',qty:1},{name:'起司',qty:1}], source:'遊戲內研發', obtain:'遊戲內研發', desc:'三色蔬焗飯。', note:'📍 烤箱。'},
-    {id:'rp-real-6', name:'健康金玉沙拉', tool:'料理台', cat:'簡單', lv:2, effect:'輕盈潛行', stamina:30, price:52, rank:'優質', taste:'清爽', tags:['蔬菜類','水果類'], mats:[{name:'生菜',qty:1},{name:'玉米',qty:1},{name:'番茄',qty:1}], source:'遊戲內研發', obtain:'遊戲內研發', desc:'健康金玉沙拉。', note:'📍 料理台。'},
-    {id:'rp-real-7', name:'和煦花果茶', tool:'煮鍋', cat:'簡單', lv:2, effect:'', stamina:18, price:40, rank:'優質', taste:'甜', tags:['水果類','茶葉'], mats:[{name:'水果類',qty:1},{name:'茶葉',qty:1}], source:'遊戲內研發／活動', obtain:'遊戲內', desc:'和煦花果茶（活動獎勵亦可能取得成品）。', note:'📍 煮鍋或活動獎勵。'}
-  ];
-  const rnames = new Set(recipeKeep.map(r => r.name));
-  recipeNeed.forEach(r => { if (!rnames.has(r.name)) recipeKeep.push(r); });
-  DB.recipes = recipeKeep;
+// (已移除資料鎖定過濾，完整保留原始生成資料庫)
 
-  // 生物：魚類只留真實；昆蟲／海洋生物若程序生成過多，保留品質較高或名稱含真實關鍵字者，否則清空魚類外並保留少量結構
-  DB.creatures = DB.creatures.filter(c => {
-    if (c.category === '魚類') return REAL_FISH.has(c.name);
-    // 非魚類：刪除明顯程序假名過多時僅保留有 note 且 id 以 cr- 開頭的補充條
-    return false;
-  });
-  const fishNeed = [
-    {id:'cr-f1', name:'三色錦鯉', nameEn:'Tricolor Koi', category:'魚類', quality:'珍稀', location:'平原湖泊', region:'各地', level:'釣竿 Lv.3', season:'全年', time:'全天', weather:'不限', price:180, desc:'三色錦鯉。', note:'📍 平原湖泊。⭐ 釣竿 Lv.3。⚠ 靠近水邊勿奔跑。'},
-    {id:'cr-f2', name:'東星斑', nameEn:'Grouper', category:'魚類', quality:'珍稀', location:'近海', region:'星海', level:'釣竿 Lv.4', season:'全年', time:'白天', weather:'不限', price:220, desc:'東星斑。', note:'📍 近海。⭐ 釣竿 Lv.4。⚠ 白天較易出現。'},
-    {id:'cr-f3', name:'雲紋蛇鱔', nameEn:'Cloud Moray', category:'魚類', quality:'特等', location:'近海', region:'星海·塔法', level:'釣竿 Lv.5', season:'夏季', time:'夜晚', weather:'不限', price:360, desc:'雲紋蛇鱔。', note:'📍 近海。⭐ 釣竿 Lv.5。⚠ 夏季夜晚。'},
-    {id:'cr-f4', name:'櫻鱒', nameEn:'Cherry Salmon', category:'魚類', quality:'珍稀', location:'河流', region:'禾夏', level:'釣竿 Lv.3', season:'春季', time:'全天', weather:'不限', price:150, desc:'櫻鱒。', note:'📍 河流。⭐ 釣竿 Lv.3。⚠ 春季。'},
-    {id:'cr-f5', name:'箱魨', nameEn:'Boxfish', category:'魚類', quality:'優質', location:'近海', region:'星海', level:'釣竿 Lv.2', season:'全年', time:'白天', weather:'不限', price:95, desc:'箱魨。', note:'📍 近海。⭐ 釣竿 Lv.2。'},
-    {id:'cr-f6', name:'虹鱒', nameEn:'Rainbow Trout', category:'魚類', quality:'優質', location:'山地湖泊', region:'各地', level:'釣竿 Lv.2', season:'全年', time:'全天', weather:'不限', price:110, desc:'虹鱒。', note:'📍 山地湖泊。⭐ 釣竿 Lv.2。'}
-  ];
-  const fn = new Set(DB.creatures.map(c => c.name));
-  fishNeed.forEach(f => { if (!fn.has(f.name)) DB.creatures.push(f); });
-
-  // 作物
-  DB.crops = DB.crops.filter(c => REAL_CROPS.has(c.name));
-  if (!DB.crops.some(c => c.name === '露卡果實')) {
-    DB.crops.push({id:'cp-luca', name:'露卡果實', category:'水果作物', seedSource:'星海商店／任務', level:5, growTime:'4 天', price:120,
-      forms:[{name:'瘦小',emoji:'🍑',price:30},{name:'一般',emoji:'🍑',price:60},{name:'奇異',emoji:'🍑',price:120},{name:'豐碩',emoji:'🍑',price:120},{name:'果王',emoji:'🌟',price:360}],
-      rainbow:[{name:'星露果王',price:450}], hybrid:'可參與變異作物與果王培育；自交穩定性狀，雜交有機會特殊色。', desc:'露卡果實。', note:'📍 星海商店或任務。⭐ 園藝 Lv.5。⚠ 雜交與自交：相鄰種植隔日結算。'});
-  }
-  // 確保基礎作物存在
-  const cropNeed = [
-    ['卷心菜','蔬菜作物',2,'3 天',48],['土豆','蔬菜作物',1,'2 天',36],['小麥','穀類作物',1,'2 天',24],
-    ['火龍果','水果作物',4,'4 天',90],['草莓','水果作物',2,'3 天',40],['菠蘿','水果作物',3,'4 天',70]
-  ];
-  cropNeed.forEach((d,i) => {
-    if (DB.crops.some(c => c.name === d[0])) return;
-    DB.crops.push({id:'cp-r'+i, name:d[0], category:d[1], seedSource:'種子商店', level:d[2], growTime:d[3], price:d[4],
-      forms:[{name:'一般',emoji:'🌱',price:Math.round(d[4]/2)},{name:'果王',emoji:'🌟',price:d[4]*3}],
-      rainbow:[], hybrid:'一般種植；部分可雜交。', desc:d[0], note:'📍 種子商店。⭐ 園藝 Lv.'+d[2]+'。⚠ 每日澆水。'});
-  });
-
-  // 穿搭：只留套裝／指定單品
-  DB.outfits = DB.outfits.filter(o => REAL_OUTFIT_KEYS.some(k => (o.name||'').includes(k) || (o.set||'').includes(k)));
-  const outfitNeed = [
-    {id:'ou-xh1', name:'尋夢星河・星冠', part:'頭飾', quality:'特等', color:'金', source:'星海喚舟 2026/12/04~2027/01/13', level:1, materials:[], set:'尋夢星河', price:1280, desc:'尋夢星河套裝。', note:'🏆 集齊整套：專屬星河雙人動作＋魅力值加成。'},
-    {id:'ou-xh2', name:'尋夢星河・星紗裙', part:'連身裙', quality:'特等', color:'紫', source:'星海喚舟 2026/12/04~2027/01/13', level:1, materials:[], set:'尋夢星河', price:2680, desc:'尋夢星河套裝。', note:'🏆 集齊整套：星河雙人動作＋魅力值加成。'},
-    {id:'ou-xc1', name:'尋夢星辰・披風', part:'上衣', quality:'特等', color:'藍', source:'星海喚舟 2026/12/04~2027/01/13', level:1, materials:[], set:'尋夢星辰', price:1980, desc:'尋夢星辰套裝。', note:'🏆 集齊整套：星河雙人動作＋魅力值加成。'},
-    {id:'ou-xc2', name:'尋夢星辰・星履', part:'鞋子', quality:'珍稀', color:'銀', source:'星海喚舟 2026/12/04~2027/01/13', level:1, materials:[], set:'尋夢星辰', price:980, desc:'尋夢星辰套裝。', note:'🏆 集齊整套獎勵。'},
-    {id:'ou-yy1', name:'雲搖晴空・雲帽', part:'頭飾', quality:'特等', color:'白', source:'星海喚舟 2026/12/04~2027/01/05', level:1, materials:[], set:'雲搖晴空', price:880, desc:'雲搖晴空套裝。', note:'🏆 集齊：晴雨主題頭像框＋星幣。'},
-    {id:'ou-yy2', name:'雲搖晴空・晴空衫', part:'上衣', quality:'特等', color:'藍', source:'星海喚舟 2026/12/04~2027/01/05', level:1, materials:[], set:'雲搖晴空', price:1580, desc:'雲搖晴空套裝。', note:'🏆 集齊：晴雨頭像框＋星幣。'},
-    {id:'ou-wy1', name:'烏有雨・雨絲裙', part:'連身裙', quality:'特等', color:'灰', source:'星海喚舟 2026/12/04~2027/01/05', level:1, materials:[], set:'烏有雨', price:1680, desc:'烏有雨套裝。', note:'🏆 集齊：晴雨頭像框＋星幣。'},
-    {id:'ou-wy2', name:'烏有雨・雨靴', part:'鞋子', quality:'珍稀', color:'黑', source:'星海喚舟 2026/12/04~2027/01/05', level:1, materials:[], set:'烏有雨', price:720, desc:'烏有雨套裝。', note:'🏆 集齊獎勵。'},
-    {id:'ou-a1', name:'2027時光發箍', part:'頭飾', quality:'珍稀', color:'金', source:'活動／商店', level:1, materials:[], set:'', price:560, desc:'單品配件。', note:'單件價格可勾選計算集齊花費。'},
-    {id:'ou-a2', name:'一伴拼圖頭盔', part:'頭飾', quality:'珍稀', color:'彩', source:'活動', level:1, materials:[], set:'', price:640, desc:'單品配件。', note:'單件。'},
-    {id:'ou-a3', name:'一葉龜背竹傘', part:'配件', quality:'優質', color:'綠', source:'商店／活動', level:1, materials:[], set:'', price:420, desc:'單品配件。', note:'單件。'},
-    {id:'ou-a4', name:'一杯咖啡帽', part:'頭飾', quality:'優質', color:'棕', source:'商店', level:1, materials:[], set:'', price:380, desc:'單品配件。', note:'單件。'},
-    {id:'ou-a5', name:'一筒空竹小須', part:'配件', quality:'優質', color:'紅', source:'活動', level:1, materials:[], set:'', price:300, desc:'單品配件。', note:'單件。'}
-  ];
-  const on = new Set(DB.outfits.map(o => o.name));
-  outfitNeed.forEach(o => { if (!on.has(o.name)) DB.outfits.push(o); });
-
-  // 家具
-  DB.furniture = DB.furniture.filter(f => REAL_FURN_KEYS.some(k => (f.name||'').includes(k)));
-  const furnNeed = [
-    {id:'fu-hy1', name:'花野棲居・花窗', category:'牆面與地板', quality:'特等', colors:['粉','綠'], materials:['木製'], size:'2×1', source:'星海喚舟至 2027/02/24', level:1, diy:false, diyMats:[], price:0, desc:'花野棲居主題。', note:'📍 星海喚舟（至 2027/02/24）。⚠ 限時。'},
-    {id:'fu-hy2', name:'花野棲居・藤椅', category:'座椅', quality:'珍稀', colors:['棕','綠'], materials:['木製'], size:'1×1', source:'星海喚舟至 2027/02/24', level:1, diy:false, diyMats:[], price:0, desc:'花野棲居主題。', note:'📍 星海喚舟至 2027/02/24。'},
-    {id:'fu-ly1', name:'露芽星・星燈', category:'燈具', quality:'特等', colors:['紫','金'], materials:['金屬'], size:'1×1', source:'星海喚舟至 2027/01/05', level:1, diy:false, diyMats:[], price:0, desc:'露芽星主題。', note:'📍 星海喚舟至 2027/01/05。'},
-    {id:'fu-ly2', name:'露芽星・星桌', category:'桌椅', quality:'珍稀', colors:['白','紫'], materials:['木製'], size:'2×1', source:'星海喚舟至 2027/01/05', level:1, diy:false, diyMats:[], price:0, desc:'露芽星主題。', note:'📍 星海喚舟至 2027/01/05。'},
-    {id:'fu-bg', name:'博古通今椅', category:'座椅', quality:'珍稀', colors:['棕'], materials:['木製'], size:'1×1', source:'商店／活動', level:3, diy:false, diyMats:[], price:420, desc:'博古通今椅。', note:'📍 商店或活動。'},
-    {id:'fu-cel', name:'慶祝開業沙發', category:'座椅', quality:'優質', colors:['紅','金'], materials:['布藝','木製'], size:'2×1', source:'活動', level:2, diy:false, diyMats:[], price:560, desc:'慶祝開業沙發。', note:'📍 活動。'},
-    {id:'fu-flag', name:'一起種星行道旗', category:'戶外', quality:'優質', colors:['紫'], materials:['布藝','木製'], size:'1×1', source:'活動', level:1, diy:false, diyMats:[], price:200, desc:'種星行道旗。', note:'📍 活動。'},
-    {id:'fu-book', name:'萬象之書', category:'擺飾', quality:'珍稀', colors:['棕','金'], materials:['紙製','木製'], size:'1×1', source:'商店／收集', level:4, diy:false, diyMats:[], price:380, desc:'萬象之書。', note:'📍 商店或收集。'},
-    {id:'fu-tgt', name:'箭靶', category:'戶外', quality:'普通', colors:['紅','白'], materials:['木製'], size:'1×1', source:'商店', level:1, diy:true, diyMats:[{name:'碎木',qty:5}], price:80, desc:'箭靶。', note:'📍 商店／DIY。'},
-    {id:'fu-vine', name:'藤蔓', category:'植物', quality:'普通', colors:['綠'], materials:['植物'], size:'1×1', source:'採集／商店', level:1, diy:false, diyMats:[], price:40, desc:'藤蔓。', note:'📍 採集或商店。'}
-  ];
-  const fun = new Set(DB.furniture.map(f => f.name));
-  furnNeed.forEach(f => { if (!fun.has(f.name)) DB.furniture.push(f); });
-
-  // 活動只留 3 個真實
-  DB.events = DB.events.filter(e => REAL_EVENTS.has(e.name));
-  if (DB.events.length < 3) {
-    // already set by EVENTS array; ensure
-  }
-
-  // 友鄰：由 NPC_DATA 重建後應已是真實；再濾一次
-  const REAL_NPC = new Set(['雲果','伊佐奇','哈佩諾','多杰朗','多傑朗','熱貝爾','納蕾娜','綿朵莉','緹卡','薩飛里','蠻蠻','鶴玉']);
-  DB.npcs = DB.npcs.filter(n => REAL_NPC.has(n.name));
-
-  // 重建反查表（由真實友鄰）
-  DB.reverse = [];
-  DB.npcs.forEach(n => {
-    (n.loves||[]).forEach(item => {
-      let row = DB.reverse.find(r => r.item === item);
-      if (!row) { row = {item, type:'指定物品', conflict:false, love:[], like:[], hate:[]}; DB.reverse.push(row); }
-      if (!row.love.includes(n.name)) row.love.push(n.name);
-    });
-    (n.likes||[]).forEach(item => {
-      let row = DB.reverse.find(r => r.item === item);
-      if (!row) { row = {item, type:'標籤', conflict:false, love:[], like:[], hate:[]}; DB.reverse.push(row); }
-      if (!row.like.includes(n.name)) row.like.push(n.name);
-    });
-    (n.hates||[]).forEach(item => {
-      let row = DB.reverse.find(r => r.item === item);
-      if (!row) { row = {item, type:'標籤', conflict:false, love:[], like:[], hate:[]}; DB.reverse.push(row); }
-      if (!row.hate.includes(n.name)) row.hate.push(n.name);
-    });
-  });
-
-  // 花卉／樹木／百科／食材：大幅精簡，避免假資料佔版面（保留空陣列或極少量）
-  DB.flowers = [];
-  DB.trees = [];
-  DB.hybrids = DB.hybrids ? [] : [];
-  // wiki 保留結構但可留空或少數真實貨幣說明
-  if (Array.isArray(DB.wiki)) {
-    DB.wiki = DB.wiki.filter(w => /碎錢|露芽|星果|奇物海哨|流星|星海喚舟|露卡/.test(w.name||''+w.content||'')).slice(0, 40);
-  }
-  // 食材：只留與真實食譜相關
-  const ingKeep = new Set(['小麥','稻米','番茄','草莓','胡蘿蔔','麵粉','糖','鮮奶','玉米','茶葉','生菜','起司','水果類','蔬菜類','青菜']);
-  if (Array.isArray(DB.ingredients)) DB.ingredients = DB.ingredients.filter(i => ingKeep.has(i.name));
-
-  // 國際服兌換碼預留 3 組（真實序號請玩家自行填；不捏造假碼內容）
-  const slots = [
-    {id:'cd-intl-1', code:'（請填入國際服序號 1）', expiry:'以官方公告為準', source:'🌍 國際服預留', rewards:[{icon:'🎁',name:'以遊戲內郵件為準',qty:1}], note:'預留欄位：填入後即可一鍵複製。請以官方／GameSpot／Petit Planet Guide 核對。', available:true},
-    {id:'cd-intl-2', code:'（請填入國際服序號 2）', expiry:'以官方公告為準', source:'🌍 國際服預留', rewards:[{icon:'🎁',name:'以遊戲內郵件為準',qty:1}], note:'預留欄位 2。', available:true},
-    {id:'cd-intl-3', code:'（請填入國際服序號 3）', expiry:'以官方公告為準', source:'🌍 國際服預留', rewards:[{icon:'🎁',name:'以遊戲內郵件為準',qty:1}], note:'預留欄位 3。', available:true}
-  ];
-  // 清除程序產生的假兌換碼，只留預留＋若有真實格式碼可再加
-  DB.codes = slots;
-})();
 
 
 function renderStats(){
@@ -3685,24 +3538,28 @@ function staggerCards(container){
 }
 
 function renderTab(tab){
-  if (tab === 'guide') renderGuide();
-  else if (tab === 'wiki') renderWiki();
-  else if (tab === 'codes') renderCodes();
-  else if (tab === 'events') renderEvents();
-  else if (tab === 'recipes') renderRecipes();
-  else if (tab === 'gifts') renderGifts();
-  else if (tab === 'reverse') renderReverse();
-  else if (tab === 'creatures') renderCreatures();
-  else if (tab === 'plants') renderPlants();
-  else if (tab === 'furniture') renderFurniture();
-  else if (tab === 'outfits') renderOutfits();
-  else if (tab === 'boat') renderBoat();
-  else if (tab === 'ingredients') renderIngredients();
-  else if (tab === 'daily') renderDaily();
-  else if (tab === 'progress') renderProgress();
-  setTimeout(() => {
-    document.querySelectorAll('.grid').forEach(g => staggerCards(g));
-  }, 30);
+  try {
+    if (tab === 'guide') renderGuide();
+    else if (tab === 'wiki') renderWiki();
+    else if (tab === 'codes') renderCodes();
+    else if (tab === 'events') renderEvents();
+    else if (tab === 'recipes') renderRecipes();
+    else if (tab === 'gifts') renderGifts();
+    else if (tab === 'reverse') renderReverse();
+    else if (tab === 'creatures') renderCreatures();
+    else if (tab === 'plants') renderPlants();
+    else if (tab === 'furniture') renderFurniture();
+    else if (tab === 'outfits') renderOutfits();
+    else if (tab === 'boat') renderBoat();
+    else if (tab === 'ingredients') renderIngredients();
+    else if (tab === 'daily') renderDaily();
+    else if (tab === 'progress') renderProgress();
+    setTimeout(() => {
+      try { document.querySelectorAll('.grid').forEach(g => staggerCards(g)); } catch(_){}
+    }, 30);
+  } catch (e) {
+    console.error('[renderTab]', tab, e);
+  }
 }
 function switchTab(tab, scroll = true, doRender = true){
   if (!document.getElementById('view-' + tab)) return;
