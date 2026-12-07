@@ -464,8 +464,34 @@ label.field textarea{min-height:60px;resize:vertical}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* ============ Footer ============ */
-.footer{border-top:1px solid var(--line);margin-top:26px;padding:24px 0 8px;text-align:center;color:var(--muted);font-size:12px;line-height:1.8}
+.footer{border-top:1px solid var(--line);margin-top:26px;padding:28px 0 16px;text-align:center;color:var(--muted);font-size:12px;line-height:1.8}
 .footer b{color:var(--purple)}
+.footer-block{max-width:720px;margin:0 auto 22px;text-align:left;padding:0 4px}
+.footer-block h3{
+  margin:0 0 10px;font-size:1.15rem;font-weight:900;color:var(--ink);
+  letter-spacing:.04em;display:flex;align-items:center;gap:8px;
+}
+.footer-block h3::before{content:"";width:4px;height:1.1em;border-radius:4px;background:linear-gradient(180deg,var(--btn-a),var(--btn-b))}
+.footer-disclaimer{
+  font-size:12.5px;line-height:1.85;color:var(--muted);
+  background:var(--soft);border:1px solid var(--line);border-radius:14px;
+  padding:12px 14px;
+}
+.footer-disclaimer a{color:var(--purple);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.footer-disclaimer a:hover{filter:brightness(1.15)}
+.footer-feedback{
+  background:var(--card);border:1.5px solid var(--line);border-radius:16px;
+  padding:14px;box-shadow:var(--shadow);
+}
+.footer-feedback textarea{
+  width:100%;min-height:96px;resize:vertical;border:1.5px solid var(--line);
+  border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--ink);
+  font-size:13.5px;outline:none;line-height:1.55;font-family:inherit;
+}
+.footer-feedback textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(124,58,237,.14)}
+.footer-feedback .fb-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.footer-feedback .fb-hint{font-size:11.5px;color:var(--muted);margin:0}
+.footer-brand{text-align:center;font-size:12px;color:var(--muted);margin-top:8px;line-height:1.8}
 
 /* ============ 響應式 ============ */
 @media (max-width:760px){
@@ -578,34 +604,58 @@ body{
 [data-theme="dark"] body{
   background-image: var(--aurora-night), radial-gradient(var(--dot) 1.6px, transparent 1.7px) !important;
 }
-/* Ambient Breathing Orbs — 固定背景層，不擋點擊 */
-body::before, body::after{
+/* Ambient Breathing Orbs — 超明顯粉紫光球（不擋點擊） */
+html::before,
+body::before,
+body::after{
   content:"";
   position: fixed;
-  inset: auto;
-  width: min(520px, 70vw);
-  height: min(520px, 70vw);
   border-radius: 50%;
-  filter: blur(60px);
+  filter: blur(42px);
   pointer-events: none !important;
   z-index: -1;
   will-change: transform, opacity;
-  animation: orbBreathe 14s ease-in-out infinite;
+  animation: orbBreathe 6s ease-in-out infinite alternate;
 }
+/* 左上：蜜桃粉 */
 body::before{
-  left: -12%; top: 8%;
-  background: rgba(244, 114, 182, 0.25);
+  left: -8%; top: 4%;
+  width: min(420px, 58vw);
+  height: min(420px, 58vw);
+  background: rgba(244, 114, 182, 0.45);
 }
+/* 右下：紫羅蘭 */
 body::after{
-  right: -14%; bottom: 12%;
-  background: rgba(139, 92, 246, 0.26);
-  animation-delay: -7s;
+  right: -10%; bottom: 6%;
+  width: min(440px, 60vw);
+  height: min(440px, 60vw);
+  background: rgba(139, 92, 246, 0.48);
+  animation-delay: -2s;
+  animation-name: orbBreatheB;
 }
-[data-theme="dark"] body::before{ background: rgba(244, 114, 182, 0.18); }
-[data-theme="dark"] body::after{ background: rgba(139, 92, 246, 0.22); }
+/* 中間交錯光球 */
+html::before{
+  left: 42%; top: 38%;
+  width: min(380px, 48vw);
+  height: min(380px, 48vw);
+  background: rgba(167, 139, 250, 0.32);
+  animation-delay: -4s;
+  animation-name: orbBreatheC;
+}
+[data-theme="dark"] body::before{ background: rgba(244, 114, 182, 0.38); }
+[data-theme="dark"] body::after{ background: rgba(139, 92, 246, 0.42); }
+[data-theme="dark"] html::before{ background: rgba(167, 139, 250, 0.28); }
 @keyframes orbBreathe{
-  0%,100%{ transform: translate3d(0, 0, 0) scale(1); opacity: .88; }
-  50%{ transform: translate3d(0, -28px, 0) scale(1.08); opacity: 1; }
+  0%{ transform: translate3d(0, 0, 0) scale(1); opacity: .85; }
+  100%{ transform: translate3d(40px, -55px, 0) scale(1.22); opacity: 1; }
+}
+@keyframes orbBreatheB{
+  0%{ transform: translate3d(0, 0, 0) scale(1.05); opacity: .88; }
+  100%{ transform: translate3d(-45px, 40px, 0) scale(1.2); opacity: 1; }
+}
+@keyframes orbBreatheC{
+  0%{ transform: translate3d(0, 0, 0) scale(0.95); opacity: .75; }
+  100%{ transform: translate3d(-30px, -40px, 0) scale(1.18); opacity: .95; }
 }
 main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast, .modal{
   position: relative; z-index: 1;
@@ -621,9 +671,9 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast, .moda
   background: rgba(18,8,33,.82) !important;
 }
 .card, .panel, .daily-group, .table-wrap, .diy-calc, .legend-card, .day-card, .gacha-banner{
-  background: rgba(255,255,255,.78) !important;
-  backdrop-filter: blur(14px) !important;
-  -webkit-backdrop-filter: blur(14px) !important;
+  background: rgba(255, 255, 255, 0.78) !important;
+  backdrop-filter: blur(12px) saturate(1.15) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(1.15) !important;
   border: 1.5px solid rgba(255,255,255,.55) !important;
   box-shadow: var(--glow) !important;
 }
@@ -634,47 +684,64 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast, .moda
 [data-theme="dark"] .diy-calc,
 [data-theme="dark"] .legend-card,
 [data-theme="dark"] .day-card{
-  background: rgba(30,17,54,.82) !important;
+  background: rgba(28, 18, 48, 0.78) !important;
   border-color: rgba(183,156,255,.22) !important;
+}
+.btn, .tab, .chip, .subtab, .mini-btn, .lang-btn, .font-size-bar button{
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, filter 0.2s ease, background 0.2s ease, border-color 0.2s ease !important;
+  will-change: transform;
 }
 .btn{
   position: relative;
   background: linear-gradient(135deg, var(--btn-a), var(--btn-b)) !important;
   box-shadow: inset 0 1.5px 0 rgba(255,255,255,.45), 0 2px 0 #3b0764, 0 8px 20px rgba(124,58,237,.35) !important;
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, filter 0.2s ease !important;
-  will-change: transform;
+}
+.btn:hover, .tab:hover, .chip:hover, .subtab:hover, .mini-btn:hover, .lang-btn:hover, .font-size-bar button:hover{
+  transform: translateY(-3px) scale(1.05) !important;
+  filter: brightness(1.08);
 }
 .btn:hover{
-  transform: translateY(-2px) scale(1.04) !important;
-  filter: brightness(1.08);
-  box-shadow: inset 0 1.5px 0 rgba(255,255,255,.55), 0 2px 0 #3b0764, 0 0 22px rgba(139, 92, 246, 0.55), 0 12px 28px rgba(124,58,237,.45) !important;
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,.55), 0 2px 0 #3b0764, 0 8px 24px rgba(124, 58, 237, 0.45), 0 0 26px rgba(139, 92, 246, 0.5) !important;
 }
-.btn:active{
-  transform: scale(0.91) !important;
-  transition-duration: .12s !important;
+.chip:hover, .subtab:hover, .mini-btn:hover, .lang-btn:hover, .tab:hover:not(.active){
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.28) !important;
+}
+.btn:active, .tab:active, .chip:active, .subtab:active, .mini-btn:active, .lang-btn:active, .font-size-bar button:active{
+  transform: scale(0.88) !important;
+  transition-duration: .1s !important;
 }
 .btn.ghost{
   background: transparent !important;
   box-shadow: none !important;
 }
 .btn.ghost:hover{
-  box-shadow: 0 0 18px rgba(139, 92, 246, 0.28) !important;
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.35), 0 0 18px rgba(139, 92, 246, 0.35) !important;
 }
-/* 卡片錯落瀑布流進場 */
-.grid .card, .day-grid .day-card, .pull-grid .pull{
-  opacity: 0;
-  animation: cardRise .48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+/* 分頁容器彈簧進場 */
+.view.active{
+  animation: viewRise 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
-@keyframes cardRise{
-  from{ opacity:0; transform: translateY(24px) scale(.97); }
+@keyframes viewRise{
+  from{ opacity:0; transform: translateY(32px) scale(0.97); }
   to{ opacity:1; transform: translateY(0) scale(1); }
 }
+/* 卡片錯落瀑布流進場（含過衝回彈） */
+.grid .card, .day-grid .day-card, .pull-grid .pull, #dailyGroups .daily-group, #progressRows .prog-row{
+  opacity: 0;
+  animation: cardRise 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+@keyframes cardRise{
+  0%{ opacity:0; transform: translateY(36px) scale(0.92); }
+  70%{ opacity:1; transform: translateY(-6px) scale(1.02); }
+  100%{ opacity:1; transform: translateY(0) scale(1); }
+}
 @media (prefers-reduced-motion: reduce){
-  .grid .card, .day-grid .day-card, .pull-grid .pull{
+  .grid .card, .day-grid .day-card, .pull-grid .pull, #dailyGroups .daily-group, #progressRows .prog-row, .view.active{
     opacity: 1 !important;
     animation: none !important;
+    transform: none !important;
   }
-  body::before, body::after{ animation: none !important; }
+  html::before, body::before, body::after{ animation: none !important; }
 }
 .lang-wrap{ position: relative; }
 .lang-btn{
@@ -1200,9 +1267,38 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast, .moda
 </section>
 
   <div class="footer">
-    <b>🍑 有毒多汁水蜜桃的星布谷地攻略</b><br>
-    玩家自製整理網站 · 資料為攻略示例，實際數值、活動與兌換碼請以遊戲內公告為準。<br>
-    所有進度僅存在你的瀏覽器 LocalStorage，不會上傳到任何伺服器。
+    <div class="footer-block">
+      <h3>聲明</h3>
+      <div class="footer-disclaimer">
+        本站為玩家自製的非官方網站，非商業用途；資料整理自不同網站及遊戲內容（來源：
+        <a href="https://www.hoyoverse.com/" target="_blank" rel="noopener noreferrer">HoYoverse</a>、
+        <a href="https://www.gamespot.com/" target="_blank" rel="noopener noreferrer">GameSpot</a>、
+        <a href="https://www.pcgamer.com/" target="_blank" rel="noopener noreferrer">PC Gamer</a>、
+        <a href="https://www.taptap.io/" target="_blank" rel="noopener noreferrer">TapTap</a>
+        ）。《星布谷地》(Petit Planet) 相關名稱、美術與遊戲資料之著作權歸
+        <a href="https://www.hoyoverse.com/" target="_blank" rel="noopener noreferrer">HoYoverse</a>
+        所有。如有疑問請聯絡製作人
+        <a href="mailto:winnie5b37@gmail.com">winnie5b37@gmail.com</a>。
+      </div>
+    </div>
+
+    <div class="footer-block">
+      <h3>報錯及意見</h3>
+      <div class="footer-feedback">
+        <label class="field" style="margin:0" for="feedbackBody">請描述錯誤、缺漏或想投稿的內容</label>
+        <textarea id="feedbackBody" maxlength="2000" placeholder="例如：某道食譜材料有誤、禮包碼已失效、想補充抓蟹路線截圖…"></textarea>
+        <div class="fb-actions">
+          <button class="btn" type="button" id="feedbackSendBtn" data-action="send-feedback">✉️ 寄給製作人</button>
+          <p class="fb-hint">會開啟你的郵件程式，收件人：winnie5b37@gmail.com（純前端 mailto，不經本站伺服器）</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-brand">
+      <b>🍑 有毒多汁水蜜桃的星布谷地攻略</b><br>
+      玩家自製整理網站 · 資料為攻略示例，實際數值、活動與兌換碼請以遊戲內公告為準。<br>
+      所有進度僅存在你的瀏覽器 LocalStorage，不會上傳到任何伺服器。
+    </div>
   </div>
 </main>
 
@@ -3627,12 +3723,11 @@ function flash(id){
 
 function staggerCards(container){
   if (!container) return;
-  const cards = container.querySelectorAll('.card');
+  const cards = container.querySelectorAll('.card, .day-card, .daily-group, .prog-row');
   cards.forEach((c, i) => {
-    const delay = Math.min(i * 45, 600);
+    const delay = Math.min(i * 55, 650);
     c.style.animation = 'none';
-    // force reflow so re-render can replay entrance
-    void c.offsetWidth;
+    void c.offsetWidth; // reflow → 重播進場
     c.style.animation = '';
     c.style.animationDelay = delay + 'ms';
     c.style.animationFillMode = 'forwards';
@@ -3656,7 +3751,9 @@ function renderTab(tab){
     else if (tab === 'daily') renderDaily();
     else if (tab === 'progress') renderProgress();
     setTimeout(() => {
-      try { document.querySelectorAll('.grid').forEach(g => staggerCards(g)); } catch(_){}
+      try {
+        document.querySelectorAll('.grid, .day-grid, #dailyGroups, #progressRows').forEach(g => staggerCards(g));
+      } catch(_){}
     }, 30);
   } catch (e) {
     console.error('[renderTab]', tab, e);
@@ -4185,6 +4282,17 @@ function bindEvents(){
         saveState(); renderDaily(); toast('已取消全部勾選。');
       } else if (action === 'gacha1' || action === 'gacha10' || action === 'gacha-reset'){
         toast('卡池模擬頁面已移除。');
+      } else if (action === 'send-feedback'){
+        const body = ($('#feedbackBody') && $('#feedbackBody').value || '').trim();
+        if (!body){
+          toast('請先輸入要回報或投稿的內容。');
+          const ta = $('#feedbackBody'); if (ta) ta.focus();
+          return;
+        }
+        const subject = encodeURIComponent('【星布谷地攻略】報錯／意見投稿');
+        const mailBody = encodeURIComponent(body + '\n\n——\n來自：有毒多汁水蜜桃的星布谷地攻略（本機瀏覽器）');
+        window.location.href = 'mailto:winnie5b37@gmail.com?subject=' + subject + '&body=' + mailBody;
+        toast('已開啟郵件程式，請確認後寄出。');
       } else if (action === 'download-backup'){
         downloadBackup();
       } else if (action === 'copy-backup'){
