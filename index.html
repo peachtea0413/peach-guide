@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>有毒多汁水蜜桃的星布谷地攻略</title>
+<link rel="icon" href="./peach-logo.png" />
+<link rel="apple-touch-icon" href="./peach-logo.png" />
 <style>
 /* ============ 主題變數 ============ */
 :root{
@@ -61,9 +63,10 @@
   --topbar:rgba(18,8,33,.9);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;font-size:16px}
 body{
   margin:0;
+  font-size:1rem;
   font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei","Segoe UI",system-ui,sans-serif;
   color:var(--ink);
   background-color:var(--bg);
@@ -92,6 +95,11 @@ h1,h2,h3,h4{margin:0;line-height:1.3}
 }
 .brand{display:flex;align-items:center;gap:9px;font-weight:900;min-width:0}
 .brand .logo{
+  width:2.5rem;height:2.5rem;border-radius:12px;flex:none;overflow:hidden;
+  border:2px solid #a855f7;padding:0;background:transparent;box-shadow:0 7px 18px rgba(124,58,237,.34);
+}
+.brand .logo img{width:100%;height:100%;object-fit:cover;display:block;border-radius:10px}
+.brand .logo-fallback{
   width:40px;height:40px;border-radius:13px;flex:none;display:grid;place-items:center;
   font-size:21px;background:linear-gradient(135deg,var(--btn-a),var(--btn-b));
   box-shadow:0 7px 18px rgba(124,58,237,.34);
@@ -675,6 +683,21 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card{
 .bottom-add .btn{ min-width:220px; }
 .tab-nav{ backdrop-filter: blur(10px); }
 
+
+.guide-full-img{width:100%;height:auto;object-fit:contain;display:block;border-radius:14px;cursor:zoom-in;background:var(--soft)}
+.lightbox{position:fixed;inset:0;z-index:400;background:rgba(20,8,40,.88);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:min(960px,100%);max-height:92vh;width:auto;height:auto;object-fit:contain;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.brand .name{font-size:0.97rem}
+.font-size-bar button{width:1.75rem;height:1.75rem;font-size:0.7rem}
+.tab{font-size:0.72rem;min-width:4.4rem;padding:0.4rem 0.55rem 0.45rem}
+.ticon{font-size:1.2rem}
+.btn{font-size:0.85rem;padding:0.55rem 1rem}
+.card h3{font-size:0.9rem}
+.hero h1{font-size:clamp(1.75rem,4.2vw,2.75rem)}
+.hero h1 span{font-size:clamp(2rem,5vw,3.25rem)}
+.stat{font-size:0.78rem}
+.stat b{font-size:0.9rem}
 </style>
 </head>
 <body>
@@ -682,8 +705,8 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card{
 <!-- ============ 頂部工具列 ============ -->
 <header class="topbar">
   <div class="brand">
-    <div class="logo" aria-hidden="true">🍑</div>
-    <div class="name" data-i18n="brand">有毒多汁水蜜桃的星布谷地攻略</div>
+    <div class="logo"><img src="./peach-logo.png" onerror="this.onerror=null;this.src='./peach-logo.jpg';" alt="有毒多汁水蜜桃的星布谷地攻略" width="40" height="40" /></div>
+    <div class="name" data-i18n="brand.name">有毒多汁水蜜桃的星布谷地攻略</div>
   </div>
 
   <div class="global-search">
@@ -695,10 +718,10 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card{
 
   <div class="top-actions">
     <div class="font-size-bar" title="文字大小">
-      <button type="button" data-fontsize="87.5" aria-label="小">A-</button>
-      <button type="button" data-fontsize="100" class="active" aria-label="中">A</button>
-      <button type="button" data-fontsize="115" aria-label="大">A+</button>
-      <button type="button" data-fontsize="130" aria-label="特大">A++</button>
+      <button type="button" data-fontsize="14" aria-label="小">A-</button>
+      <button type="button" data-fontsize="16" class="active" aria-label="中">A</button>
+      <button type="button" data-fontsize="18.5" aria-label="大">A+</button>
+      <button type="button" data-fontsize="21" aria-label="特大">A++</button>
     </div>
     <button class="btn" type="button" data-action="open-add" data-i18n="btn.add">➕ 新增圖鑑</button>
     <button class="btn ghost" type="button" id="themeBtn" data-action="theme" data-i18n="btn.theme">🌙 黑夜紫模式</button>
@@ -753,9 +776,9 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card{
     </svg>
 
     <div class="hero-content">
-      <div class="eyebrow">🍑 非官方玩家攻略 · 綜合攻略 · 前七天／抓蟹／圖鑑</div>
-      <h1>星布谷地<span>居谷地，見繁星</span></h1>
-      <p class="lead">把食譜、友鄰、生物、花卉、樹木、家具、穿搭、兌換碼與每日清單通通收進同一個抽屜：可搜尋、可篩選、可備料計算，也能隨手新增自己的圖鑑筆記。BWiki 名錄已補上 165 道菜餚、149 條魚類；所有進度只存在你的瀏覽器。</p>
+      <div class="eyebrow" data-i18n="hero.eyebrow">🍑 非官方玩家攻略 · 綜合攻略 · 前七天／抓蟹／圖鑑</div>
+      <h1><span data-i18n="hero.title1">星布谷地</span><span data-i18n="hero.title2">居谷地，見繁星</span></h1>
+      <p class="lead" data-i18n="hero.lead">把食譜、友鄰、生物、花卉、樹木、家具、穿搭、兌換碼與每日清單通通收進同一個抽屜：可搜尋、可篩選、可備料計算，也能隨手新增自己的圖鑑筆記。BWiki 與公測真實資料為準；所有進度只存在你的瀏覽器。</p>
       <div class="stats" id="statPills"></div>
     </div>
   </section>
@@ -781,7 +804,7 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card{
   <!-- ============ 綜合攻略 ============ -->
   <section class="view active" id="view-guide" data-view="guide">
     <div class="section-head">
-      <h2 data-i18n="guide.h2">🍑 本該桃過的坑 <em>· 前七天、抓蟹與避坑</em></h2>
+      <h2><span data-i18n="guide.h2">🍑 本該桃過的坑</span> <em data-i18n="guide.sub">· 前七天、抓蟹與避坑</em></h2>
       <p>先看「新手攻略前七天路線」，再看抓蟹／海洋生物、避坑與進階。內容整理自 BWiki、米遊社、TapTap、官方與玩家實測；版本不同以遊戲內顯示為準。</p>
     </div>
     <div class="chips" id="guideTopics" style="margin-bottom:14px"></div>
@@ -1310,6 +1333,22 @@ function uniqueName(base, used, suffixes){
 // ============================================================
 const I18N = {
   'zh-TW': {
+    
+    'brand.name': '有毒多汁水蜜桃的星布谷地攻略',
+    'brand': '有毒多汁水蜜桃的星布谷地攻略',
+    'guide.h2': '🍑 本該桃過的坑',
+    'guide.sub': '前七天、抓蟹與避坑',
+    'hero.eyebrow': '🍑 非官方玩家攻略 · 綜合攻略 · 前七天／抓蟹／圖鑑',
+    'hero.title1': '星布谷地',
+    'hero.title2': '居谷地，見繁星',
+    'hero.lead': '把食譜、友鄰、生物、花卉、樹木、家具、穿搭、兌換碼與每日清單通通收進同一個抽屜：可搜尋、可篩選、可備料計算，也能隨手新增自己的圖鑑筆記。BWiki 與公測真實資料為準；所有進度只存在你的瀏覽器。',
+    'stat.recipes': '道食譜',
+    'stat.crops': '類作物',
+    'stat.fish': '種魚類',
+    'stat.creatures': '種生物',
+    'stat.npcs': '位友鄰',
+    'stat.furniture': '件家具',
+    'stat.outfits': '件穿搭',
     'btn.add': '➕ 新增圖鑑',
     'btn.bottomAdd': '➕ 偷塞新桃桃圖鑑',
     'btn.theme': '🌙 黑夜紫模式',
@@ -1340,6 +1379,22 @@ const I18N = {
     'hero.lead': '把食譜、友鄰、生物、花卉、樹木、家具、穿搭、兌換碼與每日清單通通收進同一個抽屜：可搜尋、可篩選、可備料計算，也能隨手新增自己的圖鑑筆記。'
   },
   'zh-CN': {
+    
+    'brand.name': '有毒多汁水蜜桃的星布谷地攻略',
+    'brand': '有毒多汁水蜜桃的星布谷地攻略',
+    'guide.h2': '🍑 本该桃过的坑',
+    'guide.sub': '前七天、抓蟹与避坑',
+    'hero.eyebrow': '🍑 非官方玩家攻略 · 综合攻略 · 前七天／抓蟹／图鉴',
+    'hero.title1': '星布谷地',
+    'hero.title2': '居谷地，见繁星',
+    'hero.lead': '把食谱、友邻、生物、花卉、树木、家具、穿搭、兑换码与每日清单通通收进同一个抽屉：可搜索、可筛选、可备料计算，也能随手新增自己的图鉴笔记。以 BWiki 与公测真实资料为准；所有进度只存在你的浏览器。',
+    'stat.recipes': '道食谱',
+    'stat.crops': '类作物',
+    'stat.fish': '种鱼类',
+    'stat.creatures': '种生物',
+    'stat.npcs': '位友邻',
+    'stat.furniture': '件家具',
+    'stat.outfits': '件穿搭',
     'btn.add': '➕ 新增图鉴',
     'btn.bottomAdd': '➕ 偷塞新桃桃图鉴',
     'btn.theme': '🌙 黑夜紫模式',
@@ -1370,6 +1425,22 @@ const I18N = {
     'hero.lead': '把食谱、友邻、生物、花卉、树木、家具、穿搭、兑换码与每日清单通通收进同一个抽屉：可搜索、可筛选、可备料计算，也能随手新增自己的图鉴笔记。'
   },
   'en': {
+    
+    'brand.name': 'Toxic Juicy Peach · Petit Planet Guide',
+    'brand': 'Toxic Juicy Peach · Petit Planet Guide',
+    'guide.h2': '🍑 Starter Pitfalls',
+    'guide.sub': 'First 7 days · Crab tips',
+    'hero.eyebrow': '🍑 Fan guide · First 7 days / Crab / Catalog',
+    'hero.title1': 'Petit Planet',
+    'hero.title2': 'Live in the valley, see the stars',
+    'hero.lead': 'Recipes, neighbors, creatures, flowers, trees, furniture, outfits, codes and daily list in one place. Searchable, filterable, with prep tools and notes. Based on public-beta / BWiki data; progress stays in your browser only.',
+    'stat.recipes': 'recipes',
+    'stat.crops': 'crops',
+    'stat.fish': 'fish',
+    'stat.creatures': 'creatures',
+    'stat.npcs': 'neighbors',
+    'stat.furniture': 'furniture',
+    'stat.outfits': 'outfits',
     'btn.add': '➕ Add Entry',
     'btn.bottomAdd': '➕ Add New Peach Entry',
     'btn.theme': '🌙 Night Purple',
@@ -1400,6 +1471,22 @@ const I18N = {
     'hero.lead': 'Recipes, neighbors, creatures, flowers, trees, furniture, outfits, codes and daily list in one drawer: searchable, filterable, prep calculator, and custom notes.'
   },
   'ja': {
+    
+    'brand.name': '有毒多汁水蜜桃の星布谷地攻略',
+    'brand': '有毒多汁水蜜桃の星布谷地攻略',
+    'guide.h2': '🍑 初心者の落とし穴',
+    'guide.sub': '最初の7日・カニ攻略',
+    'hero.eyebrow': '🍑 非公式ガイド · 最初の7日／カニ／図鑑',
+    'hero.title1': '星布谷地',
+    'hero.title2': '谷に住み、星を見る',
+    'hero.lead': 'レシピ・隣人・生物・花・木・家具・コーデ・コード・デイリーを一つに。検索・フィルタ・材料計算・メモ対応。公測／BWiki準拠。進捗はこのブラウザのみに保存。',
+    'stat.recipes': 'レシピ',
+    'stat.crops': '作物',
+    'stat.fish': '魚類',
+    'stat.creatures': '生物',
+    'stat.npcs': '隣人',
+    'stat.furniture': '家具',
+    'stat.outfits': 'コーデ',
     'btn.add': '➕ 図鑑追加',
     'btn.bottomAdd': '➕ 新しい桃図鑑を追加',
     'btn.theme': '🌙 夜紫モード',
@@ -1484,11 +1571,12 @@ function applyI18n(){
     const key = el.getAttribute('data-i18n');
     if (!key) return;
     const html = t(key);
-    if (el.children.length && el.querySelector('b,em,span')) {
-      // keep structure for mixed nodes if needed
-    }
+    // 若翻譯結果仍是 key 本身且像路徑，略過避免露出 guide.h2
+    if (html === key && key.indexOf('.') !== -1 && !(I18N['zh-TW']||{})[key]) return;
     el.textContent = html;
   });
+  // Hero 統計膠囊單位隨語言更新
+  if (typeof renderStats === 'function') try { renderStats(); } catch(e){}
   $$('[data-i18n-placeholder]').forEach(el => {
     const key = el.getAttribute('data-i18n-placeholder');
     el.placeholder = t(key);
@@ -1520,10 +1608,15 @@ function setLang(lang){
   toast(LANG_LABELS[lang] + (lang==='en'?' selected':' 已切換'));
 }
 
-function setFontSize(pct){
-  state.fontSize = pct;
-  document.documentElement.style.fontSize = (pct / 100 * 16) + 'px';
-  $$('.font-size-bar button').forEach(b => b.classList.toggle('active', b.dataset.fontsize === String(pct)));
+function setFontSize(px){
+  const allowed = { '14':14, '16':16, '18.5':18.5, '21':21, 14:14, 16:16, 18.5:18.5, 21:21, 87.5:14, 100:16, 115:18.5, 130:21 };
+  const size = allowed[px] != null ? allowed[px] : (allowed[String(px)] != null ? allowed[String(px)] : 16);
+  state.fontSize = size;
+  document.documentElement.style.fontSize = size + 'px';
+  $$('.font-size-bar button').forEach(b => {
+    const v = parseFloat(b.dataset.fontsize);
+    b.classList.toggle('active', Math.abs(v - size) < 0.01);
+  });
   saveState();
 }
 
@@ -1532,7 +1625,7 @@ const DEFAULT_STATE = {
   v: 2,
   theme: 'light',
   lang: 'zh-TW',
-  fontSize: 100,
+  fontSize: 16,
   collected: {},
   custom: [],
   daily: {},
@@ -2505,16 +2598,18 @@ function pageButtons(list, page, key){
 function renderStats(){
   const fishCount = DB.creatures.filter(c => c.category === '魚類').length;
   const stats = [
-    { label:'道食譜', count:DB.recipes.length, tab:'recipes' },
-    { label:'類作物', count:DB.crops.length, tab:'plants', sub:'crops' },
-    { label:'種魚類', count:fishCount, tab:'creatures' },
-    { label:'種生物', count:DB.creatures.length, tab:'creatures' },
-    { label:'位友鄰', count:DB.npcs.length, tab:'gifts' },
-    { label:'件家具', count:DB.furniture.length, tab:'furniture' },
-    { label:'件穿搭', count:DB.outfits.length, tab:'outfits' }
+    { labelKey:'stat.recipes', count:DB.recipes.length, tab:'recipes' },
+    { labelKey:'stat.crops', count:DB.crops.length, tab:'plants', sub:'crops' },
+    { labelKey:'stat.fish', count:fishCount, tab:'creatures' },
+    { labelKey:'stat.creatures', count:DB.creatures.length, tab:'creatures' },
+    { labelKey:'stat.npcs', count:DB.npcs.length, tab:'gifts' },
+    { labelKey:'stat.furniture', count:DB.furniture.length, tab:'furniture' },
+    { labelKey:'stat.outfits', count:DB.outfits.length, tab:'outfits' }
   ];
-  $('#statPills').innerHTML = stats.map(s =>
-    '<button class="stat" type="button" data-tab="' + s.tab + '" data-sub="' + (s.sub || '') + '"><b>' + nf(s.count) + '</b> ' + s.label + '</button>'
+  const el = $('#statPills');
+  if (!el) return;
+  el.innerHTML = stats.map(s =>
+    '<button class="stat" type="button" data-tab="' + s.tab + '" data-sub="' + (s.sub || '') + '"><b>' + nf(s.count) + '</b> ' + esc(t(s.labelKey)) + '</button>'
   ).join('');
 }
 
@@ -2657,48 +2752,22 @@ function guideEscapeHTML(){
         '<span class="dnum">📸 必看</span>' +
         '<h4>用拍照自拍功能抓蟹與海洋生物不會逃跑</h4>' +
         '<p>趕海／抓蟹時若直接衝過去，生物常會逃走。改用<strong>相機自拍視角</strong>靠近，再鎖定捕捉，成功率明顯較高。</p>' +
-        '<div class="crab-layout" style="margin-top:12px">' +
-          '<div class="crab-art" aria-hidden="true">' +
-            '<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">' +
-              '<rect width="320" height="200" rx="16" fill="#efe4ff"/>' +
-              '<ellipse cx="160" cy="170" rx="120" ry="16" fill="#c4b5fd" opacity=".5"/>' +
-              '<rect x="40" y="30" width="140" height="100" rx="12" fill="#1e1b4b" stroke="#a78bfa" stroke-width="3"/>' +
-              '<circle cx="110" cy="80" r="28" fill="#312e81" stroke="#ddd6fe" stroke-width="2"/>' +
-              '<text x="70" y="150" font-size="12" fill="#5b21b6" font-family="sans-serif">自拍鏡頭朝向螃蟹</text>' +
-              '<path d="M200 90 l40 20 l-10 8" fill="none" stroke="#7c3aed" stroke-width="3"/>' +
-              '<circle cx="250" cy="120" r="22" fill="#fb7185"/>' +
-              '<text x="236" y="125" font-size="14">🦀</text>' +
-              '<text x="200" y="50" font-size="11" fill="#6d28d9">玩家（自拍模式）</text>' +
-            '</svg>' +
-          '</div>' +
-          '<div>' +
-            '<div class="crab-steps">' +
-              '<div class="crab-step"><span class="n">1</span><b>打開相機</b><p>進入拍照模式，切到<strong>自拍／前置視角</strong>。</p></div>' +
-              '<div class="crab-step"><span class="n">2</span><b>慢慢靠近</b><p>用自拍畫面對準螃蟹或海洋生物，避免角色正面衝刺。</p></div>' +
-              '<div class="crab-step"><span class="n">3</span><b>鎖定捕捉</b><p>距離夠近後結束拍照或依遊戲提示執行捕捉。</p></div>' +
-              '<div class="crab-step"><span class="n">4</span><b>注意事項</b><p>⚠ 仍可能因距離或驚動失敗；雨天／夜間出沒種類不同，以圖鑑為準。</p></div>' +
-            '</div>' +
-          '</div>' +
+        '<div class="crab-steps">' +
+          '<div class="crab-step"><span class="n">1</span><b>打開相機</b><p>進入拍照模式，切到<strong>自拍／前置視角</strong>。</p></div>' +
+          '<div class="crab-step"><span class="n">2</span><b>慢慢靠近</b><p>用自拍畫面對準螃蟹或海洋生物，避免角色正面衝刺。</p></div>' +
+          '<div class="crab-step"><span class="n">3</span><b>鎖定捕捉</b><p>距離夠近後結束拍照或依遊戲提示執行捕捉。</p></div>' +
+          '<div class="crab-step"><span class="n">4</span><b>注意事項</b><p>⚠ 仍可能因距離或驚動失敗；雨天／夜間出沒種類不同，以圖鑑為準。</p></div>' +
         '</div>' +
-        '<div class="photo-zone" style="margin-top:12px">' +
-          '<h4>📷 可貼上自己的抓蟹截圖（存在本機瀏覽器）</h4>' +
-          '<p class="paste-tip">點格子選圖，或在此分頁貼上剪貼簿圖片。圖片只存在你的裝置。</p>' +
-          '<div class="photo-grid">' +
-            photoSlot('crab1', '抓蟹圖 ①', '自拍卡位截圖') +
-            photoSlot('crab2', '抓蟹圖 ②', '成功捕捉畫面') +
-          '</div>' +
+        '<div class="guide-crab-img" style="margin-top:12px">' +
+          '<img src="./01.png" alt="拍照抓蟹海洋生物逃課攻略" class="guide-full-img" data-lightbox="1" data-fallback="./01.jpg" />' +
         '</div>' +
       '</article>' +
-      '<div class="section-head" style="margin-top:18px"><h2>📝 我的個人逃課攻略</h2><p>可新增文字說明；若要加圖片，可先在上方拍照格練習，或於新增時貼上說明「請到本機保存截圖路徑／之後版本支援插圖」。</p></div>' +
+      '<div class="section-head" style="margin-top:18px"><h2>📝 我的個人逃課攻略</h2><p>點下方按鈕新增文字攻略（僅存在本機瀏覽器）。</p></div>' +
       '<div class="grid" id="personalGuideGrid">' + (personal || '<div class="empty"><span class="big">📝</span>還沒有個人攻略，點下方按鈕新增。</div>') + '</div>' +
       '<div class="bottom-add"><button class="btn" type="button" data-action="open-personal-guide">➕ 新增個人攻略</button></div>' +
     '</div>'
   );
 }
-
-
-// ---------- 遊戲百科 ----------
-
 
 function renderGuide(){
   if (!VIEW.guide) VIEW.guide = { topic:'home', newbieOpen:false };
@@ -3902,6 +3971,22 @@ function bindEvents(){
       return;
     }
 
+    const lbImg = e.target.closest('img[data-lightbox]');
+    if (lbImg){
+      let box = $('#lightbox');
+      if (!box){
+        box = document.createElement('div');
+        box.id = 'lightbox';
+        box.className = 'lightbox';
+        box.hidden = true;
+        box.innerHTML = '<img alt="">';
+        box.addEventListener('click', () => { box.hidden = true; });
+        document.body.appendChild(box);
+      }
+      box.querySelector('img').src = lbImg.currentSrc || lbImg.src;
+      box.hidden = false;
+      return;
+    }
     const searchHit = e.target.closest('[data-search-jump]');
     if (searchHit){ jumpToSearchRow(searchHit.dataset.searchJump); return; }
 
@@ -4264,6 +4349,15 @@ function bindEvents(){
 
 // ---------- 初始化 ----------
 document.addEventListener('DOMContentLoaded', () => {
+  document.addEventListener('error', function(ev){
+    const t = ev.target;
+    if (t && t.tagName === 'IMG' && t.dataset && t.dataset.fallback){
+      const fb = t.dataset.fallback;
+      t.dataset.fallback = '';
+      if (fb) t.src = fb;
+    }
+  }, true);
+
   bindEvents();
   maybeResetDaily();
   if (!state.lang) state.lang = 'zh-TW';
