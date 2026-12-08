@@ -5078,6 +5078,37 @@ function bindEvents(){
     if (e.target.closest('.btn, .tab, .chip, .subtab, .mini-btn, .lang-btn, .collect')){
       try { navigator.vibrate?.(10); } catch(_){}
     }
+
+    // 文字智慧跳轉（食譜／食材／生物／百科）— 必須在 data-tab 之前
+    const wikiJumpEl = e.target.closest('.wiki-jump, .wiki-tag, [data-entity-name], [data-wiki-name]');
+    if (wikiJumpEl && !wikiJumpEl.closest('.tab-nav')){
+      e.preventDefault();
+      e.stopPropagation();
+      const nm = (wikiJumpEl.dataset && (wikiJumpEl.dataset.entityName || wikiJumpEl.dataset.wikiName)) || (wikiJumpEl.textContent || '').trim();
+      if (nm && typeof jumpToEntity === 'function') jumpToEntity(nm);
+      return;
+    }
+    if (e.target.closest('.dew-link')){
+      e.preventDefault();
+      const el = document.getElementById('dewdropSection');
+      if (el) el.scrollIntoView({ behavior:'smooth', block:'start' });
+      return;
+    }
+    const dailyJump = e.target.closest('.daily-jump');
+    if (dailyJump){
+      e.preventDefault();
+      const tab = dailyJump.dataset.tab;
+      if (tab) switchTab(tab, true);
+      return;
+    }
+    const achieveKind = e.target.closest('[data-achieve-kind]');
+    if (achieveKind){
+      VIEW.achievements = VIEW.achievements || { kind: '全部', q: '' };
+      VIEW.achievements.kind = achieveKind.dataset.achieveKind || '全部';
+      renderAchievements();
+      return;
+    }
+
     const tabBtn = e.target.closest('[data-tab]');
     if (tabBtn){
       e.preventDefault();
@@ -5463,35 +5494,6 @@ function bindEvents(){
     }
     if (e.target.id === 'reverseSearch'){
       renderReverse();
-      return;
-    }
-    const wikiJumpEl = e.target.closest('.wiki-jump, .wiki-tag, [data-wiki-name], [data-entity-name]');
-    if (wikiJumpEl && wikiJumpEl.dataset){
-      e.preventDefault();
-      const nm = wikiJumpEl.dataset.entityName || wikiJumpEl.dataset.wikiName;
-      if (nm) jumpToEntity(nm);
-      return;
-    }
-    if (e.target.closest('.dew-link')){
-      e.preventDefault();
-      const el = document.getElementById('dewdropSection');
-      if (el) el.scrollIntoView({ behavior:'smooth', block:'start' });
-      return;
-    }
-    if (e.target.closest('.daily-jump')){
-      e.preventDefault();
-      const tab = e.target.closest('.daily-jump').dataset.tab;
-      if (tab) {
-        const btn = document.querySelector('.tab[data-tab="' + tab + '"]');
-        if (btn) btn.click();
-      }
-      return;
-    }
-    const achieveKind = e.target.closest('[data-achieve-kind]');
-    if (achieveKind){
-      VIEW.achievements = VIEW.achievements || { kind: '全部', q: '' };
-      VIEW.achievements.kind = achieveKind.dataset.achieveKind || '全部';
-      renderAchievements();
       return;
     }
     if (e.target.id === 'achieveSearch'){
