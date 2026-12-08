@@ -891,6 +891,18 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast, .moda
 [data-theme="dark"] .breed-grid .bg1{background:rgba(139,92,246,.35);color:#ede9fe}
 [data-theme="dark"] .breed-grid .bg2{background:rgba(244,114,182,.3);color:#fce7f3}
 
+
+.islet-global .global-block{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.islet-global .global-block:first-of-type{border-top:none;padding-top:0}
+.dew-link{color:var(--purple);font-weight:900;text-decoration:underline;text-underline-offset:2px}
+.map-ascii{white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;line-height:1.45;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px;overflow-x:auto}
+.tip-list{margin:8px 0 0;padding-left:1.2em;line-height:1.55}
+.tip-list li{margin:4px 0}
+.islet-warn{background:rgba(220,38,38,.12);border:1.5px solid #dc2626;color:#b91c1c;border-radius:12px;padding:12px 14px;font-weight:800;line-height:1.5;margin-bottom:12px}
+[data-theme="dark"] .islet-warn{background:rgba(220,38,38,.2);color:#fecaca;border-color:#f87171}
+.islet-galaxy-panel .grid{margin-top:8px}
+.islet-card h3{font-size:1rem}
+
 </style>
 </head>
 <body>
@@ -1240,28 +1252,121 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast, .moda
 </section>
 
   <!-- ============ 種植 ============ -->
-  <!-- ============ 桃逛星嶼 ============ -->
   <section class="view" id="view-islets" data-view="islets">
     <div class="section-head">
-      <h2 data-i18n="islets.h2">🪐 桃逛星嶼 <em>· 星海小島探索</em></h2>
-      <p data-i18n="islets.desc">依木木《星海旅行》標明各島具體樹種、果實、礦石與漂流星。整區共通：露芽、樹膠。NPC 多數無固定指名，以當次刷新為準。來源：mumu-petitplanet.com/islands。</p>
+      <h2 data-i18n="islets.h2">🪐 桃逛星嶼 <em>· 星海星系百科</em></h2>
+      <p>全域共同資訊＋塔法／禾夏分區島嶼卡片。露珠相關文字可點擊跳至百科段落。</p>
     </div>
-    <div class="panel">
-      <div class="toolbar">
-        <input class="search-input" id="isletSearch" data-view="islets" type="search" placeholder="搜小島名稱、資源、NPC、寶箱或星星…" data-i18n-placeholder="islets.ph">
-        <select id="isletSort" class="chip" style="appearance:auto;padding:6px 10px">
-          <option value="default">排序：預設</option>
-          <option value="res">資源項目 多→少</option>
-          <option value="unexplored">未探索優先</option>
-        </select>
-        <span class="count">已探索 <b id="isletExplored">0</b>/<b id="isletTotal">0</b></span>
+
+    <!-- ===== 全域共同資訊區 ===== -->
+    <div class="panel islet-global" id="isletGlobal">
+      <div class="panel-title">🌐 全域共同資訊區</div>
+
+      <div id="dewdropSection" class="global-block">
+        <h3>💧 星嶼露珠（星之雫）</h3>
+        <p>在《星布谷地》中，「<a href="#dewdropSection" class="dew-link">露珠</a>（星之雫）」是解鎖新星海航線與升級探險載具的核心探索憑證，必須先透過環境解謎或地表拾取收集，才能開啟更多高階星嶼與潮汐區域。</p>
+        <p><b>3 大核心用途</b></p>
+        <ul class="tip-list">
+          <li>解鎖「潮汐星嶼」與新航線：星海地圖中許多高階星嶼與潮汐島需要累積達到指定數量的<a href="#dewdropSection" class="dew-link">露珠</a>才能解鎖進入資格。</li>
+          <li>升級星海探險載具（星軌汽車）：用於強化載具性能與探險機能，提升星海旅行的移動與探索效率。</li>
+          <li>推進星系探索度獎勵：每座島的<a href="#dewdropSection" class="dew-link">露珠</a>與寶箱均計入該區探索度（如 12/12），達標可領取星海探索階段獎勵。</li>
+        </ul>
+        <p><b>獲取方式</b></p>
+        <ul class="tip-list">
+          <li><b>地表直接拾取：</b>部分基礎資源島或特定角落會直接放置「<a href="#dewdropSection" class="dew-link">露珠</a>」或「三合一<a href="#dewdropSection" class="dew-link">露珠</a>」，靠近互動即可直接收集。</li>
+          <li><b>解開環境機關（最主要來源）：</b>多數星嶼藏有隱藏謎題，常見觸發手法包括：
+            <ul>
+              <li><b>缺角補種：</b>觀察圓桌、九宮格花圃或心形花叢的空缺處，依據木牌提示或與島上的「蘿蔔留聲機」對話取得線索，種下對應植物（如甜瓜苗、特定花卉）即彈出<a href="#dewdropSection" class="dew-link">露珠</a>。</li>
+              <li><b>箭頭／深色土挖掘：</b>找到地面石塊拼成的箭頭指向交匯處，或顏色比周圍更深的泥土，用鏟子連續挖掘 2～3 次挖出木寶箱與<a href="#dewdropSection" class="dew-link">露珠</a>。</li>
+              <li><b>順序踩踏壓力板／搬運補齊：</b>依遠處石柱高低順序踩踏壓力板，或將多餘陶罐搬運補齊陣列缺口。</li>
+              <li><b>邊界挖掘：</b>在仙人掌、龍舌蘭或密集灌木叢的最外側邊界根部挖掘（切勿先砍除植物），即可挖出隱藏<a href="#dewdropSection" class="dew-link">露珠</a>。</li>
+            </ul>
+          </li>
+        </ul>
       </div>
-      <div class="chips" id="isletBiomeChips" style="margin-top:8px"></div>
-      <div class="chips" id="isletGoalChips" style="margin-top:6px"></div>
+
+      <div class="global-block">
+        <h3>👤 星海旅行中「NPC 偶遇任務」的 3 種常見要求</h3>
+        <p>當你登上標有「可初次偶遇（顯示的小頭像）」或進入邂逅系列星嶼時，遇到的 NPC 任務主要分為以下三類：</p>
+        <article class="card" style="margin-top:8px"><h3>島上即時協助類（尋物／採集小委託）</h3>
+          <div class="desc"><b>任務要求：</b>NPC 會請你幫忙尋找遺失在該島某個角落的隨身物件（如園藝工具、信件），或請你直接在該島採集指定數量的花朵、果實或釣一條魚交給他。<br><b>獎勵：</b>完成後立即獲得偶遇紀念禮盒、家具藍圖並大幅提升好感度。</div></article>
+        <article class="card" style="margin-top:8px"><h3>特定稀有道具交付類（好感進階任務）</h3>
+          <div class="desc"><b>任務要求：</b>部分角色會索取特定星系才能取得的稀有物資，例如伊佐奇好感任務需要提交 1 隻禾夏限定的「三色錦鯉」。</div></article>
+        <article class="card" style="margin-top:8px"><h3>初次結識與定居邀約類</h3>
+          <div class="desc"><b>任務要求：</b>在星海旅行中首次遇見未解鎖的新友鄰時，只需完成初次對話與簡單互動（回答問題或陪聊）即可登記圖鑑；當好感度與條件達標後，可邀請該 NPC 搬來你的星球定居或成為同行夥伴。</div></article>
+      </div>
+
+      <div class="global-block">
+        <h3>🗺️ 星海地圖符號排版圖</h3>
+        <p class="note">圖例：<b>[★]</b> 代表一階初始星嶼；<b>[二階]</b> 代表探索滿 8 個一階星嶼後解鎖的二階星嶼。</p>
+        <pre class="map-ascii">🌌 【塔法 T31 區】
+------------------------------------------------------------------------
+   [二階] 落日向陽之嶼        [★] 漂洋之嶼         [★] 仙人掌之嶼
+                                  │
+   [★] 海岸之嶼 ────────── [★] 望澤之嶼 ─────────── [★] 仙人掌之嶼
+         │                        │
+   [★] 港灣之嶼 ────────── [★] 櫻桃小圓柚嶼 ─────── [★] 陶罐花池露營嶼
+         │                        │
+   [二階] 沙丘之嶼 ──────── [二階] 岩谷之嶼
+                                  │
+                     ⬇️ 通道：通往 禾夏 H83 區 ⬇️
+
+🌿 【禾夏 H83 區】
+------------------------------------------------------------------------
+                     ⬆️ 通道：通往 塔法 T31 區 ⬆️
+                                  │
+   [二階] 迷霧小木屋嶼 ───── [★] 聽濤之嶼 ─────────── [二階] 暖陽小鎮之嶼
+         │                        │                        │
+   [★] 銀杏之嶼 ────────── [★] 森林小溪之嶼 ───────── [★] 銀杏之嶼
+         │                        │                        │
+   [★] 海岸之嶼 ────────── [★] 樹葉之嶼 ─────────── [★] 竹子湖心嶼
+         │                        │                        │
+   [二階] 湖畔小鎮之嶼 ───── [★] 金秋銀杏之嶼 ───────── [二階] 花園之嶼
+                                  │
+                     ⬇️ 通道：通往 沐雪季 H84 區 ⬇️
+
+❄️ 【沐雪季 · 禾夏 H84 區】
+------------------------------------------------------------------------
+                     ⬆️ 通道：通往 禾夏 H83 區 ⬆️
+                                  │
+   [★] 霜夜之嶼 ────────── [★] 竹林山谷之嶼 ─────────── [二階] 霜夜微風之嶼
+         │                        │                        │
+   [★] 風車小港之嶼 ─────── [★] 銀泊之嶼 ─────────── [二階] 峽灣邊境之嶼
+         │                        │                        │
+   [★] 草莓之嶼 ────────── [★] 冰晶之嶼 ─────────── [二階] 晴空雪原之嶼
+         │                        │
+   [二階] 寒風之嶼 ──────── [★] 溪流之嶼</pre>
+      </div>
+
+      <div class="global-block">
+        <h3>⚠️ 星海旅行避坑與重點貼士</h3>
+        <ul class="tip-list">
+          <li><b>友鄰偶遇與邀請：</b>不同星嶼有不同的花草、樹木、魚蟲，都可帶回家；遇到新友鄰可邀請回星球定居，首次偶遇有區域限制，第二次之後便無地區限制。</li>
+          <li><b>星錨消費與上限：</b>登陸一個星嶼消耗 1 個「星錨」，每日可在「絡米星聯」訂購最多 3 個星錨，持有上限為 10 個。</li>
+          <li><b>攜帶友鄰加成：</b>星海旅行可帶不同友鄰同行（如帶卡卡或蜜露涵蓋領域最廣），讓他們幫忙採集。</li>
+          <li><b>初次登陸獎勵：</b>每個星嶼初次登陸必得「漂流星 1/3 個」、「寶箱 1 個」（珍稀禮袋有概率獲特殊物資）、「小海吶 1 個」及「露露 20 個」；其中露露累積 60 可換 1 個小海吶、80 可換 1 個奇遇海吶（抽獎獎池）。</li>
+          <li><b>二階星嶼解鎖：</b>每張地圖有 4 個二階星嶼，需先探索完該地圖的 8 個一階星嶼才會出現。</li>
+          <li><b>重複登陸與刷新機制：</b>重複登陸星嶼時，生態與資源可能不同，且寶箱會重新刷新（漂流星不會重複刷新）；星嶼名稱旁有星星代表仍有漂流星，點擊星嶼可查看物資是否已拿完。</li>
+          <li><b>生態值與快速刷新技巧：</b>星嶼資源採集受限於「生態值」，顯示「星嶼已枯竭」代表已無資源；建議先挖樹和草叢（生態值扣較少），最後再挖石頭（扣最多）。不需在枯竭星嶼呆著，離開後再次登陸新星嶼，生態與物資會重新刷新。</li>
+          <li><b>路線切換（如何去其他星系）：</b>進入星海時只有一個地區，點擊地圖邊緣的「紅色通道箭頭」即可隨意切換（例如：從禾夏地圖上方進塔法、下方進沐雪季）。</li>
+          <li><b>共用機關記憶法：</b>塔法與禾夏有超過 30 座同名或同模組星嶼（如立柱之嶼、奇遇迷蹤露嶼、茶歇之嶼、風車類星嶼），機關解法完全通用，只要記住「箭頭交匯處挖 2 次、對稱缺角補種、先找留聲機／木牌」即可秒解。</li>
+        </ul>
+      </div>
     </div>
-    <div class="grid" id="isletGrid" style="margin-top:12px"></div>
-    <div class="bottom-add">
-      <button class="btn" type="button" data-action="open-add" data-add-type="islet" data-i18n="btn.bottomAdd">➕ 偷塞新桃桃圖鑑</button>
+
+    <div class="subtabs" id="isletGalaxyTabs" style="margin-top:14px">
+      <button class="subtab active" type="button" data-islet-galaxy="taffa">🏜️ 塔法星系</button>
+      <button class="subtab" type="button" data-islet-galaxy="hexia">🌿 禾夏星系</button>
+    </div>
+    <div class="panel" style="margin-top:8px">
+      <div class="toolbar">
+        <input class="search-input" id="isletSearch" data-view="islets" type="search" placeholder="搜尋星嶼名稱、機關、特產、NPC…">
+        <span class="count">共 <b id="isletCount">0</b> 島</span>
+      </div>
+    </div>
+    <div id="isletGalaxyPanels" style="margin-top:12px">
+      <div id="isletPanelTaffa" class="islet-galaxy-panel active"></div>
+      <div id="isletPanelHexia" class="islet-galaxy-panel" hidden></div>
     </div>
   </section>
 
@@ -4610,194 +4715,168 @@ function renderShops(){
 }
 
 // ---------- 桃逛星嶼（星海小島出發對照，整理自 petitplanet.guide） ----------
+
 const ISLET_DATA = [
-  /* —— 塔法 T31 區（mumu-petitplanet.com/islands）—— */
-  { id:'is-t31-1', name:'港岸嶼', emoji:'⚓', biome:'塔法', zone:'塔法 T31',
-    access:'星海旅行・塔法 T31 區（星錨出航）',
-    resources:['酪梨樹','百子蓮','酪梨','樹膠','露芽','漂流星'],
-    sellHint:'酪梨可食用／料理；樹膠、露芽常駐可採',
-    npcs:['無固定指名 NPC（以當次登島刷新為準）'],
-    chests:'旅行驚喜箱可能開「向日葵」系列家具／創想卡（區共通）',
-    stars:'每座島通常 1 顆漂流星；整區約 14 顆（12 號島 3 顆）',
-    notes:'整區都有露芽、樹膠、漂流星。島嶼等級：普通／豐富／豐饒（影響稀有花色）。資料來源：木木星海旅行。' },
-  { id:'is-t31-2', name:'果園嶼', emoji:'🥭', biome:'塔法', zone:'塔法 T31',
-    access:'星海旅行・塔法 T31',
-    resources:['酪梨樹','芒果樹','沙漠玫瑰叢','火龍果','樹膠','觀賞用植物','露芽','漂流星'],
-    sellHint:'火龍果、芒果適合料理或出售',
-    npcs:['無固定指名 NPC（視刷新）'],
-    chests:'區共通向日葵系列驚喜箱',
-    stars:'漂流星 1 顆（視當次）',
-    notes:'果樹與觀賞植物較多。等級影響花色。' },
-  { id:'is-t31-3', name:'夜岸嶼', emoji:'🌙', biome:'塔法', zone:'塔法 T31',
-    access:'星海旅行・塔法 T31',
-    resources:['龍血樹','松葉牡丹','樹膠','露芽','漂流星'],
-    sellHint:'樹膠常駐',
-    npcs:['視當次刷新'],
-    chests:'向日葵系列驚喜箱（區共通）',
-    stars:'漂流星',
-    notes:'生物與植物種類較多（清單約 26 種級）。' },
-  { id:'is-t31-4', name:'礦谷嶼', emoji:'⛏️', biome:'塔法', zone:'塔法 T31',
-    access:'星海旅行・塔法 T31',
-    resources:['芒果樹','松葉牡丹','芒果','樹膠','石英','鐵礦石','流金石','露芽','漂流星'],
-    sellHint:'石英／鐵礦／流金石可升級或高價出手；流金石亦為熱貝爾喜愛物',
-    npcs:['視刷新'],
-    chests:'礦點清完後常見箱',
-    stars:'漂流星',
-    notes:'必帶鎬子與體力餐。礦量視當次刷新。' },
-  { id:'is-t31-5', name:'夜蟲嶼', emoji:'🐛', biome:'塔法', zone:'塔法 T31',
-    access:'星海旅行・塔法 T31',
-    resources:['芒果樹','酪梨樹','百子蓮','芒果','酪梨','樹膠','露芽','漂流星'],
-    sellHint:'果實＋樹膠',
-    npcs:['視刷新；蟲類出沒較多'],
-    chests:'區共通',
-    stars:'漂流星',
-    notes:'適合補昆蟲圖鑑（仍受季節／時段影響）。' },
-  { id:'is-t31-11', name:'掌刺嶼', emoji:'🌵', biome:'塔法', zone:'塔法 T31',
-    access:'星海旅行・塔法 T31',
-    resources:['仙人掌','美人蕉','仙人掌果','樹膠','露芽','漂流星'],
-    sellHint:'仙人掌果可用於塔法風料理',
-    npcs:['視刷新'],
-    chests:'區共通',
-    stars:'漂流星',
-    notes:'仙人掌主題島。' },
-  { id:'is-t31-12', name:'陶罐之嶼', emoji:'🏺', biome:'塔法', zone:'塔法 T31',
-    access:'星海旅行・塔法 T31',
-    resources:['酪梨樹','美人蕉','松葉牡丹','百子蓮','酪梨','樹膠','露芽','漂流星'],
-    sellHint:'樹膠、酪梨',
-    npcs:['視刷新'],
-    chests:'區共通',
-    stars:'此島漂流星較多（區內 12 號約 3 顆）',
-    notes:'沒有等級之分，每次去都一樣（木木資料）。' },
-  /* —— 禾夏 H83 區 —— */
-  { id:'is-h83-1', name:'礁石嶼', emoji:'🪨', biome:'禾夏', zone:'禾夏 H83',
-    access:'星海旅行・禾夏 H83 區',
-    resources:['蘋果樹','紫羅蘭','蘋果','樹膠','露芽','漂流星'],
-    sellHint:'蘋果可料理／送禮（雲果喜愛）',
-    npcs:['視刷新'],
-    chests:'旅行驚喜箱可能開「麥田拾穗」系列家具／創想卡（區共通）',
-    stars:'漂流星',
-    notes:'整區：露芽、樹膠、漂流星。樹：蘋果／銀杏／梔子／李／竹／杜鵑。果：蘋果、大蒜、竹筍、李子。' },
-  { id:'is-h83-8', name:'蒜園嶼', emoji:'🧄', biome:'禾夏', zone:'禾夏 H83',
-    access:'星海旅行・禾夏 H83',
-    resources:['蘋果樹','風鈴草','蘋果','大蒜','樹膠','露芽','漂流星'],
-    sellHint:'大蒜為重要調味食材',
-    npcs:['視刷新'],
-    chests:'拾穗系列驚喜箱（區共通）',
-    stars:'漂流星',
-    notes:'大蒜為本島特色產出之一。' },
-  { id:'is-h83-9', name:'竹夜嶼', emoji:'🎋', biome:'禾夏', zone:'禾夏 H83',
-    access:'星海旅行・禾夏 H83',
-    resources:['竹子','杜鵑花叢','竹筍','樹膠','露芽','漂流星'],
-    sellHint:'竹筍料理／送禮（雲果喜竹子相關）',
-    npcs:['視刷新'],
-    chests:'區共通',
-    stars:'漂流星',
-    notes:'生物與植物種類偏多（約 24 種級）。' },
-  { id:'is-h83-10', name:'灰礦嶼', emoji:'⚒️', biome:'禾夏', zone:'禾夏 H83',
-    access:'星海旅行・禾夏 H83',
-    resources:['李樹','風鈴草','李子','樹膠','碎石','石英','鐵礦石','流金石','露芽','漂流星'],
-    sellHint:'礦石與流金石；李子可食用',
-    npcs:['視刷新'],
-    chests:'礦區清障後',
-    stars:'漂流星',
-    notes:'禾夏礦向島，帶鎬子。' },
-  { id:'is-h83-11', name:'花園之嶼', emoji:'🌷', biome:'禾夏', zone:'禾夏 H83',
-    access:'星海旅行・禾夏 H83',
-    resources:['李樹','梔子花叢','杜鵑花叢','李子','樹膠','露芽','漂流星'],
-    sellHint:'花叢利於雜交與捕蟲',
-    npcs:['視刷新'],
-    chests:'區共通',
-    stars:'漂流星',
-    notes:'沒有等級之分，每次去都一樣。' },
-  /* —— 沐雪季 H84 —— */
-  { id:'is-h84-2', name:'松泉嶼', emoji:'🌲', biome:'沐雪季', zone:'沐雪季 H84',
-    access:'星海旅行・沐雪季 H84（季節／活動窗口）',
-    resources:['迎客松','冰凌花','樹膠','露芽','漂流星'],
-    sellHint:'季節限定材料優先活動／圖鑑',
-    npcs:['季節訪客視活動'],
-    chests:'驚喜箱可能開花／蝶掛畫系列（約 10 種）',
-    stars:'漂流星；生物種類偏多',
-    notes:'整區樹：蘋果、南天竹、迎客松、李、杉。果：蘋果、李子、藍莓。迎客松種子亦為鶴玉喜愛物。' },
-  { id:'is-h84-5', name:'雪礦嶼', emoji:'❄️', biome:'沐雪季', zone:'沐雪季 H84',
-    access:'星海旅行・沐雪季 H84',
-    resources:['杉樹','南天竹叢','紫羅蘭','樹膠','原木','石英','鐵礦石','流金石','露芽','漂流星'],
-    sellHint:'礦＋原木',
-    npcs:['視刷新'],
-    chests:'雪地障礙後',
-    stars:'漂流星',
-    notes:'沐雪礦向島。' },
-  { id:'is-h84-10', name:'雪莓嶼', emoji:'🫐', biome:'沐雪季', zone:'沐雪季 H84',
-    access:'星海旅行・沐雪季 H84',
-    resources:['李樹','南天竹叢','冰凌花','李子','藍莓','樹膠','露芽','漂流星'],
-    sellHint:'藍莓為本島特色果實之一',
-    npcs:['視刷新'],
-    chests:'區共通掛畫系列',
-    stars:'漂流星；生物種類很多（40+ 級）',
-    notes:'藍莓產出島。' },
-  { id:'is-h84-12', name:'龍蝦嶼', emoji:'🦞', biome:'沐雪季', zone:'沐雪季 H84',
-    access:'星海旅行・沐雪季 H84',
-    resources:['蘋果樹','紫羅蘭','蘋果','樹膠','露芽','漂流星'],
-    sellHint:'蘋果＋季節材料',
-    npcs:['視刷新'],
-    chests:'區共通',
-    stars:'漂流星',
-    notes:'登島等級：普通 55%・豐富 35%・豐饒 8%・更稀有第 4 級 2%（木木資料）。' }
+  {id:'is-hexia-01',galaxy:'hexia',no:'01',name:'湖心嶼（H83右上）',reward:'露珠 ×1 ＋ 限定魚',puzzle:'有',guide:'尋找中央湖畔心形花叢，在缺口種下同色鮮花補齊心形彈出露珠；湖中可釣「三色錦鯉」（供伊佐奇任務用）。',eco:'河魚蟲類',produce:'三色紫羅蘭、蘋果樹',note:'二階相關／伊佐奇三色錦鯉'},
+  {id:'is-hexia-02',galaxy:'hexia',no:'02',name:'橋棧迷蹤露嶼',reward:'木寶箱 ×1、露珠 ×2',puzzle:'有',guide:'沿木棧道走到底清理雜草開啟盡頭木寶箱；踩亮木橋轉角旁壓力板觸發露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-hexia-03',galaxy:'hexia',no:'03',name:'轉角湖心露嶼',reward:'露珠 ×2',puzzle:'有',guide:'1. 湖水轉角處花叢陣列對稱缺口補種花朵。 2. 對岸水潭邊緣深色泥土點用鏟子挖掘 2 次。',eco:'—',produce:'—',note:'—'},
+  {id:'is-hexia-04',galaxy:'hexia',no:'04',name:'柵欄小圈露嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'1. 補齊木柵欄圍成的小圓圈缺口。 2. 站在柵欄圓圈正中央深色泥土用鏟子挖掘出隱藏木寶箱。',eco:'—',produce:'—',note:'—'},
+  {id:'is-hexia-05',galaxy:'hexia',no:'05',name:'陶罐花池露嶼',reward:'露珠 ×2',puzzle:'有',guide:'1. 將旁邊多餘陶罐搬運補齊成排陶罐陣列缺口。 2. 在花池對稱空花位種下對應鮮花。',eco:'—',produce:'—',note:'—'},
+  {id:'is-hexia-06',galaxy:'hexia',no:'06',name:'立柱之嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'1. 踩亮中央窄橋所有壓力板開啟道路與木寶箱。 2. 後方三塊壓力板依遠處石柱高低按「中 → 右 → 左」踩下觸發露珠。',eco:'—',produce:'—',note:'同模組島（塔法亦有）'},
+  {id:'is-hexia-07',galaxy:'hexia',no:'07',name:'奇遇迷蹤露嶼',reward:'木寶箱 ×1、露珠 ×2',puzzle:'有',guide:'1. 沿地面石塊箭頭陣列交匯處用鏟子挖出木寶箱。 2. 清理迷宮死胡同最內側轉角雜草取得露珠。',eco:'—',produce:'—',note:'同模組島'},
+  {id:'is-hexia-08',galaxy:'hexia',no:'08',name:'尋潭問路露嶼',reward:'露珠 ×2',puzzle:'有',guide:'1. 查看水潭邊木牌背面提示圖案並種下對應植物。 2. 水潭對岸灌木叢外側邊界處用鏟子挖掘。',eco:'—',produce:'—',note:'—'},
+  {id:'is-hexia-09',galaxy:'hexia',no:'09',name:'流心箭布露嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'1. 順溪流尋找岸邊三組石塊箭頭共同指向的河岸沙地挖掘出木寶箱。 2. 溪流源頭旁空花位補種鮮花。',eco:'—',produce:'—',note:'—'},
+  {id:'is-hexia-10',galaxy:'hexia',no:'10',name:'高崖露嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'1. 沿階梯登頂直接開啟山頂木寶箱。 2. 高崖邊緣孤立石塊外側一格的泥土處挖掘取得露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-hexia-11',galaxy:'hexia',no:'11',name:'茶歇之嶼',reward:'三合一露珠 ×1',puzzle:'有',guide:'與蘿蔔留聲機對話獲線索，挖走上島點旁的甜瓜苗，上樓梯放入九宮格花圃左下角空缺處彈出露珠。',eco:'—',produce:'—',note:'同模組島'},
+  {id:'is-hexia-12',galaxy:'hexia',no:'12',name:'稻香之嶼',reward:'三合一露珠 ×1',puzzle:'有',guide:'觀察稻田與石桌陣列，依木牌提示在稻田缺角空格處種下指定作物觸發露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-hexia-13',galaxy:'hexia',no:'13',name:'夜市之嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'1. 靠近海灘的圓桌下方地面拾取「瘦小甜瓜」即出現三合一露珠。 2. 攤位帳篷後方窄巷木箱堆旁開啟木寶箱。',eco:'—',produce:'—',note:'—'},
+  {id:'is-hexia-14',galaxy:'hexia',no:'14',name:'海岸小憩之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'檢查沙灘遮陽椅營地旁，在沙地上貝殼／石塊箭頭指向處用鏟子挖掘 2～3 次挖出木寶箱。',eco:'—',produce:'—',note:'—'},
+  {id:'is-hexia-15',galaxy:'hexia',no:'15',name:'海濱之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'沿開闊沙灘尋找顏色較深的沙地或石塊陣列交匯點，挖掘獲得木寶箱。',eco:'—',produce:'—',note:'—'},
+  {id:'is-hexia-16',galaxy:'hexia',no:'16',name:'屏水小聚落嶼',reward:'露珠 ×1',puzzle:'有',guide:'檢查水潭邊聚落石桌或木箱旁，在植物陣列的缺角空位補種花朵觸發露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-hexia-17',galaxy:'hexia',no:'17',name:'金秋麥浪之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'走入大片銀杏樹與小麥田中央，尋找麥田中唯一空缺的泥土地塊，用鏟子挖掘挖出隱藏木寶箱。',eco:'—',produce:'—',note:'—'},
+  {id:'is-hexia-18',galaxy:'hexia',no:'18',name:'迷途小屋之嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'1. 調查森林小屋屋後角落開啟木寶箱。 2. 補齊小屋門前對稱花壇／石燈籠缺少的一側觸發露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-hexia-19',galaxy:'hexia',no:'19',name:'篝話之嶼（營話）',reward:'露珠 ×1',puzzle:'有',guide:'與中央熄滅的篝火互動點燃（或補齊圍繞篝火的木椅擺設缺口）彈出露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-hexia-20',galaxy:'hexia',no:'20',name:'識蒜之嶼',reward:'露珠 ×1',puzzle:'有',guide:'在成排大蒜田的缺口空格處補種大蒜（或挖掘田埂盡頭深色泥土）觸發露珠。',eco:'—',produce:'大蒜及葉子種子',note:'—'},
+  {id:'is-hexia-21',galaxy:'hexia',no:'21',name:'竹葉之嶼（竹夜）',reward:'木寶箱 ×1',puzzle:'有',guide:'切勿先砍竹子，繞行竹林外圍，在竹林最外側轉角根部的深色泥土挖掘出隱藏木寶箱。',eco:'—',produce:'竹子及葉子種子',note:'—'},
+  {id:'is-hexia-22',galaxy:'hexia',no:'22',name:'竹音流水之嶼',reward:'露珠 ×1',puzzle:'有',guide:'沿竹林溪流尋找石塊排列異常處，在溪邊竹叢外側邊界使用鏟子挖掘觸發露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-hexia-23',galaxy:'hexia',no:'23',name:'灰礦之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'清理中央礦石堆後，檢查礦坑最內側岩壁邊緣的深色土壤，挖掘找到木寶箱。',eco:'—',produce:'—',note:'—'},
+  {id:'is-hexia-24',galaxy:'hexia',no:'24',name:'礦谷之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'沿山谷礦區走到底，在多塊岩石圍成的中心空地用鏟子挖掘 2 次挖出寶箱。',eco:'—',produce:'—',note:'—'},
+  {id:'is-hexia-25',galaxy:'hexia',no:'25',name:'礦山之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'沿坡道登上礦山高處平台，敲開擋路岩石後開啟高台角落的木寶箱。',eco:'—',produce:'—',note:'—'},
+  {id:'is-hexia-26',galaxy:'hexia',no:'26',name:'灰崖藍洞之嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'1. 洞穴水域右側岩壁縫隙旁的深色沙地挖掘出木寶箱。 2. 洞口外側植物叢邊界挖掘取得露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-hexia-27',galaxy:'hexia',no:'27',name:'花園灌木之嶼',reward:'露珠 ×1',puzzle:'有',guide:'觀察修剪整齊的灌木花圃，找出左右不對稱的空花位種下同色鮮花，落地瞬間彈出露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-hexia-28',galaxy:'hexia',no:'28',name:'心海之嶼',reward:'露珠 ×1',puzzle:'有',guide:'找到島上的心形花叢陣列，在心形尖端或缺口處補種鮮花觸發露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-hexia-29',galaxy:'hexia',no:'29',name:'望洋之嶼',reward:'露珠 ×1',puzzle:'有',guide:'登上臨海觀景高台，檢查高台邊緣石柱旁或木牌後方的隱藏深色泥土挖掘點。',eco:'—',produce:'—',note:'—'},
+  {id:'is-hexia-30',galaxy:'hexia',no:'30',name:'港岸之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'檢查木棧碼頭盡頭的木箱堆後方，清理雜物後開啟隱藏木寶箱。',eco:'—',produce:'—',note:'—'},
+  {id:'is-hexia-31',galaxy:'hexia',no:'31',name:'流瀑之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'繞到瀑布下方水潭的左側或右側岩壁後方，清理灌木看見隱藏木寶箱。',eco:'—',produce:'—',note:'—'},
+  {id:'is-hexia-32',galaxy:'hexia',no:'32',name:'岸灘小憩之嶼',reward:'露珠 ×1',puzzle:'有',guide:'在沙灘休息區周圍尋找成排貝殼／石頭，在陣列指向處用鏟子挖掘取得露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-hexia-33',galaxy:'hexia',no:'33',name:'風車小港之嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'1. 繞到風車建築正後方底座處直接開啟木寶箱。 2. 檢查風車前花壇缺角並補種花朵觸發露珠。',eco:'海魚類',produce:'三色小麗花、蘋果樹',note:'首遇友鄰（沐雪／禾夏地圖亦有變體）'},
+  {id:'is-hexia-34',galaxy:'hexia',no:'34',name:'鏡泊之嶼',reward:'露珠 ×1',puzzle:'有',guide:'沿大型湖泊岸邊繞行，尋找湖邊孤立銀杏／果樹下的深色泥土點挖掘。',eco:'—',produce:'—',note:'—'},
+  {id:'is-hexia-35',galaxy:'hexia',no:'35',name:'流水湖心之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'過橋進入環形水道中央的小島，清理中心草叢後開啟木寶箱。',eco:'—',produce:'—',note:'—'},
+  {id:'is-hexia-36',galaxy:'hexia',no:'36',name:'峽灣之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'沿狹長海灣走到最深處盡頭，在岩壁角落的深色沙地挖掘出木寶箱。',eco:'—',produce:'—',note:'—'},
+  {id:'is-hexia-37',galaxy:'hexia',no:'37',name:'仙人忘星之嶼',reward:'露珠 ×1',puzzle:'有',guide:'切勿先鏟仙人掌，繞到整片仙人掌／龍舌蘭叢的最右側邊界根部挖掘彈出露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-hexia-38',galaxy:'hexia',no:'38',name:'火龍果鄉之嶼',reward:'露珠 ×1',puzzle:'有',guide:'觀察果樹林中的圓形石桌或樹陣缺口，在空缺位置補種植物觸發露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-hexia-39',galaxy:'hexia',no:'39',name:'步梯向陽之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'沿多層向陽階梯一路向上登頂，在最頂層平台角落開啟木寶箱。',eco:'—',produce:'—',note:'—'},
+  {id:'is-hexia-40',galaxy:'hexia',no:'40',name:'游園之嶼',reward:'露珠 ×1',puzzle:'有',guide:'依照庭園小橋與花壇的左右對稱原則，在缺花或少擺設的一側補齊即可彈出露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-hexia-41',galaxy:'hexia',no:'41',name:'莓果之嶼（含沐雪季變體）',reward:'露珠 ×1',puzzle:'有',guide:'繞行野生莓果灌木叢外圍，在轉角突兀處的灌木根部使用鏟子挖掘取得露珠（沐雪季需先清雪堆）。',eco:'—',produce:'藍莓／莓果',note:'沐雪季變體需清雪'},
+  {id:'is-hexia-42',galaxy:'hexia',no:'42',name:'夜梔之嶼',reward:'純夜間採集島',puzzle:'無',guide:'無固定寶箱解謎機關；主打夜間梔子花採集與夜間限定昆蟲捕捉。',eco:'夜間採集',produce:'梔子花、夜間昆蟲',note:'純採集島'},
+  {id:'is-hexia-43',galaxy:'hexia',no:'43',name:'邂逅－黃昏海濱之嶼',reward:'NPC 偶遇島',puzzle:'無',guide:'在黃昏海灘場景尋找隨機刷新的友鄰 NPC，對話並完成海灘尋物（遺失物件／貝殼）或陪聊互動，即可領取偶遇禮盒並解鎖圖鑑。',eco:'邂逅',produce:'—',note:'NPC 偶遇島'},
+  {id:'is-hexia-44',galaxy:'hexia',no:'44',name:'邂逅－即興戲影之嶼',reward:'NPC 偶遇島',puzzle:'無',guide:'前往舞台與布景區與訪客 NPC 對話，依照角色台詞提示配合演出互動或提交指定花朵／手作小物，完成後獲得好感度與獎勵。',eco:'邂逅',produce:'—',note:'NPC 偶遇島'},
+  {id:'is-hexia-45',galaxy:'hexia',no:'45',name:'邂逅－巡航路口之嶼',reward:'NPC 偶遇島',puzzle:'無',guide:'在交通路口地標附近與旅人 NPC 對話，協助完成物資補給小委託（提交指定作物、魚類或昆蟲），即時結算好感度與禮盒。',eco:'邂逅',produce:'—',note:'NPC 偶遇島'},
+  {id:'is-taffa-01',galaxy:'taffa',no:'01',name:'立柱之嶼（塔法版）',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'踩亮中央窄橋所有壓力板開啟道路與木寶箱；後方三塊壓力板依遠處石柱高低按「中 → 右 → 左」踩下觸發露珠。',eco:'—',produce:'—',note:'同模組（禾夏亦有）'},
+  {id:'is-taffa-02',galaxy:'taffa',no:'02',name:'灘野灰礦之嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'清理沙灘礦石堆後，在灰色岩壁內側深色沙地挖掘出木寶箱；海岸邊緣石塊箭頭交匯處挖出露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-03',galaxy:'taffa',no:'03',name:'灰岸藍洞之嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'洞穴水域右側岩壁縫隙旁的深色沙地挖掘出木寶箱；洞口外側植物叢邊界挖掘取得露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-04',galaxy:'taffa',no:'04',name:'風車河道之嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'繞到風車正後方底座開啟木寶箱；檢查河道旁花圃對稱缺角，補種向日葵／雛菊觸發露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-05',galaxy:'taffa',no:'05',name:'熱果之嶼',reward:'露珠 ×1',puzzle:'有',guide:'觀察芒果樹與火龍果樹陣列，在圓形石桌或樹陣缺角空位補種果苗／花卉彈出露珠。',eco:'—',produce:'芒果、火龍果',note:'—'},
+  {id:'is-taffa-06',galaxy:'taffa',no:'06',name:'聽麥之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'走入金黃麥田中央，尋找麥田中唯一空缺的深色泥土地塊，用鏟子挖掘 2～3 次挖出隱藏木寶箱。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-07',galaxy:'taffa',no:'07',name:'向陽田地之嶼',reward:'露珠 ×1',puzzle:'有',guide:'查看農田旁木牌背面提示，在成排農作物缺口空格處補種指定作物觸發露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-08',galaxy:'taffa',no:'08',name:'熱椒之嶼',reward:'露珠 ×1',puzzle:'有',guide:'檢查辣椒田排列規律，在田埂盡頭深色泥土挖掘或補齊缺角農作物彈出露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-09',galaxy:'taffa',no:'09',name:'杏鮑菇夜之嶼',reward:'露珠 ×1',puzzle:'有',guide:'繞行夜間菌菇群外圍，在最外側大型菌菇根部邊界用鏟子挖掘取得隱藏露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-10',galaxy:'taffa',no:'10',name:'仙人掌路之嶼',reward:'露珠 ×1',puzzle:'有',guide:'切勿先鏟仙人掌，沿仙人掌小路走到轉角，在整片仙人掌叢最右側邊界根部挖掘彈出露珠。',eco:'—',produce:'仙人掌',note:'—'},
+  {id:'is-taffa-11',galaxy:'taffa',no:'11',name:'夜影蜓風之嶼',reward:'露珠 ×1',puzzle:'有',guide:'觀察風車或石柱周邊的夜間花叢，在左右不對稱的空花位種下紫羅蘭／美人蕉觸發露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-12',galaxy:'taffa',no:'12',name:'蟲蟲高升之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'沿多層階梯高台向上攀爬，清理頂層草叢後直接開啟角落的木寶箱。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-13',galaxy:'taffa',no:'13',name:'旅灣之嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'檢查海灣木棧道盡頭木箱堆後方開啟木寶箱；沙灘貝殼箭頭指向處挖掘取得露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-14',galaxy:'taffa',no:'14',name:'灘岸篝火之嶼',reward:'露珠 ×1',puzzle:'有',guide:'來到沙灘篝火營地，與熄滅篝火互動點燃（或補齊圍繞篝火的木椅擺設缺口）彈出露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-15',galaxy:'taffa',no:'15',name:'旅人夜宿之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'調查露營帳篷後方角落的深色泥土，用鏟子挖掘 2 次挖出隱藏木寶箱。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-16',galaxy:'taffa',no:'16',name:'奇遇迷蹤露嶼',reward:'木寶箱 ×1、露珠 ×2',puzzle:'有',guide:'沿地面石塊箭頭陣列交匯處挖出木寶箱；清理迷宮死胡同最內側轉角雜草取得露珠。',eco:'—',produce:'—',note:'同模組'},
+  {id:'is-taffa-17',galaxy:'taffa',no:'17',name:'流心箭布露嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'順溪流尋找岸邊三組石塊箭頭共同指向的河岸沙地挖掘出木寶箱；源頭空花位補種鮮花。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-18',galaxy:'taffa',no:'18',name:'尋潭問路露嶼',reward:'露珠 ×2',puzzle:'有',guide:'查看水潭邊木牌背面提示並種下對應植物；對岸灌木叢外側邊界處用鏟子挖掘。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-19',galaxy:'taffa',no:'19',name:'橋棧迷蹤露嶼',reward:'木寶箱 ×1、露珠 ×2',puzzle:'有',guide:'沿木棧道走到底開啟盡頭木寶箱；踩亮木橋轉角旁壓力板觸發露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-20',galaxy:'taffa',no:'20',name:'轉角湖心露嶼',reward:'露珠 ×2',puzzle:'有',guide:'湖水轉角處花叢陣列對稱缺口補種花朵；對岸水潭邊緣深色泥土點挖掘 2 次。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-21',galaxy:'taffa',no:'21',name:'柵欄小圈露嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'補齊木柵欄小圓圈缺口；站在柵欄圓圈正中央深色泥土挖掘出隱藏木寶箱。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-22',galaxy:'taffa',no:'22',name:'陶罐花池露嶼',reward:'露珠 ×2',puzzle:'有',guide:'將多餘陶罐搬運補齊陶罐陣列缺口；在花池對稱空花位種下對應鮮花。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-23',galaxy:'taffa',no:'23',name:'高崖露嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'沿階梯登頂開啟山頂木寶箱；高崖邊緣孤立石塊外側一格泥土處挖掘取得露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-24',galaxy:'taffa',no:'24',name:'龍血樹林露嶼',reward:'露珠 ×1',puzzle:'有',guide:'觀察高大龍血樹圍成的圓形空地，在缺一棵樹或少一株灌木的缺角處補種植物觸發露珠。',eco:'—',produce:'龍血木及其種子',note:'—'},
+  {id:'is-taffa-25',galaxy:'taffa',no:'25',name:'金黃草原露嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'尋找草原中顏色明顯較深的圓形土塊，或石塊箭頭指向處連續挖掘 2 次挖出木寶箱。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-26',galaxy:'taffa',no:'26',name:'港岸之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'檢查木棧碼頭盡頭木箱堆後方，清理雜物開啟隱藏木寶箱（產酪梨樹、紫羅蘭）。',eco:'海魚類',produce:'酪梨樹、紫羅蘭',note:'—'},
+  {id:'is-taffa-27',galaxy:'taffa',no:'27',name:'火龍果鄉之嶼',reward:'露珠 ×1',puzzle:'有',guide:'觀察果樹林圓形石桌或樹陣缺口，在空缺位置補種植物觸發露珠（產火龍果、芒果）。',eco:'—',produce:'火龍果、芒果',note:'—'},
+  {id:'is-taffa-28',galaxy:'taffa',no:'28',name:'望洋之嶼',reward:'露珠 ×1',puzzle:'有',guide:'登上臨海觀景高台，檢查高台邊緣石柱旁或木牌後方的隱藏深色泥土挖掘點。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-29',galaxy:'taffa',no:'29',name:'礦谷之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'沿山谷礦區走到底，在多塊岩石圍成的中心空地用鏟子挖掘 2 次挖出寶箱。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-30',galaxy:'taffa',no:'30',name:'步梯向陽之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'沿多層向陽階梯一路向上登頂，在最頂層平台角落開啟木寶箱。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-31',galaxy:'taffa',no:'31',name:'夜市之嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'靠近海灘圓桌下方拾取「瘦小甜瓜」出露珠；攤位帳篷後方窄巷木箱堆旁開啟木寶箱。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-32',galaxy:'taffa',no:'32',name:'陶罐之嶼',reward:'露珠 ×1',puzzle:'有',guide:'檢查成排工藝陶罐，打破多餘雜罐或將散落陶罐搬回缺口補齊陣列觸發露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-33',galaxy:'taffa',no:'33',name:'流瀑之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'繞到瀑布下方水潭的左側或右側岩壁後方，清理灌木看見隱藏木寶箱。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-34',galaxy:'taffa',no:'34',name:'海濱之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'沿開闊沙灘尋找顏色較深的沙地或石塊陣列交匯點，挖掘獲得木寶箱。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-35',galaxy:'taffa',no:'35',name:'海岸小憩之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'沙灘遮陽椅營地旁，在沙地上貝殼／石塊箭頭指向處用鏟子挖掘 2～3 次挖出木寶箱。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-36',galaxy:'taffa',no:'36',name:'淺灘之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'退潮淺灘處尋找石塊拼成的箭頭陣，在指向交匯點挖掘沙地挖出木寶箱（可釣大型蝦）。',eco:'—',produce:'可釣大型蝦',note:'—'},
+  {id:'is-taffa-37',galaxy:'taffa',no:'37',name:'河口之嶼',reward:'露珠 ×1',puzzle:'有',guide:'河流匯入大海的河口三角洲處，檢查岸邊花叢對稱缺角並補種花朵觸發露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-38',galaxy:'taffa',no:'38',name:'鏡泊之嶼',reward:'露珠 ×1',puzzle:'有',guide:'沿大型湖泊岸邊繞行，尋找湖邊孤立果樹下的深色泥土點挖掘（可釣巨骨舌魚）。',eco:'—',produce:'可釣巨骨舌魚',note:'塔法稀有金魚'},
+  {id:'is-taffa-39',galaxy:'taffa',no:'39',name:'流水湖心之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'過橋進入環形水道中央小島，清理中心草叢後開啟木寶箱。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-40',galaxy:'taffa',no:'40',name:'峽灣之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'沿狹長海灣走到最深處盡頭，在岩壁角落的深色沙地挖掘出木寶箱。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-41',galaxy:'taffa',no:'41',name:'屏水小聚落嶼',reward:'露珠 ×1',puzzle:'有',guide:'檢查水潭邊聚落石桌或木箱旁，在植物陣列的缺角空位補種花朵觸發露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-42',galaxy:'taffa',no:'42',name:'灰礦之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'清理中央礦石堆後，檢查礦坑最內側岩壁邊緣的深色土壤，挖掘找到木寶箱。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-43',galaxy:'taffa',no:'43',name:'礦山之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'沿坡道登上礦山高處平台，敲開擋路岩石後開啟高台角落的木寶箱。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-44',galaxy:'taffa',no:'44',name:'礦層之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'階梯式岩層礦區，在第二層岩壁轉角凹陷處的深色泥土用鏟子挖掘出木寶箱。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-45',galaxy:'taffa',no:'45',name:'花園灌木之嶼',reward:'露珠 ×1',puzzle:'有',guide:'觀察修剪整齊的灌木花圃，找出左右不對稱的空花位種下同色鮮花彈出露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-46',galaxy:'taffa',no:'46',name:'心海之嶼',reward:'露珠 ×1',puzzle:'有',guide:'找到島上的心形花叢陣列，在心形尖端或缺口處補種鮮花觸發露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-47',galaxy:'taffa',no:'47',name:'迷途小屋之嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'調查森林小屋屋後角落開啟木寶箱；補齊小屋門前對稱花壇／石燈籠缺少的一側觸發露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-48',galaxy:'taffa',no:'48',name:'篝話之嶼',reward:'露珠 ×1',puzzle:'有',guide:'與中央熄滅的篝火互動點燃（或補齊圍繞篝火的木椅擺設缺口）彈出露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-49',galaxy:'taffa',no:'49',name:'游園之嶼',reward:'露珠 ×1',puzzle:'有',guide:'依照庭園小橋與花壇的左右對稱原則，在缺花或少擺設的一側補齊彈出露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-50',galaxy:'taffa',no:'50',name:'星海之嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'檢查星象地標陣列中心點與四個方位角，補全缺角並挖掘中心深色泥土。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-51',galaxy:'taffa',no:'51',name:'芒果林之嶼',reward:'露珠 ×1',puzzle:'有',guide:'繞行密集芒果樹林外圍，在最外側轉角芒果樹根部的深色泥土挖掘彈出露珠。',eco:'—',produce:'芒果',note:'—'},
+  {id:'is-taffa-52',galaxy:'taffa',no:'52',name:'酪梨坡之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'沿酪梨樹山坡走到高處平地，在石塊圍成的中心空位挖掘出隱藏木寶箱。',eco:'—',produce:'酪梨／牛油果',note:'—'},
+  {id:'is-taffa-53',galaxy:'taffa',no:'53',name:'玉米田之嶼',reward:'露珠 ×1',puzzle:'有',guide:'檢查金黃玉米田排列，在成排玉米的缺口空格處補種玉米觸發露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-54',galaxy:'taffa',no:'54',name:'仙人忘星之嶼',reward:'露珠 ×1',puzzle:'有',guide:'繞到整片仙人掌／龍舌蘭叢的最右側邊界根部挖掘彈出露珠。',eco:'—',produce:'仙人掌',note:'—'},
+  {id:'is-taffa-55',galaxy:'taffa',no:'55',name:'莓果之嶼',reward:'露珠 ×1',puzzle:'有',guide:'繞行野生莓果灌木叢外圍，在轉角突兀處的灌木根部使用鏟子挖掘取得露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-56',galaxy:'taffa',no:'56',name:'茶歇之嶼',reward:'三合一露珠 ×1',puzzle:'有',guide:'與蘿蔔留聲機對話獲線索，挖走上島點旁甜瓜苗，上樓梯放入九宮格花圃左下角空缺處彈出露珠。',eco:'—',produce:'—',note:'同模組'},
+  {id:'is-taffa-57',galaxy:'taffa',no:'57',name:'稻香之嶼',reward:'三合一露珠 ×1',puzzle:'有',guide:'觀察稻田與石桌陣列，依木牌提示在稻田缺角空格處種下指定作物觸發露珠。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-58',galaxy:'taffa',no:'58',name:'金秋麥浪之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'走入銀杏樹與小麥田中央，尋找麥田中唯一空缺的泥土地塊，用鏟子挖掘挖出木寶箱。',eco:'—',produce:'—',note:'—'},
+  {id:'is-taffa-59',galaxy:'taffa',no:'59',name:'夜梔之嶼',reward:'純夜間採集島',puzzle:'無',guide:'無固定寶箱解謎機關；主打夜間花卉採集與夜間限定昆蟲捕捉。',eco:'夜間採集',produce:'夜間花卉／昆蟲',note:'純採集島'},
+  {id:'is-taffa-60',galaxy:'taffa',no:'60',name:'螢火草原之嶼',reward:'純夜間採集島',puzzle:'無',guide:'無固定寶箱解謎機關；主打塔法夜間草原螢火蟲、蛾類與夜光植物收集。',eco:'夜間採集',produce:'螢火蟲、蛾類',note:'純採集島'},
+  {id:'is-taffa-61',galaxy:'taffa',no:'61',name:'山地湖泊之嶼',reward:'純水域釣魚島',puzzle:'無',guide:'無固定寶箱解謎機關；塔法限定金魚「鱷雀鱔」主要出沒點，建議優先在此垂釣。',eco:'釣魚',produce:'鱷雀鱔',note:'塔法稀有金魚'},
+  {id:'is-taffa-62',galaxy:'taffa',no:'62',name:'邂逅－黃昏海濱之嶼',reward:'NPC 偶遇島',puzzle:'無',guide:'在黃昏海灘場景尋找隨機刷新的友鄰 NPC（如薩飛里等），對話並完成海灘尋物（遺失物件／貝殼）或陪聊互動，領取偶遇禮盒。',eco:'邂逅',produce:'—',note:'NPC 偶遇島'},
+  {id:'is-taffa-63',galaxy:'taffa',no:'63',name:'邂逅－即興戲影之嶼',reward:'NPC 偶遇島',puzzle:'無',guide:'前往舞台與布景區與訪客 NPC 對話，依照台詞提示配合演出互動或提交指定花朵／手作小物，獲得好感度與獎勵。',eco:'邂逅',produce:'—',note:'NPC 偶遇島'},
+  {id:'is-taffa-64',galaxy:'taffa',no:'64',name:'邂逅－巡航路口之嶼',reward:'NPC 偶遇島',puzzle:'無',guide:'在交通路口地標附近與旅人 NPC 對話，協助完成物資補給小委託（提交指定作物、魚類或昆蟲），即時結算禮盒。',eco:'邂逅',produce:'—',note:'NPC 偶遇島'},
+  {id:'is-taffa-65',galaxy:'taffa',no:'65',name:'邂逅－金黃牧野之嶼',reward:'NPC 偶遇島',puzzle:'無',guide:'塔法草原專屬偶遇島，在草垛與木柵欄旁尋找友鄰 NPC，協助尋回走失小動物或採集周邊野花／果實，完成即獲好感度與家具藍圖。',eco:'邂逅',produce:'—',note:'NPC 偶遇島；薩飛里等'},
+  {id:'is-taffa-66',galaxy:'taffa',no:'66',name:'邂逅－星風營地之嶼',reward:'NPC 偶遇島',puzzle:'無',guide:'在草原營地帳篷區與探險 NPC 對話，完成星象觀測對話互動或提交草原特產（芒果／酪梨），領取偶遇紀念禮盒。',eco:'邂逅',produce:'芒果／酪梨',note:'NPC 偶遇島'}
 ];
-
 DB.islets = ISLET_DATA.map(d => Object.assign({ type:'islet' }, d));
+VIEW.islets = VIEW.islets || { q:'', galaxy:'taffa' };
 
-VIEW.islets = VIEW.islets || { q:'', biome:'全部', goal:'全部', sort:'default' };
-
-function isletCard(it){
+function isletCardHTML(it){
   const collected = !!(state.collected && state.collected[it.id]);
-  const res = (it.resources||[]).map(r => '<span class="tag">' + esc(r) + '</span>').join('');
-  return '<article class="card' + (collected ? ' collected' : '') + '" data-id="' + esc(it.id) + '">' +
-    '<div class="npc-head"><span class="npc-avatar-big">' + (it.emoji||'🪐') + '</span><div><h3>' + esc(it.name) + '</h3>' +
-    '<div class="tags"><span class="tag blue">' + esc(it.biome||'') + '</span>' + (it.zone ? '<span class="tag">' + esc(it.zone) + '</span>' : '') + '</div></div></div>' +
-    '<div class="kv"><span>前往</span><b>' + esc(it.access||'') + '</b></div>' +
-    '<div class="gift-line"><span class="lab">🪵 可採集</span>' + res + '</div>' +
-    (it.sellHint ? '<div class="npc-note"><b>🏪 脫手提示：</b>' + esc(it.sellHint) + '</div>' : '') +
-    '<div class="kv"><span>👤 NPC</span><b>' + esc((it.npcs||[]).join('、')||'—') + '</b></div>' +
-    '<div class="desc"><b>🎁 寶箱：</b>' + esc(it.chests||'') + '</div>' +
-    '<div class="desc"><b>⭐ 星星：</b>' + esc(it.stars||'') + '</div>' +
-    '<div class="desc"><b>⚠️ 注意：</b>' + esc(it.notes||'') + '</div>' +
+  return '<article class="card islet-card' + (collected ? ' collected' : '') + '" data-id="' + esc(it.id) + '">' +
+    '<h3>【星嶼｜' + esc(it.no) + ' ' + esc(it.name) + '】</h3>' +
+    '<div class="kv"><span>類型與獎勵</span><b>' + esc(it.reward) + '</b></div>' +
+    '<div class="kv"><span>是否有解謎機關</span><b>' + esc(it.puzzle) + '</b></div>' +
+    '<div class="desc"><b>攻略（機關位置 / NPC 任務）：</b><br>' + esc(it.guide) + '</div>' +
+    '<div class="kv"><span>生態分類</span><b>' + esc(it.eco || '—') + '</b></div>' +
+    '<div class="kv"><span>特產</span><b>' + esc(it.produce || '—') + '</b></div>' +
+    '<div class="kv"><span>備註</span><b>' + esc(it.note || '—') + '</b></div>' +
     '<div class="card-actions">' +
       '<button class="mini-btn" type="button" data-collect="' + esc(it.id) + '">' + (collected ? '✓ 已探索' : '✓ 標記已探索') + '</button>' +
       '<button class="mini-btn" type="button" data-tab="gifts">💌 跳轉 NPC</button>' +
-      '<button class="mini-btn" type="button" data-tab="shops">🏪 雜貨鋪</button>' +
     '</div></article>';
 }
 
 function renderIslets(){
   try {
-    const v = VIEW.islets || { q:'', biome:'全部', goal:'全部', sort:'default' };
-    const biomes = ['全部','塔法','禾夏','沐雪季'];
-    const goals = ['全部','採集資源','遇見NPC','寶箱','星星獲得'];
-    const bc = $('#isletBiomeChips');
-    if (bc) bc.innerHTML = biomes.map(b => '<button class="chip' + (v.biome===b?' active':'') + '" type="button" data-k="islets.biome" data-v="' + b + '">' + b + '</button>').join('');
-    const gc = $('#isletGoalChips');
-    if (gc) gc.innerHTML = goals.map(g => '<button class="chip' + (v.goal===g?' active':'') + '" type="button" data-k="islets.goal" data-v="' + g + '">' +
-      ({'全部':'全部','採集資源':'🪵 採集資源','遇見NPC':'👤 遇見 NPC','寶箱':'🎁 寶箱','星星獲得':'⭐ 星星獲得'}[g]||g) + '</button>').join('');
+    const v = VIEW.islets || { q:'', galaxy:'taffa' };
+    const galaxy = v.galaxy || 'taffa';
+    $$('#isletGalaxyTabs .subtab').forEach(b => b.classList.toggle('active', b.dataset.isletGalaxy === galaxy));
+    const panelT = $('#isletPanelTaffa');
+    const panelH = $('#isletPanelHexia');
+    if (panelT) panelT.hidden = galaxy !== 'taffa';
+    if (panelH) panelH.hidden = galaxy !== 'hexia';
 
-    let list = (DB.islets || []).slice();
-    const q = (v.q || '').trim().toLowerCase();
-    if (q) list = list.filter(it => (it.name + it.biome + (it.resources||[]).join(' ') + (it.npcs||[]).join(' ') + (it.chests||'') + (it.stars||'') + (it.notes||'')).toLowerCase().includes(q));
-    if (v.biome && v.biome !== '全部') list = list.filter(it => (it.biome||'').includes(v.biome) || (v.biome==='草原' && (it.biome||'').includes('花海')));
-    if (v.goal === '採集資源') list = list.filter(it => (it.resources||[]).length);
-    if (v.goal === '遇見NPC') list = list.filter(it => (it.npcs||[]).join('').includes('友鄰') || (it.npcs||[]).join('').includes('NPC') || (it.biome==='特殊'));
-    if (v.goal === '寶箱') list = list.filter(it => !!(it.chests));
-    if (v.goal === '星星獲得') list = list.filter(it => !!(it.stars));
-    if (v.sort === 'res') list.sort((a,b) => (b.resources||[]).length - (a.resources||[]).length);
-    if (v.sort === 'unexplored') list.sort((a,b) => Number(!!(state.collected&&state.collected[a.id])) - Number(!!(state.collected&&state.collected[b.id])));
+    const q = (v.q || (($('#isletSearch')||{}).value) || '').trim().toLowerCase();
+    v.q = q;
+    let list = (DB.islets || []).filter(it => it.galaxy === galaxy);
+    if (q) {
+      list = list.filter(it => (it.name + it.reward + it.guide + it.eco + it.produce + it.note + it.no).toLowerCase().includes(q));
+    }
+    if ($('#isletCount')) $('#isletCount').textContent = list.length;
 
-    const total = (DB.islets||[]).length;
-    const explored = (DB.islets||[]).filter(it => state.collected && state.collected[it.id]).length;
-    if ($('#isletTotal')) $('#isletTotal').textContent = total;
-    if ($('#isletExplored')) $('#isletExplored').textContent = explored;
-    const grid = $('#isletGrid');
-    if (grid) {
-      grid.innerHTML = list.map(isletCard).join('') || emptyBox('沒有符合的星嶼。');
-      staggerCards(grid);
+    const warnTaffa = '<div class="islet-warn">塔法必留稀有魚：在塔法河流與山地湖泊釣到的金色魚類「巨骨舌魚」與「鱷雀鱔」務必各保留至少 1 隻在倉庫，避免後續友鄰好感任務卡關。</div>';
+    const warnHexia = '<div class="islet-warn">在《星布谷地》進行「禾夏」星海旅行（如湖心嶼）時，釣到的限定魚類「三色錦鯉」務必要留下來，因為「伊佐奇」的好感任務需要提交一隻才能完成。</div>';
+    const grid = '<div class="grid">' + (list.map(isletCardHTML).join('') || emptyBox('沒有符合的星嶼。')) + '</div>';
+
+    if (galaxy === 'taffa' && panelT) {
+      panelT.innerHTML = warnTaffa + grid;
+      staggerCards(panelT.querySelector('.grid'));
+    }
+    if (galaxy === 'hexia' && panelH) {
+      panelH.innerHTML = warnHexia + grid;
+      staggerCards(panelH.querySelector('.grid'));
     }
   } catch (e) { console.error(e); }
 }
@@ -4924,6 +5003,13 @@ function bindEvents(){
       const buy = $('#shopBuyPanel'); const sell = $('#shopSellPanel');
       if (buy) buy.hidden = sub !== 'buy';
       if (sell) sell.hidden = sub !== 'sell';
+      return;
+    }
+    const isletGalaxyBtn = e.target.closest('[data-islet-galaxy]');
+    if (isletGalaxyBtn){
+      VIEW.islets = VIEW.islets || {};
+      VIEW.islets.galaxy = isletGalaxyBtn.dataset.isletGalaxy || 'taffa';
+      renderIslets();
       return;
     }
     const setFilterBtn = e.target.closest('[data-outfit-set-filter]');
@@ -5218,6 +5304,12 @@ function bindEvents(){
       renderReverse();
       return;
     }
+    if (e.target.closest('.dew-link')){
+      e.preventDefault();
+      const el = document.getElementById('dewdropSection');
+      if (el) el.scrollIntoView({ behavior:'smooth', block:'start' });
+      return;
+    }
     if (e.target.closest('.daily-jump')){
       e.preventDefault();
       const tab = e.target.closest('.daily-jump').dataset.tab;
@@ -5241,7 +5333,7 @@ function bindEvents(){
       return;
     }
     if (e.target.id === 'isletSearch'){
-      if (!VIEW.islets) VIEW.islets = {};
+      VIEW.islets = VIEW.islets || { galaxy:'taffa' };
       VIEW.islets.q = e.target.value || '';
       renderIslets();
       return;
