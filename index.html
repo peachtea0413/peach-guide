@@ -966,6 +966,7 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast, .moda
     <button class="tab" type="button" data-tab="gifts"><span class="ticon">💌</span><span data-i18n="tab.gifts">桃好全星系NPC</span></button>
     <button class="tab" type="button" data-tab="shops"><span class="ticon">🏪</span><span data-i18n="tab.shops">桃價還價雜貨鋪</span></button>
     <button class="tab" type="button" data-tab="creatures"><span class="ticon">🦋</span><span data-i18n="tab.creatures">荒野大桃殺</span></button>
+    <button class="tab" type="button" data-tab="islets"><span class="ticon">🪐</span><span data-i18n="tab.islets">桃逛星嶼</span></button>
     <button class="tab" type="button" data-tab="plants"><span class="ticon">🌱</span><span data-i18n="tab.plants">桃心桃肺種花草</span></button>
     <button class="tab" type="button" data-tab="furniture"><span class="ticon">🪑</span><span data-i18n="tab.furniture">桃冶性情裝潢</span></button>
     <button class="tab" type="button" data-tab="outfits"><span class="ticon">👗</span><span data-i18n="tab.outfits">桃氣滿分穿搭</span></button>
@@ -1219,6 +1220,31 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast, .moda
 </section>
 
   <!-- ============ 種植 ============ -->
+  <!-- ============ 桃逛星嶼 ============ -->
+  <section class="view" id="view-islets" data-view="islets">
+    <div class="section-head">
+      <h2 data-i18n="islets.h2">🪐 桃逛星嶼 <em>· 星海小島探索</em></h2>
+      <p data-i18n="islets.desc">整理星海出航小島的生態、採集、NPC 巧遇、寶箱與流浪星。資源數量／刷新以當次登島為準。資料參考 petitplanet.guide（Islets／Chests & Wandering Stars／Map）。</p>
+    </div>
+    <div class="panel">
+      <div class="toolbar">
+        <input class="search-input" id="isletSearch" data-view="islets" type="search" placeholder="搜小島名稱、資源、NPC、寶箱或星星…" data-i18n-placeholder="islets.ph">
+        <select id="isletSort" class="chip" style="appearance:auto;padding:6px 10px">
+          <option value="default">排序：預設</option>
+          <option value="res">資源項目 多→少</option>
+          <option value="unexplored">未探索優先</option>
+        </select>
+        <span class="count">已探索 <b id="isletExplored">0</b>/<b id="isletTotal">0</b></span>
+      </div>
+      <div class="chips" id="isletBiomeChips" style="margin-top:8px"></div>
+      <div class="chips" id="isletGoalChips" style="margin-top:6px"></div>
+    </div>
+    <div class="grid" id="isletGrid" style="margin-top:12px"></div>
+    <div class="bottom-add">
+      <button class="btn" type="button" data-action="open-add" data-add-type="islet" data-i18n="btn.bottomAdd">➕ 偷塞新桃桃圖鑑</button>
+    </div>
+  </section>
+
   <section class="view" id="view-plants" data-view="plants">
     <div class="section-head">
       <h2 data-i18n="plants.h2">🌱 桃心桃肺種花草 <em>· 作物、花卉、樹木與雜交</em></h2>
@@ -1235,6 +1261,31 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast, .moda
         <article class="card"><h3>🌸 花肥／花粉輔助</h3><div class="sub">花房／雜交</div><div class="desc">花卉雜交時可提升成功率（夜間＋花粉更佳）。</div><div class="tags"><span class="tag">雜交加成</span></div></article>
       </div>
       <p class="note" style="margin-top:10px"><b>最高性價比建議：</b>前期大面積用基礎肥料穩產量；鎖定目標作物再改品質肥料衝果王；趕活動截止再用速成肥料。</p>
+    </div>
+    <div class="panel" id="flowerBreedPanel" style="margin-bottom:12px">
+      <div class="panel-title">🌸 花卉育種與雜交指南 <span class="spacer"></span><span class="tag gold">petitplanet.guide</span></div>
+      <p class="note" style="margin-top:8px">在肥沃土上把基礎花色相鄰種植，並留下空格給新芽；每日澆水（雨天加成）可提高雜交芽出現機率。稀有色一出現就立刻隔離繁殖，避免回交成普通色。資料整理自 <a href="https://petitplanet.guide/guides/flower-breeding" target="_blank" rel="noopener">Flower Breeding Guide</a>（社群／公開攻略，V1.0 比率仍在驗證）。</p>
+      <div class="grid" style="margin-top:10px">
+        <article class="card"><h3>⚡ 速成雜交五步驟</h3>
+          <div class="desc">1）盡早囤基礎花種並開專用花床<br>2）棋盤／對角線交錯排兩色親本，中間留空肥沃格<br>3）每日重設前全澆水，雨天更佳<br>4）稀有花一開花立刻移到隔離床純繁<br>5）升露卡樹擴大可耕地，平行多個花系</div>
+        </article>
+        <article class="card"><h3>🌿 已知花系（公開）</h3>
+          <div class="desc">百子蓮 Agapanthus、孤挺花 Amaryllis、風鈴草 Bellflower、矮大麗花 Dwarf Dahlia、百合 Lily、太陽花、月循環玫瑰、苔玫瑰等。著名雜交色例：藍白百子蓮、金絲雀孤挺花、珊瑚風鈴草、粉彩大麗花。</div>
+        </article>
+      </div>
+      <div class="table-wrap" style="margin-top:10px">
+        <table>
+          <thead><tr><th>花系</th><th>知名雜交色（社群）</th><th>備註</th></tr></thead>
+          <tbody>
+            <tr><td>百子蓮</td><td>藍白、Baby Blue、Black Velvet</td><td>基礎色相鄰＋空格；比率驗證中</td></tr>
+            <tr><td>孤挺花</td><td>金絲雀 Canary</td><td>澆水親本床</td></tr>
+            <tr><td>風鈴草</td><td>珊瑚 Coral</td><td>同上</td></tr>
+            <tr><td>矮大麗花</td><td>粉彩粉、紫水晶</td><td>同上</td></tr>
+            <tr><td>百合／玫瑰系</td><td>金黃百合、藍月循環玫瑰等</td><td>多步驟雜交，需隔離保種</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">開花花床也會吸引蝴蝶等昆蟲，可搭配「荒野大桃殺」捕蟲。每日重設時間請對照遊戲伺服器。</p>
     </div>
 
     <div class="panel" id="plantCropPanel">
@@ -1415,7 +1466,7 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast, .moda
   <section class="view" id="view-achievements" data-view="achievements">
     <div class="section-head">
       <h2 data-i18n="achievements.h2">🎫 桃李滿門榮譽榜 <em>· 成就與稱號</em></h2>
-      <p>列出常見成就方向與解鎖提示；實際條件與獎勵以遊戲內成就頁為準。</p>
+      <p>整理足跡手冊分類、友鄰親密度 Lv.8 稱號與萬象收藏稱號（來源：wusagi 成就與稱號頁、petitplanet.guide Footprints）。完整約 118 個稱號細節以遊戲內為準。</p>
     </div>
     <div class="panel">
       <div class="toolbar">
@@ -1667,6 +1718,7 @@ const I18N = {
     'tab.shops': '桃價還價雜貨鋪',
     'tab.achievements': '桃李滿門榮譽榜',
     'tab.creatures': '荒野大桃殺',
+    'tab.islets': '桃逛星嶼',
     'tab.plants': '桃心桃肺種花草',
     'tab.furniture': '桃冶性情裝潢',
     'tab.outfits': '桃氣滿分穿搭',
@@ -1713,6 +1765,7 @@ const I18N = {
     'tab.recipes': '桃醉大厨神',
     'tab.gifts': '桃好全星系NPC',
     'tab.creatures': '荒野大桃杀',
+    'tab.islets': '桃逛星屿',
     'tab.plants': '桃心桃肺种花草',
     'tab.furniture': '桃冶性情装潢',
     'tab.outfits': '桃气满分穿搭',
@@ -1759,6 +1812,7 @@ const I18N = {
     'tab.recipes': 'Master Peach Chef',
     'tab.gifts': 'Galaxy NPCs',
     'tab.creatures': 'Wild Peach Catch',
+    'tab.islets': 'Star Islets',
     'tab.plants': 'Peach Garden',
     'tab.furniture': 'Peachy Decor',
     'tab.outfits': 'Peach Style',
@@ -2015,6 +2069,13 @@ function customOf(type){
   return state.custom.filter(x => x.type === type);
 }
 function appendCustomToDB(){
+  try {
+    (state.custom && state.custom.islet || []).forEach(c => {
+      if (!DB.islets) DB.islets = [];
+      if (!DB.islets.some(x => x.id === c.id)) DB.islets.push(c);
+    });
+  } catch(e){}
+
   const groups = {
     recipe: DB.recipes,
     creature: DB.creatures,
@@ -2751,6 +2812,7 @@ appendCustomToDB();
 // 畫面渲染
 // ============================================================
 const VIEW = {
+  islets: { q:'', biome:'全部', goal:'全部', sort:'default' },
   guide:    { topic: 'newbie', newbieOpen: true },
   wiki:     { cat: '全部', device: 'phone', page: 60 },
   codes:    { server: 'intl' },
@@ -3929,6 +3991,7 @@ function rebuildSearchIndex(){
   DB.crops.forEach(c => ALL_SEARCH_ROWS.push({ id:c.id, tab:'plants', sub:'crops', icon:'🌾', name:c.name, subtitle:c.category + ' · ' + c.seedSource, type:'作物', keywords:kw(c.category, c.seedSource, c.growTime, c.price, c.forms.map(f => f.name), c.rainbow.map(f => f.name), c.hybrid, c.desc) }));
   DB.furniture.forEach(f => ALL_SEARCH_ROWS.push({ id:f.id, tab:'furniture', sub:'', icon:'🪑', name:f.name, subtitle:f.category + ' · ' + f.colors.join('、'), type:'家具', keywords:kw(f.category, f.quality, f.colors, f.materials, f.size, f.source, f.level, f.diyMats.map(m => m.name), f.price, f.desc, f.note) }));
   DB.outfits.forEach(o => ALL_SEARCH_ROWS.push({ id:o.id, tab:'outfits', sub:'', icon:'👗', name:o.name, subtitle:o.part + ' · ' + o.color, type:'穿搭', keywords:kw(o.part, o.quality, o.color, o.source, o.level, o.set, o.materials.map(m => m.name), o.price, o.desc, o.note) }));
+   (DB.islets||[]).forEach(it => ALL_SEARCH_ROWS.push({ id:it.id, tab:'islets', sub:'', icon:'🪐', name:it.name, subtitle:it.biome||'', type:'星嶼', keywords:kw(it.biome, it.resources, it.npcs, it.chests, it.stars, it.notes) }));
   DB.npcs.forEach(n => ALL_SEARCH_ROWS.push({ id:n.id, tab:'gifts', sub:'', icon:'💌', name:n.name, subtitle:'生日 ' + n.birthday + ' · 喜愛 ' + n.loves.length + ' 項', type:'友鄰', keywords:kw(n.birthday, n.loves, n.likes, n.hates, n.normal, n.desc) }));
   DB.codes.forEach(c => ALL_SEARCH_ROWS.push({ id:c.id, tab:'codes', sub:'', icon:'🎁', name:c.code, subtitle:c.source + ' · ' + c.expiry, type:'兌換碼', keywords:kw(c.source, c.expiry, c.note, c.rewards.map(r => r.name), c.custom ? '自訂' : '') }));
   (DB.codesCN || []).forEach(c => ALL_SEARCH_ROWS.push({ id:c.id, tab:'codes', sub:'', icon:'🇨🇳', name:c.code, subtitle:c.source + ' · 國服', type:'兌換碼', keywords:kw(c.source, c.note, '國服 中國大陸 平台 頭像') }));
@@ -4018,6 +4081,7 @@ function renderTab(tab){
     else if (tab === 'gifts') renderGifts();
     else if (tab === 'reverse') renderReverse();
     else if (tab === 'creatures') renderCreatures();
+    else if (tab === 'islets') renderIslets();
     else if (tab === 'plants') renderPlants();
     else if (tab === 'furniture') renderFurniture();
     else if (tab === 'outfits') renderOutfits();
@@ -4282,20 +4346,187 @@ function updateCollectCounters(){
 
 // ---------- 雜貨鋪 / 成就 ----------
 const ACHIEVE_DATA = [
-  { name:'初次下廚', cond:'完成第一次烹飪', reward:'稱號／碎錢（以遊戲內為準）', cat:'料理' },
-  { name:'田園新丁', cond:'收成第一批作物', reward:'園藝相關解鎖提示', cat:'種植' },
-  { name:'捕蟲入門', cond:'捕捉指定數量昆蟲', reward:'圖鑑進度', cat:'生物' },
-  { name:'討海人', cond:'釣上指定魚種或次數', reward:'釣魚相關', cat:'生物' },
-  { name:'好鄰居', cond:'與友鄰親密度達標', reward:'互動／稱號', cat:'社交' },
-  { name:'裝潢初心', cond:'放置指定件數家具', reward:'裝飾空間', cat:'裝潢' },
-  { name:'衣櫥收藏家', cond:'收集指定件數穿搭', reward:'外觀相關', cat:'穿搭' },
-  { name:'限時活動參與', cond:'完成當季活動任務', reward:'活動限定道具', cat:'活動' },
-  { name:'圖鑑收集者', cond:'生物／料理圖鑑達一定完成度', reward:'稱號', cat:'收集' },
-  { name:'露卡同行', cond:'露卡樹達到指定等級', reward:'星球成長獎勵', cat:'成長' }
+  /* 足跡手冊 Footprints 分類（petitplanet.guide） */
+  { name:'星球生活與農耕', cond:'播種、澆水、收成、花卉雜交等日常農作', reward:'足跡里程碑（以遊戲內為準）', cat:'足跡手冊' },
+  { name:'生物與收藏', cond:'釣魚、捕蟲、趕海並登錄萬象收藏', reward:'足跡進度／收藏等級', cat:'足跡手冊' },
+  { name:'料理與製作', cond:'發現食譜、提升熟練度、製作家具', reward:'足跡進度', cat:'足跡手冊' },
+  { name:'友鄰與社交', cond:'日常對話、送禮、共餐、星灣市集', reward:'親密度與足跡', cat:'足跡手冊' },
+  { name:'星海探索', cond:'航向星嶼、培育露卡樹、擴耕地', reward:'探索足跡', cat:'足跡手冊' },
+  /* 友鄰親密度 Lv.8 稱號（wusagi 遊戲資料原文整理） */
+  { name:'綿朵莉的／蓬鬆鬆摯友', cond:'友鄰親密度等級 8 級後獲得', reward:'前綴＋後綴稱號', cat:'友鄰親密度' },
+  { name:'多傑朗的／頭號好運', cond:'友鄰親密度等級 8 級後獲得', reward:'前綴＋後綴稱號', cat:'友鄰親密度' },
+  { name:'伊佐奇的／心之友', cond:'友鄰親密度等級 8 級後獲得', reward:'前綴＋後綴稱號', cat:'友鄰親密度' },
+  { name:'雲果的／瓜朋果友', cond:'友鄰親密度等級 8 級後獲得', reward:'前綴＋後綴稱號', cat:'友鄰親密度' },
+  { name:'幻雪的／預言之星', cond:'友鄰親密度等級 8 級後獲得', reward:'前綴＋後綴稱號', cat:'友鄰親密度' },
+  { name:'薩飛里的／完美風滾草', cond:'友鄰親密度等級 8 級後獲得', reward:'前綴＋後綴稱號', cat:'友鄰親密度' },
+  { name:'熱貝爾的／閃亮寶石', cond:'友鄰親密度等級 8 級後獲得', reward:'前綴＋後綴稱號', cat:'友鄰親密度' },
+  { name:'納蕾娜的／幻彩珍珠', cond:'友鄰親密度等級 8 級後獲得', reward:'前綴＋後綴稱號', cat:'友鄰親密度' },
+  { name:'哈佩諾的／最佳搭檔', cond:'友鄰親密度等級 8 級後獲得', reward:'前綴＋後綴稱號', cat:'友鄰親密度' },
+  { name:'鶴玉的／逍遙仙', cond:'友鄰親密度等級 8 級後獲得', reward:'前綴＋後綴稱號', cat:'友鄰親密度' },
+  { name:'蠻蠻的／首席導演', cond:'友鄰親密度等級 8 級後獲得', reward:'前綴＋後綴稱號', cat:'友鄰親密度' },
+  { name:'緹卡的／成熟八達達', cond:'友鄰親密度等級 8 級後獲得', reward:'前綴＋後綴稱號', cat:'友鄰親密度' },
+  /* 萬象收藏等級稱號（wusagi） */
+  { name:'小試牛刀的記錄學徒', cond:'萬象收藏達到對應等級獎勵', reward:'前綴「小試牛刀的」＋後綴「記錄學徒」', cat:'萬象收藏' },
+  { name:'略知一二的記錄研修生', cond:'萬象收藏對應等級', reward:'前綴＋後綴', cat:'萬象收藏' },
+  { name:'初露鋒芒的記錄助理', cond:'萬象收藏對應等級', reward:'前綴＋後綴', cat:'萬象收藏' },
+  { name:'得心應手的記錄員', cond:'萬象收藏對應等級', reward:'前綴＋後綴', cat:'萬象收藏' },
+  { name:'見微知著的記錄專員', cond:'萬象收藏對應等級', reward:'前綴＋後綴', cat:'萬象收藏' },
+  { name:'觸類旁通的記錄顧問', cond:'萬象收藏對應等級', reward:'前綴＋後綴', cat:'萬象收藏' },
+  { name:'鋒芒畢露的記錄翹楚', cond:'萬象收藏對應等級', reward:'前綴＋後綴', cat:'萬象收藏' },
+  { name:'見多識廣的記錄學者', cond:'萬象收藏對應等級', reward:'前綴＋後綴', cat:'萬象收藏' },
+  { name:'更上層樓的記錄專家', cond:'萬象收藏更高階', reward:'前綴＋後綴', cat:'萬象收藏' },
+  { name:'登峰造極的記錄宗師', cond:'萬象收藏高階', reward:'前綴＋後綴', cat:'萬象收藏' }
 ];
 function renderShops(){
   // panels toggled by sub buttons
 }
+
+// ---------- 桃逛星嶼（星海小島出發對照，整理自 petitplanet.guide） ----------
+const ISLET_DATA = [
+  {
+    id:'is-hexia', name:'禾夏區域星嶼', emoji:'🌿', biome:'森林',
+    access:'星錨出航・禾夏（Hexia）星系區域嶼',
+    resources:['竹材','木材','東方系植物','區域礦石','禾夏星嶼專屬魚／樹蟲'],
+    sellHint:'區域材料與專屬魚優先圖鑑，多餘木材／礦可雜貨出手',
+    npcs:['可能巧遇禾夏相關友鄰或流浪訪客（視當次刷新）'],
+    chests:'林間空地、樹叢後木箱；清障或輕解謎後可開。獎勵材料／樹汁等（視刷新）。',
+    stars:'首次登島、採集節點、解謎後可能出流浪星；環島再開箱。',
+    notes:'記島名以便專屬魚登錄萬象收藏。數量與 NPC 視當次登島刷新為準。'
+  },
+  {
+    id:'is-taffeh', name:'塔法區域星嶼', emoji:'🏜️', biome:'海灘',
+    access:'星錨出航・塔法（Taffeh）星系區域嶼',
+    resources:['海岸貝殼','溫暖／沙漠系植物','礦岩','礁石採集','塔法星嶼專屬魚／礁生物'],
+    sellHint:'貝殼與專屬魚圖鑑優先；礦石可自用或高價再賣',
+    npcs:['可能巧遇塔法系／探險向導類訪客（視刷新）'],
+    chests:'岸邊小徑、礁岩後方；部分需捕蟲或清石開玻璃箱。',
+    stars:'海岸角落、高處岩架；解環境謎題後出現流浪星。',
+    notes:'帶釣竿／網／相機。潮汐與刷新以當次登島為準。'
+  },
+  {
+    id:'is-forest', name:'森林・竹林資源嶼', emoji:'🌲', biome:'森林',
+    access:'星錨出航（Star Anchor Voyage）・視當次星海目的地刷新為準',
+    resources:['木材／樹汁 Tree Sap','竹筍','野生菇類','果樹野果','樹幹甲蟲／飛蛾'],
+    sellHint:'木材、樹汁、菇類可帶回雜貨高價時段出手',
+    npcs:['可能巧遇流浪友鄰（Encounter 類型較常見）'],
+    chests:'開闊空地、樹叢後方或岸邊小徑常見木箱；部分需清障。獎勵：基礎材料、樹汁、早期藍圖零件（視當次刷新）。',
+    stars:'完成島上輕解謎（捕蟲／清石）後可能出現流浪星 Wandering Star；環島一圈再開箱。',
+    notes:'出發前：清背包格、帶斧頭／捕蟲網／體力料理。數量與位置以當次登島刷新為準。'
+  },
+  {
+    id:'is-ore', name:'礦石・礦脈資源嶼', emoji:'⛏️', biome:'礁岩',
+    access:'星錨出航・全星系可能出現',
+    resources:['石材','鐵／銅礦','石英級礦脈','岩棲昆蟲'],
+    sellHint:'礦石與石英適合囤到需求／高價再賣或自用升級',
+    npcs:['較少固定 NPC，以採集為主'],
+    chests:'獎勵箱多在礦點清空後或岩壁轉角；玻璃箱多在較高階小島或解謎後。',
+    stars:'清障／採完關鍵節點後檢查高台與岩縫是否有流浪星。',
+    notes:'必帶鎬子（Mattock）與體力餐；礦點耗體力大。刷新視當次登島。'
+  },
+  {
+    id:'is-coast', name:'海岸・礁岩嶼', emoji:'🏝️', biome:'海灘',
+    access:'星錨出航・沿岸生態',
+    resources:['貝殼／海藻','潮間帶採集','岸邊魚／特色鹹水魚','寄居類趕海生物'],
+    sellHint:'貝殼與特色魚可捐圖鑑或高價出售',
+    npcs:['沿海風格訪客機率（視刷新）'],
+    chests:'沙岸路徑、礁石後方；退潮角落地帶常藏箱。',
+    stars:'繞岸一圈＋釣點／趕海點清完再找流浪星。',
+    notes:'帶釣竿、捕蟲網、相機（拍照紀錄）。潮汐時段可能影響岸邊物，以當次為準。'
+  },
+  {
+    id:'is-meadow', name:'花海・草原嶼', emoji:'🌼', biome:'花海',
+    access:'星錨出航・採花／捕蟲向',
+    resources:['野花／花種','香草','花訪蝴蝶與草原昆蟲','少量木果'],
+    sellHint:'稀有花色種子與昆蟲適合圖鑑與活動',
+    npcs:['花田氛圍下較易遇喜歡鮮花的友鄰（機率視刷新）'],
+    chests:'花叢空地、草坡轉角；解謎可能需捕捉指定昆蟲。',
+    stars:'捕到提示蟲或清障後觸發流浪星。',
+    notes:'捕蟲網必帶；開花區也利於補昆蟲圖鑑。刷新視當次登島。'
+  },
+  {
+    id:'is-encounter', name:'巧遇・流浪友鄰嶼', emoji:'👋', biome:'特殊',
+    access:'星錨出航・Encounter 類型',
+    resources:['混合採集節點','出航獎勵箱'],
+    sellHint:'以社交／邀請為主，材料為輔',
+    npcs:['流浪友鄰（可邀請回主星）— 詳見「桃好全星系NPC」'],
+    chests:'島嶼獎勵箱請在返航前開啟。',
+    stars:'完成互動／探索節點後檢查流浪星。',
+    notes:'可帶一位友鄰同行累積羈絆。NPC 出現以當次刷新為準，勿當保底。'
+  },
+  {
+    id:'is-snow', name:'沐雪季限定嶼', emoji:'❄️', biome:'限時',
+    access:'季節輪替／沐雪季活動期（Season of Snowfall）',
+    resources:['冬季材料','活動採集物','季節限定魚／生物'],
+    sellHint:'季節限定物優先圖鑑與活動兌換',
+    npcs:['季節相關訪客（活動期）'],
+    chests:'雪地障礙後或活動標記點；獎勵含季節裝飾材料。',
+    stars:'活動任務＋全島清掃後確認流浪星。',
+    notes:'僅活動／季節窗口出現。帶足體力餐與全套工具。細節以遊戲內活動頁為準。'
+  }
+];
+
+if (!DB.islets) DB.islets = [];
+ISLET_DATA.forEach(d => {
+  if (!DB.islets.some(x => x.id === d.id)) DB.islets.push(Object.assign({ type:'islet' }, d));
+});
+
+VIEW.islets = VIEW.islets || { q:'', biome:'全部', goal:'全部', sort:'default' };
+
+function isletCard(it){
+  const collected = !!(state.collected && state.collected[it.id]);
+  const res = (it.resources||[]).map(r => '<span class="tag">' + esc(r) + '</span>').join('');
+  return '<article class="card' + (collected ? ' collected' : '') + '" data-id="' + esc(it.id) + '">' +
+    '<div class="npc-head"><span class="npc-avatar-big">' + (it.emoji||'🪐') + '</span><div><h3>' + esc(it.name) + '</h3>' +
+    '<div class="tags"><span class="tag blue">' + esc(it.biome||'') + '</span></div></div></div>' +
+    '<div class="kv"><span>前往</span><b>' + esc(it.access||'') + '</b></div>' +
+    '<div class="gift-line"><span class="lab">🪵 可採集</span>' + res + '</div>' +
+    (it.sellHint ? '<div class="npc-note"><b>🏪 脫手提示：</b>' + esc(it.sellHint) + '</div>' : '') +
+    '<div class="kv"><span>👤 NPC</span><b>' + esc((it.npcs||[]).join('、')||'—') + '</b></div>' +
+    '<div class="desc"><b>🎁 寶箱：</b>' + esc(it.chests||'') + '</div>' +
+    '<div class="desc"><b>⭐ 星星：</b>' + esc(it.stars||'') + '</div>' +
+    '<div class="desc"><b>⚠️ 注意：</b>' + esc(it.notes||'') + '</div>' +
+    '<div class="card-actions">' +
+      '<button class="mini-btn" type="button" data-collect="' + esc(it.id) + '">' + (collected ? '✓ 已探索' : '✓ 標記已探索') + '</button>' +
+      '<button class="mini-btn" type="button" data-tab="gifts">💌 跳轉 NPC</button>' +
+      '<button class="mini-btn" type="button" data-tab="shops">🏪 雜貨鋪</button>' +
+    '</div></article>';
+}
+
+function renderIslets(){
+  try {
+    const v = VIEW.islets || { q:'', biome:'全部', goal:'全部', sort:'default' };
+    const biomes = ['全部','森林','海灘','礁岩','花海','草原','特殊','限時'];
+    const goals = ['全部','採集資源','遇見NPC','寶箱','星星獲得'];
+    const bc = $('#isletBiomeChips');
+    if (bc) bc.innerHTML = biomes.map(b => '<button class="chip' + (v.biome===b?' active':'') + '" type="button" data-k="islets.biome" data-v="' + b + '">' + b + '</button>').join('');
+    const gc = $('#isletGoalChips');
+    if (gc) gc.innerHTML = goals.map(g => '<button class="chip' + (v.goal===g?' active':'') + '" type="button" data-k="islets.goal" data-v="' + g + '">' +
+      ({'全部':'全部','採集資源':'🪵 採集資源','遇見NPC':'👤 遇見 NPC','寶箱':'🎁 寶箱','星星獲得':'⭐ 星星獲得'}[g]||g) + '</button>').join('');
+
+    let list = (DB.islets || []).slice();
+    const q = (v.q || '').trim().toLowerCase();
+    if (q) list = list.filter(it => (it.name + it.biome + (it.resources||[]).join(' ') + (it.npcs||[]).join(' ') + (it.chests||'') + (it.stars||'') + (it.notes||'')).toLowerCase().includes(q));
+    if (v.biome && v.biome !== '全部') list = list.filter(it => (it.biome||'').includes(v.biome) || (v.biome==='草原' && (it.biome||'').includes('花海')));
+    if (v.goal === '採集資源') list = list.filter(it => (it.resources||[]).length);
+    if (v.goal === '遇見NPC') list = list.filter(it => (it.npcs||[]).join('').includes('友鄰') || (it.npcs||[]).join('').includes('NPC') || (it.biome==='特殊'));
+    if (v.goal === '寶箱') list = list.filter(it => !!(it.chests));
+    if (v.goal === '星星獲得') list = list.filter(it => !!(it.stars));
+    if (v.sort === 'res') list.sort((a,b) => (b.resources||[]).length - (a.resources||[]).length);
+    if (v.sort === 'unexplored') list.sort((a,b) => Number(!!(state.collected&&state.collected[a.id])) - Number(!!(state.collected&&state.collected[b.id])));
+
+    const total = (DB.islets||[]).length;
+    const explored = (DB.islets||[]).filter(it => state.collected && state.collected[it.id]).length;
+    if ($('#isletTotal')) $('#isletTotal').textContent = total;
+    if ($('#isletExplored')) $('#isletExplored').textContent = explored;
+    const grid = $('#isletGrid');
+    if (grid) {
+      grid.innerHTML = list.map(isletCard).join('') || emptyBox('沒有符合的星嶼。');
+      staggerCards(grid);
+    }
+  } catch (e) { console.error(e); }
+}
+
+
 function renderAchievements(){
   const q = (($('#achieveSearch')||{}).value || '').trim().toLowerCase();
   let list = ACHIEVE_DATA.filter(a => !q || (a.name + a.cond + a.reward + a.cat).toLowerCase().includes(q));
@@ -4687,6 +4918,18 @@ function bindEvents(){
       renderAchievements();
       return;
     }
+    if (e.target.id === 'isletSearch'){
+      if (!VIEW.islets) VIEW.islets = {};
+      VIEW.islets.q = e.target.value || '';
+      renderIslets();
+      return;
+    }
+    if (e.target.id === 'isletSort'){
+      if (!VIEW.islets) VIEW.islets = {};
+      VIEW.islets.sort = e.target.value || 'default';
+      renderIslets();
+      return;
+    }
     const view = e.target.dataset.view;
     if (view){
       if (view === 'recipes') renderRecipes();
@@ -4794,7 +5037,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderStats();
     rebuildSearchIndex();
     if (state.activeTab === 'boat') state.activeTab = 'guide';
-    const initial = ['guide','wiki','codes','events','recipes','gifts','shops','creatures','plants','furniture','outfits','ingredients','achievements','daily','progress'].includes(state.activeTab) ? state.activeTab : 'guide';
+    const initial = ['guide','wiki','codes','events','recipes','gifts','shops','creatures','islets','plants','furniture','outfits','ingredients','achievements','daily','progress'].includes(state.activeTab) ? state.activeTab : 'guide';
     switchTab(initial, false);
     updateCountdowns();
     setInterval(() => { maybeResetDaily(); updateCountdowns(); }, 30000);
