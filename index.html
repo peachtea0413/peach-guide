@@ -903,6 +903,17 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast, .moda
 .islet-galaxy-panel .grid{margin-top:8px}
 .islet-card h3{font-size:1rem}
 
+
+.collapse-block{border:none;margin:0}
+.collapse-sum{list-style:none;cursor:pointer;font-weight:900;font-size:1rem;display:flex;align-items:center;gap:8px;padding:4px 0;color:var(--ink)}
+.collapse-sum::-webkit-details-marker{display:none}
+.collapse-sum::before{content:'▸'; color:var(--purple); transition:transform .15s}
+details[open] > .collapse-sum::before{transform:rotate(90deg)}
+.collapse-hint{margin-left:auto;font-size:11px;font-weight:700;color:var(--muted)}
+.collapse-body{margin-top:10px}
+.wiki-jump,.wiki-tag{cursor:pointer;color:var(--purple);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.tag.wiki-tag{text-decoration:none;border-bottom:1px dashed var(--purple)}
+.npc-encounter-tip{font-size:11px;color:var(--muted);font-weight:700;margin-top:2px;line-height:1.35}
 </style>
 </head>
 <body>
@@ -985,24 +996,25 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast, .moda
       <h1><span data-i18n="hero.title1">星布谷地</span></h1>
       <p class="lead" data-i18n="hero.lead">把食譜、友鄰、生物、花卉、樹木、家具、穿搭、兌換碼與每日清單通通收進同一個抽屜：可搜尋、可篩選、可備料計算，也能隨手新增自己的圖鑑筆記。BWiki 與公測真實資料為準；所有進度只存在你的瀏覽器。</p>
       <div class="stats" id="statPills"></div>
+      <p class="stat-note" style="margin:8px 0 0;font-size:12px;opacity:.92;font-weight:700">非生物/食材/食譜才會進百科</p>
     </div>
   </section>
 
   <!-- ============ 15 個分頁 ============ -->
   <nav class="tab-nav" aria-label="功能分頁">
     <button class="tab active" type="button" data-tab="guide"><span class="ticon">🍑</span><span data-i18n="tab.guide">本該桃過的坑</span></button>
-    <button class="tab" type="button" data-tab="wiki"><span class="ticon">📖</span><span data-i18n="tab.wiki">桃空心思百科</span></button>
-    <button class="tab" type="button" data-tab="codes"><span class="ticon">🎟️</span><span data-i18n="tab.codes">多汁禮包碼</span></button>
     <button class="tab" type="button" data-tab="events"><span class="ticon">🎊</span><span data-i18n="tab.events">過期就爛限時活動</span></button>
-    <button class="tab" type="button" data-tab="recipes"><span class="ticon">👨‍🍳</span><span data-i18n="tab.recipes">桃醉大廚神</span></button>
+    <button class="tab" type="button" data-tab="codes"><span class="ticon">🎟️</span><span data-i18n="tab.codes">多汁禮包碼</span></button>
     <button class="tab" type="button" data-tab="gifts"><span class="ticon">💌</span><span data-i18n="tab.gifts">桃好全星系NPC</span></button>
     <button class="tab" type="button" data-tab="shops"><span class="ticon">🏪</span><span data-i18n="tab.shops">桃價還價雜貨鋪</span></button>
     <button class="tab" type="button" data-tab="creatures"><span class="ticon">🦋</span><span data-i18n="tab.creatures">荒野大桃殺</span></button>
-    <button class="tab" type="button" data-tab="islets"><span class="ticon">🪐</span><span data-i18n="tab.islets">桃逛星嶼</span></button>
     <button class="tab" type="button" data-tab="plants"><span class="ticon">🌱</span><span data-i18n="tab.plants">桃心桃肺種花草</span></button>
+    <button class="tab" type="button" data-tab="recipes"><span class="ticon">👨‍🍳</span><span data-i18n="tab.recipes">桃醉大廚神</span></button>
+    <button class="tab" type="button" data-tab="ingredients"><span class="ticon">🧺</span><span data-i18n="tab.ingredients">桃之助找食材</span></button>
+    <button class="tab" type="button" data-tab="wiki"><span class="ticon">📖</span><span data-i18n="tab.wiki">桃空心思百科</span></button>
+    <button class="tab" type="button" data-tab="islets"><span class="ticon">🪐</span><span data-i18n="tab.islets">桃逛星嶼</span></button>
     <button class="tab" type="button" data-tab="furniture"><span class="ticon">🪑</span><span data-i18n="tab.furniture">桃冶性情裝潢</span></button>
     <button class="tab" type="button" data-tab="outfits"><span class="ticon">👗</span><span data-i18n="tab.outfits">桃氣滿分穿搭</span></button>
-    <button class="tab" type="button" data-tab="ingredients"><span class="ticon">🧺</span><span data-i18n="tab.ingredients">桃之助找食材</span></button>
     <button class="tab" type="button" data-tab="achievements"><span class="ticon">🎫</span><span data-i18n="tab.achievements">桃李滿門榮譽榜</span></button>
     <button class="tab" type="button" data-tab="daily"><span class="ticon">📝</span><span data-i18n="tab.daily">蜜桃社畜打卡鐘</span></button>
     <button class="tab" type="button" data-tab="progress"><span class="ticon">🏆</span><span data-i18n="tab.progress">桃逃圖鑑</span></button>
@@ -1259,47 +1271,68 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast, .moda
     </div>
 
     <!-- ===== 全域共同資訊區 ===== -->
-    <div class="panel islet-global" id="isletGlobal">
-      <div class="panel-title">🌐 全域共同資訊區</div>
-
-      <div id="dewdropSection" class="global-block">
-        <h3>💧 星嶼露珠（星之雫）</h3>
-        <p>在《星布谷地》中，「<a href="#dewdropSection" class="dew-link">露珠</a>（星之雫）」是解鎖新星海航線與升級探險載具的核心探索憑證，必須先透過環境解謎或地表拾取收集，才能開啟更多高階星嶼與潮汐區域。</p>
-        <p><b>3 大核心用途</b></p>
-        <ul class="tip-list">
-          <li>解鎖「潮汐星嶼」與新航線：星海地圖中許多高階星嶼與潮汐島需要累積達到指定數量的<a href="#dewdropSection" class="dew-link">露珠</a>才能解鎖進入資格。</li>
-          <li>升級星海探險載具（星軌汽車）：用於強化載具性能與探險機能，提升星海旅行的移動與探索效率。</li>
-          <li>推進星系探索度獎勵：每座島的<a href="#dewdropSection" class="dew-link">露珠</a>與寶箱均計入該區探索度（如 12/12），達標可領取星海探索階段獎勵。</li>
-        </ul>
-        <p><b>獲取方式</b></p>
-        <ul class="tip-list">
-          <li><b>地表直接拾取：</b>部分基礎資源島或特定角落會直接放置「<a href="#dewdropSection" class="dew-link">露珠</a>」或「三合一<a href="#dewdropSection" class="dew-link">露珠</a>」，靠近互動即可直接收集。</li>
-          <li><b>解開環境機關（最主要來源）：</b>多數星嶼藏有隱藏謎題，常見觸發手法包括：
-            <ul>
-              <li><b>缺角補種：</b>觀察圓桌、九宮格花圃或心形花叢的空缺處，依據木牌提示或與島上的「蘿蔔留聲機」對話取得線索，種下對應植物（如甜瓜苗、特定花卉）即彈出<a href="#dewdropSection" class="dew-link">露珠</a>。</li>
-              <li><b>箭頭／深色土挖掘：</b>找到地面石塊拼成的箭頭指向交匯處，或顏色比周圍更深的泥土，用鏟子連續挖掘 2～3 次挖出木寶箱與<a href="#dewdropSection" class="dew-link">露珠</a>。</li>
-              <li><b>順序踩踏壓力板／搬運補齊：</b>依遠處石柱高低順序踩踏壓力板，或將多餘陶罐搬運補齊陣列缺口。</li>
-              <li><b>邊界挖掘：</b>在仙人掌、龍舌蘭或密集灌木叢的最外側邊界根部挖掘（切勿先砍除植物），即可挖出隱藏<a href="#dewdropSection" class="dew-link">露珠</a>。</li>
+        <div class="panel islet-global" id="isletGlobal">
+      <details class="collapse-block" open>
+        <summary class="collapse-sum">🌐 全域共同資訊區 <span class="collapse-hint">點擊展開／收合</span></summary>
+        <div class="collapse-body">
+          <div id="dewdropSection" class="global-block">
+            <h3>💧 星嶼露珠（星之雫）</h3>
+            <p>在《星布谷地》中，「<a href="#dewdropSection" class="dew-link">露珠</a>（星之雫）」是解鎖新星海航線與升級探險載具的核心探索憑證，必須先透過環境解謎或地表拾取收集，才能開啟更多高階星嶼與潮汐區域。</p>
+            <p><b>3 大核心用途</b></p>
+            <ul class="tip-list">
+              <li>解鎖「潮汐星嶼」與新航線：星海地圖中許多高階星嶼與潮汐島需要累積達到指定數量的<a href="#dewdropSection" class="dew-link">露珠</a>才能解鎖進入資格。</li>
+              <li>升級星海探險載具（星軌汽車）：用於強化載具性能與探險機能，提升星海旅行的移動與探索效率。</li>
+              <li>推進星系探索度獎勵：每座島的<a href="#dewdropSection" class="dew-link">露珠</a>與寶箱均計入該區探索度（如 12/12），達標可領取星海探索階段獎勵。</li>
             </ul>
-          </li>
-        </ul>
-      </div>
+            <p><b>獲取方式</b></p>
+            <ul class="tip-list">
+              <li><b>地表直接拾取：</b>部分基礎資源島或特定角落會直接放置「<a href="#dewdropSection" class="dew-link">露珠</a>」或「三合一<a href="#dewdropSection" class="dew-link">露珠</a>」，靠近互動即可直接收集。</li>
+              <li><b>解開環境機關（最主要來源）：</b>多數星嶼藏有隱藏謎題，常見觸發手法包括：
+                <ul>
+                  <li><b>缺角補種：</b>觀察圓桌、九宮格花圃或心形花叢的空缺處，依據木牌提示或與島上的「蘿蔔留聲機」對話取得線索，種下對應植物（如甜瓜苗、特定花卉）即彈出<a href="#dewdropSection" class="dew-link">露珠</a>。</li>
+                  <li><b>箭頭／深色土挖掘：</b>找到地面石塊拼成的箭頭指向交匯處，或顏色比周圍更深的泥土，用鏟子連續挖掘 2～3 次挖出木寶箱與<a href="#dewdropSection" class="dew-link">露珠</a>。</li>
+                  <li><b>順序踩踏壓力板／搬運補齊：</b>依遠處石柱高低順序踩踏壓力板，或將多餘陶罐搬運補齊陣列缺口。</li>
+                  <li><b>邊界挖掘：</b>在仙人掌、龍舌蘭或密集灌木叢的最外側邊界根部挖掘（切勿先砍除植物），即可挖出隱藏<a href="#dewdropSection" class="dew-link">露珠</a>。</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
 
-      <div class="global-block">
-        <h3>👤 星海旅行中「NPC 偶遇任務」的 3 種常見要求</h3>
-        <p>當你登上標有「可初次偶遇（顯示的小頭像）」或進入邂逅系列星嶼時，遇到的 NPC 任務主要分為以下三類：</p>
-        <article class="card" style="margin-top:8px"><h3>島上即時協助類（尋物／採集小委託）</h3>
-          <div class="desc"><b>任務要求：</b>NPC 會請你幫忙尋找遺失在該島某個角落的隨身物件（如園藝工具、信件），或請你直接在該島採集指定數量的花朵、果實或釣一條魚交給他。<br><b>獎勵：</b>完成後立即獲得偶遇紀念禮盒、家具藍圖並大幅提升好感度。</div></article>
-        <article class="card" style="margin-top:8px"><h3>特定稀有道具交付類（好感進階任務）</h3>
-          <div class="desc"><b>任務要求：</b>部分角色會索取特定星系才能取得的稀有物資，例如伊佐奇好感任務需要提交 1 隻禾夏限定的「三色錦鯉」。</div></article>
-        <article class="card" style="margin-top:8px"><h3>初次結識與定居邀約類</h3>
-          <div class="desc"><b>任務要求：</b>在星海旅行中首次遇見未解鎖的新友鄰時，只需完成初次對話與簡單互動（回答問題或陪聊）即可登記圖鑑；當好感度與條件達標後，可邀請該 NPC 搬來你的星球定居或成為同行夥伴。</div></article>
-      </div>
+          <div class="global-block">
+            <h3>👤 星海旅行中「NPC 偶遇任務」的 3 種常見要求</h3>
+            <p>當你登上標有「可初次偶遇（顯示的小頭像）」或進入邂逅系列星嶼時，遇到的 NPC 任務主要分為以下三類：</p>
+            <article class="card" style="margin-top:8px"><h3>島上即時協助類（尋物／採集小委託）</h3>
+              <div class="desc"><b>任務要求：</b>NPC 會請你幫忙尋找遺失在該島某個角落的隨身物件（如園藝工具、信件），或請你直接在該島採集指定數量的花朵、果實或釣一條魚交給他。<br><b>獎勵：</b>完成後立即獲得偶遇紀念禮盒、家具藍圖並大幅提升好感度。</div></article>
+            <article class="card" style="margin-top:8px"><h3>特定稀有道具交付類（好感進階任務）</h3>
+              <div class="desc"><b>任務要求：</b>部分角色會索取特定星系才能取得的稀有物資，例如伊佐奇好感任務需要提交 1 隻禾夏限定的「<a href="#" class="wiki-jump" data-wiki-name="三色錦鯉">三色錦鯉</a>」。</div></article>
+            <article class="card" style="margin-top:8px"><h3>初次結識與定居邀約類</h3>
+              <div class="desc"><b>任務要求：</b>在星海旅行中首次遇見未解鎖的新友鄰時，只需完成初次對話與簡單互動（回答問題或陪聊）即可登記圖鑑；當好感度與條件達標後，可邀請該 NPC 搬來你的星球定居或成為同行夥伴。</div></article>
+          </div>
 
-      <div class="global-block">
-        <h3>🗺️ 星海地圖符號排版圖</h3>
-        <p class="note">圖例：<b>[★]</b> 代表一階初始星嶼；<b>[二階]</b> 代表探索滿 8 個一階星嶼後解鎖的二階星嶼。</p>
-        <pre class="map-ascii">🌌 【塔法 T31 區】
+          <div class="global-block">
+            <h3>⚠️ 星海旅行避坑與重點貼士</h3>
+            <ul class="tip-list">
+              <li><b>友鄰偶遇與邀請：</b>不同星嶼有不同的花草、樹木、魚蟲，都可帶回家；遇到新友鄰可邀請回星球定居，首次偶遇有區域限制，第二次之後便無地區限制。</li>
+              <li><b>星錨消費與上限：</b>登陸一個星嶼消耗 1 個「星錨」，每日可在「絡米星聯」訂購最多 3 個星錨，持有上限為 10 個。</li>
+              <li><b>攜帶友鄰加成：</b>星海旅行可帶不同友鄰同行（如帶卡卡或蜜露涵蓋領域最廣），讓他們幫忙採集。</li>
+              <li><b>初次登陸獎勵：</b>每個星嶼初次登陸必得「漂流星 1/3 個」、「寶箱 1 個」（珍稀禮袋有概率獲特殊物資）、「小海吶 1 個」及「露露 20 個」；其中露露累積 60 可換 1 個小海吶、80 可換 1 個奇遇海吶（抽獎獎池）。</li>
+              <li><b>二階星嶼解鎖：</b>每張地圖有 4 個二階星嶼，需先探索完該地圖的 8 個一階星嶼才會出現。</li>
+              <li><b>重複登陸與刷新機制：</b>重複登陸星嶼時，生態與資源可能不同，且寶箱會重新刷新（漂流星不會重複刷新）；星嶼名稱旁有星星代表仍有漂流星，點擊星嶼可查看物資是否已拿完。</li>
+              <li><b>生態值與快速刷新技巧：</b>星嶼資源採集受限於「生態值」，顯示「星嶼已枯竭」代表已無資源；建議先挖樹和草叢（生態值扣較少），最後再挖石頭（扣最多）。不需在枯竭星嶼呆著，離開後再次登陸新星嶼，生態與物資會重新刷新。</li>
+              <li><b>路線切換（如何去其他星系）：</b>進入星海時只有一個地區，點擊地圖邊緣的「紅色通道箭頭」即可隨意切換（例如：從禾夏地圖上方進塔法、下方進沐雪季）。</li>
+              <li><b>共用機關記憶法：</b>塔法與禾夏有超過 30 座同名或同模組星嶼（如立柱之嶼、奇遇迷蹤露嶼、茶歇之嶼、風車類星嶼），機關解法完全通用，只要記住「箭頭交匯處挖 2 次、對稱缺角補種、先找留聲機／木牌」即可秒解。</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <div class="panel" id="isletMapPanel" style="margin-top:12px">
+      <details class="collapse-block">
+        <summary class="collapse-sum">🗺️ 星海地圖符號排版圖 <span class="collapse-hint">點擊展開／收合</span></summary>
+        <div class="collapse-body">
+          <p class="note">圖例：<b>[★]</b> 代表一階初始星嶼；<b>[二階]</b> 代表探索滿 8 個一階星嶼後解鎖的二階星嶼。</p>
+          <pre class="map-ascii">🌌 【塔法 T31 區】
 ------------------------------------------------------------------------
    [二階] 落日向陽之嶼        [★] 漂洋之嶼         [★] 仙人掌之嶼
                                   │
@@ -1336,22 +1369,8 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast, .moda
    [★] 草莓之嶼 ────────── [★] 冰晶之嶼 ─────────── [二階] 晴空雪原之嶼
          │                        │
    [二階] 寒風之嶼 ──────── [★] 溪流之嶼</pre>
-      </div>
-
-      <div class="global-block">
-        <h3>⚠️ 星海旅行避坑與重點貼士</h3>
-        <ul class="tip-list">
-          <li><b>友鄰偶遇與邀請：</b>不同星嶼有不同的花草、樹木、魚蟲，都可帶回家；遇到新友鄰可邀請回星球定居，首次偶遇有區域限制，第二次之後便無地區限制。</li>
-          <li><b>星錨消費與上限：</b>登陸一個星嶼消耗 1 個「星錨」，每日可在「絡米星聯」訂購最多 3 個星錨，持有上限為 10 個。</li>
-          <li><b>攜帶友鄰加成：</b>星海旅行可帶不同友鄰同行（如帶卡卡或蜜露涵蓋領域最廣），讓他們幫忙採集。</li>
-          <li><b>初次登陸獎勵：</b>每個星嶼初次登陸必得「漂流星 1/3 個」、「寶箱 1 個」（珍稀禮袋有概率獲特殊物資）、「小海吶 1 個」及「露露 20 個」；其中露露累積 60 可換 1 個小海吶、80 可換 1 個奇遇海吶（抽獎獎池）。</li>
-          <li><b>二階星嶼解鎖：</b>每張地圖有 4 個二階星嶼，需先探索完該地圖的 8 個一階星嶼才會出現。</li>
-          <li><b>重複登陸與刷新機制：</b>重複登陸星嶼時，生態與資源可能不同，且寶箱會重新刷新（漂流星不會重複刷新）；星嶼名稱旁有星星代表仍有漂流星，點擊星嶼可查看物資是否已拿完。</li>
-          <li><b>生態值與快速刷新技巧：</b>星嶼資源採集受限於「生態值」，顯示「星嶼已枯竭」代表已無資源；建議先挖樹和草叢（生態值扣較少），最後再挖石頭（扣最多）。不需在枯竭星嶼呆著，離開後再次登陸新星嶼，生態與物資會重新刷新。</li>
-          <li><b>路線切換（如何去其他星系）：</b>進入星海時只有一個地區，點擊地圖邊緣的「紅色通道箭頭」即可隨意切換（例如：從禾夏地圖上方進塔法、下方進沐雪季）。</li>
-          <li><b>共用機關記憶法：</b>塔法與禾夏有超過 30 座同名或同模組星嶼（如立柱之嶼、奇遇迷蹤露嶼、茶歇之嶼、風車類星嶼），機關解法完全通用，只要記住「箭頭交匯處挖 2 次、對稱缺角補種、先找留聲機／木牌」即可秒解。</li>
-        </ul>
-      </div>
+        </div>
+      </details>
     </div>
 
     <div class="subtabs" id="isletGalaxyTabs" style="margin-top:14px">
@@ -3011,6 +3030,136 @@ GACHA_SOURCE.forEach((g, i) => DB.gacha.push({id:'ga-'+(i+1), name:g[0], rarity:
 // 把自訂資料接回 DB
 appendCustomToDB();
 
+/* 關鍵魚種百科補強（任務用） */
+(function ensureKeyFishWiki(){
+  const extras = [
+    { name:'三色錦鯉', content:'禾夏星海限定魚（如湖心嶼水域）。伊佐奇好感／進階任務需要提交 1 隻，釣到請務必保留。' },
+    { name:'巨骨舌魚', content:'塔法河流等水域可釣到的金色稀有魚。友鄰好感任務可能需要，建議至少保留 1 隻在倉庫。' },
+    { name:'鱷雀鱔', content:'塔法山地湖泊之嶼等水域主要出沒的金色稀有魚。友鄰好感任務可能需要，建議至少保留 1 隻在倉庫。' },
+    { name:'流金石', content:'挖礦產出的礦物。熱貝爾指定喜愛（約 300% 好感），也可作為製作材料。' },
+    { name:'肉餅蒸蛋', content:'葷菜料理，適合熱貝爾等喜歡葷菜的友鄰作客宴請。' },
+    { name:'綠色', content:'配色標籤。部分友鄰（如熱貝爾）對綠色物件有好感。' }
+  ];
+  extras.forEach(ex => {
+    let w = (DB.wiki || []).find(x => x.name === ex.name);
+    if (!w) {
+      DB.wiki.push({ id: 'wk-extra-' + ex.name, name: ex.name, category: '物品介紹', desc: '任務／送禮相關', obtain: '遊戲內取得', use: ex.content, note: '', content: ex.content });
+    } else {
+      w.use = (w.use ? w.use + '　' : '') + ex.content;
+      w.content = (w.content || '') + ' ' + ex.content;
+    }
+  });
+})();
+
+/* 百科僅保留非食譜／非食材／非生物條目 */
+(function pruneWikiOverlaps(){
+  const recipes = new Set((DB.recipes || []).map(r => r.name));
+  const ingredients = new Set((DB.ingredients || []).map(i => i.name));
+  const creatures = new Set((DB.creatures || []).map(c => c.name));
+  (DB.recipes || []).forEach(r => (r.mats || []).forEach(m => { if (m && m.name) ingredients.add(m.name); }));
+  DB.wiki = (DB.wiki || []).filter(w => {
+    const n = w.name || '';
+    if (recipes.has(n) || ingredients.has(n) || creatures.has(n)) return false;
+    return true;
+  });
+  // 任務相關礦物／標籤仍可留在百科；魚類若已在生物圖鑑則已剔除
+  window.__LOOKUP = { recipes, ingredients, creatures };
+  window.__lookupReady = true;
+})();
+
+
+function buildLookupSets(){
+  if (window.__lookupReady) return;
+  const recipes = new Set((DB.recipes || []).map(r => r.name));
+  const ingredients = new Set((DB.ingredients || []).map(i => i.name));
+  const creatures = new Set((DB.creatures || []).map(c => c.name));
+  // also dish names / ingredient aliases from mats
+  (DB.recipes || []).forEach(r => (r.mats || []).forEach(m => { if (m && m.name) ingredients.add(m.name); }));
+  window.__LOOKUP = { recipes, ingredients, creatures };
+  window.__lookupReady = true;
+}
+function classifyEntity(name){
+  buildLookupSets();
+  const n = (name || '').trim().replace(/^✨\s*/, '');
+  if (!n) return 'wiki';
+  const L = window.__LOOKUP;
+  if (L.recipes.has(n)) return 'recipe';
+  if (L.creatures.has(n)) return 'creature';
+  if (L.ingredients.has(n)) return 'ingredient';
+  // heuristic for creature-like / fish / bugs when not in DB name exactly
+  if (/魚|蟹|蝦|貝|蟲|蝶|蛾|甲蟲|獨角仙|金龜|螢火|水母|海星|海膽|錦鯉|鱷雀|巨骨舌/.test(n) && !L.recipes.has(n)) {
+    // prefer creature if looks biological
+    if (!/茶|包|飯|湯|麵|串|派|餅|汁|煲|燒|烤|燉|粥|糕|蛋糕|沙拉|披薩/.test(n)) return 'creature';
+  }
+  // ingredient categories often used in recipes
+  if (/類$|肉|蔬菜|水果|穀物|菇|海鮮|魚類|小麥|雞蛋|牛奶|番茄|辣椒|雜草|流金石|石英|碎木|原木|肥料|鮮花|竹子|蘋果|酪梨|芒果/.test(n)) {
+    if (!L.recipes.has(n)) return 'ingredient';
+  }
+  return 'wiki';
+}
+function jumpToEntity(name){
+  if (!name) return;
+  const kind = classifyEntity(name);
+  const tab = kind === 'recipe' ? 'recipes' : kind === 'ingredient' ? 'ingredients' : kind === 'creature' ? 'creatures' : 'wiki';
+  switchTab(tab);
+  setTimeout(() => {
+    if (kind === 'recipe') {
+      VIEW.recipes = VIEW.recipes || {};
+      const inp = $('#recipeSearch');
+      if (inp) inp.value = name;
+      if (typeof renderRecipes === 'function') renderRecipes();
+    } else if (kind === 'ingredient') {
+      VIEW.ingredients = VIEW.ingredients || {};
+      const inp = $('#ingredientSearch');
+      if (inp) inp.value = name;
+      if (typeof renderIngredients === 'function') renderIngredients();
+    } else if (kind === 'creature') {
+      VIEW.creatures = VIEW.creatures || {};
+      const inp = $('#creatureSearch');
+      if (inp) inp.value = name;
+      if (typeof renderCreatures === 'function') renderCreatures();
+    } else {
+      VIEW.wiki = VIEW.wiki || {};
+      VIEW.wiki.cat = '全部';
+      const inp = $('#wikiSearch');
+      if (inp) inp.value = name;
+      if (typeof renderWiki === 'function') renderWiki();
+    }
+    setTimeout(() => {
+      const grid = kind === 'recipe' ? '#recipeGrid' : kind === 'ingredient' ? '#ingredientGrid' : kind === 'creature' ? '#creatureGrid' : '#wikiGrid';
+      const cards = $$(grid + ' .card');
+      for (const c of cards) {
+        if ((c.textContent || '').includes(name)) { c.scrollIntoView({ behavior:'smooth', block:'center' }); break; }
+      }
+    }, 100);
+  }, 40);
+}
+function jumpToWikiName(name){ jumpToEntity(name); }
+
+function entityTag(text, cls){
+  const kind = classifyEntity(text);
+  const tip = kind === 'recipe' ? '查食譜' : kind === 'ingredient' ? '查食材' : kind === 'creature' ? '查生物' : '查百科';
+  return '<span class="tag wiki-tag ' + (cls || '') + '" data-entity-name="' + esc(text) + '" data-entity-kind="' + kind + '" title="點擊' + tip + '">' + esc(text) + '</span>';
+}
+function wikiTag(text, cls){ return entityTag(text, cls); }
+
+
+const NPC_ENCOUNTER_TIP = {
+  '伊佐奇': '偶遇／好感進階可能需要提交禾夏「三色錦鯉」1 隻。',
+  '薩飛里': '塔法草原系偶遇較常見；可能索取塔法特產或稀有魚。',
+  '熱貝爾': '星海偶遇後，留意礦物與葷菜相關委託。',
+  '雲果': '偶遇任務多為採集／作物類小委託。',
+  '綿朵莉': '偶遇任務多為鮮花／尋物類。',
+  '納蕾娜': '偶遇任務可能與海岸／貝類相關。',
+  '哈佩諾': '偶遇任務多為星海巡查／物資補給。',
+  '鶴玉': '偶遇任務可能與茶飲／種植相關。',
+  '蠻蠻': '偶遇任務多為互動／陪聊類。',
+  '多傑朗': '偶遇任務可能索取海鮮或帽子相關。',
+  '緹卡': '偶遇任務多為水果／農牧小委託。',
+  '幻雪': '偶遇任務依活動／區域刷新為準。'
+};
+
+
 /*__DATA_END__*/
 // ============================================================
 // 畫面渲染
@@ -3446,15 +3595,18 @@ function renderRecipeFilters(){
     '<button class="chip" type="button" data-action="recipe-random">🎲 隨機推薦料理</button>';
 }
 function recipeCard(r){
+  const matHtml = (r.mats || []).map(m =>
+    '<span class="wiki-tag" data-entity-name="' + esc(m.name) + '" title="查食材">' + esc(m.name) + '</span>×' + m.qty
+  ).join('、');
   return '<article class="card recipe-card" data-id="' + esc(r.id) + '">' +
-    '<h3>' + esc(r.name) + '</h3>' +
+    '<h3><span class="wiki-tag" data-entity-name="' + esc(r.name) + '" title="查食譜">' + esc(r.name) + '</span></h3>' +
     '<div class="sub">' + esc(r.tool) + ' · ' + esc(r.cat) + ' · 廚師 Lv.' + r.lv + '</div>' +
     '<div class="recipe-meta">' +
       (r.rank !== '普通' ? qualityTag(r.rank) : '') +
       (r.effect ? tag('✨ ' + r.effect, 'green') : '') +
       tag('口味 ' + r.taste) +
     '</div>' +
-    '<div class="kv"><span>材料</span><b>' + esc(r.mats.map(m => m.name + '×' + m.qty).join('、')) + '</b></div>' +
+    '<div class="kv"><span>材料</span><b>' + matHtml + '</b></div>' +
     '<div class="kv"><span>基礎體力</span><b>' + r.stamina + '</b></div>' +
     '<div class="kv"><span>售價</span><b>' + r.price + '</b></div>' +
     '<div class="kv"><span>取得</span><b>' + esc(r.obtain) + '</b></div>' +
@@ -3533,15 +3685,18 @@ const HOST_GUIDE = {
   '鶴玉': { ok:'地三鮮、馥郁瓜果茶、清淡茶飲與熱點', no:'生鮮魚腥（生魚片／壽司類）、冰冷金屬元素' }
 };
 function giftCard(n){
-  const line = (label, arr, cls) => '<div class="gift-line"><span class="lab">' + label + '</span>' + (arr && arr.length ? arr.map(x => tag(x, cls)).join('') : '<span class="tag">尚無資料</span>') + '</div>';
+  const line = (label, arr, cls) => '<div class="gift-line"><span class="lab">' + label + '</span>' + (arr && arr.length ? arr.map(x => wikiTag(x, cls)).join('') : '<span class="tag">尚無資料</span>') + '</div>';
   const hg = HOST_GUIDE[n.name];
   const hostBlock = hg
     ? ('<div class="host-guide"><div class="hg-title">🍽️ 作客宴請指南</div>' +
        '<div class="hg-row"><b class="hg-ok">🍽️ 作客推薦：</b>' + esc(hg.ok) + '</div>' +
        '<div class="hg-row"><b class="hg-no">🚫 作客避雷：</b>' + esc(hg.no) + '</div></div>')
     : '';
+  const tip = (typeof NPC_ENCOUNTER_TIP !== 'undefined' && NPC_ENCOUNTER_TIP[n.name])
+    ? ('<div class="npc-encounter-tip">🧭 偶遇任務：' + esc(NPC_ENCOUNTER_TIP[n.name]) + '</div>')
+    : '<div class="npc-encounter-tip">🧭 偶遇任務：星海邂逅島可觸發尋物／採集／交付稀有物或初次結識互動。</div>';
   return '<article class="card npc-card" data-id="' + esc(n.id) + '">' +
-    '<div class="npc-head"><span class="npc-avatar-big">' + n.emoji + '</span><div><h3>' + esc(n.name) + '</h3><div class="birthday">🎂 ' + esc(n.birthday) + '</div></div></div>' +
+    '<div class="npc-head"><span class="npc-avatar-big">' + n.emoji + '</span><div><h3>' + esc(n.name) + '</h3>' + tip + '<div class="birthday">🎂 ' + esc(n.birthday) + '</div></div></div>' +
     line('❤️ 喜愛 300%', n.loves, 'gold') +
     line('💛 好感 200%', n.likes, '') +
     line('😡 反感（退回）', n.hates, 'red') +
@@ -3697,7 +3852,7 @@ function renderCreatureFilters(){
 function creatureCard(c){
   return '<article class="card" data-id="' + esc(c.id) + '">' +
     collectBox(c) +
-    '<h3>' + esc(c.name) + '</h3>' +
+    '<h3><span class="wiki-tag" data-entity-name="' + esc(c.name) + '" title="查生物">' + esc(c.name) + '</span></h3>' +
     '<div class="sub">' + esc(c.category) + ' · ' + esc(c.location) + ' · ' + esc(c.region) + '</div>' +
     '<div class="tags">' + qualityTag(c.quality) + tag(c.season, 'green') + tag(c.time) + tag(c.weather || '不限', c.weather !== '不限' ? 'blue' : '') + tag('🪙 ' + c.price, 'gold') + '</div>' +
     '<div class="kv"><span>出沒地點</span><b>' + esc(c.location) + '／' + esc(c.region) + '</b></div>' +
@@ -4042,12 +4197,15 @@ function renderIngredients(){
   $('#ingredientCount').textContent = list.length;
   $('#ingredientGrid').innerHTML = list.slice(0, VIEW.ingredients.page).map(i => {
     const used = DB.recipes.filter(r => r.tags.includes(i.name) || r.name.includes(i.name)).slice(0, 5).map(r => r.name);
+    const usedHtml = used.length
+      ? used.map(n => '<span class="wiki-tag" data-entity-name="' + esc(n) + '" title="查食譜">' + esc(n) + '</span>').join('、')
+      : '多道隱藏食譜';
     return '<article class="card" data-id="' + esc(i.id) + '">' +
-      '<h3>🍑 ' + esc(i.name) + '</h3>' +
+      '<h3>🍑 <span class="wiki-tag" data-entity-name="' + esc(i.name) + '" title="查食材">' + esc(i.name) + '</span></h3>' +
       '<div class="sub">' + esc(i.type) + ' · 🪙 ' + i.price + '</div>' +
       '<div class="kv"><span>取得</span><b>' + esc(i.source) + '</b></div>' +
       '<div class="kv"><span>解鎖等級</span><b>' + esc(i.level) + '</b></div>' +
-      '<div class="kv"><span>可用於</span><b>' + esc(used.length ? used.join('、') : '多道隱藏食譜') + '</b></div>' +
+      '<div class="kv"><span>可用於</span><b>' + usedHtml + '</b></div>' +
       '<div class="desc">' + esc(i.desc) + '</div>' +
       '<div class="desc" style="color:var(--purple);font-weight:700">⚠ ' + esc(i.note) + '</div>' +
       cardActions(i) +
@@ -4062,7 +4220,8 @@ const DAILY_GROUPS = [
     ['d1','採作物和花澆水','遊戲說「每天澆水，作物才會長得好」；每天澆水，還有機會培育出新的花色。','重複'],
     ['d2','看作物收購價、賣作物','作物收購價每天 12 點和 20 點更新，會隨市場需求上漲或下跌。','隨機'],
     ['d3','逛逛連商店','商店每天都會更新。','隨機'],
-    ['d4','烹飪料理','用流理臺烹飪，學會更多食譜可以提升廚師等級；重複烹飪拿到的經驗每天有上限。','重複']
+    ['d4','烹飪料理','用流理臺烹飪，學會更多食譜可以提升廚師等級；重複烹飪拿到的經驗每天有上限。','重複'],
+    ['d4b','星配送','初始每日 2 次，升級後可增加次數。','重複']
   ]},
   { title:'💌 友鄰', icon:'👥', tasks:[
     ['d5','找每位友鄰聊天','每天第一次和友鄰聊天，會提升親密度。','隨機'],
@@ -4834,6 +4993,8 @@ VIEW.islets = VIEW.islets || { q:'', galaxy:'taffa' };
 
 function isletCardHTML(it){
   const collected = !!(state.collected && state.collected[it.id]);
+  const isEncounter = /邂逅|NPC 偶遇|偶遇島/.test((it.reward||'') + (it.eco||'') + (it.note||'') + (it.name||''));
+  const npcBtn = isEncounter ? '<button class="mini-btn" type="button" data-tab="gifts">💌 跳轉 NPC</button>' : '';
   return '<article class="card islet-card' + (collected ? ' collected' : '') + '" data-id="' + esc(it.id) + '">' +
     '<h3>【星嶼｜' + esc(it.no) + ' ' + esc(it.name) + '】</h3>' +
     '<div class="kv"><span>類型與獎勵</span><b>' + esc(it.reward) + '</b></div>' +
@@ -4844,7 +5005,7 @@ function isletCardHTML(it){
     '<div class="kv"><span>備註</span><b>' + esc(it.note || '—') + '</b></div>' +
     '<div class="card-actions">' +
       '<button class="mini-btn" type="button" data-collect="' + esc(it.id) + '">' + (collected ? '✓ 已探索' : '✓ 標記已探索') + '</button>' +
-      '<button class="mini-btn" type="button" data-tab="gifts">💌 跳轉 NPC</button>' +
+      npcBtn +
     '</div></article>';
 }
 
@@ -4866,8 +5027,8 @@ function renderIslets(){
     }
     if ($('#isletCount')) $('#isletCount').textContent = list.length;
 
-    const warnTaffa = '<div class="islet-warn">塔法必留稀有魚：在塔法河流與山地湖泊釣到的金色魚類「巨骨舌魚」與「鱷雀鱔」務必各保留至少 1 隻在倉庫，避免後續友鄰好感任務卡關。</div>';
-    const warnHexia = '<div class="islet-warn">在《星布谷地》進行「禾夏」星海旅行（如湖心嶼）時，釣到的限定魚類「三色錦鯉」務必要留下來，因為「伊佐奇」的好感任務需要提交一隻才能完成。</div>';
+    const warnTaffa = '<div class="islet-warn">塔法必留稀有魚：在塔法河流與山地湖泊釣到的金色魚類「<a href="#" class="wiki-jump" data-wiki-name="巨骨舌魚">巨骨舌魚</a>」與「<a href="#" class="wiki-jump" data-wiki-name="鱷雀鱔">鱷雀鱔</a>」務必各保留至少 1 隻在倉庫，避免後續友鄰好感任務卡關。</div>';
+    const warnHexia = '<div class="islet-warn">禾夏必留稀有魚：禾夏（如湖心嶼）時釣到的限定魚類「<a href="#" class="wiki-jump" data-wiki-name="三色錦鯉">三色錦鯉</a>」務必要留下來，因為「伊佐奇」的好感任務需要提交一隻才能完成。</div>';
     const grid = '<div class="grid">' + (list.map(isletCardHTML).join('') || emptyBox('沒有符合的星嶼。')) + '</div>';
 
     if (galaxy === 'taffa' && panelT) {
@@ -5302,6 +5463,13 @@ function bindEvents(){
     }
     if (e.target.id === 'reverseSearch'){
       renderReverse();
+      return;
+    }
+    const wikiJumpEl = e.target.closest('.wiki-jump, .wiki-tag, [data-wiki-name], [data-entity-name]');
+    if (wikiJumpEl && wikiJumpEl.dataset){
+      e.preventDefault();
+      const nm = wikiJumpEl.dataset.entityName || wikiJumpEl.dataset.wikiName;
+      if (nm) jumpToEntity(nm);
       return;
     }
     if (e.target.closest('.dew-link')){
