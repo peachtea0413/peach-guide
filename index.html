@@ -199,27 +199,85 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(12px,2.5vw,26px) 64px}
 /* ============ 分頁導覽 ============ */
 .tab-nav{
   position:relative !important; top:auto !important; z-index:50;
-  display:flex !important; flex-wrap:wrap !important; gap:0.6rem !important;
+  display:grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.55rem !important;
   padding:10px 2px 14px !important;
   background:var(--bg); border-bottom:1px solid var(--line);
   max-width:1240px; margin:0 auto 2.2rem !important;
   height:auto !important; min-height:fit-content !important; max-height:none !important;
   overflow:visible !important;
+  backdrop-filter: blur(10px);
 }
 .tab{
-  flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  border:1.5px solid var(--line);background:var(--card);color:var(--ink);
-  border-radius:12px;padding:6px 9px 7px;font-size:11.5px;font-weight:800;white-space:nowrap;
-  min-width:70px;line-height:1.2;box-shadow:0 2px 8px rgba(91,33,182,.07);transition:all .16s;
+  min-width:0 !important;
+  width:100%;
+  height:100%;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:3px;
+  border-radius:12px;
+  padding:8px 6px 9px !important;
+  font-size:12.5px !important;
+  font-weight:800;
+  line-height:1.25 !important;
+  white-space:normal !important;
+  text-align:center;
+  word-break:break-word;
+  overflow-wrap:anywhere;
+  box-shadow:0 2px 8px rgba(91,33,182,.08);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease, outline-color .18s ease;
 }
-.ticon{font-size:19px;line-height:1.05}
-.tab:hover{border-color:var(--purple);color:var(--purple);transform:translateY(-1px)}
-.tab.active{background:linear-gradient(135deg,var(--btn-a),var(--btn-b));color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(124,58,237,.3)}
+/* 奇數：深紫底白字 */
+.tab-nav .tab:nth-child(odd){
+  background:#5B21B6 !important;
+  color:#FFFFFF !important;
+  border:1.5px solid #4C1D95 !important;
+}
+/* 偶數：淺紫底深紫字 */
+.tab-nav .tab:nth-child(even){
+  background:#EDE9FE !important;
+  color:#4C1D95 !important;
+  border:1.5px solid #DDD6FE !important;
+}
+.ticon{font-size:18px;line-height:1.05;display:block}
+.tab:hover{transform:translateY(-1px);filter:brightness(1.06)}
+/* 選中：琥珀外框＋陰影，一眼可辨 */
+.tab.active{
+  outline: 2px solid #F59E0B !important;
+  outline-offset: 2px !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(91, 33, 182, 0.35) !important;
+  filter: brightness(1.05);
+}
+[data-theme="dark"] .tab-nav .tab:nth-child(odd){
+  background:#6D28D9 !important;
+  border-color:#5B21B6 !important;
+  color:#fff !important;
+}
+[data-theme="dark"] .tab-nav .tab:nth-child(even){
+  background:rgba(237,233,254,.18) !important;
+  color:#EDE9FE !important;
+  border-color:rgba(221,214,254,.35) !important;
+}
+@media (min-width:1024px){
+  .tab-nav{ grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+}
+@media (max-width:1023px) and (min-width:640px){
+  .tab-nav{ grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
+}
+@media (max-width:639px){
+  .tab-nav{ grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap:0.45rem !important; }
+  .tab{ font-size:12px !important; padding:7px 4px 8px !important; }
+  .ticon{ font-size:16px; }
+}
 @media (max-width:880px){
   .topbar{position:sticky; top:0; z-index:999}
   .tab-nav{
     position:relative !important; top:auto !important;
-    flex-wrap:wrap !important; overflow:visible !important;
+    overflow:visible !important;
     margin-bottom:2.2rem !important;
   }
 }
@@ -528,7 +586,7 @@ label.field textarea{min-height:60px;resize:vertical}
   .filter-label{min-width:100%}
   .prog-row .bar{min-width:80px}
   .legend{grid-template-columns:1fr 1fr}
-  .tab{padding:7px 10px;font-size:12px}
+  /* tab size from grid rules */
 }
 @media (max-width:480px){
   .legend{grid-template-columns:1fr}
@@ -795,11 +853,8 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast, .moda
   display:flex; justify-content:center; margin:28px 0 8px; padding:16px 0;
 }
 .bottom-add .btn{ min-width:220px; }
-.tab-nav{ backdrop-filter: blur(10px); overflow-x:auto; -webkit-overflow-scrolling:touch; flex-wrap:nowrap !important; scrollbar-width:thin; }
-.tab-nav .tab{ flex:0 0 auto; }
-@media (max-width:880px){
-  .tab-nav{ flex-wrap:nowrap !important; overflow-x:auto !important; }
-}
+/* tab-nav grid rules moved above */
+
 
 
 .guide-full-img{width:100%;height:auto;object-fit:contain;display:block;border-radius:14px;cursor:zoom-in;background:var(--soft)}
@@ -808,7 +863,7 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast, .moda
 .lightbox img{max-width:min(960px,100%);max-height:92vh;width:auto;height:auto;object-fit:contain;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
 .brand .name{font-size:0.97rem}
 .font-size-bar button{width:1.75rem;height:1.75rem;font-size:0.7rem}
-.tab{font-size:0.72rem;min-width:4.4rem;padding:0.4rem 0.55rem 0.45rem}
+/* .tab size controlled by grid tab rules */
 .ticon{font-size:1.2rem}
 .btn{font-size:0.85rem;padding:0.55rem 1rem}
 .card h3{font-size:0.9rem}
