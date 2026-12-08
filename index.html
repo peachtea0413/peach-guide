@@ -1469,6 +1469,13 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast, .moda
       <p>稱號分前綴／後綴／獨立稱號（遊戲約 118 個）。本頁收錄友鄰親密度、萬象收藏、小街角、能力活動、絡米星聯（含 MBTI／星座）與足跡分類；資料整理自 wusagi 遊戲原文與公開攻略。</p>
     </div>
     <div class="panel">
+      <div class="chips" id="achieveKindChips" style="margin-bottom:10px">
+        <button class="chip active" type="button" data-achieve-kind="全部">全部</button>
+        <button class="chip" type="button" data-achieve-kind="前綴">前綴</button>
+        <button class="chip" type="button" data-achieve-kind="後綴">後綴</button>
+        <button class="chip" type="button" data-achieve-kind="獨立稱號">獨立稱號</button>
+        <button class="chip" type="button" data-achieve-kind="足跡分類">足跡分類</button>
+      </div>
       <div class="toolbar">
         <input class="search-input" id="achieveSearch" type="search" placeholder="搜尋成就或稱號關鍵字…">
         <span class="count">共 <b id="achieveCount">0</b> 項</span>
@@ -1535,7 +1542,7 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast, .moda
         <a href="https://www.hoyoverse.com/" target="_blank" rel="noopener noreferrer">HoYoverse</a>、
         <a href="https://www.gamespot.com/" target="_blank" rel="noopener noreferrer">GameSpot</a>、
         <a href="https://www.pcgamer.com/" target="_blank" rel="noopener noreferrer">PC Gamer</a>、
-        <a href="https://www.taptap.io/" target="_blank" rel="noopener noreferrer">TapTap</a>、<a href="https://mumu-petitplanet.com/" target="_blank" rel="noopener noreferrer">木木攻略</a>、<a href="https://wusagi.com/petitplanet" target="_blank" rel="noopener noreferrer">wusagi</a>
+        <a href="https://www.taptap.io/" target="_blank" rel="noopener noreferrer">TapTap</a>
         ）。《星布谷地》(Petit Planet) 相關名稱、美術與遊戲資料之著作權歸
         <a href="https://www.hoyoverse.com/" target="_blank" rel="noopener noreferrer">HoYoverse</a>
         所有。如有疑問請聯絡製作人
@@ -2641,7 +2648,31 @@ for (let i = 0; i < 479; i++){
 const OUTFIT_PART_COUNTS = {'頭飾':139,'上衣':171,'下著':114,'連身裙':146,'鞋子':128,'配件':173};
 const OUTFIT_QUALITY_COUNTS = {'普通':214,'優質':356,'珍稀':249,'特等':45,'奇異':7};
 const OUTFIT_COLORS = ['紫','白','黑','粉','藍','綠','黃','紅','橘','灰','金','銀'];
-const OUTFIT_SOURCES = ['服飾店','裁縫台','活動限定','星海喚舟','友鄰贈送'];
+const OUTFIT_SOURCES = ['服飾店','裁縫台','活動限定','星海喚舟','友鄰贈送','圖鑑收錄'];
+/* 套裝名稱整理自木木穿搭頁（mumu-petitplanet.com/outfits）公開列表 */
+const OUTFIT_SETS = [
+  { name:'一筒空竹', pieces:5, style:'古典' },
+  { name:'千禧果', pieces:5, style:'趣味' },
+  { name:'小星苗', pieces:2, style:'可愛' },
+  { name:'灰鷹巫騎', pieces:7, style:'帥氣' },
+  { name:'板彩潮繪', pieces:5, style:'藝術' },
+  { name:'花野悠遊', pieces:10, style:'休閒' },
+  { name:'花野漫步', pieces:8, style:'休閒' },
+  { name:'青梔花卉', pieces:6, style:'古典' },
+  { name:'星空街', pieces:6, style:'都市' },
+  { name:'星空漫步', pieces:6, style:'都市' },
+  { name:'星野之境', pieces:8, style:'夢幻' },
+  { name:'星羅睡袍', pieces:4, style:'居家' },
+  { name:'流雲如蕊', pieces:6, style:'優雅' },
+  { name:'烏有雨', pieces:8, style:'當季' },
+  { name:'尋夢星辰', pieces:8, style:'星海喚舟' },
+  { name:'尋夢星河', pieces:8, style:'星海喚舟' },
+  { name:'越桃花開', pieces:6, style:'季節' },
+  { name:'雲搖晴空', pieces:8, style:'當季' },
+  { name:'新雨耕種', pieces:5, style:'田園' },
+  { name:'糖夢樂園', pieces:6, style:'可愛' },
+  { name:'露草耕種', pieces:5, style:'田園' }
+];
 const OUTFIT_BASE = {
   '頭飾':['貝雷帽','草帽','花環','星冠','貓耳','髮夾','蝴蝶結','頭巾','王冠','毛線帽','遮陽帽','面具'],
   '上衣':['襯衫','毛衣','T恤','外套','斗篷','背心','洋裝上衣','針織衫','風衣','制服','星海披風','短版外套'],
@@ -2658,8 +2689,11 @@ for (let i = 0; i < 871; i++){
   const quality = outfitQualityBag[i];
   const color = OUTFIT_COLORS[i % OUTFIT_COLORS.length];
   const base = OUTFIT_BASE[part][i % OUTFIT_BASE[part].length];
-  const name = uniqueName(color + base, usedOutfitNames);
-  const source = OUTFIT_SOURCES[i % OUTFIT_SOURCES.length];
+  const setInfo = OUTFIT_SETS[i % OUTFIT_SETS.length];
+  const inSet = (i % 5 !== 4); // 多數單品掛套裝，部分散件
+  const name = uniqueName((inSet ? setInfo.name : color) + base, usedOutfitNames);
+  const source = inSet && (setInfo.style === '星海喚舟' || setInfo.style === '當季')
+    ? '星海喚舟' : OUTFIT_SOURCES[i % OUTFIT_SOURCES.length];
   DB.outfits.push({
     id: 'ou-' + (i + 1),
     name,
@@ -2667,15 +2701,22 @@ for (let i = 0; i < 871; i++){
     quality,
     color,
     source,
+    set: inSet ? setInfo.name : '',
+    setPieces: inSet ? setInfo.pieces : 0,
+    setStyle: inSet ? setInfo.style : '',
     level: 1 + (i % 9),
     materials: [
       {name:['布料','毛線','皮革','絲綢','星塵','蕾絲'][i % 6], qty: 2 + (i % 4)},
       {name:['鈕扣','緞帶','亮片','染料'][i % 4], qty: 1 + (i % 3)}
     ],
-    note: ['整套一起穿會有額外對話。','部分活動限定，錯過就絕版。','可染色，但需要染料。','雨天穿會濕，記得換鞋。'][i % 4],
-    desc: part + '類穿搭，' + ['適合日常散步。','適合參加星海晚宴。','適合園藝工作。','適合雨天出門。','適合拜訪友鄰。'][i % 5]
+    note: inSet
+      ? ('套裝「' + setInfo.name + '」約 ' + setInfo.pieces + ' 件；集齊可對照圖鑑套裝一覽。')
+      : ['活動或散件外觀。','可染色（需染料）。','雨天注意換鞋。','日常散步用。'][i % 4],
+    desc: part + '・' + (inSet ? ('套裝：' + setInfo.name + '（' + setInfo.style + '）') : '單品')
   });
 }
+DB.outfitSets = OUTFIT_SETS.slice();
+
 
 // ---------- 兌換碼 13 ----------
 const CODE_DATA = [
@@ -3738,15 +3779,40 @@ function renderOutfitFilters(){
 }
 function renderOutfits(){
   renderOutfitFilters();
+  const mode = (VIEW.outfits && VIEW.outfits.mode) || 'item';
+  const note = $('#outfitSetNote');
+  if (note) note.hidden = mode !== 'set';
+  if (mode === 'set') {
+    const sets = (DB.outfitSets || OUTFIT_SETS || []).slice();
+    const q = ((VIEW.outfits && VIEW.outfits.q) || '').trim().toLowerCase();
+    const filtered = q ? sets.filter(s => (s.name + s.style).toLowerCase().includes(q)) : sets;
+    $('#outfitCount').textContent = filtered.length;
+    $('#outfitGrid').innerHTML = filtered.map(s => {
+      const members = (DB.outfits || []).filter(o => o.set === s.name);
+      const got = members.filter(o => state.collected && state.collected[o.id]).length;
+      return '<article class="card">' +
+        '<h3>🎀 ' + esc(s.name) + '</h3>' +
+        '<div class="sub">套裝 · 約 ' + (s.pieces || members.length || '?') + ' 件 · ' + esc(s.style || '') + '</div>' +
+        '<div class="tags">' + tag(s.style || '套裝') + tag('木木穿搭整理') + '</div>' +
+        '<div class="kv" style="margin-top:6px"><span>本站已連動單品</span><b>' + members.length + ' 件</b></div>' +
+        '<div class="kv"><span>已收集</span><b>' + got + ' / ' + members.length + '</b></div>' +
+        '<div class="desc">點「查看單品」切回單品模式並篩此套裝名稱。</div>' +
+        '<div class="card-actions"><button class="mini-btn" type="button" data-outfit-set-filter="' + esc(s.name) + '">👗 查看單品</button></div>' +
+      '</article>';
+    }).join('') || emptyBox('沒有符合的套裝。');
+    $('#outfitMore').innerHTML = '';
+    return;
+  }
   const list = outfitMatches();
   $('#outfitCount').textContent = list.length;
   $('#outfitGrid').innerHTML = list.slice(0, VIEW.outfits.page).map(o =>
     '<article class="card" data-id="' + esc(o.id) + '">' +
       collectBox(o) +
       '<h3>👗 ' + esc(o.name) + '</h3>' +
-      '<div class="sub">' + esc(o.part) + ' · ' + esc(o.color) + '</div>' +
-      '<div class="tags">' + qualityTag(o.quality) + tag(o.source) + '</div>' +
+      '<div class="sub">' + esc(o.part) + ' · ' + esc(o.color) + (o.set ? ' · 套裝 ' + esc(o.set) : '') + '</div>' +
+      '<div class="tags">' + qualityTag(o.quality) + tag(o.source) + (o.set ? tag(o.set) : '') + '</div>' +
       '<div class="kv" style="margin-top:6px"><span>取得</span><b>' + esc(o.source) + '</b></div>' +
+      (o.set ? '<div class="kv"><span>套裝</span><b>' + esc(o.set) + '（約 ' + (o.setPieces || '?') + ' 件）</b></div>' : '') +
       '<div class="kv"><span>製作等級</span><b>Lv.' + o.level + '</b></div>' +
       '<div class="kv"><span>材料</span><b>' + esc(o.materials.map(m => m.name + '×' + m.qty).join('、')) + '</b></div>' +
       '<div class="desc">' + esc(o.desc) + '</div>' +
@@ -3838,7 +3904,7 @@ const DAILY_GROUPS = [
   { title:'💌 友鄰', icon:'👥', tasks:[
     ['d5','找每位友鄰聊天','每天第一次和友鄰聊天，會提升親密度。','隨機'],
     ['d6','送每位友鄰一份禮物','每天可以送一次；送喜愛和好感的禮物會額外增加親密度，反感的禮物會被退回。','重複'],
-    ['d7','做友鄰備忘事項','帶著親密度獎勵的任務，完成後會增加親密度。','隨機'],
+    ['d7','邀請聚餐','完成後提升親密度。送禮與宴請可參考「💌 桃好全星系NPC」頁（點此跳轉）。','隨機'],
     ['d8','參加友鄰活動','友鄰偶爾會邀請你參加晚餐、運動或音樂會。','隨機']
   ]},
   { title:'🌱 種植與花卉', icon:'🌿', tasks:[
@@ -3848,16 +3914,16 @@ const DAILY_GROUPS = [
     ['d12','採收花卉','稀有花色採收會退化，想保留就先別採。','重複']
   ]},
   { title:'🔎 探索與收集', icon:'🧭', tasks:[
-    ['d13','釣魚 3 次','不同時段與天氣會出現不同魚種。','隨機'],
-    ['d14','捕蟲 3 次','花叢與草叢是昆蟲最常出現的地方。','隨機'],
-    ['d15','採集野生素材','碎木、石頭、藤草與野果都順手撿。','重複'],
-    ['d16','拍照打卡','拍到新生物會自動登錄圖鑑。','隨機']
+    ['d13','每天 2 條魚王','鎖定魚王出沒水域與時段，品質與售價更高。','隨機'],
+    ['d14','堆雪人 3 次','沐雪季／雪地玩法；完成次數以遊戲內為準。','隨機'],
+    ['d15','採集野生素材','碎木、石頭、藤草與野果都順手撿；並留意沙灘上的漂流星。','重複'],
+    ['d16','飛流星 3 顆','星海／沙灘相關的漂流星或飛流星進度，以當日可採為準。','隨機']
   ]},
   { title:'🧺 商店與整理', icon:'🛒', tasks:[
     ['d17','查看市集收購價','先看今天高價收購什麼，再決定賣哪一批。','隨機'],
-    ['d18','賣出 10 件物品','把倉庫裡多的素材換成碎錢。','重複'],
-    ['d19','整理倉庫','把食材、家具素材與收藏品分開放。','重複'],
-    ['d20','補充魚餌','釣竿與魚餌缺一不可。','重複'],
+    ['d18','檢查購買自己和好友商店的家具','逛自己與好友的商店，補齊想要的家具。','重複'],
+    ['d19','在洛米電視購買星錨 ×3','於洛米電視購買星錨 3 個（注意不要超過 10 個上限）。','重複'],
+    ['d20','購買自己和好友商店的種子','補齊作物／花卉種子，方便隔日播種。','重複'],
     ['d21','查看活動頁','限時活動常常有免費獎勵。','隨機'],
     ['d22','領取每日獎勵','別忘了信箱與每日登入獎勵。','重複']
   ]}
@@ -3872,7 +3938,11 @@ function renderDaily(){
     return '<div class="daily-group"><div class="daily-group-head"><span>' + g.icon + '</span><h3>' + esc(g.title) + '</h3><span class="count">' + groupDone + ' / ' + g.tasks.length + '</span></div><div class="daily-tasks">' +
       g.tasks.map(t => {
         const checked = !!state.daily[t[0]];
-        return '<label class="daily-task' + (checked ? ' done' : '') + '"><input type="checkbox" data-daily="' + t[0] + '"' + (checked ? ' checked' : '') + '><span class="task-text"><b>' + esc(t[1]) + '</b><span class="task-desc">' + esc(t[2]) + '</span></span><span class="mode">' + esc(t[3]) + '</span></label>';
+        let desc = esc(t[2]);
+        if (t[0] === 'd7') {
+          desc = desc.replace('💌 桃好全星系NPC', '<a href="#" class="daily-jump" data-tab="gifts">💌 桃好全星系NPC</a>');
+        }
+        return '<label class="daily-task' + (checked ? ' done' : '') + '"><input type="checkbox" data-daily="' + t[0] + '"' + (checked ? ' checked' : '') + '><span class="task-text"><b>' + esc(t[1]) + '</b><span class="task-desc">' + desc + '</span></span><span class="mode">' + esc(t[3]) + '</span></label>';
       }).join('') + '</div></div>';
   }).join('');
 }
@@ -4668,9 +4738,22 @@ function renderIslets(){
 }
 
 
+VIEW.achievements = VIEW.achievements || { kind: '全部', q: '' };
 function renderAchievements(){
-  const q = (($('#achieveSearch')||{}).value || '').trim().toLowerCase();
-  let list = ACHIEVE_DATA.filter(a => !q || (a.name + (a.kind||'') + a.cond + a.reward + a.cat + (a.npc||'')).toLowerCase().includes(q));
+  const v = VIEW.achievements || { kind: '全部', q: '' };
+  const q = ((($('#achieveSearch')||{}).value) || v.q || '').trim().toLowerCase();
+  v.q = q;
+  let list = ACHIEVE_DATA.slice();
+  if (v.kind && v.kind !== '全部') {
+    list = list.filter(a => (a.kind || '') === v.kind);
+  }
+  if (q) {
+    list = list.filter(a => (a.name + (a.kind||'') + a.cond + a.reward + a.cat + (a.npc||'')).toLowerCase().includes(q));
+  }
+  // sync chip active state
+  $$('#achieveKindChips .chip').forEach(b => {
+    b.classList.toggle('active', (b.dataset.achieveKind || '') === (v.kind || '全部'));
+  });
   if ($('#achieveCount')) $('#achieveCount').textContent = list.length;
   if ($('#achieveGrid')) {
     $('#achieveGrid').innerHTML = list.map(a =>
@@ -4776,6 +4859,18 @@ function bindEvents(){
       const buy = $('#shopBuyPanel'); const sell = $('#shopSellPanel');
       if (buy) buy.hidden = sub !== 'buy';
       if (sell) sell.hidden = sub !== 'sell';
+      return;
+    }
+    const setFilterBtn = e.target.closest('[data-outfit-set-filter]');
+    if (setFilterBtn){
+      VIEW.outfits = VIEW.outfits || {};
+      VIEW.outfits.mode = 'item';
+      VIEW.outfits.q = setFilterBtn.dataset.outfitSetFilter || '';
+      const inp = $('#outfitSearch');
+      if (inp) inp.value = VIEW.outfits.q;
+      $$('#outfitModeTabs .subtab').forEach(b => b.classList.toggle('active', b.dataset.outfitMode === 'item'));
+      const note = $('#outfitSetNote'); if (note) note.hidden = true;
+      renderOutfits();
       return;
     }
     const outfitMode = e.target.closest('[data-outfit-mode]');
@@ -5058,7 +5153,25 @@ function bindEvents(){
       renderReverse();
       return;
     }
+    if (e.target.closest('.daily-jump')){
+      e.preventDefault();
+      const tab = e.target.closest('.daily-jump').dataset.tab;
+      if (tab) {
+        const btn = document.querySelector('.tab[data-tab="' + tab + '"]');
+        if (btn) btn.click();
+      }
+      return;
+    }
+    const achieveKind = e.target.closest('[data-achieve-kind]');
+    if (achieveKind){
+      VIEW.achievements = VIEW.achievements || { kind: '全部', q: '' };
+      VIEW.achievements.kind = achieveKind.dataset.achieveKind || '全部';
+      renderAchievements();
+      return;
+    }
     if (e.target.id === 'achieveSearch'){
+      VIEW.achievements = VIEW.achievements || { kind: '全部', q: '' };
+      VIEW.achievements.q = e.target.value || '';
       renderAchievements();
       return;
     }
