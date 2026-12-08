@@ -795,7 +795,11 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast, .moda
   display:flex; justify-content:center; margin:28px 0 8px; padding:16px 0;
 }
 .bottom-add .btn{ min-width:220px; }
-.tab-nav{ backdrop-filter: blur(10px); }
+.tab-nav{ backdrop-filter: blur(10px); overflow-x:auto; -webkit-overflow-scrolling:touch; flex-wrap:nowrap !important; scrollbar-width:thin; }
+.tab-nav .tab{ flex:0 0 auto; }
+@media (max-width:880px){
+  .tab-nav{ flex-wrap:nowrap !important; overflow-x:auto !important; }
+}
 
 
 .guide-full-img{width:100%;height:auto;object-fit:contain;display:block;border-radius:14px;cursor:zoom-in;background:var(--soft)}
@@ -904,14 +908,16 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast, .moda
     <button class="tab" type="button" data-tab="codes"><span class="ticon">🎟️</span><span data-i18n="tab.codes">多汁禮包碼</span></button>
     <button class="tab" type="button" data-tab="events"><span class="ticon">🎊</span><span data-i18n="tab.events">過期就爛限時活動</span></button>
     <button class="tab" type="button" data-tab="recipes"><span class="ticon">👨‍🍳</span><span data-i18n="tab.recipes">桃醉大廚神</span></button>
-    <button class="tab" type="button" data-tab="gifts"><span class="ticon">💌</span><span data-i18n="tab.gifts">桃好你心送禮</span></button>
+    <button class="tab" type="button" data-tab="gifts"><span class="ticon">💌</span><span data-i18n="tab.gifts">桃好全星系NPC</span></button>
+    <button class="tab" type="button" data-tab="shops"><span class="ticon">🏪</span><span data-i18n="tab.shops">桃價還價雜貨鋪</span></button>
     <button class="tab" type="button" data-tab="creatures"><span class="ticon">🦋</span><span data-i18n="tab.creatures">荒野大桃殺</span></button>
     <button class="tab" type="button" data-tab="plants"><span class="ticon">🌱</span><span data-i18n="tab.plants">桃心桃肺種花草</span></button>
     <button class="tab" type="button" data-tab="furniture"><span class="ticon">🪑</span><span data-i18n="tab.furniture">桃冶性情裝潢</span></button>
     <button class="tab" type="button" data-tab="outfits"><span class="ticon">👗</span><span data-i18n="tab.outfits">桃氣滿分穿搭</span></button>
     <button class="tab" type="button" data-tab="ingredients"><span class="ticon">🧺</span><span data-i18n="tab.ingredients">桃之助找食材</span></button>
+    <button class="tab" type="button" data-tab="achievements"><span class="ticon">🎫</span><span data-i18n="tab.achievements">桃李滿門榮譽榜</span></button>
     <button class="tab" type="button" data-tab="daily"><span class="ticon">📝</span><span data-i18n="tab.daily">蜜桃社畜打卡鐘</span></button>
-    <button class="tab" type="button" data-tab="progress"><span class="ticon">🏆</span><span data-i18n="tab.progress">桃李滿天下圖鑑</span></button>
+    <button class="tab" type="button" data-tab="progress"><span class="ticon">🏆</span><span data-i18n="tab.progress">桃逃圖鑑</span></button>
   </nav>
 
   <!-- ============ 綜合攻略 ============ -->
@@ -922,6 +928,26 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast, .moda
     </div>
     <div class="chips" id="guideTopics" style="margin-bottom:14px"></div>
     <div id="guideContent"></div>
+    <div class="panel" id="lukaGrowthPanel" style="margin-top:16px">
+      <div class="panel-title">🌳 星球成長・露卡樹等級獎勵</div>
+      <p class="note" style="margin-top:8px">露卡樹升級會解鎖星球建設、裝飾與系統功能。下表為整理自公開攻略的等級方向（細節以遊戲內為準）。</p>
+      <div class="table-wrap" style="margin-top:8px">
+        <table>
+          <thead><tr><th>等級區間</th><th>重點解鎖方向</th><th>開荒建議</th></tr></thead>
+          <tbody>
+            <tr><td>Lv.1–3</td><td>基礎田地、簡易工具、初期友鄰互動</td><td>跟著前七天路線穩產量與體力</td></tr>
+            <tr><td>Lv.4–6</td><td>更多作物／捕蟲釣魚、裝飾空間擴大</td><td>開始雜交花與經濟作物</td></tr>
+            <tr><td>Lv.7–9</td><td>進階建設、星海相關內容入口</td><td>衝圖鑑與限時活動</td></tr>
+            <tr><td>更高</td><td>完整星球自訂、後期成就與套裝</td><td>對照「桃逃圖鑑」補齊收集</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="panel" id="personalNotePanel" style="margin-top:12px">
+      <div class="panel-title">📝 個人攻略筆記／自訂心得 <span class="spacer"></span><button class="btn ghost small" type="button" data-action="open-personal-guide">➕ 新增筆記</button></div>
+      <p class="note" style="margin-top:8px">筆記只存在本機瀏覽器，可寫抓蟹路線、自訂流程或截圖說明。</p>
+      <div id="personalGuideList" style="margin-top:8px"></div>
+    </div>
     <input id="photoInput" type="file" accept="image/*" hidden>
   
     <div class="bottom-add">
@@ -985,9 +1011,14 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast, .moda
   <section class="view" id="view-events" data-view="events">
     <div class="section-head">
       <h2 data-i18n="events.h2">🎊 過期就爛限時活動 <em>· 🍑 趁沒爛快肝活動</em></h2>
-      <p>限時活動、聯名合作與節慶任務；先看獎勵再決定要不要肝。</p>
+      <p>限時活動、聯名合作與節慶任務；先看獎勵再決定要不要肝。沐雪季可切換子標籤查看。</p>
+    </div>
+    <div class="subtabs" id="eventSubtabs" style="margin-bottom:12px">
+      <button class="subtab active" type="button" data-event-sub="official">🎊 官方活動</button>
+      <button class="subtab" type="button" data-event-sub="snow">❄️ 沐雪季限定</button>
     </div>
     <div class="grid" id="eventGrid"></div>
+    <div class="grid" id="snowEventGrid" hidden></div>
   
     <div class="bottom-add">
       <button class="btn" type="button" data-action="open-add" data-add-type="code" data-i18n="btn.bottomAdd">➕ 偷塞新桃桃圖鑑</button>
@@ -1045,7 +1076,7 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast, .moda
   <!-- ============ 友鄰送禮 ============ -->
   <section class="view" id="view-gifts" data-view="gifts">
     <div class="section-head">
-      <h2 data-i18n="gifts.title">💌 桃好你心送禮 <em>· 友鄰送禮速查表</em></h2>
+      <h2 data-i18n="gifts.title">💌 桃好全星系NPC <em>· 友鄰／居民／送禮／反查</em></h2>
       <p data-i18n="gifts.desc">喜愛 +300%、好感 +200%、反感會被退回；每天每位友鄰可送一次禮物。下方融合「桃色交易反查」。</p>
     </div>
     <div class="legend" id="giftLegend"></div>
@@ -1139,6 +1170,17 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast, .moda
       <p>每張卡都寫明種子來源、園藝等級、成熟時間、售價與照顧注意事項。</p>
     </div>
     <div class="subtabs" id="plantSubtabs"></div>
+    <div class="panel" id="fertilizerPanel" style="margin-bottom:12px">
+      <div class="panel-title">🧪 肥料系統專區 <span class="spacer"></span><span class="tag gold">性價比攻略</span></div>
+      <p class="note" style="margin-top:8px">施肥可提升果實品質與生長效率；雨天仍需留意缺肥狀態。以下整理常見肥料類型（以遊戲內說明為準）。</p>
+      <div class="grid" style="margin-top:10px">
+        <article class="card"><h3>🌱 基礎肥料</h3><div class="sub">商店購買 · 低成本</div><div class="desc">提升一般作物品質機率，適合大面積田地日常使用。</div><div class="tags"><span class="tag green">快速成長推薦</span></div></article>
+        <article class="card"><h3>✨ 品質肥料</h3><div class="sub">園藝等級解鎖</div><div class="desc">提高「奇異／豐碩」出現率，想衝果王時優先使用。</div><div class="tags"><span class="tag gold">高性價比</span></div></article>
+        <article class="card"><h3>⚡ 速成肥料</h3><div class="sub">活動／商店</div><div class="desc">縮短成熟時間，適合趕季節作物或補種空缺田格。</div><div class="tags"><span class="tag blue">省時間</span></div></article>
+        <article class="card"><h3>🌸 花肥／花粉輔助</h3><div class="sub">花房／雜交</div><div class="desc">花卉雜交時可提升成功率（夜間＋花粉更佳）。</div><div class="tags"><span class="tag">雜交加成</span></div></article>
+      </div>
+      <p class="note" style="margin-top:10px"><b>最高性價比建議：</b>前期大面積用基礎肥料穩產量；鎖定目標作物再改品質肥料衝果王；趕活動截止再用速成肥料。</p>
+    </div>
 
     <div class="panel" id="plantCropPanel">
       <div class="toolbar">
@@ -1230,6 +1272,11 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast, .moda
         <input class="search-input" id="outfitSearch" data-view="outfits" type="search" placeholder="找穿搭名字、部位、顏色或素材，例如：帽子、連身裙、星塵">
         <span class="count">已收集 <b id="outfitCollected">0</b>/<b id="outfitTotal">871</b></span>
       </div>
+      <div class="subtabs" id="outfitModeTabs" style="margin:8px 0">
+        <button class="subtab active" type="button" data-outfit-mode="item">👗 單品</button>
+        <button class="subtab" type="button" data-outfit-mode="set">🎀 套裝</button>
+      </div>
+      <p class="note" id="outfitSetNote" hidden>套裝模式：顯示可集齊的主題套裝；集齊後可能解鎖額外外觀／對話加成（以遊戲內為準）。</p>
       <div class="chips" id="outfitParts"></div>
       <div class="filter-line"><span class="filter-label">品質</span><div class="chips" id="outfitQuality"></div></div>
       <div class="filter-line"><span class="filter-label">來源</span><div class="chips" id="outfitSource"></div></div>
@@ -1265,6 +1312,68 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast, .moda
 </section>
 
   <!-- ============ 每日清單 ============ -->
+  <!-- ============ 雜貨鋪 ============ -->
+  <section class="view" id="view-shops" data-view="shops">
+    <div class="section-head">
+      <h2 data-i18n="shops.h2">🏪 桃價還價雜貨鋪 <em>· 商店價目與高價收購</em></h2>
+      <p>整理雜貨店／種子店等買入價，以及高經濟作物的出手時機。收購價會隨時段波動，請以遊戲內為準。</p>
+    </div>
+    <div class="subtabs" id="shopSubtabs" style="margin-bottom:12px">
+      <button class="subtab active" type="button" data-shop-sub="buy">🛒 商店買入</button>
+      <button class="subtab" type="button" data-shop-sub="sell">💰 高價收購專區</button>
+    </div>
+    <div id="shopBuyPanel">
+      <div class="panel">
+        <div class="panel-title">🛒 常見商店商品（參考）</div>
+        <div class="table-wrap" style="margin-top:10px">
+          <table>
+            <thead><tr><th>商店</th><th>商品</th><th>買入價</th><th>備註</th></tr></thead>
+            <tbody id="shopBuyBody">
+              <tr><td>種子店</td><td>小麥種子</td><td>🪙 低價</td><td>前期穩產主食</td></tr>
+              <tr><td>種子店</td><td>番茄／辣椒種子</td><td>🪙 中價</td><td>經濟作物，適合衝售價</td></tr>
+              <tr><td>雜貨店</td><td>基礎肥料</td><td>🪙 低價</td><td>大面積田首選</td></tr>
+              <tr><td>雜貨店</td><td>魚餌／工具耗材</td><td>🪙 視等級</td><td>探索與釣魚必備</td></tr>
+              <tr><td>牧場相關</td><td>鮮奶／雞蛋</td><td>🪙 日更限量</td><td>早上購買較新鮮</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div id="shopSellPanel" hidden>
+      <div class="panel">
+        <div class="panel-title">💰 高價收購專區</div>
+        <p class="note" style="margin-top:8px">作物收購價每日約 <b>12:00</b>、<b>20:00</b> 更新（以伺服器時間為準）。蘑菇旁特殊收購、辣椒與小麥等經濟作物請對照當日高價再出手。</p>
+        <div class="grid" style="margin-top:10px">
+          <article class="card"><h3>🍄 蘑菇／菌類</h3><div class="desc">部分時段雜貨或特殊收購點會開高價；採集後先看收購看板再賣。</div><div class="tags"><span class="tag gold">高波動</span></div></article>
+          <article class="card"><h3>🌶️ 辣椒</h3><div class="desc">經濟作物代表；高價時整批賣出效益佳，低價可暫存倉庫。</div><div class="tags"><span class="tag gold">經濟作物</span></div></article>
+          <article class="card"><h3>🌾 小麥</h3><div class="desc">產量大、週轉快；適合作為穩定現金流，高價日可清倉。</div><div class="tags"><span class="tag green">穩產</span></div></article>
+          <article class="card"><h3>🍅 番茄等蔬果</h3><div class="desc">品質（奇異／豐碩／果王）越高售價越高；肥料＋澆水再出手。</div><div class="tags"><span class="tag">品質溢價</span></div></article>
+        </div>
+      </div>
+    </div>
+    <div class="bottom-add">
+      <button class="btn" type="button" data-action="open-add" data-add-type="ingredient" data-i18n="btn.bottomAdd">➕ 偷塞新桃桃圖鑑</button>
+    </div>
+  </section>
+
+  <!-- ============ 成就榮譽 ========== -->
+  <section class="view" id="view-achievements" data-view="achievements">
+    <div class="section-head">
+      <h2 data-i18n="achievements.h2">🎫 桃李滿門榮譽榜 <em>· 成就與稱號</em></h2>
+      <p>列出常見成就方向與解鎖提示；實際條件與獎勵以遊戲內成就頁為準。</p>
+    </div>
+    <div class="panel">
+      <div class="toolbar">
+        <input class="search-input" id="achieveSearch" type="search" placeholder="搜尋成就或稱號關鍵字…">
+        <span class="count">共 <b id="achieveCount">0</b> 項</span>
+      </div>
+    </div>
+    <div class="grid" id="achieveGrid" style="margin-top:12px"></div>
+    <div class="bottom-add">
+      <button class="btn" type="button" data-action="open-add" data-add-type="code" data-i18n="btn.bottomAdd">➕ 偷塞新桃桃圖鑑</button>
+    </div>
+  </section>
+
   <section class="view" id="view-daily" data-view="daily">
     <div class="section-head">
       <h2 data-i18n="daily.h2">📝 蜜桃社畜打卡鐘 <em>· 勾完就下線</em></h2>
@@ -1289,7 +1398,7 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast, .moda
   <!-- ============ 收集進度 ============ -->
   <section class="view" id="view-progress" data-view="progress">
     <div class="section-head">
-      <h2 data-i18n="progress.h2">🏆 桃李滿天下圖鑑 <em>· 全站完成度 · 匯出／還原</em></h2>
+      <h2 data-i18n="progress.h2">🏆 桃逃圖鑑 <em>· 全站完成度 · 匯出／還原</em></h2>
       <p>在生物圖鑑、種植頁的花卉、家具、穿搭卡片右上角打勾，就會算進這裡。標記只存在這台裝置的瀏覽器。</p>
     </div>
     <div class="panel">
@@ -1499,7 +1608,9 @@ const I18N = {
     'tab.codes': '多汁禮包碼',
     'tab.events': '過期就爛限時活動',
     'tab.recipes': '桃醉大廚神',
-    'tab.gifts': '桃好你心送禮',
+    'tab.gifts': '桃好全星系NPC',
+    'tab.shops': '桃價還價雜貨鋪',
+    'tab.achievements': '桃李滿門榮譽榜',
     'tab.creatures': '荒野大桃殺',
     'tab.plants': '桃心桃肺種花草',
     'tab.furniture': '桃冶性情裝潢',
@@ -1507,7 +1618,7 @@ const I18N = {
     'tab.boat': '在劫難桃抽卡池戰',
     'tab.ingredients': '桃之助找食材',
     'tab.daily': '蜜桃社畜打卡鐘',
-    'tab.progress': '桃李滿天下圖鑑',
+    'tab.progress': '桃逃圖鑑',
     'gifts.title': '💌 桃好你心送禮 · 友鄰送禮速查表',
     'gifts.desc': '喜愛 +300%、好感 +200%、反感會被退回；每天每位友鄰可送一次禮物。下方融合「桃色交易反查」。',
     'reverse.title': '🔄 桃色交易反查 · 手上有東西不知道送誰？',
@@ -1545,7 +1656,7 @@ const I18N = {
     'tab.codes': '多汁礼包码',
     'tab.events': '过期就烂限时活动',
     'tab.recipes': '桃醉大厨神',
-    'tab.gifts': '桃好你心送礼',
+    'tab.gifts': '桃好全星系NPC',
     'tab.creatures': '荒野大桃杀',
     'tab.plants': '桃心桃肺种花草',
     'tab.furniture': '桃冶性情装潢',
@@ -1553,7 +1664,7 @@ const I18N = {
     'tab.boat': '在劫难桃抽卡池战',
     'tab.ingredients': '桃之助找食材',
     'tab.daily': '蜜桃社畜打卡钟',
-    'tab.progress': '桃李满天下图鉴',
+    'tab.progress': '桃逃图鉴',
     'gifts.title': '💌 桃好你心送礼 · 友邻送礼速查表',
     'gifts.desc': '喜爱 +300%、好感 +200%、反感会被退回；每天每位友邻可送一次礼物。下方融合「桃色交易反查」。',
     'reverse.title': '🔄 桃色交易反查 · 手上有东西不知道送谁？',
@@ -1591,7 +1702,7 @@ const I18N = {
     'tab.codes': 'Juicy Gift Codes',
     'tab.events': 'Limited Events',
     'tab.recipes': 'Master Peach Chef',
-    'tab.gifts': 'Peach Gift Guide',
+    'tab.gifts': 'Galaxy NPCs',
     'tab.creatures': 'Wild Peach Catch',
     'tab.plants': 'Peach Garden',
     'tab.furniture': 'Peachy Decor',
@@ -1599,7 +1710,7 @@ const I18N = {
     'tab.boat': 'Star Sea Gacha',
     'tab.ingredients': 'Peach Ingredients',
     'tab.daily': 'Peach Daily Checklist',
-    'tab.progress': 'Peach Collection',
+    'tab.progress': 'Escape Dex',
     'gifts.title': '💌 Neighbor Gifts · Quick Chart',
     'gifts.desc': 'Love +300%, Like +200%, Hate returns gift. One gift per neighbor daily. Reverse lookup below.',
     'reverse.title': '🔄 Reverse Gift Lookup',
@@ -3856,6 +3967,8 @@ function renderTab(tab){
     else if (tab === 'furniture') renderFurniture();
     else if (tab === 'outfits') renderOutfits();
     else if (tab === 'ingredients') renderIngredients();
+    else if (tab === 'shops') renderShops();
+    else if (tab === 'achievements') renderAchievements();
     else if (tab === 'daily') renderDaily();
     else if (tab === 'progress') renderProgress();
     setTimeout(() => {
@@ -4111,6 +4224,36 @@ function updateCollectCounters(){
   if (state.activeTab === 'progress') renderProgress();
 }
 
+
+// ---------- 雜貨鋪 / 成就 ----------
+const ACHIEVE_DATA = [
+  { name:'初次下廚', cond:'完成第一次烹飪', reward:'稱號／碎錢（以遊戲內為準）', cat:'料理' },
+  { name:'田園新丁', cond:'收成第一批作物', reward:'園藝相關解鎖提示', cat:'種植' },
+  { name:'捕蟲入門', cond:'捕捉指定數量昆蟲', reward:'圖鑑進度', cat:'生物' },
+  { name:'討海人', cond:'釣上指定魚種或次數', reward:'釣魚相關', cat:'生物' },
+  { name:'好鄰居', cond:'與友鄰親密度達標', reward:'互動／稱號', cat:'社交' },
+  { name:'裝潢初心', cond:'放置指定件數家具', reward:'裝飾空間', cat:'裝潢' },
+  { name:'衣櫥收藏家', cond:'收集指定件數穿搭', reward:'外觀相關', cat:'穿搭' },
+  { name:'限時活動參與', cond:'完成當季活動任務', reward:'活動限定道具', cat:'活動' },
+  { name:'圖鑑收集者', cond:'生物／料理圖鑑達一定完成度', reward:'稱號', cat:'收集' },
+  { name:'露卡同行', cond:'露卡樹達到指定等級', reward:'星球成長獎勵', cat:'成長' }
+];
+function renderShops(){
+  // panels toggled by sub buttons
+}
+function renderAchievements(){
+  const q = (($('#achieveSearch')||{}).value || '').trim().toLowerCase();
+  let list = ACHIEVE_DATA.filter(a => !q || (a.name + a.cond + a.reward + a.cat).toLowerCase().includes(q));
+  if ($('#achieveCount')) $('#achieveCount').textContent = list.length;
+  if ($('#achieveGrid')) {
+    $('#achieveGrid').innerHTML = list.map(a =>
+      '<article class="card"><h3>🎫 ' + esc(a.name) + '</h3><div class="sub">' + esc(a.cat) +
+      '</div><div class="kv"><span>條件</span><b>' + esc(a.cond) + '</b></div>' +
+      '<div class="kv"><span>獎勵方向</span><b>' + esc(a.reward) + '</b></div></article>'
+    ).join('') || emptyBox('沒有符合的成就。');
+  }
+}
+
 function bindEvents(){
   document.addEventListener('click', (e) => {
     // 輕微觸覺回饋（主要互動元件）
@@ -4176,6 +4319,44 @@ function bindEvents(){
       if (!VIEW.codes) VIEW.codes = { server: 'intl' };
       VIEW.codes.server = codeServerBtn.dataset.codeServer || 'intl';
       renderCodes();
+      return;
+    }
+
+    const eventSub = e.target.closest('[data-event-sub]');
+    if (eventSub){
+      const sub = eventSub.dataset.eventSub;
+      $$('#eventSubtabs .subtab').forEach(b => b.classList.toggle('active', b.dataset.eventSub === sub));
+      const off = $('#eventGrid'); const snow = $('#snowEventGrid');
+      if (off) off.hidden = sub !== 'official';
+      if (snow) snow.hidden = sub !== 'snow';
+      if (sub === 'snow' && snow && !snow.dataset.filled){
+        snow.dataset.filled = '1';
+        snow.innerHTML = [
+          ['❄️ 沐雪季登場','期間限定季節玩法與場景變化，完成季節任務領取雪季獎勵。'],
+          ['🎁 沐雪季兌換','以活動點數兌換限定家具／服飾（以活動頁為準）。'],
+          ['🗓️ 任務節奏','每日任務＋累計進度；截止前請預留體力與材料。']
+        ].map(x => '<article class="card"><h3>' + x[0] + '</h3><div class="desc">' + x[1] + '</div></article>').join('');
+      }
+      return;
+    }
+    const shopSub = e.target.closest('[data-shop-sub]');
+    if (shopSub){
+      const sub = shopSub.dataset.shopSub;
+      $$('#shopSubtabs .subtab').forEach(b => b.classList.toggle('active', b.dataset.shopSub === sub));
+      const buy = $('#shopBuyPanel'); const sell = $('#shopSellPanel');
+      if (buy) buy.hidden = sub !== 'buy';
+      if (sell) sell.hidden = sub !== 'sell';
+      return;
+    }
+    const outfitMode = e.target.closest('[data-outfit-mode]');
+    if (outfitMode){
+      const mode = outfitMode.dataset.outfitMode;
+      $$('#outfitModeTabs .subtab').forEach(b => b.classList.toggle('active', b.dataset.outfitMode === mode));
+      const note = $('#outfitSetNote');
+      if (note) note.hidden = mode !== 'set';
+      if (!VIEW.outfits) VIEW.outfits = {};
+      VIEW.outfits.mode = mode;
+      renderOutfits();
       return;
     }
 
@@ -4447,6 +4628,10 @@ function bindEvents(){
       renderReverse();
       return;
     }
+    if (e.target.id === 'achieveSearch'){
+      renderAchievements();
+      return;
+    }
     const view = e.target.dataset.view;
     if (view){
       if (view === 'recipes') renderRecipes();
@@ -4554,7 +4739,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderStats();
     rebuildSearchIndex();
     if (state.activeTab === 'boat') state.activeTab = 'guide';
-    const initial = ['guide','wiki','codes','events','recipes','gifts','creatures','plants','furniture','outfits','ingredients','daily','progress'].includes(state.activeTab) ? state.activeTab : 'guide';
+    const initial = ['guide','wiki','codes','events','recipes','gifts','shops','creatures','plants','furniture','outfits','ingredients','achievements','daily','progress'].includes(state.activeTab) ? state.activeTab : 'guide';
     switchTab(initial, false);
     updateCountdowns();
     setInterval(() => { maybeResetDaily(); updateCountdowns(); }, 30000);
