@@ -1224,7 +1224,7 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast, .moda
   <section class="view" id="view-islets" data-view="islets">
     <div class="section-head">
       <h2 data-i18n="islets.h2">🪐 桃逛星嶼 <em>· 星海小島探索</em></h2>
-      <p data-i18n="islets.desc">整理星海出航小島的生態、採集、NPC 巧遇、寶箱與流浪星。資源數量／刷新以當次登島為準。資料參考 petitplanet.guide（Islets／Chests & Wandering Stars／Map）。</p>
+      <p data-i18n="islets.desc">依木木《星海旅行》標明各島具體樹種、果實、礦石與漂流星。整區共通：露芽、樹膠。NPC 多數無固定指名，以當次刷新為準。來源：mumu-petitplanet.com/islands。</p>
     </div>
     <div class="panel">
       <div class="toolbar">
@@ -1466,7 +1466,7 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast, .moda
   <section class="view" id="view-achievements" data-view="achievements">
     <div class="section-head">
       <h2 data-i18n="achievements.h2">🎫 桃李滿門榮譽榜 <em>· 成就與稱號</em></h2>
-      <p>整理足跡手冊分類、友鄰親密度 Lv.8 稱號與萬象收藏稱號（來源：wusagi 成就與稱號頁、petitplanet.guide Footprints）。完整約 118 個稱號細節以遊戲內為準。</p>
+      <p>稱號分前綴／後綴／獨立稱號（遊戲約 118 個）。本頁收錄友鄰親密度、萬象收藏、小街角、能力活動、絡米星聯（含 MBTI／星座）與足跡分類；資料整理自 wusagi 遊戲原文與公開攻略。</p>
     </div>
     <div class="panel">
       <div class="toolbar">
@@ -1535,7 +1535,7 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast, .moda
         <a href="https://www.hoyoverse.com/" target="_blank" rel="noopener noreferrer">HoYoverse</a>、
         <a href="https://www.gamespot.com/" target="_blank" rel="noopener noreferrer">GameSpot</a>、
         <a href="https://www.pcgamer.com/" target="_blank" rel="noopener noreferrer">PC Gamer</a>、
-        <a href="https://www.taptap.io/" target="_blank" rel="noopener noreferrer">TapTap</a>
+        <a href="https://www.taptap.io/" target="_blank" rel="noopener noreferrer">TapTap</a>、<a href="https://mumu-petitplanet.com/" target="_blank" rel="noopener noreferrer">木木攻略</a>、<a href="https://wusagi.com/petitplanet" target="_blank" rel="noopener noreferrer">wusagi</a>
         ）。《星布谷地》(Petit Planet) 相關名稱、美術與遊戲資料之著作權歸
         <a href="https://www.hoyoverse.com/" target="_blank" rel="noopener noreferrer">HoYoverse</a>
         所有。如有疑問請聯絡製作人
@@ -4346,36 +4346,129 @@ function updateCollectCounters(){
 
 // ---------- 雜貨鋪 / 成就 ----------
 const ACHIEVE_DATA = [
-  /* 足跡手冊 Footprints 分類（petitplanet.guide） */
-  { name:'星球生活與農耕', cond:'播種、澆水、收成、花卉雜交等日常農作', reward:'足跡里程碑（以遊戲內為準）', cat:'足跡手冊' },
-  { name:'生物與收藏', cond:'釣魚、捕蟲、趕海並登錄萬象收藏', reward:'足跡進度／收藏等級', cat:'足跡手冊' },
-  { name:'料理與製作', cond:'發現食譜、提升熟練度、製作家具', reward:'足跡進度', cat:'足跡手冊' },
-  { name:'友鄰與社交', cond:'日常對話、送禮、共餐、星灣市集', reward:'親密度與足跡', cat:'足跡手冊' },
-  { name:'星海探索', cond:'航向星嶼、培育露卡樹、擴耕地', reward:'探索足跡', cat:'足跡手冊' },
-  /* 友鄰親密度 Lv.8 稱號（wusagi 遊戲資料原文整理） */
-  { name:'綿朵莉的／蓬鬆鬆摯友', cond:'友鄰親密度等級 8 級後獲得', reward:'前綴＋後綴稱號', cat:'友鄰親密度' },
-  { name:'多傑朗的／頭號好運', cond:'友鄰親密度等級 8 級後獲得', reward:'前綴＋後綴稱號', cat:'友鄰親密度' },
-  { name:'伊佐奇的／心之友', cond:'友鄰親密度等級 8 級後獲得', reward:'前綴＋後綴稱號', cat:'友鄰親密度' },
-  { name:'雲果的／瓜朋果友', cond:'友鄰親密度等級 8 級後獲得', reward:'前綴＋後綴稱號', cat:'友鄰親密度' },
-  { name:'幻雪的／預言之星', cond:'友鄰親密度等級 8 級後獲得', reward:'前綴＋後綴稱號', cat:'友鄰親密度' },
-  { name:'薩飛里的／完美風滾草', cond:'友鄰親密度等級 8 級後獲得', reward:'前綴＋後綴稱號', cat:'友鄰親密度' },
-  { name:'熱貝爾的／閃亮寶石', cond:'友鄰親密度等級 8 級後獲得', reward:'前綴＋後綴稱號', cat:'友鄰親密度' },
-  { name:'納蕾娜的／幻彩珍珠', cond:'友鄰親密度等級 8 級後獲得', reward:'前綴＋後綴稱號', cat:'友鄰親密度' },
-  { name:'哈佩諾的／最佳搭檔', cond:'友鄰親密度等級 8 級後獲得', reward:'前綴＋後綴稱號', cat:'友鄰親密度' },
-  { name:'鶴玉的／逍遙仙', cond:'友鄰親密度等級 8 級後獲得', reward:'前綴＋後綴稱號', cat:'友鄰親密度' },
-  { name:'蠻蠻的／首席導演', cond:'友鄰親密度等級 8 級後獲得', reward:'前綴＋後綴稱號', cat:'友鄰親密度' },
-  { name:'緹卡的／成熟八達達', cond:'友鄰親密度等級 8 級後獲得', reward:'前綴＋後綴稱號', cat:'友鄰親密度' },
-  /* 萬象收藏等級稱號（wusagi） */
-  { name:'小試牛刀的記錄學徒', cond:'萬象收藏達到對應等級獎勵', reward:'前綴「小試牛刀的」＋後綴「記錄學徒」', cat:'萬象收藏' },
-  { name:'略知一二的記錄研修生', cond:'萬象收藏對應等級', reward:'前綴＋後綴', cat:'萬象收藏' },
-  { name:'初露鋒芒的記錄助理', cond:'萬象收藏對應等級', reward:'前綴＋後綴', cat:'萬象收藏' },
-  { name:'得心應手的記錄員', cond:'萬象收藏對應等級', reward:'前綴＋後綴', cat:'萬象收藏' },
-  { name:'見微知著的記錄專員', cond:'萬象收藏對應等級', reward:'前綴＋後綴', cat:'萬象收藏' },
-  { name:'觸類旁通的記錄顧問', cond:'萬象收藏對應等級', reward:'前綴＋後綴', cat:'萬象收藏' },
-  { name:'鋒芒畢露的記錄翹楚', cond:'萬象收藏對應等級', reward:'前綴＋後綴', cat:'萬象收藏' },
-  { name:'見多識廣的記錄學者', cond:'萬象收藏對應等級', reward:'前綴＋後綴', cat:'萬象收藏' },
-  { name:'更上層樓的記錄專家', cond:'萬象收藏更高階', reward:'前綴＋後綴', cat:'萬象收藏' },
-  { name:'登峰造極的記錄宗師', cond:'萬象收藏高階', reward:'前綴＋後綴', cat:'萬象收藏' }
+  { name:'足跡・星球生活與農耕', kind:'足跡分類', cond:'播種、澆水、收成、花卉雜交等', reward:'足跡手冊里程碑（獎勵以遊戲內為準）', cat:'足跡手冊' },
+  { name:'足跡・生物與收藏', kind:'足跡分類', cond:'釣魚、捕蟲、趕海、登錄萬象收藏', reward:'足跡進度', cat:'足跡手冊' },
+  { name:'足跡・料理與製作', kind:'足跡分類', cond:'發現食譜、提升熟練度、製作家具', reward:'足跡進度', cat:'足跡手冊' },
+  { name:'足跡・友鄰與社交', kind:'足跡分類', cond:'對話、送禮、共餐、星灣市集', reward:'足跡進度', cat:'足跡手冊' },
+  { name:'足跡・星海探索', kind:'足跡分類', cond:'星嶼出航、露卡樹、擴耕地', reward:'足跡進度', cat:'足跡手冊' },
+  { name:'綿朵莉的', kind:'前綴', cond:'友鄰親密度等級 8 級後獲得', reward:'可與「蓬鬆鬆摯友」組合成稱號', cat:'友鄰親密度', npc:'綿朵莉' },
+  { name:'蓬鬆鬆摯友', kind:'後綴', cond:'友鄰親密度等級 8 級後獲得', reward:'可與「綿朵莉的」組合成稱號', cat:'友鄰親密度', npc:'綿朵莉' },
+  { name:'多傑朗的', kind:'前綴', cond:'友鄰親密度等級 8 級後獲得', reward:'可與「頭號好運」組合成稱號', cat:'友鄰親密度', npc:'多傑朗' },
+  { name:'頭號好運', kind:'後綴', cond:'友鄰親密度等級 8 級後獲得', reward:'可與「多傑朗的」組合成稱號', cat:'友鄰親密度', npc:'多傑朗' },
+  { name:'伊佐奇的', kind:'前綴', cond:'友鄰親密度等級 8 級後獲得', reward:'可與「心之友」組合成稱號', cat:'友鄰親密度', npc:'伊佐奇' },
+  { name:'心之友', kind:'後綴', cond:'友鄰親密度等級 8 級後獲得', reward:'可與「伊佐奇的」組合成稱號', cat:'友鄰親密度', npc:'伊佐奇' },
+  { name:'雲果的', kind:'前綴', cond:'友鄰親密度等級 8 級後獲得', reward:'可與「瓜朋果友」組合成稱號', cat:'友鄰親密度', npc:'雲果' },
+  { name:'瓜朋果友', kind:'後綴', cond:'友鄰親密度等級 8 級後獲得', reward:'可與「雲果的」組合成稱號', cat:'友鄰親密度', npc:'雲果' },
+  { name:'幻雪的', kind:'前綴', cond:'友鄰親密度等級 8 級後獲得', reward:'可與「預言之星」組合成稱號', cat:'友鄰親密度', npc:'幻雪' },
+  { name:'預言之星', kind:'後綴', cond:'友鄰親密度等級 8 級後獲得', reward:'可與「幻雪的」組合成稱號', cat:'友鄰親密度', npc:'幻雪' },
+  { name:'薩飛里的', kind:'前綴', cond:'友鄰親密度等級 8 級後獲得', reward:'可與「完美風滾草」組合成稱號', cat:'友鄰親密度', npc:'薩飛里' },
+  { name:'完美風滾草', kind:'後綴', cond:'友鄰親密度等級 8 級後獲得', reward:'可與「薩飛里的」組合成稱號', cat:'友鄰親密度', npc:'薩飛里' },
+  { name:'熱貝爾的', kind:'前綴', cond:'友鄰親密度等級 8 級後獲得', reward:'可與「閃亮寶石」組合成稱號', cat:'友鄰親密度', npc:'熱貝爾' },
+  { name:'閃亮寶石', kind:'後綴', cond:'友鄰親密度等級 8 級後獲得', reward:'可與「熱貝爾的」組合成稱號', cat:'友鄰親密度', npc:'熱貝爾' },
+  { name:'納蕾娜的', kind:'前綴', cond:'友鄰親密度等級 8 級後獲得', reward:'可與「幻彩珍珠」組合成稱號', cat:'友鄰親密度', npc:'納蕾娜' },
+  { name:'幻彩珍珠', kind:'後綴', cond:'友鄰親密度等級 8 級後獲得', reward:'可與「納蕾娜的」組合成稱號', cat:'友鄰親密度', npc:'納蕾娜' },
+  { name:'哈佩諾的', kind:'前綴', cond:'友鄰親密度等級 8 級後獲得', reward:'可與「最佳搭檔」組合成稱號', cat:'友鄰親密度', npc:'哈佩諾' },
+  { name:'最佳搭檔', kind:'後綴', cond:'友鄰親密度等級 8 級後獲得', reward:'可與「哈佩諾的」組合成稱號', cat:'友鄰親密度', npc:'哈佩諾' },
+  { name:'鶴玉的', kind:'前綴', cond:'友鄰親密度等級 8 級後獲得', reward:'可與「逍遙仙」組合成稱號', cat:'友鄰親密度', npc:'鶴玉' },
+  { name:'逍遙仙', kind:'後綴', cond:'友鄰親密度等級 8 級後獲得', reward:'可與「鶴玉的」組合成稱號', cat:'友鄰親密度', npc:'鶴玉' },
+  { name:'蠻蠻的', kind:'前綴', cond:'友鄰親密度等級 8 級後獲得', reward:'可與「首席導演」組合成稱號', cat:'友鄰親密度', npc:'蠻蠻' },
+  { name:'首席導演', kind:'後綴', cond:'友鄰親密度等級 8 級後獲得', reward:'可與「蠻蠻的」組合成稱號', cat:'友鄰親密度', npc:'蠻蠻' },
+  { name:'緹卡的', kind:'前綴', cond:'友鄰親密度等級 8 級後獲得', reward:'可與「成熟八達達」組合成稱號', cat:'友鄰親密度', npc:'緹卡' },
+  { name:'成熟八達達', kind:'後綴', cond:'友鄰親密度等級 8 級後獲得', reward:'可與「緹卡的」組合成稱號', cat:'友鄰親密度', npc:'緹卡' },
+  { name:'小試牛刀的', kind:'前綴', cond:'萬象收藏第 2 級獎勵', reward:'與後綴「記錄學徒」成對', cat:'萬象收藏' },
+  { name:'記錄學徒', kind:'後綴', cond:'萬象收藏第 2 級獎勵', reward:'與前綴「小試牛刀的」成對', cat:'萬象收藏' },
+  { name:'略知一二的', kind:'前綴', cond:'萬象收藏第 3 級獎勵', reward:'與後綴「記錄研修生」成對', cat:'萬象收藏' },
+  { name:'記錄研修生', kind:'後綴', cond:'萬象收藏第 3 級獎勵', reward:'與前綴「略知一二的」成對', cat:'萬象收藏' },
+  { name:'初露鋒芒的', kind:'前綴', cond:'萬象收藏第 4 級獎勵', reward:'與後綴「記錄助理」成對', cat:'萬象收藏' },
+  { name:'記錄助理', kind:'後綴', cond:'萬象收藏第 4 級獎勵', reward:'與前綴「初露鋒芒的」成對', cat:'萬象收藏' },
+  { name:'得心應手的', kind:'前綴', cond:'萬象收藏第 5 級獎勵', reward:'與後綴「記錄員」成對', cat:'萬象收藏' },
+  { name:'記錄員', kind:'後綴', cond:'萬象收藏第 5 級獎勵', reward:'與前綴「得心應手的」成對', cat:'萬象收藏' },
+  { name:'見微知著的', kind:'前綴', cond:'萬象收藏第 6 級獎勵', reward:'與後綴「記錄專員」成對', cat:'萬象收藏' },
+  { name:'記錄專員', kind:'後綴', cond:'萬象收藏第 6 級獎勵', reward:'與前綴「見微知著的」成對', cat:'萬象收藏' },
+  { name:'觸類旁通的', kind:'前綴', cond:'萬象收藏第 7 級獎勵', reward:'與後綴「記錄顧問」成對', cat:'萬象收藏' },
+  { name:'記錄顧問', kind:'後綴', cond:'萬象收藏第 7 級獎勵', reward:'與前綴「觸類旁通的」成對', cat:'萬象收藏' },
+  { name:'鋒芒畢露的', kind:'前綴', cond:'萬象收藏第 8 級獎勵', reward:'與後綴「記錄翹楚」成對', cat:'萬象收藏' },
+  { name:'記錄翹楚', kind:'後綴', cond:'萬象收藏第 8 級獎勵', reward:'與前綴「鋒芒畢露的」成對', cat:'萬象收藏' },
+  { name:'見多識廣的', kind:'前綴', cond:'萬象收藏第 9 級獎勵', reward:'與後綴「記錄學者」成對', cat:'萬象收藏' },
+  { name:'記錄學者', kind:'後綴', cond:'萬象收藏第 9 級獎勵', reward:'與前綴「見多識廣的」成對', cat:'萬象收藏' },
+  { name:'更上層樓的', kind:'前綴', cond:'萬象收藏第 10 級獎勵', reward:'與後綴「記錄專家」成對', cat:'萬象收藏' },
+  { name:'記錄專家', kind:'後綴', cond:'萬象收藏第 10 級獎勵', reward:'與前綴「更上層樓的」成對', cat:'萬象收藏' },
+  { name:'獨步一時的', kind:'前綴', cond:'萬象收藏第 11 級獎勵', reward:'與後綴「記錄導師」成對', cat:'萬象收藏' },
+  { name:'記錄導師', kind:'後綴', cond:'萬象收藏第 11 級獎勵', reward:'與前綴「獨步一時的」成對', cat:'萬象收藏' },
+  { name:'博古通今的', kind:'前綴', cond:'萬象收藏第 12 級獎勵', reward:'與後綴「記錄名家」成對', cat:'萬象收藏' },
+  { name:'記錄名家', kind:'後綴', cond:'萬象收藏第 12 級獎勵', reward:'與前綴「博古通今的」成對', cat:'萬象收藏' },
+  { name:'登峰造極的', kind:'前綴', cond:'萬象收藏第 13 級獎勵', reward:'與後綴「記錄宗師」成對', cat:'萬象收藏' },
+  { name:'記錄宗師', kind:'後綴', cond:'萬象收藏第 13 級獎勵', reward:'與前綴「登峰造極的」成對', cat:'萬象收藏' },
+  { name:'震古鑠今的', kind:'前綴', cond:'萬象收藏第 14 級獎勵', reward:'與後綴「記錄哲匠」成對', cat:'萬象收藏' },
+  { name:'記錄哲匠', kind:'後綴', cond:'萬象收藏第 14 級獎勵', reward:'與前綴「震古鑠今的」成對', cat:'萬象收藏' },
+  { name:'空前絕後的', kind:'前綴', cond:'萬象收藏第 15 級獎勵', reward:'與後綴「記錄先驅」成對', cat:'萬象收藏' },
+  { name:'記錄先驅', kind:'後綴', cond:'萬象收藏第 15 級獎勵', reward:'與前綴「空前絕後的」成對', cat:'萬象收藏' },
+  { name:'冠絕古今的', kind:'前綴', cond:'萬象收藏第 16 級獎勵', reward:'與後綴「記錄巨擘」成對', cat:'萬象收藏' },
+  { name:'記錄巨擘', kind:'後綴', cond:'萬象收藏第 16 級獎勵', reward:'與前綴「冠絕古今的」成對', cat:'萬象收藏' },
+  { name:'風雪無阻的', kind:'前綴', cond:'沐雪季萬象蒐集度達到 48', reward:'與「探索者」成對', cat:'萬象收藏' },
+  { name:'探索者', kind:'後綴', cond:'沐雪季萬象蒐集度達到 48', reward:'與「風雪無阻的」成對', cat:'萬象收藏' },
+  { name:'街角的', kind:'前綴', cond:'小街角等級達「新晉創作者」', reward:'小街角創作者等級獎勵', cat:'小街角' },
+  { name:'微風', kind:'後綴', cond:'小街角等級達相關階', reward:'小街角創作者等級獎勵', cat:'小街角' },
+  { name:'鬧市的', kind:'前綴', cond:'小街角等級達「菁英創作者」', reward:'小街角創作者等級獎勵', cat:'小街角' },
+  { name:'晨星', kind:'後綴', cond:'小街角等級達「菁英創作者」', reward:'小街角創作者等級獎勵', cat:'小街角' },
+  { name:'小小街角造夢師', kind:'前綴', cond:'小街角等級達「創作宗師／頂尖創作者」', reward:'小街角創作者等級獎勵', cat:'小街角' },
+  { name:'牽星的約定', kind:'獨立稱號', cond:'參與牽星節活動獲得', reward:'獨立稱號', cat:'能力與活動' },
+  { name:'此時無事小神仙', kind:'獨立稱號', cond:'購買沐雪季奇遇旅行季卡後獲得', reward:'獨立稱號', cat:'能力與活動' },
+  { name:'使命必達的業界典範', kind:'獨立稱號', cond:'星訂單配送能力達高階（資料有 6 級／第 8 階「無界瞬至速遞王」兩種寫法）', reward:'獨立稱號', cat:'能力與活動' },
+  { name:'星海狂想藝術家', kind:'獨立稱號', cond:'小棲地裝飾能力 9 級（道具名或寫「絕世大師」）', reward:'獨立稱號', cat:'能力與活動' },
+  { name:'種星耕牧人', kind:'獨立稱號', cond:'露卡樹 40 級獲得', reward:'獨立稱號', cat:'能力與活動' },
+  { name:'廚藝燃灶神', kind:'獨立稱號', cond:'廚藝 10 級獲得', reward:'獨立稱號', cat:'能力與活動' },
+  { name:'田下老農', kind:'獨立稱號', cond:'完成所有種植課題後獲得', reward:'獨立稱號', cat:'能力與活動' },
+  { name:'不怕冷的', kind:'前綴', cond:'蒐集全部雪人形狀獲得', reward:'與「雪人之友」成對', cat:'其他條件' },
+  { name:'雪人之友', kind:'後綴', cond:'蒐集全部雪人形狀獲得', reward:'與「不怕冷的」成對', cat:'其他條件' },
+  { name:'打工的', kind:'前綴', cond:'絡米星聯贈予的星球居民稱號', reward:'可與後綴組稱號', cat:'絡米星聯' },
+  { name:'寫論文的', kind:'前綴', cond:'絡米星聯贈予的星球居民稱號', reward:'可與後綴組稱號', cat:'絡米星聯' },
+  { name:'採草的', kind:'前綴', cond:'絡米星聯贈予的星球居民稱號', reward:'可與後綴組稱號', cat:'絡米星聯' },
+  { name:'數星星的', kind:'前綴', cond:'絡米星聯贈予的星球居民稱號', reward:'可與後綴組稱號', cat:'絡米星聯' },
+  { name:'種蘑菇的', kind:'前綴', cond:'絡米星聯贈予的星球居民稱號', reward:'可與後綴組稱號', cat:'絡米星聯' },
+  { name:'愛熱鬧的', kind:'前綴', cond:'絡米星聯贈予的星球居民稱號', reward:'可與後綴組稱號', cat:'絡米星聯' },
+  { name:'悠閒的', kind:'前綴', cond:'絡米星聯贈予的星球居民稱號', reward:'可與後綴組稱號', cat:'絡米星聯' },
+  { name:'獨處的', kind:'前綴', cond:'絡米星聯贈予的星球居民稱號', reward:'可與後綴組稱號', cat:'絡米星聯' },
+  { name:'睡不醒的', kind:'前綴', cond:'絡米星聯贈予的星球居民稱號', reward:'可與後綴組稱號', cat:'絡米星聯' },
+  { name:'受歡迎的', kind:'前綴', cond:'絡米星聯贈予的星球居民稱號', reward:'可與後綴組稱號', cat:'絡米星聯' },
+  { name:'農夫', kind:'後綴', cond:'絡米星聯贈予的星球居民稱號', reward:'可與前綴組稱號', cat:'絡米星聯' },
+  { name:'漁民', kind:'後綴', cond:'絡米星聯贈予的星球居民稱號', reward:'可與前綴組稱號', cat:'絡米星聯' },
+  { name:'拾潮王', kind:'後綴', cond:'絡米星聯贈予的星球居民稱號', reward:'可與前綴組稱號', cat:'絡米星聯' },
+  { name:'捕蟲人', kind:'後綴', cond:'絡米星聯贈予的星球居民稱號', reward:'可與前綴組稱號', cat:'絡米星聯' },
+  { name:'製造師', kind:'後綴', cond:'絡米星聯贈予的星球居民稱號', reward:'可與前綴組稱號', cat:'絡米星聯' },
+  { name:'達人', kind:'後綴', cond:'絡米星聯贈予的星球居民稱號', reward:'可與前綴組稱號', cat:'絡米星聯' },
+  { name:'灑水桶', kind:'後綴', cond:'絡米星聯贈予的星球居民稱號', reward:'可與前綴組稱號', cat:'絡米星聯' },
+  { name:'斧鎬', kind:'後綴', cond:'絡米星聯贈予的星球居民稱號', reward:'可與前綴組稱號', cat:'絡米星聯' },
+  { name:'巨大果實', kind:'後綴', cond:'絡米星聯贈予的星球居民稱號', reward:'可與前綴組稱號', cat:'絡米星聯' },
+  { name:'黃金鯉魚', kind:'後綴', cond:'絡米星聯贈予的星球居民稱號', reward:'可與前綴組稱號', cat:'絡米星聯' },
+  { name:'INTJ', kind:'後綴', cond:'絡米星聯贈予（MBTI 分類）', reward:'後綴稱號', cat:'絡米星聯・MBTI' },
+  { name:'INTP', kind:'後綴', cond:'絡米星聯贈予（MBTI 分類）', reward:'後綴稱號', cat:'絡米星聯・MBTI' },
+  { name:'ENTJ', kind:'後綴', cond:'絡米星聯贈予（MBTI 分類）', reward:'後綴稱號', cat:'絡米星聯・MBTI' },
+  { name:'ENTP', kind:'後綴', cond:'絡米星聯贈予（MBTI 分類）', reward:'後綴稱號', cat:'絡米星聯・MBTI' },
+  { name:'INFJ', kind:'後綴', cond:'絡米星聯贈予（MBTI 分類）', reward:'後綴稱號', cat:'絡米星聯・MBTI' },
+  { name:'INFP', kind:'後綴', cond:'絡米星聯贈予（MBTI 分類）', reward:'後綴稱號', cat:'絡米星聯・MBTI' },
+  { name:'ENFJ', kind:'後綴', cond:'絡米星聯贈予（MBTI 分類）', reward:'後綴稱號', cat:'絡米星聯・MBTI' },
+  { name:'ENFP', kind:'後綴', cond:'絡米星聯贈予（MBTI 分類）', reward:'後綴稱號', cat:'絡米星聯・MBTI' },
+  { name:'ISTJ', kind:'後綴', cond:'絡米星聯贈予（MBTI 分類）', reward:'後綴稱號', cat:'絡米星聯・MBTI' },
+  { name:'ISFJ', kind:'後綴', cond:'絡米星聯贈予（MBTI 分類）', reward:'後綴稱號', cat:'絡米星聯・MBTI' },
+  { name:'ESTJ', kind:'後綴', cond:'絡米星聯贈予（MBTI 分類）', reward:'後綴稱號', cat:'絡米星聯・MBTI' },
+  { name:'ESFJ', kind:'後綴', cond:'絡米星聯贈予（MBTI 分類）', reward:'後綴稱號', cat:'絡米星聯・MBTI' },
+  { name:'ISTP', kind:'後綴', cond:'絡米星聯贈予（MBTI 分類）', reward:'後綴稱號', cat:'絡米星聯・MBTI' },
+  { name:'ISFP', kind:'後綴', cond:'絡米星聯贈予（MBTI 分類）', reward:'後綴稱號', cat:'絡米星聯・MBTI' },
+  { name:'ESTP', kind:'後綴', cond:'絡米星聯贈予（MBTI 分類）', reward:'後綴稱號', cat:'絡米星聯・MBTI' },
+  { name:'ESFP', kind:'後綴', cond:'絡米星聯贈予（MBTI 分類）', reward:'後綴稱號', cat:'絡米星聯・MBTI' },
+  { name:'牡羊座', kind:'後綴', cond:'絡米星聯贈予（星座分類）', reward:'後綴稱號', cat:'絡米星聯・星座' },
+  { name:'金牛座', kind:'後綴', cond:'絡米星聯贈予（星座分類）', reward:'後綴稱號', cat:'絡米星聯・星座' },
+  { name:'雙子座', kind:'後綴', cond:'絡米星聯贈予（星座分類）', reward:'後綴稱號', cat:'絡米星聯・星座' },
+  { name:'巨蟹座', kind:'後綴', cond:'絡米星聯贈予（星座分類）', reward:'後綴稱號', cat:'絡米星聯・星座' },
+  { name:'獅子座', kind:'後綴', cond:'絡米星聯贈予（星座分類）', reward:'後綴稱號', cat:'絡米星聯・星座' },
+  { name:'處女座', kind:'後綴', cond:'絡米星聯贈予（星座分類）', reward:'後綴稱號', cat:'絡米星聯・星座' },
+  { name:'天秤座', kind:'後綴', cond:'絡米星聯贈予（星座分類）', reward:'後綴稱號', cat:'絡米星聯・星座' },
+  { name:'天蠍座', kind:'後綴', cond:'絡米星聯贈予（星座分類）', reward:'後綴稱號', cat:'絡米星聯・星座' },
+  { name:'射手座', kind:'後綴', cond:'絡米星聯贈予（星座分類）', reward:'後綴稱號', cat:'絡米星聯・星座' },
+  { name:'摩羯座', kind:'後綴', cond:'絡米星聯贈予（星座分類）', reward:'後綴稱號', cat:'絡米星聯・星座' },
+  { name:'水瓶座', kind:'後綴', cond:'絡米星聯贈予（星座分類）', reward:'後綴稱號', cat:'絡米星聯・星座' },
+  { name:'雙魚座', kind:'後綴', cond:'絡米星聯贈予（星座分類）', reward:'後綴稱號', cat:'絡米星聯・星座' }
 ];
 function renderShops(){
   // panels toggled by sub buttons
@@ -4383,92 +4476,140 @@ function renderShops(){
 
 // ---------- 桃逛星嶼（星海小島出發對照，整理自 petitplanet.guide） ----------
 const ISLET_DATA = [
-  {
-    id:'is-hexia', name:'禾夏區域星嶼', emoji:'🌿', biome:'森林',
-    access:'星錨出航・禾夏（Hexia）星系區域嶼',
-    resources:['竹材','木材','東方系植物','區域礦石','禾夏星嶼專屬魚／樹蟲'],
-    sellHint:'區域材料與專屬魚優先圖鑑，多餘木材／礦可雜貨出手',
-    npcs:['可能巧遇禾夏相關友鄰或流浪訪客（視當次刷新）'],
-    chests:'林間空地、樹叢後木箱；清障或輕解謎後可開。獎勵材料／樹汁等（視刷新）。',
-    stars:'首次登島、採集節點、解謎後可能出流浪星；環島再開箱。',
-    notes:'記島名以便專屬魚登錄萬象收藏。數量與 NPC 視當次登島刷新為準。'
-  },
-  {
-    id:'is-taffeh', name:'塔法區域星嶼', emoji:'🏜️', biome:'海灘',
-    access:'星錨出航・塔法（Taffeh）星系區域嶼',
-    resources:['海岸貝殼','溫暖／沙漠系植物','礦岩','礁石採集','塔法星嶼專屬魚／礁生物'],
-    sellHint:'貝殼與專屬魚圖鑑優先；礦石可自用或高價再賣',
-    npcs:['可能巧遇塔法系／探險向導類訪客（視刷新）'],
-    chests:'岸邊小徑、礁岩後方；部分需捕蟲或清石開玻璃箱。',
-    stars:'海岸角落、高處岩架；解環境謎題後出現流浪星。',
-    notes:'帶釣竿／網／相機。潮汐與刷新以當次登島為準。'
-  },
-  {
-    id:'is-forest', name:'森林・竹林資源嶼', emoji:'🌲', biome:'森林',
-    access:'星錨出航（Star Anchor Voyage）・視當次星海目的地刷新為準',
-    resources:['木材／樹汁 Tree Sap','竹筍','野生菇類','果樹野果','樹幹甲蟲／飛蛾'],
-    sellHint:'木材、樹汁、菇類可帶回雜貨高價時段出手',
-    npcs:['可能巧遇流浪友鄰（Encounter 類型較常見）'],
-    chests:'開闊空地、樹叢後方或岸邊小徑常見木箱；部分需清障。獎勵：基礎材料、樹汁、早期藍圖零件（視當次刷新）。',
-    stars:'完成島上輕解謎（捕蟲／清石）後可能出現流浪星 Wandering Star；環島一圈再開箱。',
-    notes:'出發前：清背包格、帶斧頭／捕蟲網／體力料理。數量與位置以當次登島刷新為準。'
-  },
-  {
-    id:'is-ore', name:'礦石・礦脈資源嶼', emoji:'⛏️', biome:'礁岩',
-    access:'星錨出航・全星系可能出現',
-    resources:['石材','鐵／銅礦','石英級礦脈','岩棲昆蟲'],
-    sellHint:'礦石與石英適合囤到需求／高價再賣或自用升級',
-    npcs:['較少固定 NPC，以採集為主'],
-    chests:'獎勵箱多在礦點清空後或岩壁轉角；玻璃箱多在較高階小島或解謎後。',
-    stars:'清障／採完關鍵節點後檢查高台與岩縫是否有流浪星。',
-    notes:'必帶鎬子（Mattock）與體力餐；礦點耗體力大。刷新視當次登島。'
-  },
-  {
-    id:'is-coast', name:'海岸・礁岩嶼', emoji:'🏝️', biome:'海灘',
-    access:'星錨出航・沿岸生態',
-    resources:['貝殼／海藻','潮間帶採集','岸邊魚／特色鹹水魚','寄居類趕海生物'],
-    sellHint:'貝殼與特色魚可捐圖鑑或高價出售',
-    npcs:['沿海風格訪客機率（視刷新）'],
-    chests:'沙岸路徑、礁石後方；退潮角落地帶常藏箱。',
-    stars:'繞岸一圈＋釣點／趕海點清完再找流浪星。',
-    notes:'帶釣竿、捕蟲網、相機（拍照紀錄）。潮汐時段可能影響岸邊物，以當次為準。'
-  },
-  {
-    id:'is-meadow', name:'花海・草原嶼', emoji:'🌼', biome:'花海',
-    access:'星錨出航・採花／捕蟲向',
-    resources:['野花／花種','香草','花訪蝴蝶與草原昆蟲','少量木果'],
-    sellHint:'稀有花色種子與昆蟲適合圖鑑與活動',
-    npcs:['花田氛圍下較易遇喜歡鮮花的友鄰（機率視刷新）'],
-    chests:'花叢空地、草坡轉角；解謎可能需捕捉指定昆蟲。',
-    stars:'捕到提示蟲或清障後觸發流浪星。',
-    notes:'捕蟲網必帶；開花區也利於補昆蟲圖鑑。刷新視當次登島。'
-  },
-  {
-    id:'is-encounter', name:'巧遇・流浪友鄰嶼', emoji:'👋', biome:'特殊',
-    access:'星錨出航・Encounter 類型',
-    resources:['混合採集節點','出航獎勵箱'],
-    sellHint:'以社交／邀請為主，材料為輔',
-    npcs:['流浪友鄰（可邀請回主星）— 詳見「桃好全星系NPC」'],
-    chests:'島嶼獎勵箱請在返航前開啟。',
-    stars:'完成互動／探索節點後檢查流浪星。',
-    notes:'可帶一位友鄰同行累積羈絆。NPC 出現以當次刷新為準，勿當保底。'
-  },
-  {
-    id:'is-snow', name:'沐雪季限定嶼', emoji:'❄️', biome:'限時',
-    access:'季節輪替／沐雪季活動期（Season of Snowfall）',
-    resources:['冬季材料','活動採集物','季節限定魚／生物'],
-    sellHint:'季節限定物優先圖鑑與活動兌換',
-    npcs:['季節相關訪客（活動期）'],
-    chests:'雪地障礙後或活動標記點；獎勵含季節裝飾材料。',
-    stars:'活動任務＋全島清掃後確認流浪星。',
-    notes:'僅活動／季節窗口出現。帶足體力餐與全套工具。細節以遊戲內活動頁為準。'
-  }
+  /* —— 塔法 T31 區（mumu-petitplanet.com/islands）—— */
+  { id:'is-t31-1', name:'港岸嶼', emoji:'⚓', biome:'塔法', zone:'塔法 T31',
+    access:'星海旅行・塔法 T31 區（星錨出航）',
+    resources:['酪梨樹','百子蓮','酪梨','樹膠','露芽','漂流星'],
+    sellHint:'酪梨可食用／料理；樹膠、露芽常駐可採',
+    npcs:['無固定指名 NPC（以當次登島刷新為準）'],
+    chests:'旅行驚喜箱可能開「向日葵」系列家具／創想卡（區共通）',
+    stars:'每座島通常 1 顆漂流星；整區約 14 顆（12 號島 3 顆）',
+    notes:'整區都有露芽、樹膠、漂流星。島嶼等級：普通／豐富／豐饒（影響稀有花色）。資料來源：木木星海旅行。' },
+  { id:'is-t31-2', name:'果園嶼', emoji:'🥭', biome:'塔法', zone:'塔法 T31',
+    access:'星海旅行・塔法 T31',
+    resources:['酪梨樹','芒果樹','沙漠玫瑰叢','火龍果','樹膠','觀賞用植物','露芽','漂流星'],
+    sellHint:'火龍果、芒果適合料理或出售',
+    npcs:['無固定指名 NPC（視刷新）'],
+    chests:'區共通向日葵系列驚喜箱',
+    stars:'漂流星 1 顆（視當次）',
+    notes:'果樹與觀賞植物較多。等級影響花色。' },
+  { id:'is-t31-3', name:'夜岸嶼', emoji:'🌙', biome:'塔法', zone:'塔法 T31',
+    access:'星海旅行・塔法 T31',
+    resources:['龍血樹','松葉牡丹','樹膠','露芽','漂流星'],
+    sellHint:'樹膠常駐',
+    npcs:['視當次刷新'],
+    chests:'向日葵系列驚喜箱（區共通）',
+    stars:'漂流星',
+    notes:'生物與植物種類較多（清單約 26 種級）。' },
+  { id:'is-t31-4', name:'礦谷嶼', emoji:'⛏️', biome:'塔法', zone:'塔法 T31',
+    access:'星海旅行・塔法 T31',
+    resources:['芒果樹','松葉牡丹','芒果','樹膠','石英','鐵礦石','流金石','露芽','漂流星'],
+    sellHint:'石英／鐵礦／流金石可升級或高價出手；流金石亦為熱貝爾喜愛物',
+    npcs:['視刷新'],
+    chests:'礦點清完後常見箱',
+    stars:'漂流星',
+    notes:'必帶鎬子與體力餐。礦量視當次刷新。' },
+  { id:'is-t31-5', name:'夜蟲嶼', emoji:'🐛', biome:'塔法', zone:'塔法 T31',
+    access:'星海旅行・塔法 T31',
+    resources:['芒果樹','酪梨樹','百子蓮','芒果','酪梨','樹膠','露芽','漂流星'],
+    sellHint:'果實＋樹膠',
+    npcs:['視刷新；蟲類出沒較多'],
+    chests:'區共通',
+    stars:'漂流星',
+    notes:'適合補昆蟲圖鑑（仍受季節／時段影響）。' },
+  { id:'is-t31-11', name:'掌刺嶼', emoji:'🌵', biome:'塔法', zone:'塔法 T31',
+    access:'星海旅行・塔法 T31',
+    resources:['仙人掌','美人蕉','仙人掌果','樹膠','露芽','漂流星'],
+    sellHint:'仙人掌果可用於塔法風料理',
+    npcs:['視刷新'],
+    chests:'區共通',
+    stars:'漂流星',
+    notes:'仙人掌主題島。' },
+  { id:'is-t31-12', name:'陶罐之嶼', emoji:'🏺', biome:'塔法', zone:'塔法 T31',
+    access:'星海旅行・塔法 T31',
+    resources:['酪梨樹','美人蕉','松葉牡丹','百子蓮','酪梨','樹膠','露芽','漂流星'],
+    sellHint:'樹膠、酪梨',
+    npcs:['視刷新'],
+    chests:'區共通',
+    stars:'此島漂流星較多（區內 12 號約 3 顆）',
+    notes:'沒有等級之分，每次去都一樣（木木資料）。' },
+  /* —— 禾夏 H83 區 —— */
+  { id:'is-h83-1', name:'礁石嶼', emoji:'🪨', biome:'禾夏', zone:'禾夏 H83',
+    access:'星海旅行・禾夏 H83 區',
+    resources:['蘋果樹','紫羅蘭','蘋果','樹膠','露芽','漂流星'],
+    sellHint:'蘋果可料理／送禮（雲果喜愛）',
+    npcs:['視刷新'],
+    chests:'旅行驚喜箱可能開「麥田拾穗」系列家具／創想卡（區共通）',
+    stars:'漂流星',
+    notes:'整區：露芽、樹膠、漂流星。樹：蘋果／銀杏／梔子／李／竹／杜鵑。果：蘋果、大蒜、竹筍、李子。' },
+  { id:'is-h83-8', name:'蒜園嶼', emoji:'🧄', biome:'禾夏', zone:'禾夏 H83',
+    access:'星海旅行・禾夏 H83',
+    resources:['蘋果樹','風鈴草','蘋果','大蒜','樹膠','露芽','漂流星'],
+    sellHint:'大蒜為重要調味食材',
+    npcs:['視刷新'],
+    chests:'拾穗系列驚喜箱（區共通）',
+    stars:'漂流星',
+    notes:'大蒜為本島特色產出之一。' },
+  { id:'is-h83-9', name:'竹夜嶼', emoji:'🎋', biome:'禾夏', zone:'禾夏 H83',
+    access:'星海旅行・禾夏 H83',
+    resources:['竹子','杜鵑花叢','竹筍','樹膠','露芽','漂流星'],
+    sellHint:'竹筍料理／送禮（雲果喜竹子相關）',
+    npcs:['視刷新'],
+    chests:'區共通',
+    stars:'漂流星',
+    notes:'生物與植物種類偏多（約 24 種級）。' },
+  { id:'is-h83-10', name:'灰礦嶼', emoji:'⚒️', biome:'禾夏', zone:'禾夏 H83',
+    access:'星海旅行・禾夏 H83',
+    resources:['李樹','風鈴草','李子','樹膠','碎石','石英','鐵礦石','流金石','露芽','漂流星'],
+    sellHint:'礦石與流金石；李子可食用',
+    npcs:['視刷新'],
+    chests:'礦區清障後',
+    stars:'漂流星',
+    notes:'禾夏礦向島，帶鎬子。' },
+  { id:'is-h83-11', name:'花園之嶼', emoji:'🌷', biome:'禾夏', zone:'禾夏 H83',
+    access:'星海旅行・禾夏 H83',
+    resources:['李樹','梔子花叢','杜鵑花叢','李子','樹膠','露芽','漂流星'],
+    sellHint:'花叢利於雜交與捕蟲',
+    npcs:['視刷新'],
+    chests:'區共通',
+    stars:'漂流星',
+    notes:'沒有等級之分，每次去都一樣。' },
+  /* —— 沐雪季 H84 —— */
+  { id:'is-h84-2', name:'松泉嶼', emoji:'🌲', biome:'沐雪季', zone:'沐雪季 H84',
+    access:'星海旅行・沐雪季 H84（季節／活動窗口）',
+    resources:['迎客松','冰凌花','樹膠','露芽','漂流星'],
+    sellHint:'季節限定材料優先活動／圖鑑',
+    npcs:['季節訪客視活動'],
+    chests:'驚喜箱可能開花／蝶掛畫系列（約 10 種）',
+    stars:'漂流星；生物種類偏多',
+    notes:'整區樹：蘋果、南天竹、迎客松、李、杉。果：蘋果、李子、藍莓。迎客松種子亦為鶴玉喜愛物。' },
+  { id:'is-h84-5', name:'雪礦嶼', emoji:'❄️', biome:'沐雪季', zone:'沐雪季 H84',
+    access:'星海旅行・沐雪季 H84',
+    resources:['杉樹','南天竹叢','紫羅蘭','樹膠','原木','石英','鐵礦石','流金石','露芽','漂流星'],
+    sellHint:'礦＋原木',
+    npcs:['視刷新'],
+    chests:'雪地障礙後',
+    stars:'漂流星',
+    notes:'沐雪礦向島。' },
+  { id:'is-h84-10', name:'雪莓嶼', emoji:'🫐', biome:'沐雪季', zone:'沐雪季 H84',
+    access:'星海旅行・沐雪季 H84',
+    resources:['李樹','南天竹叢','冰凌花','李子','藍莓','樹膠','露芽','漂流星'],
+    sellHint:'藍莓為本島特色果實之一',
+    npcs:['視刷新'],
+    chests:'區共通掛畫系列',
+    stars:'漂流星；生物種類很多（40+ 級）',
+    notes:'藍莓產出島。' },
+  { id:'is-h84-12', name:'龍蝦嶼', emoji:'🦞', biome:'沐雪季', zone:'沐雪季 H84',
+    access:'星海旅行・沐雪季 H84',
+    resources:['蘋果樹','紫羅蘭','蘋果','樹膠','露芽','漂流星'],
+    sellHint:'蘋果＋季節材料',
+    npcs:['視刷新'],
+    chests:'區共通',
+    stars:'漂流星',
+    notes:'登島等級：普通 55%・豐富 35%・豐饒 8%・更稀有第 4 級 2%（木木資料）。' }
 ];
 
-if (!DB.islets) DB.islets = [];
-ISLET_DATA.forEach(d => {
-  if (!DB.islets.some(x => x.id === d.id)) DB.islets.push(Object.assign({ type:'islet' }, d));
-});
+DB.islets = ISLET_DATA.map(d => Object.assign({ type:'islet' }, d));
 
 VIEW.islets = VIEW.islets || { q:'', biome:'全部', goal:'全部', sort:'default' };
 
@@ -4477,7 +4618,7 @@ function isletCard(it){
   const res = (it.resources||[]).map(r => '<span class="tag">' + esc(r) + '</span>').join('');
   return '<article class="card' + (collected ? ' collected' : '') + '" data-id="' + esc(it.id) + '">' +
     '<div class="npc-head"><span class="npc-avatar-big">' + (it.emoji||'🪐') + '</span><div><h3>' + esc(it.name) + '</h3>' +
-    '<div class="tags"><span class="tag blue">' + esc(it.biome||'') + '</span></div></div></div>' +
+    '<div class="tags"><span class="tag blue">' + esc(it.biome||'') + '</span>' + (it.zone ? '<span class="tag">' + esc(it.zone) + '</span>' : '') + '</div></div></div>' +
     '<div class="kv"><span>前往</span><b>' + esc(it.access||'') + '</b></div>' +
     '<div class="gift-line"><span class="lab">🪵 可採集</span>' + res + '</div>' +
     (it.sellHint ? '<div class="npc-note"><b>🏪 脫手提示：</b>' + esc(it.sellHint) + '</div>' : '') +
@@ -4495,7 +4636,7 @@ function isletCard(it){
 function renderIslets(){
   try {
     const v = VIEW.islets || { q:'', biome:'全部', goal:'全部', sort:'default' };
-    const biomes = ['全部','森林','海灘','礁岩','花海','草原','特殊','限時'];
+    const biomes = ['全部','塔法','禾夏','沐雪季'];
     const goals = ['全部','採集資源','遇見NPC','寶箱','星星獲得'];
     const bc = $('#isletBiomeChips');
     if (bc) bc.innerHTML = biomes.map(b => '<button class="chip' + (v.biome===b?' active':'') + '" type="button" data-k="islets.biome" data-v="' + b + '">' + b + '</button>').join('');
@@ -4529,14 +4670,17 @@ function renderIslets(){
 
 function renderAchievements(){
   const q = (($('#achieveSearch')||{}).value || '').trim().toLowerCase();
-  let list = ACHIEVE_DATA.filter(a => !q || (a.name + a.cond + a.reward + a.cat).toLowerCase().includes(q));
+  let list = ACHIEVE_DATA.filter(a => !q || (a.name + (a.kind||'') + a.cond + a.reward + a.cat + (a.npc||'')).toLowerCase().includes(q));
   if ($('#achieveCount')) $('#achieveCount').textContent = list.length;
   if ($('#achieveGrid')) {
     $('#achieveGrid').innerHTML = list.map(a =>
-      '<article class="card"><h3>🎫 ' + esc(a.name) + '</h3><div class="sub">' + esc(a.cat) +
-      '</div><div class="kv"><span>條件</span><b>' + esc(a.cond) + '</b></div>' +
-      '<div class="kv"><span>獎勵方向</span><b>' + esc(a.reward) + '</b></div></article>'
-    ).join('') || emptyBox('沒有符合的成就。');
+      '<article class="card"><h3>🎫 ' + esc(a.name) + '</h3>' +
+      '<div class="tags"><span class="tag">' + esc(a.cat) + '</span>' +
+      (a.kind ? '<span class="tag blue">' + esc(a.kind) + '</span>' : '') +
+      (a.npc ? '<span class="tag gold">' + esc(a.npc) + '</span>' : '') + '</div>' +
+      '<div class="kv"><span>取得條件</span><b>' + esc(a.cond) + '</b></div>' +
+      '<div class="kv"><span>說明</span><b>' + esc(a.reward) + '</b></div></article>'
+    ).join('') || emptyBox('沒有符合的稱號／足跡。');
   }
 }
 
