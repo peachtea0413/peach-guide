@@ -871,6 +871,26 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast, .moda
 .hero h1 span{font-size:clamp(2rem,5vw,3.25rem)}
 .stat{font-size:0.78rem}
 .stat b{font-size:0.9rem}
+
+.breed-table th{background:linear-gradient(135deg,var(--btn-a),var(--btn-b));color:#fff;font-weight:800;white-space:nowrap}
+.breed-table td{vertical-align:top;font-size:12.5px;line-height:1.55}
+.breed-layouts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:720px){.breed-layouts{grid-template-columns:1fr}}
+.breed-grid{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;
+  max-width:220px;margin:10px auto 0;
+}
+.breed-grid span{
+  aspect-ratio:1;display:grid;place-items:center;border-radius:8px;
+  font-weight:900;font-size:13px;border:1px solid var(--line);
+}
+.breed-grid .bg0{background:#f3f4f6;color:#6b7280}
+.breed-grid .bg1{background:#ddd6fe;color:#5b21b6}
+.breed-grid .bg2{background:#fbcfe8;color:#9d174d}
+[data-theme="dark"] .breed-grid .bg0{background:rgba(255,255,255,.08);color:#cbd5e1}
+[data-theme="dark"] .breed-grid .bg1{background:rgba(139,92,246,.35);color:#ede9fe}
+[data-theme="dark"] .breed-grid .bg2{background:rgba(244,114,182,.3);color:#fce7f3}
+
 </style>
 </head>
 <body>
@@ -1263,29 +1283,67 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast, .moda
       <p class="note" style="margin-top:10px"><b>最高性價比建議：</b>前期大面積用基礎肥料穩產量；鎖定目標作物再改品質肥料衝果王；趕活動截止再用速成肥料。</p>
     </div>
     <div class="panel" id="flowerBreedPanel" style="margin-bottom:12px">
-      <div class="panel-title">🌸 花卉育種與雜交指南 <span class="spacer"></span><span class="tag gold">petitplanet.guide</span></div>
-      <p class="note" style="margin-top:8px">在肥沃土上把基礎花色相鄰種植，並留下空格給新芽；每日澆水（雨天加成）可提高雜交芽出現機率。稀有色一出現就立刻隔離繁殖，避免回交成普通色。資料整理自 <a href="https://petitplanet.guide/guides/flower-breeding" target="_blank" rel="noopener">Flower Breeding Guide</a>（社群／公開攻略，V1.0 比率仍在驗證）。</p>
-      <div class="grid" style="margin-top:10px">
-        <article class="card"><h3>⚡ 速成雜交五步驟</h3>
-          <div class="desc">1）盡早囤基礎花種並開專用花床<br>2）棋盤／對角線交錯排兩色親本，中間留空肥沃格<br>3）每日重設前全澆水，雨天更佳<br>4）稀有花一開花立刻移到隔離床純繁<br>5）升露卡樹擴大可耕地，平行多個花系</div>
-        </article>
-        <article class="card"><h3>🌿 已知花系（公開）</h3>
-          <div class="desc">百子蓮 Agapanthus、孤挺花 Amaryllis、風鈴草 Bellflower、矮大麗花 Dwarf Dahlia、百合 Lily、太陽花、月循環玫瑰、苔玫瑰等。著名雜交色例：藍白百子蓮、金絲雀孤挺花、珊瑚風鈴草、粉彩大麗花。</div>
-        </article>
-      </div>
-      <div class="table-wrap" style="margin-top:10px">
-        <table>
-          <thead><tr><th>花系</th><th>知名雜交色（社群）</th><th>備註</th></tr></thead>
+      <div class="panel-title">🌸 花卉育種與雜交指南 <span class="spacer"></span><span class="tag gold">完整配方總表</span></div>
+      <p class="note" style="margin-top:8px">異色：不同色相鄰並留空格給新芽；同色自交：同色相鄰／棋盤格。每日澆水（雨天更佳）。稀有色請立刻隔離繁殖。</p>
+      <div class="table-wrap" style="margin-top:10px; overflow-x:auto">
+        <table class="breed-table">
+          <thead>
+            <tr>
+              <th>花卉名稱</th>
+              <th>取得來源</th>
+              <th>基礎花色</th>
+              <th>異色雜交配方（不同色相鄰）</th>
+              <th>同色自交配方（同色相鄰）</th>
+            </tr>
+          </thead>
           <tbody>
-            <tr><td>百子蓮</td><td>藍白、Baby Blue、Black Velvet</td><td>基礎色相鄰＋空格；比率驗證中</td></tr>
-            <tr><td>孤挺花</td><td>金絲雀 Canary</td><td>澆水親本床</td></tr>
-            <tr><td>風鈴草</td><td>珊瑚 Coral</td><td>同上</td></tr>
-            <tr><td>矮大麗花</td><td>粉彩粉、紫水晶</td><td>同上</td></tr>
-            <tr><td>百合／玫瑰系</td><td>金黃百合、藍月循環玫瑰等</td><td>多步驟雜交，需隔離保種</td></tr>
+            <tr><td><b>百合</b></td><td>格連商店（禾夏）</td><td>白、青、黃</td><td>白＋黃 ➜ <b>燦黃</b></td><td>青＋青 ➜ <b>紫霞</b><br>紫霞＋紫霞 ➜ <b>黑絨</b></td></tr>
+            <tr><td><b>雛菊</b></td><td>格連商店（禾夏）</td><td>白、青、黃</td><td>白＋黃 ➜ <b>淡粉</b><br>淡粉＋青夏 ➜ <b>堇紫</b></td><td>青＋青 ➜ <b>青夏</b></td></tr>
+            <tr><td><b>月季</b></td><td>格連商店（禾夏）</td><td>粉、藍、青</td><td>藍＋粉 ➜ <b>紫霞</b></td><td>青＋青 ➜ <b>奶黃</b><br>紫霞＋紫霞 ➜ <b>黑絨</b></td></tr>
+            <tr><td><b>向日葵</b></td><td>格連商店（塔法）</td><td>紅、綠、黃</td><td>紅＋黃 ➜ <b>熾橙</b><br>熾橙＋奶黃 ➜ <b>淡粉</b></td><td>綠＋綠 ➜ <b>奶黃</b></td></tr>
+            <tr><td><b>帝王花</b></td><td>格連商店（塔法）</td><td>白、紅、紫</td><td>白＋紫 ➜ <b>奶桃</b></td><td>紅＋紅 ➜ <b>瑰茶</b><br>瑰茶＋瑰茶 ➜ <b>熾霞</b></td></tr>
+            <tr><td><b>孤挺花</b>（朱頂紅）</td><td>格連商店（塔法）</td><td>橘、白、紅</td><td>白＋紅 ➜ <b>奶桃</b></td><td>橘＋橘 ➜ <b>雀黃</b><br>雀黃＋雀黃 ➜ <b>青夏</b></td></tr>
+            <tr><td><b>冰凌花</b></td><td>沐雪季 / 星海</td><td>橙、白、紅</td><td>白＋紅 ➜ <b>奶桃</b><br>白＋橙 ➜ <b>奶黃</b><br>白＋奶黃 ➜ <b>淺藍</b><br>白＋淺藍 ➜ <b>寒霜</b></td><td>無</td></tr>
+            <tr><td><b>松葉牡丹</b></td><td>星海探索</td><td>白、紫、黃</td><td>白＋紫 ➜ <b>嫣紅</b><br>黃＋紫 ➜ <b>熾橙</b><br>白＋嫣紅 ➜ <b>奶桃</b><br>黃＋奶桃 ➜ <b>綺霞</b></td><td>奶桃＋奶桃 ➜ <b>霞粉</b></td></tr>
+            <tr><td><b>紫羅蘭</b></td><td>星海探索</td><td>粉、紫羅蘭、青</td><td>紫羅蘭＋粉 ➜ <b>嫣紅</b><br>粉＋青 ➜ <b>鵝黃</b><br>紫羅蘭＋嫣紅 ➜ <b>嫣夜</b><br>嫣夜＋鵝黃 ➜ <b>星什</b></td><td>嫣夜＋嫣夜 ➜ <b>霧絨</b></td></tr>
+            <tr><td><b>百子蓮</b></td><td>星海探索</td><td>白、紫、藍</td><td>白＋紫 ➜ <b>奶桃</b><br>白＋藍 ➜ <b>藍白</b><br>藍白＋白 ➜ <b>搖藍</b><br>奶桃＋紫 ➜ <b>黑絨</b></td><td>無</td></tr>
+            <tr><td><b>風鈴草</b></td><td>星海探索</td><td>白、青、黃花</td><td>黃花＋青 ➜ <b>淡藍</b><br>黃花＋淺粉 ➜ <b>緋粉</b><br>緋粉＋淡藍 ➜ <b>星漫</b></td><td>白＋白 ➜ <b>淺粉</b><br>緋粉＋緋粉 ➜ <b>星漫</b></td></tr>
+            <tr><td><b>美人蕉</b></td><td>星海探索</td><td>橙、紅、黃</td><td>紅＋橙 ➜ <b>奶桃</b><br>奶桃＋玉金 ➜ <b>香檳</b></td><td>黃＋黃 ➜ <b>熾金</b><br>熾金＋熾金 ➜ <b>玉金</b></td></tr>
+            <tr><td><b>小理花</b></td><td>星海探索</td><td>橙、青、黃</td><td>黃＋青 ➜ <b>奶黃</b><br>黃＋橙 ➜ <b>淡粉</b><br>奶黃＋淡粉 ➜ <b>奶桃</b></td><td>淡粉＋淡粉 ➜ <b>嫣紫</b></td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note">開花花床也會吸引蝴蝶等昆蟲，可搭配「荒野大桃殺」捕蟲。每日重設時間請對照遊戲伺服器。</p>
+
+      <div class="breed-layouts" style="margin-top:16px">
+        <article class="card breed-layout-card">
+          <h3>📐 示意圖一：異色雜交擺放圖</h3>
+          <div class="breed-grid" aria-label="異色雜交 5x5 示意圖">
+            <span class="bg1">1</span><span class="bg2">2</span><span class="bg1">1</span><span class="bg2">2</span><span class="bg1">1</span>
+            <span class="bg0">0</span><span class="bg2">2</span><span class="bg0">0</span><span class="bg2">2</span><span class="bg0">0</span>
+            <span class="bg1">1</span><span class="bg2">2</span><span class="bg1">1</span><span class="bg2">2</span><span class="bg1">1</span>
+            <span class="bg0">0</span><span class="bg2">2</span><span class="bg0">0</span><span class="bg2">2</span><span class="bg0">0</span>
+            <span class="bg1">1</span><span class="bg2">2</span><span class="bg1">1</span><span class="bg2">2</span><span class="bg1">1</span>
+          </div>
+          <div class="desc" style="margin-top:10px">
+            <b>圖例：</b><span class="tag">1 第一色</span> <span class="tag blue">2 第二色</span> <span class="tag">0 空地（新芽）</span><br>
+            <b>擺放要點：</b>兩色交錯相鄰，中間保留 0 號空位；陣型可無限延伸，最大化異色雜交並讓新花長在空地上。
+          </div>
+        </article>
+        <article class="card breed-layout-card">
+          <h3>📐 示意圖二：同色雜交（自交）擺放圖</h3>
+          <div class="breed-grid" aria-label="同色自交 5x5 示意圖">
+            <span class="bg1">1</span><span class="bg0">0</span><span class="bg1">1</span><span class="bg0">0</span><span class="bg1">1</span>
+            <span class="bg0">0</span><span class="bg1">1</span><span class="bg0">0</span><span class="bg1">1</span><span class="bg0">0</span>
+            <span class="bg1">1</span><span class="bg0">0</span><span class="bg1">1</span><span class="bg0">0</span><span class="bg1">1</span>
+            <span class="bg0">0</span><span class="bg1">1</span><span class="bg0">0</span><span class="bg1">1</span><span class="bg0">0</span>
+            <span class="bg1">1</span><span class="bg0">0</span><span class="bg1">1</span><span class="bg0">0</span><span class="bg1">1</span>
+          </div>
+          <div class="desc" style="margin-top:10px">
+            <b>圖例：</b><span class="tag">1 同色花</span> <span class="tag">0 空地（新芽）</span><br>
+            <b>擺放要點：</b>棋盤格斜對角相鄰，使每朵花在九宮格內與同色相鄰，周圍留足 0 號空地供新色生長；可無限延伸。
+          </div>
+        </article>
+      </div>
     </div>
 
     <div class="panel" id="plantCropPanel">
@@ -3904,14 +3962,15 @@ const DAILY_GROUPS = [
   { title:'💌 友鄰', icon:'👥', tasks:[
     ['d5','找每位友鄰聊天','每天第一次和友鄰聊天，會提升親密度。','隨機'],
     ['d6','送每位友鄰一份禮物','每天可以送一次；送喜愛和好感的禮物會額外增加親密度，反感的禮物會被退回。','重複'],
-    ['d7','邀請聚餐','完成後提升親密度。送禮與宴請可參考「💌 桃好全星系NPC」頁（點此跳轉）。','隨機'],
+    ['d7','邀請聚餐（每週 2 次）','每週最多 2 次。送禮與宴請可參考「💌 桃好全星系NPC」頁（點此跳轉）。','隨機'],
     ['d8','參加友鄰活動','友鄰偶爾會邀請你參加晚餐、運動或音樂會。','隨機']
   ]},
   { title:'🌱 種植與花卉', icon:'🌿', tasks:[
     ['d9','播種或補種','把成熟的作物採收後補上新的種子。','重複'],
     ['d10','施肥或除草','雜草會搶養分，施肥可提升果實品質。','重複'],
     ['d11','澆水','每天澆水一次；雨天可以偷懶。','重複'],
-    ['d12','採收花卉','稀有花色採收會退化，想保留就先別採。','重複']
+    ['d12','採收花卉','稀有花色採收會退化，想保留就先別採。','重複'],
+    ['d12b','鮮花雜交','每日品質上限參考：藍 10、紫 8、金 6（以遊戲內實際判定為準）。','重複']
   ]},
   { title:'🔎 探索與收集', icon:'🧭', tasks:[
     ['d13','每天 2 條魚王','鎖定魚王出沒水域與時段，品質與售價更高。','隨機'],
@@ -3925,7 +3984,13 @@ const DAILY_GROUPS = [
     ['d19','在洛米電視購買星錨 ×3','於洛米電視購買星錨 3 個（注意不要超過 10 個上限）。','重複'],
     ['d20','購買自己和好友商店的種子','補齊作物／花卉種子，方便隔日播種。','重複'],
     ['d21','查看活動頁','限時活動常常有免費獎勵。','隨機'],
-    ['d22','領取每日獎勵','別忘了信箱與每日登入獎勵。','重複']
+    ['d22','領取每日獎勵','別忘了信箱與每日登入獎勵。','重複'],
+    ['d23','好友星球採集','每日 3 次。','重複'],
+    ['d24','寄售架（天 5 開放）','每格上架 1 次；購買其他玩家商品每日 3 次。','重複'],
+    ['d25','友情禮盒（天 6 開放）','每個玩家可送 1 個；收取每日有上限。','重複'],
+    ['d26','見面禮（天 6 開放）','可上架 3 個；可無限拿，每位玩家各 1 個。','重複'],
+    ['d27','街樂果凍（可選）','星空街市 80、果凍飲料 50／日（以遊戲內為準）。','隨機'],
+    ['d28','魔術券（可選）','兌換 10 個；抽獎額外最多再得 3 個／日。','隨機']
   ]}
 ];
 function renderDaily(){
