@@ -909,11 +909,83 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast, .moda
 .collapse-sum::-webkit-details-marker{display:none}
 .collapse-sum::before{content:'▸'; color:var(--purple); transition:transform .15s}
 details[open] > .collapse-sum::before{transform:rotate(90deg)}
-.collapse-hint{margin-left:auto;font-size:11px;font-weight:700;color:var(--muted)}
+.collapse-hint{margin-left:auto;font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap;flex:0 0 auto}
 .collapse-body{margin-top:10px}
 .wiki-jump,.wiki-tag{cursor:pointer;color:var(--purple);font-weight:800;text-decoration:underline;text-underline-offset:2px}
 .tag.wiki-tag{text-decoration:none;border-bottom:1px dashed var(--purple)}
 .npc-encounter-tip{font-size:11px;color:var(--muted);font-weight:700;margin-top:2px;line-height:1.35}
+
+/* ============ 純農作物種植／異變培育攻略 ============ */
+.crop-guide.panel{padding:0;overflow:hidden;scroll-margin-top:124px}
+.crop-guide > summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:13px 17px;font-weight:900;font-size:14.5px;
+  background:linear-gradient(180deg,var(--soft2),var(--card));border-bottom:1px solid var(--line);
+}
+.crop-guide > summary::-webkit-details-marker{display:none}
+.crop-guide > summary .cg-arrow{color:var(--purple);font-weight:900;transition:transform .16s;display:inline-block}
+.crop-guide[open] > summary .cg-arrow{transform:rotate(90deg)}
+.crop-guide > summary .hint{margin-left:auto;font-size:11px;font-weight:700;color:var(--muted)}
+.crop-guide-body{padding:14px 17px 16px}
+.crop-guide-body h3{margin:18px 0 8px;font-size:14.5px;font-weight:900;color:var(--deep);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+[data-theme="dark"] .crop-guide-body h3{color:var(--purple)}
+.crop-guide-body h3:first-of-type{margin-top:6px}
+.crop-guide-body h4{margin:14px 0 6px;font-size:13px;font-weight:900;color:var(--ink)}
+.crop-guide-body p{font-size:13px;line-height:1.75;margin:7px 0}
+.crop-guide-body .crop-lead{color:var(--muted)}
+.crop-guide-body ul,.crop-guide-body ol{margin:8px 0;padding-left:1.4rem;font-size:13px;line-height:1.78}
+.crop-guide-body li{margin:5px 0}
+.crop-guide-body li > ul{list-style:circle;padding-left:1.2rem}
+.crop-guide-body strong{color:var(--deep);font-weight:900}
+[data-theme="dark"] .crop-guide-body strong{color:var(--purple)}
+.crop-guide-body code{
+  font-family:ui-monospace,SFMono-Regular,Consolas,"Courier New",monospace;
+  background:var(--soft);border:1px solid var(--line);border-radius:6px;
+  padding:1px 5px;font-size:11.5px;color:var(--deep);white-space:nowrap;
+}
+[data-theme="dark"] .crop-guide-body code{color:var(--ink)}
+.crop-guide-body .crop-tip{
+  background:var(--gold-bg);border:1px solid rgba(180,83,9,.3);border-left:4px solid #f59e0b;
+  border-radius:0 12px 12px 0;padding:11px 14px;margin:12px 0;font-size:12.5px;line-height:1.7;color:var(--ink);
+}
+.crop-guide-body .crop-tip strong{color:var(--gold)}
+.plot-row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;margin:10px 0 2px}
+.plot{display:grid;gap:6px;padding:10px;border-radius:16px;border:1.5px dashed var(--line);background:var(--soft2)}
+.plot[data-n="2"]{grid-template-columns:repeat(2,minmax(52px,1fr));width:min(172px,100%)}
+.plot[data-n="3"]{grid-template-columns:repeat(3,minmax(52px,1fr));width:min(252px,100%)}
+.plot[data-n="4"]{grid-template-columns:repeat(4,minmax(46px,1fr));width:min(322px,100%)}
+.plot-pair{display:grid;grid-template-columns:repeat(2,minmax(132px,1fr));gap:10px;width:min(356px,100%)}
+.plot-pair .plot{width:100%}
+.plot-cell{
+  aspect-ratio:1/1;display:grid;place-items:center;font-size:16px;line-height:1;text-align:center;
+  padding:3px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);
+}
+.plot-cell b{display:block;margin-top:2px;font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.plot-cell.fruit{background:var(--green-bg);border-color:rgba(21,128,61,.35)}
+.plot-cell.fruit b{color:var(--green)}
+.plot-cell.mut{background:var(--purple-bg);border-color:var(--purple);box-shadow:inset 0 0 0 2px rgba(124,58,237,.16)}
+.plot-cell.mut b{color:var(--purple)}
+.plot-cell.strange{background:rgba(192,38,211,.13);border-color:#c026d3}
+.plot-cell.strange b{color:#c026d3}
+[data-theme="dark"] .plot-cell.strange{background:rgba(240,171,252,.16);border-color:#f0abfc}
+[data-theme="dark"] .plot-cell.strange b{color:#f0abfc}
+.plot-cell.gold{background:var(--gold-bg);border-color:#f59e0b}
+.plot-cell.gold b{color:var(--gold)}
+.plot-cell.void{background:transparent;border-style:dashed;color:var(--muted)}
+.plot-note{flex:1 1 260px;min-width:220px;max-width:560px;background:var(--soft);border-left:3px solid var(--purple);border-radius:0 12px 12px 0;padding:10px 13px}
+.plot-note b{display:block;font-size:12px;font-weight:900;color:var(--purple);margin-bottom:4px}
+.plot-note p{margin:0;font-size:12.5px;line-height:1.7;color:var(--muted)}
+.plot-note code{font-size:11px}
+.plot-legend{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:11.5px;color:var(--muted);font-weight:700;align-items:center}
+.grid-diagram{
+  white-space:pre;overflow-x:auto;margin:8px 0;padding:10px 13px;
+  border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);
+  font-family:ui-monospace,SFMono-Regular,Consolas,"Courier New",monospace;font-size:12px;line-height:1.55;
+}
+.crop-guide-body .table-wrap table{min-width:520px}
+.crop-guide-body .cg-sec .collapse-sum{font-size:14px;align-items:flex-start;padding:6px 0}
+.crop-guide-body .cg-sec + .cg-sec{margin-top:2px}
+.crop-guide-body .cg-sec .collapse-body{margin-top:8px}
 </style>
 </head>
 <body>
@@ -1394,6 +1466,166 @@ details[open] > .collapse-sum::before{transform:rotate(90deg)}
       <h2 data-i18n="plants.h2">🌱 桃心桃肺種花草 <em>· 作物、花卉、樹木與雜交</em></h2>
       <p>每張卡都寫明種子來源、園藝等級、成熟時間、售價與照顧注意事項。</p>
     </div>
+
+    <!-- ============ 純農作物種植與異變培育全攻略 ============ -->
+    <details class="panel crop-guide" id="cropGuidePanel" data-id="cropguide" open style="margin-bottom:12px">
+      <summary>
+        <span class="cg-arrow" aria-hidden="true">▸</span>
+        <span data-i18n="cropGuide.title">🧬 純農作物種植與異變培育全攻略</span>
+        <span class="tag gold" data-i18n="cropGuide.badge">豐碩・奇異・夢幻果王</span>
+        <span class="hint">點擊展開／收合</span>
+      </summary>
+      <div class="crop-guide-body">
+      <details class="collapse-block cg-sec" open>
+        <summary class="collapse-sum"><span>📌 攻略導言（玩法總覽）</span><span class="collapse-hint">點擊展開／收合</span></summary>
+        <div class="collapse-body">
+                  <p class="crop-lead">在《星布谷地》中，純農作物（蔬菜與穀物類）的核心玩法在於<strong>「品種選擇與收益最大化」</strong>與<strong>「空間佈局觸發作物異變」</strong>。以下依序說明開荒作物推薦、三種異變培育陣型，以及實用的田地管理技巧。</p>
+
+        </div>
+      </details>
+
+      <details class="collapse-block cg-sec" open>
+        <summary class="collapse-sum"><span data-i18n="cropGuide.sec1">一、農作物推薦（開荒衝等與賺錢首選）</span><span class="collapse-hint">點擊展開／收合</span></summary>
+        <div class="collapse-body">
+                  <ul>
+                    <li><strong>開荒衝經驗首選（水稻、小麥）：</strong>兩者皆為 <strong>1 天成熟</strong>，第一天播種、第二天凌晨即可收成。此類短週期作物不支援加速肥料，建議搭配<strong>「生長肥料」</strong>使單格產出三個作物，能極速提升農學等級並解鎖後續功能。</li>
+                    <li><strong>中期賺錢三件套（番茄、辣椒、捲心菜）：</strong>
+                      <ul>
+                        <li><strong>番茄：</strong>單價最高，在菜市場最高可售出 42 碎錢；若前往更高星級的星球販售，價格還會進一步提升。</li>
+                        <li><strong>辣椒：</strong>塔法星系特產，基礎單價較低（最高 19 碎錢），但屬於高階食譜必備材料，製作成料理後販售利潤極高。</li>
+                        <li><strong>捲心菜：</strong>成熟速度快且套種靈活，適合細水長流穩定累積資金。</li>
+                      </ul>
+                    </li>
+                  </ul>
+
+        </div>
+      </details>
+
+      <details class="collapse-block cg-sec">
+        <summary class="collapse-sum"><span data-i18n="cropGuide.sec2">二、農作物「異變」培育機制總覽</span><span class="collapse-hint">點擊展開／收合</span></summary>
+        <div class="collapse-body">
+                  <p>主線任務很快會要求玩家提交異變作物。若全部農田僅採單一普通排列，將難以觸發突變，必須依靠<strong>特定空間擺法</strong>與<strong>高頻率澆水</strong>來提高異變機率。</p>
+                  <div class="table-wrap">
+                    <table>
+                      <thead>
+                        <tr><th>異變類型</th><th>外觀特徵</th><th>培育核心條件</th></tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td><strong>豐碩作物（巨大）</strong></td>
+                          <td>紫色光效、體型巨大</td>
+                          <td><strong>同品種高密度集中</strong>：3×3 九宮格全種同一款作物，並保持高頻率澆水。</td>
+                        </tr>
+                        <tr>
+                          <td><strong>奇異作物（異形）</strong></td>
+                          <td>紫色光效、外觀變形帶特殊表情</td>
+                          <td><strong>多品種交錯混種</strong>：至少兩種不同品種交錯相鄰擺放（建議每組 5 株以上），確保周圍八格內有其他品種即可觸發。</td>
+                        </tr>
+                        <tr>
+                          <td><strong>夢幻果王（奇特）</strong></td>
+                          <td>金色光效、頂級稀有產物</td>
+                          <td>1. 需先將<strong>農學升至 6 級</strong>並完成六級種植課題（累計收穫 60 個作物）。<br>2. 採用 <strong>2×2 四格佈局</strong>：同一品種的「豐碩」與「奇異」相鄰擺放，旁邊種植同款普通種子，普通苗成熟瞬間即有機會突變成金色果王。</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+        </div>
+      </details>
+
+      <details class="collapse-block cg-sec">
+        <summary class="collapse-sum"><span data-i18n="cropGuide.sec3">三、種田擺位示意圖</span><span class="collapse-hint">點擊展開／收合</span></summary>
+        <div class="collapse-body">
+                  <h4>1. 「豐碩作物（巨大）」3×3 九宮格陣型</h4>
+                  <p><strong>符號：</strong><code>[番]</code>＝番茄（可替換為任何同一款農作物）。</p>
+                  <div class="plot-row">
+                    <div class="plot" data-n="3" role="img" aria-label="豐碩作物 3×3 九宮格陣型示意圖">
+                      <span class="plot-cell fruit">🍅<b>番茄</b></span><span class="plot-cell fruit">🍅<b>番茄</b></span><span class="plot-cell fruit">🍅<b>番茄</b></span>
+                      <span class="plot-cell fruit">🍅<b>番茄</b></span><span class="plot-cell fruit">🍅<b>番茄</b></span><span class="plot-cell fruit">🍅<b>番茄</b></span>
+                      <span class="plot-cell fruit">🍅<b>番茄</b></span><span class="plot-cell fruit">🍅<b>番茄</b></span><span class="plot-cell fruit">🍅<b>番茄</b></span>
+                    </div>
+                    <div class="plot-note">
+                      <b>操作細節</b>
+                      <p>九格全部種植<strong>同一款種子</strong>，每一格皆需定時澆水。整片同時成熟時，中央或角落極易誕生「豐碩作物」。</p>
+                    </div>
+                  </div>
+
+                  <h4>2. 「奇異作物（異形）」交錯混種陣型</h4>
+                  <p><strong>符號：</strong><code>[番]</code>＝番茄、<code>[辣]</code>＝辣椒、<code>[捲]</code>＝捲心菜（任選 2 至 3 款交錯即可）。</p>
+                  <div class="plot-row">
+                    <div class="plot" data-n="4" role="img" aria-label="奇異作物 4×3 交錯混種陣型示意圖">
+                      <span class="plot-cell fruit">🍅<b>番茄</b></span><span class="plot-cell fruit">🌶️<b>辣椒</b></span><span class="plot-cell fruit">🍅<b>番茄</b></span><span class="plot-cell fruit">🌶️<b>辣椒</b></span>
+                      <span class="plot-cell fruit">🌶️<b>辣椒</b></span><span class="plot-cell fruit">🥬<b>捲心菜</b></span><span class="plot-cell fruit">🌶️<b>辣椒</b></span><span class="plot-cell fruit">🥬<b>捲心菜</b></span>
+                      <span class="plot-cell fruit">🍅<b>番茄</b></span><span class="plot-cell fruit">🌶️<b>辣椒</b></span><span class="plot-cell fruit">🍅<b>番茄</b></span><span class="plot-cell fruit">🌶️<b>辣椒</b></span>
+                    </div>
+                    <div class="plot-note">
+                      <b>操作細節</b>
+                      <p>確保相鄰的上下左右與斜角不全部為同款作物。只要交叉間隔種植，成熟時便會隨機產出「奇異作物」。</p>
+                    </div>
+                  </div>
+
+                  <h4>3. 「夢幻果王（金色頂級）」2×2 合成陣型</h4>
+                  <p><strong>符號：</strong><code>[豐]</code>＝同一款作物的「豐碩株」（用鏟子連根挖起擺放）、<code>[奇]</code>＝同一款作物的「奇異株」（用鏟子連根挖起擺放）、<code>[普]</code>＝同一款作物的「普通種子」、<code>[空]</code>＝預留空位（方便果王成型時吞併 2×2 空間）。</p>
+                  <div class="plot-row">
+                    <div class="plot-pair">
+                    <div class="plot" data-n="2" role="img" aria-label="夢幻果王 2×2 合成陣型示意圖">
+                      <span class="plot-cell mut">🍅<b>豐碩株</b></span><span class="plot-cell strange">🍅<b>奇異株</b></span>
+                      <span class="plot-cell fruit">🌱<b>普通苗</b></span><span class="plot-cell void">＋<b>空位</b></span>
+                    </div>
+                    <div class="plot" data-n="2" role="img" aria-label="夢幻果王雙倍誘發 2×3 陣型示意圖">
+                      <span class="plot-cell fruit">🌱<b>普通苗</b></span><span class="plot-cell void">＋<b>空位</b></span>
+                      <span class="plot-cell mut">🍅<b>豐碩株</b></span><span class="plot-cell strange">🍅<b>奇異株</b></span>
+                      <span class="plot-cell fruit">🌱<b>普通苗</b></span><span class="plot-cell void">＋<b>空位</b></span>
+                    </div>
+                    </div>
+                    <div class="plot-note">
+                      <b>操作細節</b>
+                      <p>培育期間只需照料 <code>[普]</code>（普通苗）。當 <code>[普]</code> 成熟的瞬間，即有機會直接突變成金色「夢幻果王」。</p>
+                    </div>
+                  </div>
+                  <div class="plot-legend">
+                    <span class="tag">[豐] 豐碩株</span><span class="tag">[奇] 奇異株</span><span class="tag green">[普] 普通苗</span><span class="tag">[空] 空位</span>
+                    <span>· 左：基本 2×2 陣型；右：進階高效排法（母株置中、上下各一株普通苗，雙倍誘發）</span>
+                  </div>
+
+                  <details class="collapse-block" style="margin-top:12px">
+                    <summary class="collapse-sum">📋 文字版符號陣型（可複製貼到群組）<span class="collapse-hint">點擊展開／收合</span></summary>
+                    <div class="collapse-body">
+                      <pre class="grid-diagram">[番] [番] [番]
+          [番] [番] [番]
+          [番] [番] [番]</pre>
+                      <pre class="grid-diagram">[番] [辣] [番] [辣]
+          [辣] [捲] [辣] [捲]
+          [番] [辣] [番] [辣]</pre>
+                      <pre class="grid-diagram">[豐] [奇]
+          [普] [空]
+
+          [普] [空]
+          [豐] [奇]
+          [普] [空]</pre>
+                    </div>
+                  </details>
+
+        </div>
+      </details>
+
+      <details class="collapse-block cg-sec">
+        <summary class="collapse-sum"><span data-i18n="cropGuide.sec4">四、必知種田流程與防坑技巧</span><span class="collapse-hint">點擊展開／收合</span></summary>
+        <div class="collapse-body">
+                  <div class="crop-tip">
+                    <strong>關鍵防坑提醒：</strong>田間出現紫色「豐碩」或「奇異」作物時，<strong>千萬不要直接用手採摘</strong>（直接採摘會變成一次性果實）。務必切換<strong>鏟子將整株作物連根挖起</strong>存入背包，才能放入 2×2 陣型中無限次循環誘發「夢幻果王」。
+                  </div>
+                  <ol>
+                    <li><strong>分區規劃管理：</strong>將農田明確劃分為「量產賺錢區」與「異變培育區」，避免混雜影響判定。</li>
+                    <li><strong>批量開坑與播種：</strong>先手持鏟子按照上述陣型一次挖好所有泥坑，再切換種子袋長按，系統支援<strong>單次連續播種最多 6 格</strong>，大幅節省操作時間。</li>
+                    <li><strong>高頻率保濕與社交互動：</strong>土地過於乾燥會導致作物瘦弱甚至生蟲（生蟲需切換捕蟲網捕捉）。水桶為無限水資源，每次灑水可覆蓋 3 至 4 格；每日前往<strong>好友星球互相澆水</strong>，還能額外提升自家農田的異變觸發率。</li>
+                    <li><strong>正確選擇肥料：</strong>刷取異變期間切勿使用會降低異變機率的肥料，建議改用<strong>「健壯肥」</strong>或<strong>「碩果累累肥」</strong>以穩定培育品質。</li>
+                  </ol>
+        </div>
+      </details>
+      </div>
+    </details>
+
     <div class="subtabs" id="plantSubtabs"></div>
     <div class="panel" id="fertilizerPanel" style="margin-bottom:12px">
       <div class="panel-title">🧪 肥料系統專區 <span class="spacer"></span><span class="tag gold">性價比攻略</span></div>
@@ -1909,6 +2141,12 @@ const I18N = {
     'tab.creatures': '荒野大桃殺',
     'tab.islets': '桃逛星嶼',
     'tab.plants': '桃心桃肺種花草',
+    'cropGuide.title': '🧬 純農作物種植與異變培育全攻略',
+    'cropGuide.badge': '豐碩・奇異・夢幻果王',
+    'cropGuide.sec1': '一、農作物推薦（開荒衝等與賺錢首選）',
+    'cropGuide.sec2': '二、農作物「異變」培育機制總覽',
+    'cropGuide.sec3': '三、種田擺位示意圖',
+    'cropGuide.sec4': '四、必知種田流程與防坑技巧',
     'tab.furniture': '桃冶性情裝潢',
     'tab.outfits': '桃氣滿分穿搭',
     'tab.boat': '在劫難桃抽卡池戰',
@@ -1956,6 +2194,12 @@ const I18N = {
     'tab.creatures': '荒野大桃杀',
     'tab.islets': '桃逛星屿',
     'tab.plants': '桃心桃肺种花草',
+    'cropGuide.title': '🧬 纯农作物种植与异变培育全攻略',
+    'cropGuide.badge': '丰硕・奇异・梦幻果王',
+    'cropGuide.sec1': '一、农作物推荐（开荒冲等与赚钱首选）',
+    'cropGuide.sec2': '二、农作物「异变」培育机制总览',
+    'cropGuide.sec3': '三、种田摆位示意图',
+    'cropGuide.sec4': '四、必知种田流程与防坑技巧',
     'tab.furniture': '桃冶性情装潢',
     'tab.outfits': '桃气满分穿搭',
     'tab.boat': '在劫难桃抽卡池战',
@@ -2003,6 +2247,12 @@ const I18N = {
     'tab.creatures': 'Wild Peach Catch',
     'tab.islets': 'Star Islets',
     'tab.plants': 'Peach Garden',
+    'cropGuide.title': '🧬 Crops & Mutation Breeding Guide',
+    'cropGuide.badge': 'Bumper · Strange · Dream Fruit King',
+    'cropGuide.sec1': '1. Crop Picks for Leveling & Profit',
+    'cropGuide.sec2': '2. Mutation Breeding Overview',
+    'cropGuide.sec3': '3. Field Layout Blueprints',
+    'cropGuide.sec4': '4. Field Routine & Pitfall Tips',
     'tab.furniture': 'Peachy Decor',
     'tab.outfits': 'Peach Style',
     'tab.boat': 'Star Sea Gacha',
@@ -2049,6 +2299,12 @@ const I18N = {
     'tab.gifts': '桃のプレゼント',
     'tab.creatures': '荒野の桃ハント',
     'tab.plants': '桃のガーデニング',
+    'cropGuide.title': '🧬 純作物の栽培と変異育成ガイド',
+    'cropGuide.badge': '豊作・異形・夢幻果王',
+    'cropGuide.sec1': '1. おすすめ作物（育成と稼ぎ）',
+    'cropGuide.sec2': '2. 変異育成の仕組み',
+    'cropGuide.sec3': '3. 畑の配置図',
+    'cropGuide.sec4': '4. 畑仕事の手順と注意点',
     'tab.furniture': '桃のインテリア',
     'tab.outfits': '桃ファッション',
     'tab.boat': '星海ガチャ',
@@ -3067,6 +3323,42 @@ appendCustomToDB();
   window.__lookupReady = true;
 })();
 
+/* 家具／穿搭材料百科補齊（放在去重之後，確保材料一定查得到取得方式） */
+(function ensureMaterialWiki(){
+  const MATS = [
+    ['木製', '砍伐樹木取得原木／碎木後，於工作台加工成木板與木料。', '木系家具、DIY 木製小物與部分木質穿搭。'],
+    ['石製', '以石材加工而成：敲碎石堆取得碎石／石材後再裁切成石製零件。', '石系家具、庭院擺設與石造裝飾。'],
+    ['石材', '敲碎島上石堆或洞窟礦脈取得，可再加工為石磚。', '石磚、石製家具與島嶼建設。'],
+    ['金屬', '採礦取得鐵礦／銅礦後熔煉成金屬錠。', '金屬家具、工具升級與機械類擺設。'],
+    ['塑膠', '雜貨商店購買塑膠原料，或回收塑膠製品後加工。', '現代風家具、玩具與收納容器。'],
+    ['布藝', '裁縫店購買布料後加工，或採集羊毛織成布面。', '沙發、窗簾等軟裝家具。'],
+    ['毛絨', '牧場動物毛（羊毛）加工製成，或商店購買絨毛布料。', '玩偶、軟墊與絨毛類家具。'],
+    ['毛線', '羊毛紡製而成，或於裁縫店購買現成毛線。', '針織類穿搭與毛線裝飾。'],
+    ['紙製', '商店購買紙張，或以植物纖維手工抄製。', '壁紙、紙傘、燈罩等紙系家具。'],
+    ['竹製', '採集竹子後加工成竹料與竹片。', '竹系家具與東洋風擺設。'],
+    ['陶瓷', '黏土塑形後入窯燒製而成。', '瓷器擺設、浴缸與餐具。'],
+    ['絲綢', '裁縫店或星海商店購買的高級布料。', '禮服與高級感穿搭。'],
+    ['緞帶', '裁縫店購買，或由節慶禮盒拆出。', '髮飾、禮服與禮盒裝飾。'],
+    ['蕾絲', '裁縫店購買的高階布料配件。', '洋裝、頭飾等精緻穿搭。'],
+    ['亮片', '星海商店／節慶活動購買，或拆解帶亮片的穿搭取得。', '舞台感穿搭與裝飾類家具。'],
+    ['鈕扣', '裁縫店購買，或拆解舊穿搭後回收。', '襯衫、外套等穿搭製作。'],
+    ['染料', '雜貨商店購買，或用鮮花／礦物自行調色。', '家具與穿搭染色、改色。']
+  ];
+  const cat = '物品介紹';
+  MATS.forEach(m => {
+    if ((DB.wiki || []).some(w => (w.name || '').trim() === m[0])) return;
+    DB.wiki.push({
+      id: 'wk-mat-' + m[0],
+      name: m[0],
+      category: cat,
+      desc: WIKI_DESCS[cat],
+      obtain: m[1],
+      use: m[2],
+      note: ''
+    });
+  });
+})();
+
 
 function buildLookupSets(){
   if (window.__lookupReady) return;
@@ -3078,68 +3370,96 @@ function buildLookupSets(){
   window.__LOOKUP = { recipes, ingredients, creatures };
   window.__lookupReady = true;
 }
+/* 名稱 → 條目：以實際資料為準（百科優先，找不到再依序退到家具／穿搭／料理／生物／食材／反查） */
+const ENTITY_ROUTES = {
+  wiki:        { input: '#wikiSearch',       render: 'renderWiki',        grid: '#wikiGrid' },
+  furniture:   { input: '#furnitureSearch',  render: 'renderFurniture',   grid: '#furnitureGrid' },
+  outfits:     { input: '#outfitSearch',     render: 'renderOutfits',     grid: '#outfitGrid' },
+  recipes:     { input: '#recipeSearch',     render: 'renderRecipes',     grid: '#recipeGrid' },
+  creatures:   { input: '#creatureSearch',   render: 'renderCreatures',   grid: '#creatureGrid' },
+  ingredients: { input: '#ingredientSearch', render: 'renderIngredients', grid: '#ingredientGrid' },
+  reverse:     { input: '#reverseSearch',    render: 'renderReverse',     grid: '#reverseBody' }
+};
+function normName(s){ return String(s == null ? '' : s).trim().replace(/^✨\s*/, ''); }
+function findEntityTarget(name){
+  const n = normName(name);
+  if (!n) return null;
+  const groups = [
+    ['wiki', DB.wiki, '百科'],
+    ['furniture', DB.furniture, '家具'],
+    ['outfits', DB.outfits, '穿搭'],
+    ['recipes', DB.recipes, '食譜'],
+    ['creatures', DB.creatures, '生物'],
+    ['ingredients', DB.ingredients, '食材']
+  ];
+  for (const g of groups){
+    const hit = (g[1] || []).find(x => normName(x.name) === n);
+    if (hit) return { tab: g[0], q: hit.name, label: g[2], how: 'exact' };
+  }
+  for (const g of groups){
+    const hit = (g[1] || []).find(x => normName(x.name).includes(n));
+    if (hit) return { tab: g[0], q: n, label: g[2], how: 'fuzzy' };
+  }
+  for (const g of groups){
+    const hit = (g[1] || []).find(x => { const s = normName(x.name); return s.length >= 2 && n.includes(s); });
+    if (hit) return { tab: g[0], q: hit.name, label: g[2], how: 'reverse' };
+  }
+  const rev = (DB.reverse || []).find(r => normName(r.item) === n);
+  if (rev) return { tab: 'reverse', q: n, label: '反查', how: 'reverse-row' };
+  return null;
+}
 function classifyEntity(name){
-  buildLookupSets();
-  const n = (name || '').trim().replace(/^✨\s*/, '');
-  if (!n) return 'wiki';
-  const L = window.__LOOKUP;
-  if (L.recipes.has(n)) return 'recipe';
-  if (L.creatures.has(n)) return 'creature';
-  if (L.ingredients.has(n)) return 'ingredient';
-  // heuristic for creature-like / fish / bugs when not in DB name exactly
-  if (/魚|蟹|蝦|貝|蟲|蝶|蛾|甲蟲|獨角仙|金龜|螢火|水母|海星|海膽|錦鯉|鱷雀|巨骨舌/.test(n) && !L.recipes.has(n)) {
-    // prefer creature if looks biological
-    if (!/茶|包|飯|湯|麵|串|派|餅|汁|煲|燒|烤|燉|粥|糕|蛋糕|沙拉|披薩/.test(n)) return 'creature';
+  const t = findEntityTarget(name);
+  return t ? t.tab : 'wiki';
+}
+function resetViewFilters(tab){
+  if (tab === 'wiki') VIEW.wiki.cat = '全部';
+  if (tab === 'furniture') Object.assign(VIEW.furniture, { cat:'全部', quality:'不限', color:'不限', material:'不限', diy:false, gacha:false, unowned:false });
+  if (tab === 'outfits') Object.assign(VIEW.outfits, { part:'全部', quality:'全部', source:'全部', mode:'item', q:'' });
+  if (tab === 'recipes') Object.assign(VIEW.recipes, { tool:'全部', cat:'全部', lv:'不限', effect:'全部', tags:new Set(), rank:'', sort:'' });
+  if (tab === 'creatures') Object.assign(VIEW.creatures, { type:'全部', quality:'全部', season:'不限', time:'不限', weather:'不限', location:'全部', region:'全部', unowned:false });
+  if (tab === 'ingredients') VIEW.ingredients.type = '全部';
+  if (tab === 'reverse') VIEW.reverse.mode = '全部';
+}
+function focusEntityRow(name, gridSel){
+  const rows = $$(gridSel + ' tr, ' + gridSel + ' .card');
+  if (!rows.length) return;
+  let aim = null;
+  for (const r of rows){
+    if ((r.textContent || '').indexOf(name) >= 0){ aim = r; break; }
   }
-  // ingredient categories often used in recipes
-  if (/類$|肉|蔬菜|水果|穀物|菇|海鮮|魚類|小麥|雞蛋|牛奶|番茄|辣椒|雜草|流金石|石英|碎木|原木|肥料|鮮花|竹子|蘋果|酪梨|芒果/.test(n)) {
-    if (!L.recipes.has(n)) return 'ingredient';
+  aim = aim || rows[0];
+  try { aim.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch(_){}
+  if (aim.classList.contains('card')){
+    aim.classList.add('flash');
+    setTimeout(() => aim.classList.remove('flash'), 1400);
   }
-  return 'wiki';
 }
 function jumpToEntity(name){
-  if (!name) return;
-  const kind = classifyEntity(name);
-  const tab = kind === 'recipe' ? 'recipes' : kind === 'ingredient' ? 'ingredients' : kind === 'creature' ? 'creatures' : 'wiki';
-  switchTab(tab);
+  const nm = normName(name);
+  if (!nm) return;
+  const target = findEntityTarget(nm);
+  if (!target){
+    toast('「' + nm + '」在百科與各圖鑑中暫無條目。');
+    return;
+  }
+  resetViewFilters(target.tab);
+  // 反查不是獨立頁籤，附在「友鄰送禮」頁尾，需切到 gifts 再定位
+  switchTab(target.tab === 'reverse' ? 'gifts' : target.tab, true, true);
   setTimeout(() => {
-    if (kind === 'recipe') {
-      VIEW.recipes = VIEW.recipes || {};
-      const inp = $('#recipeSearch');
-      if (inp) inp.value = name;
-      if (typeof renderRecipes === 'function') renderRecipes();
-    } else if (kind === 'ingredient') {
-      VIEW.ingredients = VIEW.ingredients || {};
-      const inp = $('#ingredientSearch');
-      if (inp) inp.value = name;
-      if (typeof renderIngredients === 'function') renderIngredients();
-    } else if (kind === 'creature') {
-      VIEW.creatures = VIEW.creatures || {};
-      const inp = $('#creatureSearch');
-      if (inp) inp.value = name;
-      if (typeof renderCreatures === 'function') renderCreatures();
-    } else {
-      VIEW.wiki = VIEW.wiki || {};
-      VIEW.wiki.cat = '全部';
-      const inp = $('#wikiSearch');
-      if (inp) inp.value = name;
-      if (typeof renderWiki === 'function') renderWiki();
-    }
-    setTimeout(() => {
-      const grid = kind === 'recipe' ? '#recipeGrid' : kind === 'ingredient' ? '#ingredientGrid' : kind === 'creature' ? '#creatureGrid' : '#wikiGrid';
-      const cards = $$(grid + ' .card');
-      for (const c of cards) {
-        if ((c.textContent || '').includes(name)) { c.scrollIntoView({ behavior:'smooth', block:'center' }); break; }
-      }
-    }, 100);
+    const route = ENTITY_ROUTES[target.tab];
+    const inp = $(route.input);
+    if (inp) inp.value = target.q;
+    if (typeof window[route.render] === 'function') window[route.render]();
+    setTimeout(() => focusEntityRow(target.q, route.grid), 60);
   }, 40);
 }
 function jumpToWikiName(name){ jumpToEntity(name); }
 
 function entityTag(text, cls){
-  const kind = classifyEntity(text);
-  const tip = kind === 'recipe' ? '查食譜' : kind === 'ingredient' ? '查食材' : kind === 'creature' ? '查生物' : '查百科';
-  return '<span class="tag wiki-tag ' + (cls || '') + '" data-entity-name="' + esc(text) + '" data-entity-kind="' + kind + '" title="點擊' + tip + '">' + esc(text) + '</span>';
+  const t = findEntityTarget(text);
+  const tip = t ? '點擊查看' + t.label + '條目' : '點擊查看條目';
+  return '<span class="tag wiki-tag ' + (cls || '') + '" data-entity-name="' + esc(text) + '" data-entity-kind="' + (t ? t.tab : '') + '" title="' + tip + '">' + esc(text) + '</span>';
 }
 function wikiTag(text, cls){ return entityTag(text, cls); }
 
@@ -3241,7 +3561,8 @@ function renderStats(){
 // 攻略頁以「前七天路線」為預設，下面才是抓蟹、名錄與避坑。
 const GUIDE_TOPICS = [
   ['newbie','🧭 新手開荒攻略'],
-  ['escape','🙈 桃避可恥但有用']
+  ['escape','🙈 桃避可恥但有用'],
+  ['crop','🧬 純農作物異變全攻略']
 ];
 
 // BWiki「條目索引」2026-12-04 的完整名錄，已轉繁體；只作查漏補缺，數值與配方仍以遊戲內圖鑑為準。
@@ -3402,7 +3723,7 @@ function renderGuide(){
       '<button class="chip' + ((VIEW.guide.topic||'newbie') === t[0] ? ' active' : '') + '" type="button" data-guide-topic="' + t[0] + '">' + t[1] + '</button>'
     ).join('');
   }
-  const newbieTitle = '<div class="section-head" id="guideNewbieAnchor" style="margin:10px 0 6px"><h2 data-i18n="guide.newbieTitle">🧭 新手開荒攻略</h2></div>';
+  const newbieTitle = '<div class="section-head" id="guideNewbieAnchor" style="margin:10px 0 6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h2 data-i18n="guide.newbieTitle" style="margin:0">🧭 新手開荒攻略</h2><span class="collapse-hint">點擊展開／收合</span></div>';
   const newbieBtn =
     '<div style="margin:4px 0 14px;text-align:center">' +
       '<button class="btn" type="button" data-action="toggle-newbie" style="min-width:min(100%,320px)">' +
@@ -4033,14 +4354,14 @@ function furnitureCard(f){
   const dots = f.colors.map(c => '<span class="color-dot" title="' + esc(c) + '" style="background:' + (COLOR_HEX[c] || '#ccc') + '"></span>').join('');
   for (const c of f.colors) if (!COLOR_HEX[c]) COLOR_HEX[c] = '#ccc';
   const diy = f.diy && f.diyMats.length
-    ? '<div class="tags" style="margin-top:6px">' + tag('🛠️ DIY', 'green') + f.diyMats.map(m => tag(m.name + '×' + m.qty)).join('') + '</div>' +
+    ? '<div class="tags" style="margin-top:6px">' + tag('🛠️ DIY', 'green') + f.diyMats.map(m => '<span class="tag wiki-tag" data-entity-name="' + esc(m.name) + '" title="點擊查看材料取得方式">' + esc(m.name + '×' + m.qty) + '</span>').join('') + '</div>' +
       '<div class="card-actions"><button class="mini-btn" type="button" data-add-cart="' + esc(f.id) + '">＋ 加入計算</button></div>'
     : '';
   return '<article class="card furniture-card" data-id="' + esc(f.id) + '">' +
     collectBox(f) +
     '<h3>' + esc(f.name) + '</h3>' +
     '<div class="sub">' + esc(f.category) + ' · 佔地 ' + esc(f.size) + '</div>' +
-    '<div class="tags">' + qualityTag(f.quality) + f.colors.map(c => tag(c)).join('') + f.materials.map(m => tag(m)).join('') + '</div>' +
+    '<div class="tags">' + qualityTag(f.quality) + f.colors.map(c => tag(c)).join('') + f.materials.map(m => wikiTag(m)).join('') + '</div>' +
     '<div class="kv" style="margin-top:7px"><span>取得</span><b>' + esc(f.source) + '</b></div>' +
     '<div class="kv"><span>製作等級</span><b>Lv.' + f.level + '</b></div>' +
     '<div class="kv"><span>顏色</span><b><span class="colors">' + dots + ' ' + esc(f.colors.join('、')) + '</span></b></div>' +
@@ -4060,7 +4381,7 @@ function renderCart(){
   }
   const totals = {};
   entries.forEach(f => f.diyMats.forEach(m => { totals[m.name] = (totals[m.name] || 0) + m.qty; }));
-  $('#cartList').innerHTML = Object.keys(totals).map(k => '<span class="total-chip">' + esc(k) + ' ×' + totals[k] + '</span>').join('');
+  $('#cartList').innerHTML = Object.keys(totals).map(k => '<span class="total-chip wiki-tag" data-entity-name="' + esc(k) + '" title="點擊查看材料取得方式">' + esc(k) + ' ×' + totals[k] + '</span>').join('');
 }
 function renderFurniture(){
   renderFurnitureFilters();
@@ -4132,7 +4453,7 @@ function renderOutfits(){
       '<div class="kv" style="margin-top:6px"><span>取得</span><b>' + esc(o.source) + '</b></div>' +
       (o.set ? '<div class="kv"><span>套裝</span><b>' + esc(o.set) + '（約 ' + (o.setPieces || '?') + ' 件）</b></div>' : '') +
       '<div class="kv"><span>製作等級</span><b>Lv.' + o.level + '</b></div>' +
-      '<div class="kv"><span>材料</span><b>' + esc(o.materials.map(m => m.name + '×' + m.qty).join('、')) + '</b></div>' +
+      '<div class="kv"><span>材料</span><b>' + o.materials.map(m => '<span class="wiki-tag" data-entity-name="' + esc(m.name) + '" title="點擊查看材料取得方式">' + esc(m.name) + '</span>×' + esc(m.qty)).join('、') + '</b></div>' +
       '<div class="desc">' + esc(o.desc) + '</div>' +
       '<div class="desc" style="color:var(--purple);font-weight:700">⚠ ' + esc(o.note) + '</div>' +
       cardActions(o) +
@@ -4396,6 +4717,7 @@ function rebuildSearchIndex(){
   (DB.codesCN || []).forEach(c => ALL_SEARCH_ROWS.push({ id:c.id, tab:'codes', sub:'', icon:'🇨🇳', name:c.code, subtitle:c.source + ' · 國服', type:'兌換碼', keywords:kw(c.source, c.note, '國服 中國大陸 平台 頭像') }));
   DB.ingredients.forEach(i => ALL_SEARCH_ROWS.push({ id:i.id, tab:'ingredients', sub:'', icon:'🍑', name:i.name, subtitle:i.type + ' · ' + i.source, type:'食材', keywords:kw(i.type, i.source, i.level, i.price, i.used, i.desc) }));
   DB.wiki.forEach(w => ALL_SEARCH_ROWS.push({ id:w.id, tab:'wiki', sub:'', icon:'📖', name:w.name, subtitle:w.category, type:'百科', keywords:kw(w.category, w.content) }));
+  ALL_SEARCH_ROWS.push({ id:'cropguide', tab:'plants', sub:'', icon:'🧬', name:'作物種植與異變培育攻略', subtitle:'豐碩／奇異／夢幻果王 · 3×3 與 2×2 陣型', type:'攻略', keywords:kw('異變 突變 變異 豐碩 奇異 夢幻果王 果王 種植 種田 澆水 施肥 生長肥料 健壯肥 碩果累累肥 水稻 小麥 番茄 辣椒 捲心菜 九宮格 鏟子 連根挖起 農學 六級') });
 }
 
 function showSearchResults(q){
@@ -4424,6 +4746,26 @@ function showSearchResults(q){
 function jumpToSearchRow(id){
   const row = ALL_SEARCH_ROWS.find(r => r.id === id);
   if (!row) return;
+  if (row.id === 'cropguide'){
+    switchTab('plants', false);
+    const panel = $('#cropGuidePanel');
+    if (panel){
+      panel.open = true;
+      setTimeout(() => {
+        // 先關掉全站的平滑捲動，算出最終位置再一次定位，避免動畫途中版面位移導致落點偏移
+        const y = panel.getBoundingClientRect().top + window.pageYOffset - 128;
+        const el = document.documentElement;
+        const prev = el.style.scrollBehavior;
+        el.style.scrollBehavior = 'auto';
+        window.scrollTo(0, Math.max(0, y));
+        el.style.scrollBehavior = prev;
+      }, 400);
+    }
+    $('#searchDropdown').hidden = true;
+    $('#globalSearch').value = '';
+    $('#globalClear').classList.remove('show');
+    return;
+  }
   switchTab(row.tab, true, false);
   if (row.sub) VIEW.plants.sub = row.sub;
   const searchMap = { recipes:'#recipeSearch', creatures:'#creatureSearch', furniture:'#furnitureSearch', outfits:'#outfitSearch', ingredients:'#ingredientSearch', wiki:'#wikiSearch' };
@@ -5152,6 +5494,23 @@ function bindEvents(){
 
     const guideBtn = e.target.closest('[data-guide-topic]');
     if (guideBtn){
+      if (guideBtn.dataset.guideTopic === 'crop'){
+        // 作物異變全攻略位於「桃心桃肺種花草」頁，直接跳過去並展開攻略面板
+        switchTab('plants', false);
+        const panel = $('#cropGuidePanel');
+        if (panel){
+          panel.open = true;
+          setTimeout(() => {
+            const y = panel.getBoundingClientRect().top + window.pageYOffset - 128;
+            const el = document.documentElement;
+            const prev = el.style.scrollBehavior;
+            el.style.scrollBehavior = 'auto';
+            window.scrollTo(0, Math.max(0, y));
+            el.style.scrollBehavior = prev;
+          }, 260);
+        }
+        return;
+      }
       VIEW.guide.topic = guideBtn.dataset.guideTopic;
       if (VIEW.guide.topic === 'newbie') VIEW.guide.newbieOpen = true;
       renderGuide();
@@ -5598,6 +5957,22 @@ function bindEvents(){
     if (dd && !dd.hidden && window.scrollY > 240) dd.hidden = true;
   }, { passive:true });
 }
+
+// ---------- 全站收合提示一致化 ----------
+/* 所有可收合的 <details> 都在右上角顯示「點擊展開／收合」 */
+function ensureCollapseHints(){
+  ($$('details') || []).forEach(d => {
+    const s = d.querySelector('summary');
+    if (!s) return;
+    if (s.querySelector('.collapse-hint') || s.querySelector('.hint')) return;
+    const sp = document.createElement('span');
+    sp.className = 'collapse-hint';
+    sp.textContent = '點擊展開／收合';
+    s.appendChild(sp);
+  });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(ensureCollapseHints, 60));
+else setTimeout(ensureCollapseHints, 60);
 
 // ---------- 初始化 ----------
 document.addEventListener('DOMContentLoaded', () => {
