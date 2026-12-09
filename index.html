@@ -910,6 +910,8 @@ main, .topbar, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast, .moda
 .collapse-sum::before{content:'▸'; color:var(--purple); transition:transform .15s}
 details[open] > .collapse-sum::before{transform:rotate(90deg)}
 .collapse-hint{margin-left:auto;font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap;flex:0 0 auto}
+.panel > summary.panel-title{list-style:none;cursor:pointer}
+.panel > summary.panel-title::-webkit-details-marker{display:none}
 .collapse-body{margin-top:10px}
 .wiki-jump,.wiki-tag{cursor:pointer;color:var(--purple);font-weight:800;text-decoration:underline;text-underline-offset:2px}
 .tag.wiki-tag{text-decoration:none;border-bottom:1px dashed var(--purple)}
@@ -1468,6 +1470,18 @@ details[open] > .collapse-sum::before{transform:rotate(90deg)}
     </div>
 
     <!-- ============ 純農作物種植與異變培育全攻略 ============ -->
+    <div class="subtabs" id="plantSubtabs"></div>
+    <div class="panel" id="fertilizerPanel" style="margin-bottom:12px">
+      <div class="panel-title">🧪 肥料系統專區 <span class="spacer"></span><span class="tag gold">性價比攻略</span></div>
+      <p class="note" style="margin-top:8px">施肥可提升果實品質與生長效率；雨天仍需留意缺肥狀態。以下整理常見肥料類型（以遊戲內說明為準）。</p>
+      <div class="grid" style="margin-top:10px">
+        <article class="card"><h3>🌱 基礎肥料</h3><div class="sub">商店購買 · 低成本</div><div class="desc">提升一般作物品質機率，適合大面積田地日常使用。</div><div class="tags"><span class="tag green">快速成長推薦</span></div></article>
+        <article class="card"><h3>✨ 品質肥料</h3><div class="sub">園藝等級解鎖</div><div class="desc">提高「奇異／豐碩」出現率，想衝果王時優先使用。</div><div class="tags"><span class="tag gold">高性價比</span></div></article>
+        <article class="card"><h3>⚡ 速成肥料</h3><div class="sub">活動／商店</div><div class="desc">縮短成熟時間，適合趕季節作物或補種空缺田格。</div><div class="tags"><span class="tag blue">省時間</span></div></article>
+        <article class="card"><h3>🌸 花肥／花粉輔助</h3><div class="sub">花房／雜交</div><div class="desc">花卉雜交時可提升成功率（夜間＋花粉更佳）。</div><div class="tags"><span class="tag">雜交加成</span></div></article>
+      </div>
+      <p class="note" style="margin-top:10px"><b>最高性價比建議：</b>前期大面積用基礎肥料穩產量；鎖定目標作物再改品質肥料衝果王；趕活動截止再用速成肥料。</p>
+    </div>
     <details class="panel crop-guide" id="cropGuidePanel" data-id="cropguide" open style="margin-bottom:12px">
       <summary>
         <span class="cg-arrow" aria-hidden="true">▸</span>
@@ -1626,20 +1640,8 @@ details[open] > .collapse-sum::before{transform:rotate(90deg)}
       </div>
     </details>
 
-    <div class="subtabs" id="plantSubtabs"></div>
-    <div class="panel" id="fertilizerPanel" style="margin-bottom:12px">
-      <div class="panel-title">🧪 肥料系統專區 <span class="spacer"></span><span class="tag gold">性價比攻略</span></div>
-      <p class="note" style="margin-top:8px">施肥可提升果實品質與生長效率；雨天仍需留意缺肥狀態。以下整理常見肥料類型（以遊戲內說明為準）。</p>
-      <div class="grid" style="margin-top:10px">
-        <article class="card"><h3>🌱 基礎肥料</h3><div class="sub">商店購買 · 低成本</div><div class="desc">提升一般作物品質機率，適合大面積田地日常使用。</div><div class="tags"><span class="tag green">快速成長推薦</span></div></article>
-        <article class="card"><h3>✨ 品質肥料</h3><div class="sub">園藝等級解鎖</div><div class="desc">提高「奇異／豐碩」出現率，想衝果王時優先使用。</div><div class="tags"><span class="tag gold">高性價比</span></div></article>
-        <article class="card"><h3>⚡ 速成肥料</h3><div class="sub">活動／商店</div><div class="desc">縮短成熟時間，適合趕季節作物或補種空缺田格。</div><div class="tags"><span class="tag blue">省時間</span></div></article>
-        <article class="card"><h3>🌸 花肥／花粉輔助</h3><div class="sub">花房／雜交</div><div class="desc">花卉雜交時可提升成功率（夜間＋花粉更佳）。</div><div class="tags"><span class="tag">雜交加成</span></div></article>
-      </div>
-      <p class="note" style="margin-top:10px"><b>最高性價比建議：</b>前期大面積用基礎肥料穩產量；鎖定目標作物再改品質肥料衝果王；趕活動截止再用速成肥料。</p>
-    </div>
-    <div class="panel" id="flowerBreedPanel" style="margin-bottom:12px">
-      <div class="panel-title">🌸 花卉育種與雜交指南 <span class="spacer"></span><span class="tag gold">完整配方總表</span></div>
+    <details class="panel" id="flowerBreedPanel" open style="margin-bottom:12px">
+      <summary class="panel-title collapse-sum" style="font-size:14.5px;padding:0"><span>🌸 花卉育種與雜交指南</span><span class="tag gold">完整配方總表</span><span class="collapse-hint">點擊展開／收合</span></summary>
       <p class="note" style="margin-top:8px">異色：不同色相鄰並留空格給新芽；同色自交：同色相鄰／棋盤格。每日澆水（雨天更佳）。稀有色請立刻隔離繁殖。</p>
       <div class="table-wrap" style="margin-top:10px; overflow-x:auto">
         <table class="breed-table">
@@ -1700,7 +1702,7 @@ details[open] > .collapse-sum::before{transform:rotate(90deg)}
           </div>
         </article>
       </div>
-    </div>
+    </details>
 
     <div class="panel" id="plantCropPanel">
       <div class="toolbar">
@@ -3370,56 +3372,74 @@ function buildLookupSets(){
   window.__LOOKUP = { recipes, ingredients, creatures };
   window.__lookupReady = true;
 }
-/* 名稱 → 條目：以實際資料為準（百科優先，找不到再依序退到家具／穿搭／料理／生物／食材／反查） */
+/* 名稱 → 頁籤：食譜 → 食材 → 作物／花卉／樹木／雜交 → 生物 → 其餘一律百科 */
 const ENTITY_ROUTES = {
   wiki:        { input: '#wikiSearch',       render: 'renderWiki',        grid: '#wikiGrid' },
-  furniture:   { input: '#furnitureSearch',  render: 'renderFurniture',   grid: '#furnitureGrid' },
-  outfits:     { input: '#outfitSearch',     render: 'renderOutfits',     grid: '#outfitGrid' },
   recipes:     { input: '#recipeSearch',     render: 'renderRecipes',     grid: '#recipeGrid' },
-  creatures:   { input: '#creatureSearch',   render: 'renderCreatures',   grid: '#creatureGrid' },
   ingredients: { input: '#ingredientSearch', render: 'renderIngredients', grid: '#ingredientGrid' },
-  reverse:     { input: '#reverseSearch',    render: 'renderReverse',     grid: '#reverseBody' }
+  creatures:   { input: '#creatureSearch',   render: 'renderCreatures',   grid: '#creatureGrid' }
 };
 function normName(s){ return String(s == null ? '' : s).trim().replace(/^✨\s*/, ''); }
+
+/* 顏色類名稱：維持膠囊外觀，但不做跳轉 */
+function colorNameSet(){
+  if (window.__COLOR_SET) return window.__COLOR_SET;
+  const s = new Set(['黑色','白色','紅色','藍色','綠色','黃色','橘色','橙色','紫色','粉色','粉紅色','粉藍','粉紫','青色','棕色','咖啡色','灰色','金色','銀色','彩色','米色','淺藍','深藍','淺綠','酒紅','桃紅','奶茶色','烙黃','燦黃','紫霞','黑絨','奶黃']);
+  try { Object.keys(COLOR_HEX || {}).forEach(c => s.add(c)); } catch(_){}
+  (DB.furniture || []).forEach(f => (f.colors || []).forEach(c => s.add(c)));
+  (DB.outfits || []).forEach(o => { if (o.color) String(o.color).split(/[、／]/).forEach(c => { const t = c.trim(); if (t) s.add(t); }); });
+  window.__COLOR_SET = s;
+  return s;
+}
+function isColorName(n){ return colorNameSet().has(normName(n)); }
+
+/* 作物／花卉／樹木／花卉雜交 的定位資訊 */
+function findPlantTarget(n){
+  const CROPS = { sub:'crops',   input:'#plantSearch',  grid:'#cropGrid' };
+  const FLOWERS = { sub:'flowers', input:'#flowerSearch', grid:'#flowerGrid' };
+  const TREES = { sub:'trees',   input:'#treeSearch',   grid:'#treeGrid' };
+  const HYBRIDS = { sub:'hybrids', input:'',             grid:'#hybridGrid' };
+  const same = (a, b) => normName(a) === normName(b);
+  const has = (arr, f) => (arr || []).some(x => same(f(x), n));
+  // 常見別名：水稻＝稻米
+  const alias = { '水稻':'稻米' }[n] || n;
+  if (has(DB.crops, x => x.name)) return Object.assign({}, CROPS, { q:n });
+  if (has(DB.flowers, x => x.name)) return Object.assign({}, FLOWERS, { q:n });
+  if (has(DB.trees, x => x.name)) return Object.assign({}, TREES, { q:n });
+  if (has(DB.hybrids, x => x.child)) return Object.assign({}, HYBRIDS, { q:n });
+  if (alias !== n && (DB.crops || []).some(x => normName(x.name) === alias)) return Object.assign({}, CROPS, { q:alias });
+  // 花卉常帶顏色前綴（紫百合／白百合／粉百合）：用去色名稱或包含比對
+  const stripColor = s => normName(s).replace(/^(紫|白|粉|紅|黃|藍|青|綠)/, '');
+  if ((DB.flowers || []).some(f => stripColor(f.name) === n)) return Object.assign({}, FLOWERS, { q:n });
+  if ((DB.crops || []).some(c => normName(c.name).indexOf(n) >= 0)) return Object.assign({}, CROPS, { q:n });
+  if ((DB.trees || []).some(t => normName(t.name).indexOf(n) >= 0)) return Object.assign({}, TREES, { q:n });
+  return null;
+}
 function findEntityTarget(name){
   const n = normName(name);
   if (!n) return null;
-  const groups = [
-    ['wiki', DB.wiki, '百科'],
-    ['furniture', DB.furniture, '家具'],
-    ['outfits', DB.outfits, '穿搭'],
-    ['recipes', DB.recipes, '食譜'],
-    ['creatures', DB.creatures, '生物'],
-    ['ingredients', DB.ingredients, '食材']
-  ];
-  for (const g of groups){
-    const hit = (g[1] || []).find(x => normName(x.name) === n);
-    if (hit) return { tab: g[0], q: hit.name, label: g[2], how: 'exact' };
-  }
-  for (const g of groups){
-    const hit = (g[1] || []).find(x => normName(x.name).includes(n));
-    if (hit) return { tab: g[0], q: n, label: g[2], how: 'fuzzy' };
-  }
-  for (const g of groups){
-    const hit = (g[1] || []).find(x => { const s = normName(x.name); return s.length >= 2 && n.includes(s); });
-    if (hit) return { tab: g[0], q: hit.name, label: g[2], how: 'reverse' };
-  }
-  const rev = (DB.reverse || []).find(r => normName(r.item) === n);
-  if (rev) return { tab: 'reverse', q: n, label: '反查', how: 'reverse-row' };
-  return null;
+  if ((DB.recipes || []).some(r => normName(r.name) === n)) return { tab:'recipes', q:n };
+  if ((DB.ingredients || []).some(i => normName(i.name) === n)) return { tab:'ingredients', q:n };
+  const plant = findPlantTarget(n);
+  if (plant) return { tab:'plants', q:n, plant };
+  if ((DB.creatures || []).some(c => normName(c.name) === n)) return { tab:'creatures', q:n };
+  if ((DB.creatures || []).some(c => normName(c.name).indexOf(n) >= 0)) return { tab:'creatures', q:n };
+  return { tab:'wiki', q:n };
 }
 function classifyEntity(name){
   const t = findEntityTarget(name);
   return t ? t.tab : 'wiki';
 }
+function resetPlantFilters(sub){
+  if (sub === 'crops'){ VIEW.plants.cropType = '全部'; const i = $('#plantSearch'); if (i) i.value = ''; }
+  if (sub === 'flowers'){ VIEW.plants.flowerSeason = '不限'; VIEW.plants.flowerQuality = '全部'; const i = $('#flowerSearch'); if (i) i.value = ''; }
+  if (sub === 'trees'){ const i = $('#treeSearch'); if (i) i.value = ''; }
+}
 function resetViewFilters(tab){
   if (tab === 'wiki') VIEW.wiki.cat = '全部';
-  if (tab === 'furniture') Object.assign(VIEW.furniture, { cat:'全部', quality:'不限', color:'不限', material:'不限', diy:false, gacha:false, unowned:false });
-  if (tab === 'outfits') Object.assign(VIEW.outfits, { part:'全部', quality:'全部', source:'全部', mode:'item', q:'' });
   if (tab === 'recipes') Object.assign(VIEW.recipes, { tool:'全部', cat:'全部', lv:'不限', effect:'全部', tags:new Set(), rank:'', sort:'' });
-  if (tab === 'creatures') Object.assign(VIEW.creatures, { type:'全部', quality:'全部', season:'不限', time:'不限', weather:'不限', location:'全部', region:'全部', unowned:false });
   if (tab === 'ingredients') VIEW.ingredients.type = '全部';
-  if (tab === 'reverse') VIEW.reverse.mode = '全部';
+  if (tab === 'creatures') Object.assign(VIEW.creatures, { type:'全部', quality:'全部', season:'不限', time:'不限', weather:'不限', location:'全部', region:'全部', unowned:false });
 }
 function focusEntityRow(name, gridSel){
   const rows = $$(gridSel + ' tr, ' + gridSel + ' .card');
@@ -3438,14 +3458,23 @@ function focusEntityRow(name, gridSel){
 function jumpToEntity(name){
   const nm = normName(name);
   if (!nm) return;
+  if (isColorName(nm)) return;                    // 顏色膠囊不跳轉
   const target = findEntityTarget(nm);
-  if (!target){
-    toast('「' + nm + '」在百科與各圖鑑中暫無條目。');
+  if (target.tab === 'plants'){
+    VIEW.plants.sub = target.plant.sub;
+    resetPlantFilters(target.plant.sub);
+    switchTab('plants', true, true);
+    setTimeout(() => {
+      const pq = target.plant.q || target.q;
+      const inp = $(target.plant.input);
+      if (inp) inp.value = pq;
+      if (typeof renderPlants === 'function') renderPlants();
+      setTimeout(() => focusEntityRow(pq, target.plant.grid), 60);
+    }, 40);
     return;
   }
   resetViewFilters(target.tab);
-  // 反查不是獨立頁籤，附在「友鄰送禮」頁尾，需切到 gifts 再定位
-  switchTab(target.tab === 'reverse' ? 'gifts' : target.tab, true, true);
+  switchTab(target.tab, true, true);
   setTimeout(() => {
     const route = ENTITY_ROUTES[target.tab];
     const inp = $(route.input);
@@ -3457,9 +3486,11 @@ function jumpToEntity(name){
 function jumpToWikiName(name){ jumpToEntity(name); }
 
 function entityTag(text, cls){
-  const t = findEntityTarget(text);
-  const tip = t ? '點擊查看' + t.label + '條目' : '點擊查看條目';
-  return '<span class="tag wiki-tag ' + (cls || '') + '" data-entity-name="' + esc(text) + '" data-entity-kind="' + (t ? t.tab : '') + '" title="' + tip + '">' + esc(text) + '</span>';
+  const nm = normName(text);
+  if (isColorName(nm)) return '<span class="tag ' + (cls || '') + '">' + esc(text) + '</span>';
+  const t = findEntityTarget(nm);
+  const tip = t ? ('點擊查看' + ({wiki:'百科',recipes:'食譜',ingredients:'食材',plants:'種植圖鑑',creatures:'生物圖鑑'}[t.tab] || '')) : '點擊查看條目';
+  return '<span class="tag wiki-tag ' + (cls || '') + '" data-entity-name="' + esc(text) + '" title="' + tip + '">' + esc(text) + '</span>';
 }
 function wikiTag(text, cls){ return entityTag(text, cls); }
 
