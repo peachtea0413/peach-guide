@@ -1454,6 +1454,20 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
   border-color: rgba(167,139,250,.4);
 }
 
+
+/* Daily group one-click select-all */
+.daily-group-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.daily-select-all{
+  appearance:none;border:1px solid rgba(167,139,250,.45);
+  background:rgba(167,139,250,.12);color:var(--purple,#7c3aed);
+  border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800;
+  cursor:pointer;line-height:1.3;flex:none;
+}
+.daily-select-all:hover{background:rgba(167,139,250,.22)}
+.daily-select-all.active{
+  background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff;border-color:transparent;
+}
+
 /* Gift-code dual modules: stack + order swap + dimmed inactive server */
 #codesStack{
   display: flex;
@@ -1613,7 +1627,7 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
     </svg>
 
     <div class="hero-content">
-      <div class="eyebrow" data-i18n="hero.eyebrow">🍑 非官方玩家攻略 · 綜合攻略 · 前七天／抓蟹／圖鑑</div>
+      <div class="eyebrow" data-i18n="hero.eyebrow">🍑 非官方玩家攻略 · 圖鑑 · 小工具 · 可自定義</div>
       <h1><span data-i18n="hero.title1">星布谷地</span></h1>
       <p class="lead" data-i18n="hero.lead">把食譜、友鄰、生物、花卉、樹木、家具、穿搭、兌換碼與每日清單通通收進同一個抽屜：可搜尋、可篩選、可備料計算，也能隨手新增自己的圖鑑筆記。以遊戲內正式資料與公開測試整理為準；所有進度只存在你的瀏覽器。</p>
       <div class="stats" id="statPills"></div>
@@ -3189,7 +3203,7 @@ const I18N = {
     'guide.h2': '🍑 本該桃過的坑',
     'guide.newbieTitle': '🧭 新手開荒攻略',
     'guide.sub': '前七天、抓蟹與避坑',
-    'hero.eyebrow': '🍑 非官方玩家攻略 · 綜合攻略 · 前七天／抓蟹／圖鑑',
+    'hero.eyebrow': '🍑 非官方玩家攻略 · 圖鑑 · 小工具 · 可自定義',
     'hero.title1': '星布谷地',
     'hero.title2': '',
     'hero.lead': '把食譜、友鄰、生物、花卉、樹木、家具、穿搭、兌換碼與每日清單通通收進同一個抽屜：可搜尋、可篩選、可備料計算，也能隨手新增自己的圖鑑筆記。以遊戲內正式資料與公開測試整理為準；所有進度只存在你的瀏覽器。',
@@ -3235,7 +3249,7 @@ const I18N = {
     'reverse.count': '共 {n} 筆',
     'reverse.col1': '物品／標籤',
     'search.ph': '全站搜尋：食譜、生物、家具、穿搭…',
-    'hero.eyebrow': '🍑 非官方玩家攻略 · 綜合攻略 · 前七天／抓蟹／圖鑑',
+    'hero.eyebrow': '🍑 非官方玩家攻略 · 圖鑑 · 小工具 · 可自定義',
     'hero.lead': '把食譜、友鄰、生物、花卉、樹木、家具、穿搭、兌換碼與每日清單通通收進同一個抽屜：可搜尋、可篩選、可備料計算，也能隨手新增自己的圖鑑筆記。'
   },
   'zh-CN': {
@@ -3244,7 +3258,7 @@ const I18N = {
     'brand': '有毒多汁水蜜桃的星布谷地攻略',
     'guide.h2': '🍑 本该桃过的坑',
     'guide.sub': '前七天、抓蟹与避坑',
-    'hero.eyebrow': '🍑 非官方玩家攻略 · 综合攻略 · 前七天／抓蟹／图鉴',
+    'hero.eyebrow': '🍑 非官方玩家攻略 · 图鉴 · 小工具 · 可自定义',
     'hero.title1': '星布谷地',
     'hero.title2': '',
     'hero.lead': '把食谱、友邻、生物、花卉、树木、家具、穿搭、兑换码与每日清单通通收进同一个抽屉：可搜索、可筛选、可备料计算，也能随手新增自己的图鉴笔记。以游戏内正式资料与公开测试整理为准；所有进度只存在你的浏览器。',
@@ -3288,7 +3302,7 @@ const I18N = {
     'reverse.count': '共 {n} 笔',
     'reverse.col1': '物品／标签',
     'search.ph': '全站搜索：食谱、生物、家具、穿搭…',
-    'hero.eyebrow': '🍑 非官方玩家攻略 · 综合攻略 · 前七天／抓蟹／图鉴',
+    'hero.eyebrow': '🍑 非官方玩家攻略 · 图鉴 · 小工具 · 可自定义',
     'hero.lead': '把食谱、友邻、生物、花卉、树木、家具、穿搭、兑换码与每日清单通通收进同一个抽屉：可搜索、可筛选、可备料计算，也能随手新增自己的图鉴笔记。'
   },
   'en': {
@@ -3297,7 +3311,7 @@ const I18N = {
     'brand': 'Toxic Juicy Peach · Petit Planet Guide',
     'guide.h2': '🍑 Starter Pitfalls',
     'guide.sub': 'First 7 days · Crab tips',
-    'hero.eyebrow': '🍑 Fan guide · First 7 days / Crab / Catalog',
+    'hero.eyebrow': '🍑 Unofficial Fan Guide · Compendium · Tools · Customizable',
     'hero.title1': 'Petit Planet',
     'hero.title2': '',
     'hero.lead': 'Recipes, neighbors, creatures, flowers, trees, furniture, outfits, codes and daily list in one place. Searchable, filterable, with prep tools and notes. Based on public-beta / data; progress stays in your browser only.',
@@ -3341,7 +3355,7 @@ const I18N = {
     'reverse.count': '{n} results',
     'reverse.col1': 'Item / Tag',
     'search.ph': 'Search recipes, creatures, furniture, outfits…',
-    'hero.eyebrow': '🍑 Fan guide · First 7 days / Crab / Catalog',
+    'hero.eyebrow': '🍑 Unofficial Fan Guide · Compendium · Tools · Customizable',
     'hero.lead': 'Recipes, neighbors, creatures, flowers, trees, furniture, outfits, codes and daily list in one drawer: searchable, filterable, prep calculator, and custom notes.'
   },
   'ja': {
@@ -3350,7 +3364,7 @@ const I18N = {
     'brand': '有毒多汁水蜜桃の星布谷地攻略',
     'guide.h2': '🍑 初心者の落とし穴',
     'guide.sub': '最初の7日・カニ攻略',
-    'hero.eyebrow': '🍑 非公式ガイド · 最初の7日／カニ／図鑑',
+    'hero.eyebrow': '🍑 非公式ファン攻略・図鑑・ツール・カスタマイズ可能',
     'hero.title1': '星布谷地',
     'hero.title2': '',
     'hero.lead': 'レシピ・隣人・生物・花・木・家具・コーデ・コード・デイリーを一つに。検索・フィルタ・材料計算・メモ対応。公測／準拠。進捗はこのブラウザのみに保存。',
@@ -3393,7 +3407,7 @@ const I18N = {
     'reverse.count': '{n} 件',
     'reverse.col1': 'アイテム／タグ',
     'search.ph': 'レシピ・生物・家具・コーデを検索…',
-    'hero.eyebrow': '🍑 非公式ガイド · 最初の7日／カニ／図鑑',
+    'hero.eyebrow': '🍑 非公式ファン攻略・図鑑・ツール・カスタマイズ可能',
     'hero.lead': 'レシピ・隣人・生物・花・木・家具・コーデ・コード・デイリーを一つの引き出しに。検索・フィルタ・材料計算・カスタムメモ対応。'
   }
 };
@@ -4035,7 +4049,79 @@ const RECIPE_CORRECTIONS = {
   '橙香桃包': { tags:['小麥','黃色水果'], mats:[{name:'小麥',qty:1},{name:'黃色水果',qty:1}], tool:'煮鍋', cat:'秘製', stamina:80, effect:'大力播灑' },
   '紅穗絳桃包': { tags:['小麥','紅色水果'], mats:[{name:'小麥',qty:1},{name:'紅色水果',qty:1}], tool:'烤箱', cat:'秘製', stamina:80, effect:'大力播灑' },
   '露營方便烤魚': { tags:['魚類'], mats:[{name:'魚類',qty:2}], tool:'烤箱', cat:'秘製', stamina:90, effect:'釣魚之力' },
-  '甜餅果茶': { tags:['小麥','水果類'], mats:[{name:'小麥',qty:1},{name:'水果類',qty:1}], tool:'煮鍋', cat:'秘製', stamina:35 }
+  '甜餅果茶': { tags:['小麥','水果類'], mats:[{name:'小麥',qty:1},{name:'水果類',qty:1}], tool:'煮鍋', cat:'秘製', stamina:35 },
+  '菌菇湯': { tags:['菇類'], mats:[{name:'菇類',qty:2}], tool:'烹飪鍋', cat:'簡單', style:'羹湯', taste:'鮮', stam:30, lv:1 },
+  '穀物粥': { tags:['穀物類'], mats:[{name:'穀物類',qty:2}], tool:'烹飪鍋', cat:'簡單', style:'主食', taste:'淡', effect:'大力揮擊 一階', stam:40, lv:2 },
+  '炒鮮蔬': { tags:['蔬菜類'], mats:[{name:'蔬菜類',qty:2}], tool:'烹飪鍋', cat:'簡單', style:'熱炒料理', taste:'鹹', effect:'大力播灑 一階', stam:40, lv:3 },
+  '鄉村風味粥': { tags:['蔬菜類', '穀物類'], mats:[{name:'蔬菜類',qty:1},{name:'穀物類',qty:1}], tool:'烹飪鍋', cat:'簡單', style:'主食', taste:'淡', stam:40, lv:2 },
+  '海鮮粥': { tags:['海鮮', '穀物類'], mats:[{name:'海鮮',qty:1},{name:'穀物類',qty:1}], tool:'烹飪鍋', cat:'簡單', style:'主食', taste:'鮮', stam:45, lv:2 },
+  '菌菇鮮魚羹': { tags:['菇類', '魚類'], mats:[{name:'菇類',qty:1},{name:'魚類',qty:1}], tool:'烹飪鍋', cat:'簡單', style:'羹湯', taste:'鮮', stam:40, lv:2 },
+  '炒蟹貝': { tags:['海鮮', '貝類'], mats:[{name:'蟹',qty:1},{name:'貝類',qty:1}], tool:'烹飪鍋', cat:'簡單', style:'熱炒料理', taste:'鮮', stam:45, lv:2 },
+  '番茄龍蝦湯': { tags:['番茄', '龍蝦'], mats:[{name:'番茄',qty:1},{name:'龍蝦',qty:1}], tool:'烹飪鍋', cat:'簡單', style:'羹湯', taste:'鮮', effect:'大力播灑 一階', stam:40, lv:3 },
+  '海膽龍蝦湯': { tags:['海鮮', '龍蝦'], mats:[{name:'海膽',qty:1},{name:'龍蝦',qty:1}], tool:'烹飪鍋', cat:'簡單', style:'羹湯', taste:'鮮', stam:40, lv:3 },
+  '靚仔魚蝦湯': { tags:['魚類', '蝦'], mats:[{name:'海水魚',qty:1},{name:'蝦',qty:1}], tool:'烹飪鍋', cat:'簡單', style:'羹湯', taste:'鮮', stam:40, lv:2 },
+  '蒸海鮮': { tags:['海鮮'], mats:[{name:'海鮮',qty:2}], tool:'烹飪鍋', cat:'簡單', style:'主食', taste:'鮮', stam:45, lv:2 },
+  '果蔬沙拉': { tags:['水果類', '菇類'], mats:[{name:'水果或花朵',qty:1},{name:'菇類',qty:1}], tool:'烹飪鍋', cat:'簡單', style:'主食', taste:'甜', stam:35, lv:1 },
+  '青蔬果汁': { tags:['水果類', '蔬菜類'], mats:[{name:'水果類',qty:1},{name:'蔬菜類',qty:1}], tool:'攪拌機', cat:'簡單', style:'飲品', taste:'甜', stam:35, lv:2 },
+  '絢爛果汁': { tags:['水果類'], mats:[{name:'水果類',qty:2}], tool:'攪拌機', cat:'簡單', style:'飲品', taste:'甜', stam:30, lv:1 },
+  '和煦花果茶': { tags:['水果類'], mats:[{name:'水果或花朵',qty:1},{name:'花',qty:1}], tool:'烹飪鍋', cat:'簡單', style:'飲品', taste:'甜', stam:30, lv:1 },
+  '馥郁瓜果茶': { tags:['水果類'], mats:[{name:'水果類',qty:2}], tool:'烹飪鍋', cat:'簡單', style:'飲品', taste:'甜', stam:30, lv:1 },
+  '烤米布丁': { tags:['稻米'], mats:[{name:'稻米',qty:2}], tool:'烤箱', cat:'簡單', style:'甜點', taste:'甜', effect:'大力揮擊 一階', stam:35, lv:2 },
+  '果味爆米花': { tags:['水果類'], mats:[{name:'水果類',qty:2}], tool:'烤箱', cat:'簡單', style:'燒烤', taste:'甜', stam:30, lv:1 },
+  '魚香焗飯': { tags:['魚類', '穀物類'], mats:[{name:'魚類',qty:1},{name:'穀物類',qty:1}], tool:'烤箱', cat:'簡單', style:'主食', taste:'鮮', stam:45, lv:2 },
+  '蔬風烤魚': { tags:['魚類', '蔬菜類'], mats:[{name:'淡水魚',qty:1},{name:'蔬菜類',qty:1}], tool:'烤箱', cat:'簡單', style:'燒烤', taste:'鮮', stam:45, lv:2 },
+  '果酥烤魚': { tags:['水果類', '魚類'], mats:[{name:'水果類',qty:1},{name:'海水魚',qty:1}], tool:'烤箱', cat:'簡單', style:'燒烤', taste:'甜｜鮮', effect:'釣魚增益 一階', stam:45, lv:3 },
+  '菠香煨魚串': { tags:['魚類', '鳳梨'], mats:[{name:'魚類',qty:1},{name:'鳳梨',qty:1}], tool:'烤箱', cat:'簡單', style:'燒烤', taste:'甜｜鮮', stam:45, lv:3 },
+  '胡蘿蔔燉肉': { tags:['胡蘿蔔', '肉'], mats:[{name:'豐碩或奇異胡蘿蔔',qty:1},{name:'肉類',qty:1}], tool:'烹飪鍋', cat:'簡單', style:'燉煮料理', taste:'鹹', effect:'大力揮擊 一階', stam:50, lv:3 },
+  '竹香蘋果冰': { tags:['竹筍', '水果類'], mats:[{name:'竹筍',qty:1},{name:'紫品質以上水果',qty:1}], tool:'烹飪鍋', cat:'簡單', style:'甜點', taste:'甜', stam:60, lv:4 },
+  '沁涼水果麵': { tags:['水果類', '小麥'], mats:[{name:'水果類',qty:1},{name:'豐碩或奇異小麥',qty:1}], tool:'烹飪鍋', cat:'簡單', style:'主食', taste:'甜', effect:'大力播灑 一階', stam:60, lv:4 },
+  '雲朵小餅乾': { tags:['小麥', '鮮奶'], mats:[{name:'豐碩或奇異小麥',qty:1},{name:'鮮奶',qty:1}], tool:'烤箱', cat:'簡單', style:'甜點', taste:'甜', stam:70, lv:4 },
+  '綿綿麥奶': { tags:['穀物類', '鮮奶'], mats:[{name:'紫品質以上穀物',qty:1},{name:'鮮奶',qty:1}], tool:'攪拌機', cat:'簡單', style:'飲品', taste:'甜', effect:'快速翻土 一階', stam:50, lv:3 },
+  '四時蔬果湯': { tags:['水果類', '蔬菜類'], mats:[{name:'紫品質以上水果',qty:1},{name:'蔬菜類',qty:1}], tool:'烹飪鍋', cat:'簡單', style:'羹湯', taste:'淡', effect:'快速翻土 一階', stam:50, lv:3 },
+  '番茄炸魚披薩': { tags:['番茄', '魚類', '小麥'], mats:[{name:'番茄',qty:1},{name:'魚類',qty:1},{name:'小麥',qty:1}], tool:'烤箱', cat:'特色', style:'主食', taste:'鹹｜鮮', stam:60, lv:4 },
+  '地三鮮': { tags:['馬鈴薯', '茄子', '辣椒'], mats:[{name:'馬鈴薯',qty:1},{name:'豐碩或奇異茄子',qty:1},{name:'辣椒',qty:1}], tool:'烹飪鍋', cat:'特色', style:'熱炒料理', taste:'鹹', stam:80, lv:5 },
+  '轟炸大菇肉': { tags:['菇類', '海鮮'], mats:[{name:'菇類',qty:1},{name:'紫品質以上海鮮',qty:1}], tool:'烹飪鍋', cat:'特色', style:'炸物', taste:'鮮', stam:90, lv:5 },
+  '卡拉紅醬燉肉': { tags:['肉', '穀物類'], mats:[{name:'紫品質以上肉類',qty:1},{name:'穀物類',qty:1}], tool:'烹飪鍋', cat:'特色', style:'燉煮料理', taste:'鹹', stam:90, lv:5 },
+  '晶彩蒸魚飯': { tags:['魚類', '稻米', '蔬菜類'], mats:[{name:'紫品質以上淡水魚',qty:1},{name:'稻米',qty:1},{name:'蔬菜類',qty:1}], tool:'烹飪鍋', cat:'特色', style:'主食', taste:'鮮', effect:'釣魚增益 二階', stam:90, lv:5 },
+  '魚蔬大拉麵': { tags:['魚類', '蔬菜類', '小麥'], mats:[{name:'魚類',qty:1},{name:'蔬菜類',qty:1},{name:'豐碩或奇異小麥',qty:1}], tool:'烹飪鍋', cat:'特色', style:'主食', taste:'鮮', effect:'快速翻土 二階', stam:90, lv:5 },
+  '握魚大手卷': { tags:['魚類', '蔬菜類', '稻米'], mats:[{name:'海水魚',qty:1},{name:'蔬菜類',qty:1},{name:'豐碩或奇異稻米',qty:1}], tool:'烹飪鍋', cat:'特色', style:'主食', taste:'鮮', effect:'快速翻土 二階', stam:90, lv:5 },
+  '百果甜甜圈': { tags:['小麥', '水果類'], mats:[{name:'小麥',qty:1},{name:'紫品質以上水果',qty:1}], tool:'烤箱', cat:'特色', style:'甜點', taste:'甜', stam:80, lv:5 },
+  '藍莓桃包': { tags:['小麥', '藍莓'], mats:[{name:'豐碩或奇異小麥',qty:1},{name:'藍色果實',qty:1}], tool:'烹飪鍋', cat:'特色', style:'甜點', taste:'甜', stam:80, lv:5 },
+  '橙香桃包': { tags:['小麥', '水果類'], mats:[{name:'豐碩或奇異小麥',qty:1},{name:'黃色水果',qty:1}], tool:'烹飪鍋', cat:'特色', style:'甜點', taste:'甜', stam:80, lv:5 },
+  '紅穗絳桃包': { tags:['小麥', '水果類'], mats:[{name:'豐碩或奇異小麥',qty:1},{name:'紅色水果',qty:1}], tool:'烤箱', cat:'特色', style:'甜點', taste:'甜', stam:80, lv:5 },
+  '斑斕桃包': { tags:['小麥', '水果類'], mats:[{name:'豐碩或奇異小麥',qty:1},{name:'綠色果實',qty:1}], tool:'烹飪鍋', cat:'特色', style:'甜點', taste:'甜', stam:80, lv:5 },
+  '獨角仙米麵包': { tags:['稻米', '水果類'], mats:[{name:'豐碩或奇異稻米',qty:1},{name:'水果類',qty:1}], tool:'烹飪鍋', cat:'特色', style:'甜點', taste:'甜', stam:80, lv:5 },
+  '海岸風情串燒': { tags:['海鮮', '水果類', '肉'], mats:[{name:'紫品質以上海鮮',qty:1},{name:'水果類',qty:1},{name:'肉類',qty:1}], tool:'烤箱', cat:'特色', style:'燒烤', taste:'鮮｜甜', effect:'輕步 一階', stam:70, lv:5 },
+  '美味海風披薩': { tags:['海鮮', '蔬菜類', '小麥'], mats:[{name:'海鮮',qty:1},{name:'蔬菜類',qty:1},{name:'豐碩或奇異小麥',qty:1}], tool:'烤箱', cat:'特色', style:'主食', taste:'鮮', effect:'輕步 一階', stam:110, lv:6 },
+  '海燴焗飯': { tags:['海鮮', '穀物類'], mats:[{name:'紫品質以上海鮮',qty:1},{name:'穀物類',qty:1}], tool:'烤箱', cat:'特色', style:'主食', taste:'鮮', effect:'輕步 一階', stam:70, lv:5 },
+  '海鮮大鋪麵': { tags:['海鮮', '小麥'], mats:[{name:'紫品質以上海鮮',qty:1},{name:'小麥',qty:1}], tool:'烹飪鍋', cat:'特色', style:'主食', taste:'鮮', effect:'輕步 一階', stam:70, lv:5 },
+  '冬蟲夏草煲': { tags:['菇類', '竹筍', '蔬菜類'], mats:[{name:'菇類',qty:1},{name:'竹筍',qty:1},{name:'紫品質以上蔬菜',qty:1}], tool:'烹飪鍋', cat:'特色', style:'燉煮料理', taste:'鮮', stam:80, lv:5 },
+  '果香魚壺': { tags:['水果類', '魚類'], mats:[{name:'水果類',qty:1},{name:'紫品質以上魚類',qty:1}], tool:'烹飪鍋', cat:'特色', style:'燉煮料理', taste:'甜｜鮮', effect:'釣魚增益 一階', stam:70, lv:4 },
+  '裹裹蝦炸魚': { tags:['魚類', '穀物類', '蝦'], mats:[{name:'魚類',qty:1},{name:'穀物類',qty:1},{name:'紫品質以上蝦或龍蝦',qty:1}], tool:'烹飪鍋', cat:'特色', style:'炸物', taste:'鮮', effect:'釣魚增益 一階', stam:80, lv:5 },
+  '辣龍蝦過海': { tags:['水果類', '辣椒', '龍蝦'], mats:[{name:'水果類',qty:1},{name:'辣椒',qty:1},{name:'紫品質以上龍蝦',qty:1}], tool:'烹飪鍋', cat:'特色', style:'燉煮料理', taste:'辣｜鮮', stam:90, lv:5 },
+  '炙魚烤蝦貝': { tags:['魚類', '蝦', '貝類'], mats:[{name:'紫品質以上海水魚',qty:1},{name:'蝦或龍蝦',qty:1},{name:'貝類',qty:1}], tool:'烤箱', cat:'特色', style:'燒烤', taste:'鮮', stam:80, lv:5 },
+  '拾貝粥': { tags:['貝類', '穀物類'], mats:[{name:'貝類',qty:1},{name:'穀物類',qty:1}], tool:'烹飪鍋', cat:'簡單', style:'主食', taste:'鮮', stam:45, lv:2 },
+  '禾夏果米釀': { tags:['稻米', '蘋果'], mats:[{name:'稻米',qty:1},{name:'蘋果',qty:1},{name:'李子',qty:1}], tool:'攪拌機', cat:'簡單', style:'飲品', taste:'甜', stam:50, lv:3 },
+  '禾夏米麥奶': { tags:['小麥', '稻米', '鮮奶'], mats:[{name:'小麥',qty:1},{name:'稻米',qty:1},{name:'鮮奶',qty:1}], tool:'攪拌機', cat:'簡單', style:'飲品', taste:'甜', stam:45, lv:3 },
+  '漫香果麥奶': { tags:['水果類', '小麥', '鮮奶'], mats:[{name:'紫品質以上水果',qty:1},{name:'小麥',qty:1},{name:'鮮奶',qty:1}], tool:'攪拌機', cat:'特色', style:'飲品', taste:'甜', stam:60, lv:4 },
+  '花香蜜瓜派': { tags:['甜瓜', '小麥'], mats:[{name:'豐碩或奇異甜瓜',qty:1},{name:'小麥',qty:1},{name:'花',qty:1}], tool:'烹飪鍋', cat:'特色', style:'甜點', taste:'甜', stam:70, lv:5 },
+  '時蔬燒烤派對': { tags:['馬鈴薯', '番茄', '胡蘿蔔'], mats:[{name:'豐碩或奇異馬鈴薯',qty:1},{name:'豐碩或奇異番茄',qty:1},{name:'豐碩或奇異胡蘿蔔',qty:1},{name:'豐碩或奇異小黃瓜',qty:1}], tool:'烤箱', cat:'宴席', style:'燒烤', taste:'鹹', effect:'快速翻土 二階', stam:100, lv:8 },
+  '外婆菜飯': { tags:['胡蘿蔔', '番茄', '高麗菜', '穀物類'], mats:[{name:'胡蘿蔔',qty:1},{name:'番茄',qty:1},{name:'高麗菜',qty:1},{name:'金品質以上穀物',qty:1}], tool:'烹飪鍋', cat:'宴席', style:'主食', taste:'鹹', stam:160, lv:8 },
+  '家常什錦砂鍋': { mats:[{name:'蔬果或肉類',qty:2}], tool:'烹飪鍋', cat:'簡單', style:'燉煮料理', taste:'鹹｜鮮', stam:45, lv:2 },
+  '家常什錦燒烤': { mats:[{name:'蔬果或肉類',qty:2}], tool:'烤箱', cat:'簡單', style:'燒烤', taste:'鹹｜鮮', stam:45, lv:2 },
+  '家常什錦飲': { mats:[{name:'蔬果或肉類',qty:2}], tool:'攪拌機', cat:'簡單', style:'飲品', taste:'甜', stam:40, lv:2 },
+  '珍稀什錦砂鍋': { mats:[{name:'紫品質以上蔬果或肉類',qty:1},{name:'蔬果或肉類',qty:1}], tool:'烹飪鍋', cat:'特色', style:'燉煮料理', taste:'鹹｜鮮', stam:70, lv:4 },
+  '珍稀什錦燒烤': { mats:[{name:'紫品質以上蔬果或肉類',qty:1},{name:'蔬果或肉類',qty:1}], tool:'烤箱', cat:'特色', style:'燒烤', taste:'鹹｜鮮', stam:70, lv:4 },
+  '珍稀什錦飲': { mats:[{name:'紫品質以上蔬果或肉類',qty:1},{name:'蔬果或肉類',qty:1}], tool:'攪拌機', cat:'特色', style:'飲品', taste:'甜', stam:60, lv:4 },
+  '奇蹟盛宴暢飲桶': { mats:[], tool:'通用', cat:'簡單', style:'飲品', desc:'廚藝 4 級起，對應菜系有機會升級為奇蹟盛宴。', stam:180, lv:4, isMiracle:true },
+  '奇蹟盛宴大鍋燉': { mats:[], tool:'通用', cat:'簡單', style:'燉煮料理', desc:'廚藝 4 級起，對應菜系有機會升級為奇蹟盛宴。', stam:180, lv:4, isMiracle:true },
+  '奇蹟盛宴大烤串': { mats:[], tool:'通用', cat:'簡單', style:'燒烤', desc:'廚藝 4 級起，對應菜系有機會升級為奇蹟盛宴。', stam:180, lv:4, isMiracle:true },
+  '奇蹟盛宴豐年飯': { mats:[], tool:'通用', cat:'簡單', style:'主食', desc:'廚藝 4 級起，對應菜系有機會升級為奇蹟盛宴。', stam:180, lv:4, isMiracle:true },
+  '奇蹟盛宴極火炒': { mats:[], tool:'通用', cat:'簡單', style:'熱炒料理', desc:'廚藝 4 級起，對應菜系有機會升級為奇蹟盛宴。', stam:180, lv:4, isMiracle:true },
+  '奇蹟盛宴甜點塔': { mats:[], tool:'通用', cat:'簡單', style:'甜點', desc:'廚藝 4 級起，對應菜系有機會升級為奇蹟盛宴。', stam:180, lv:4, isMiracle:true },
+  '奇蹟盛宴瓦罐湯': { mats:[], tool:'通用', cat:'簡單', style:'羹湯', desc:'廚藝 4 級起，對應菜系有機會升級為奇蹟盛宴。', stam:180, lv:4, isMiracle:true },
+  '奇蹟盛宴炸串碗': { mats:[], tool:'通用', cat:'簡單', style:'炸物', desc:'廚藝 4 級起，對應菜系有機會升級為奇蹟盛宴。', stam:180, lv:4, isMiracle:true }
+
 };
 
 // 依名稱套用校正；並補上「蕈菇果蔬串燒」若原陣列沒有
@@ -4049,26 +4135,34 @@ const RECIPE_CORRECTIONS = {
     if (fix.mats) r.mats = fix.mats.map(m => ({name:m.name, qty:m.qty}));
     if (fix.tool) r.tool = fix.tool;
     if (fix.cat) r.cat = fix.cat;
-    if (fix.stamina != null) r.stamina = fix.stamina;
+    if (fix.style) r.style = fix.style;
+    if (fix.taste) r.taste = fix.taste;
+    if (fix.desc) r.desc = fix.desc;
+    if (fix.obtain) r.obtain = fix.obtain;
+    if (fix.source) r.source = fix.source;
+    if (fix.stamina != null) { r.stamina = fix.stamina; r.stam = fix.stamina; }
+    if (fix.stam != null) { r.stam = fix.stam; r.stamina = fix.stam; }
+    if (fix.lv != null) r.lv = fix.lv;
     if (fix.effect != null) r.effect = fix.effect;
     if (fix.note) r.note = fix.note;
+    if (fix.isMiracle) r.isMiracle = true;
+    if (fix.luck) r.luck = fix.luck;
+    if (fix.luckStam != null) r.luckStam = fix.luckStam;
   });
-  // 若沒有蕈菇果蔬串燒，新增一筆
+  // Ensure 蕈菇果蔬串燒 exists once
   if (!DB.recipes.some(r => r.name === '蕈菇果蔬串燒')) {
     DB.recipes.push({
       id: 'rc-fix-mushroom-skewer',
       name: '蕈菇果蔬串燒',
       tool: '烤箱', cat: '簡單', lv: 4, effect: '',
-      stamina: 40, price: 10, rank: '普通', taste: '甜',
+      stamina: 40, stam: 40, price: 10, rank: '普通', taste: '甜',
       tags: ['菇類','蔬菜類','水果類'],
       mats: [{name:'菇類',qty:1},{name:'蔬菜類',qty:1},{name:'水果類',qty:1}],
       source: '自由研發', obtain: '自由研發・廚師 Lv.4',
       desc: '水果和蔬菜互相依偎的燒烤，將田間互相滋養的緣分延續到烤盤。',
-      note: '正確名稱為「蕈菇果蔬串燒」；材料為菇類＋蔬菜類＋水果類。'
+      note: '材料為菇類＋蔬菜類＋水果類。'
     });
   }
-  // 移除錯誤舊名殘留
-  DB.recipes = DB.recipes.filter(r => r.name !== '蕈菇果蔬串燒');
 })();
 /* ---------- 《烹飪》全表（2026-12-08）逐一覆寫已核對欄位 ---------- */
 const WIKI_RECIPES = {"和煦花果茶":{"ing":["水果類／鮮花","鮮花"],"ingQty":[1,1],"stam":30,"eff":"","tool":"煮鍋","cat":"簡單","style":"飲品","region":"禾夏","taste":"甜","lv":1,"luck":"奇蹟盛宴暢飲桶","luckStam":180,"isMiracle":false,"desc":"莫白用當地特產制作的茶飲。嚯嚯，阳光正好，慢慢飲。"},"甜瓜珍色花茶":{"ing":["甜瓜","鮮花（紫色）","甜瓜"],"ingQty":[1,1,1],"stam":70,"eff":"大力播灑 一階","tool":"煮鍋","cat":"招牌","style":"飲品","region":"禾夏","taste":"甜","lv":6,"luck":"奇蹟盛宴暢飲桶","luckStam":180,"isMiracle":false,"desc":"甜甜的香瓜做成的茶飲，香氣顺着甜味溢满心間。"},"馥郁瓜果茶":{"ing":["水果","水果"],"ingQty":[1,1],"stam":30,"eff":"","tool":"煮鍋","cat":"簡單","style":"飲品","region":"","taste":"甜","lv":1,"luck":"奇蹟盛宴暢飲桶","luckStam":180,"isMiracle":false,"desc":"常见的瓜果煮成的簡單茶湯，将疲憊一扫而光。"},"時魚湯":{"ing":["魚","魚"],"ingQty":[1,1],"stam":40,"eff":"","tool":"煮鍋","cat":"簡單","style":"羹湯","region":"","taste":"鹹","lv":1,"luck":"奇蹟盛宴瓦罐湯","luckStam":180,"isMiracle":false,"desc":"用時下鮮魚做成的簡單魚湯，是捕魚客骄傲的證明。"},"蒸海鮮":{"ing":["海鮮","海鮮"],"ingQty":[1,1],"stam":45,"eff":"","tool":"煮鍋","cat":"簡單","style":"燉煮料理","region":"","taste":"鹹","lv":2,"luck":"奇蹟盛宴大鍋燉","luckStam":180,"isMiracle":false,"desc":"用常见的赶海所得制作，不需太多佐料已足够鮮美。"},"炒鮮蔬":{"ing":["蔬菜","蔬菜"],"ingQty":[1,1],"stam":40,"eff":"大力播灑 一階","tool":"煮鍋","cat":"簡單","style":"熱炒料理","region":"","taste":"鹹","lv":3,"luck":"奇蹟盛宴極火炒","luckStam":180,"isMiracle":false,"desc":"用蔬菜炒制的簡單料理，疲憊時吃很快就有了力氣。"},"穀物粥":{"ing":["穀物","穀物"],"ingQty":[1,1],"stam":40,"eff":"大力敲伐 一階","tool":"煮鍋","cat":"祕製","style":"主食","region":"","taste":"鹹","lv":2,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":""},"鮮風龍蝦鍋":{"ing":["龍蝦（紫色）","淡水魚","貝類","蘑菇"],"ingQty":[1,1,1,1],"stam":120,"eff":"釣魚之力 二階","tool":"煮鍋","cat":"宴客","style":"燉煮料理","region":"","taste":"鹹","lv":8,"luck":"奇蹟盛宴大鍋燉","luckStam":180,"isMiracle":false,"desc":"优选特等龍蝦，和其他魚貝做成的簡單菜肴，\n吃完，就像海風一样让人激越！"},"番茄龍蝦湯":{"ing":["番茄","龍蝦"],"ingQty":[1,1],"stam":40,"eff":"大力播灑 一階","tool":"煮鍋","cat":"簡單","style":"羹湯","region":"禾夏","taste":"鹹","lv":3,"luck":"奇蹟盛宴瓦罐湯","luckStam":180,"isMiracle":false,"desc":"禾夏人钟愛的菜肴。用不同的食材作為“心意”。"},"果蔬沙拉":{"ing":["水果","黃瓜","胡蘿蔔"],"ingQty":[1,1,1],"stam":60,"eff":"","tool":"煮鍋","cat":"招牌","style":"主食","region":"","taste":"甜｜鹹","lv":7,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"簡單的瓜果和蔬菜，补充水分和维生素。"},"鄉村風味粥":{"ing":["蔬菜","穀物"],"ingQty":[1,1],"stam":40,"eff":"","tool":"煮鍋","cat":"簡單","style":"主食","region":"","taste":"鹹","lv":3,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"用蔬菜做成的簡單粥品，仿佛乡野的風告慰心間。"},"握魚大手卷":{"ing":["海魚","蔬菜","稻米（紫色）"],"ingQty":[1,1,1],"stam":90,"eff":"快速翻土 二階","tool":"煮鍋","cat":"招牌","style":"主食","region":"禾夏","taste":"鹹","lv":5,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"稻米包裹着鮮嫩的魚肉，握在手中，吃下却一口满足。"},"炒蟹貝":{"ing":["蟹","貝類"],"ingQty":[1,1],"stam":45,"eff":"","tool":"煮鍋","cat":"簡單","style":"熱炒料理","region":"","taste":"鹹","lv":2,"luck":"奇蹟盛宴極火炒","luckStam":180,"isMiracle":false,"desc":"用蟹和貝類蒸成的蒸汽海鮮，仿佛螃蟹吞吐着潮水。"},"靚仔魚蝦湯":{"ing":["海魚","蝦"],"ingQty":[1,1],"stam":40,"eff":"","tool":"煮鍋","cat":"簡單","style":"羹湯","region":"禾夏","taste":"鹹","lv":2,"luck":"奇蹟盛宴瓦罐湯","luckStam":180,"isMiracle":false,"desc":"喝完湯感觉精神抖擞，禾夏也称為“靓仔湯”。"},"夢幻海岸蝦魚筵":{"ing":["蝦（金色）","魚","蔬菜","蘑菇"],"ingQty":[1,1,1,1],"stam":170,"eff":"輕盈潛行 三階","tool":"煮鍋","cat":"宴客","style":"熱炒料理","region":"","taste":"鹹","lv":8,"luck":"奇蹟盛宴極火炒","luckStam":180,"isMiracle":false,"desc":"满满都是豐收的食物！吃完立刻就有了干劲！"},"拾貝粥":{"ing":["貝類","穀物"],"ingQty":[1,1],"stam":45,"eff":"","tool":"煮鍋","cat":"簡單","style":"主食","region":"","taste":"鹹","lv":3,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"用貝類和小麥做成的粥品，麥香與鮮甜貝類的完美融合。"},"刺鍋海膽蒸蛋":{"ing":["海胆（紫色）","蟹","蛋（item）"],"ingQty":[1,1,1],"stam":70,"eff":"輕盈潛行 一階","tool":"煮鍋","cat":"招牌","style":"熱炒料理","region":"","taste":"鹹","lv":7,"luck":"奇蹟盛宴極火炒","luckStam":180,"isMiracle":false,"desc":"用海胆和蟹做成的菜肴，寓意美好，也叫“上岸菜”。"},"菌菇鮮魚羹":{"ing":["蘑菇","魚"],"ingQty":[1,1],"stam":40,"eff":"","tool":"煮鍋","cat":"簡單","style":"羹湯","region":"","taste":"鹹","lv":2,"luck":"奇蹟盛宴瓦罐湯","luckStam":180,"isMiracle":false,"desc":"菌菇和鮮魚煮在一起，激發了彼此的鮮味。"},"海鮮粥":{"ing":["海鮮","穀物"],"ingQty":[1,1],"stam":45,"eff":"","tool":"煮鍋","cat":"簡單","style":"主食","region":"","taste":"鹹","lv":2,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"熬煮海鮮做成的粥，鮮得掉眉。"},"滿滿大燴菜":{"ing":["蘑菇","玉米（紫色）","蔬菜"],"ingQty":[1,1,1],"stam":70,"eff":"快速翻土 一階","tool":"煮鍋","cat":"招牌","style":"熱炒料理","region":"","taste":"鹹","lv":6,"luck":"奇蹟盛宴極火炒","luckStam":180,"isMiracle":false,"desc":"满溢的食材做出的让人满意的菜，吃完也會有意犹未尽、大饱口福的感觉！"},"多果流彩撈飯":{"ing":["黃色水果（黃色）","綠色水果（綠色）","紅色水果（紅色）","穀物（紫色）"],"ingQty":[1,1,1,1],"stam":110,"eff":"快樂傳遞 二階、快樂傳遞 二階","tool":"煮鍋","cat":"宴客","style":"主食","region":"","taste":"甜","lv":8,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"用水果做成的酸甜撈飯，炎炎炽日，也能激發食欲。"},"晶彩蒸魚飯":{"ing":["淡水魚（紫色）","稻米","蔬菜"],"ingQty":[1,1,1],"stam":90,"eff":"釣魚之力 二階","tool":"煮鍋","cat":"招牌","style":"主食","region":"","taste":"鹹","lv":5,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"用晶粒般的顶級穀物蒸的魚。盎然的生機晶亮地溢出鍋。"},"湯汁番茄魚":{"ing":["番茄","淡水魚"],"ingQty":[1,1],"stam":45,"eff":"","tool":"煮鍋","cat":"簡單","style":"熱炒料理","region":"","taste":"鹹","lv":2,"luck":"奇蹟盛宴極火炒","luckStam":180,"isMiracle":false,"desc":"水果炝煮后的湯汁进入魚肉，酸甜多汁，让人唇齿生津。"},"夢幻錦繡香蔬宴":{"ing":["竹笋（item）","蔬菜（金色）","鮮花"],"ingQty":[1,1,1],"stam":140,"eff":"快速翻土 二階","tool":"煮鍋","cat":"招牌","style":"熱炒料理","region":"","taste":"甜｜鹹","lv":7,"luck":"奇蹟盛宴極火炒","luckStam":180,"isMiracle":false,"desc":"蔬菜如锦绣花朵包裹住肉餡，入口酥脆，咀嚼時芬芳多汁。"},"花香蜜瓜派":{"ing":["甜瓜（紫色）","小麥","鮮花"],"ingQty":[1,1,1],"stam":70,"eff":"大力播灑 一階","tool":"烤箱","cat":"招牌","style":"甜點","region":"諾森","taste":"甜","lv":6,"luck":"奇蹟盛宴甜點塔","luckStam":180,"isMiracle":false,"desc":"甜瓜和小麥做成的水果派，拥有酸甜口感，又十分饱腹。"},"果香魚壺":{"ing":["水果","魚（紫色）"],"ingQty":[1,1],"stam":70,"eff":"釣魚之力 一階","tool":"煮鍋","cat":"簡單","style":"燉煮料理","region":"","taste":"甜","lv":3,"luck":"奇蹟盛宴大鍋燉","luckStam":180,"isMiracle":false,"desc":"糖度很高的甜甜蜜瓜與魚燉煮后，彰显出甜蜜微酸的青春質感。"},"夢幻雙色升魚筵":{"ing":["淡水魚（金色）","綠色蔬菜（綠色）","紅色蔬菜（紅色）"],"ingQty":[1,1,1],"stam":140,"eff":"釣魚之力 三階","tool":"煮鍋","cat":"宴客","style":"燉煮料理","region":"","taste":"鹹","lv":null,"luck":"奇蹟盛宴大鍋燉","luckStam":180,"isMiracle":false,"desc":"顶級食材已足够惊艳，做成魚筵才恰好相配。"},"夢幻海貝海鮮燴":{"ing":["龍蝦","蘑菇","蟹","貝類（金色）"],"ingQty":[1,1,1,1],"stam":170,"eff":"輕盈潛行 三階","tool":"烤箱","cat":"宴客","style":"燉煮料理","region":"","taste":"鹹","lv":8,"luck":"奇蹟盛宴大鍋燉","luckStam":180,"isMiracle":false,"desc":"用罕见海鮮和鮮菇做成，是對赶海所得的至高褒奖。"},"鮮篤魚湯":{"ing":["竹笋（item）","蔬菜","魚（紫色）"],"ingQty":[1,1,1],"stam":80,"eff":"釣魚之力 一階","tool":"煮鍋","cat":"招牌","style":"羹湯","region":"禾夏","taste":"鹹","lv":6,"luck":"奇蹟盛宴瓦罐湯","luckStam":180,"isMiracle":false,"desc":"竹子和鮮嫩魚肉做成的魚湯。魚肉吸饱了竹香，很鮮美。"},"裹裹蝦炸魚":{"ing":["魚","穀物","蝦（紫色）"],"ingQty":[1,1,1],"stam":80,"eff":"釣魚之力 一階","tool":"煮鍋","cat":"招牌","style":"炸物","region":"禾夏","taste":"鹹","lv":5,"luck":"奇蹟盛宴串炸碗","luckStam":180,"isMiracle":false,"desc":"罕见的蝦和魚做成的炸物。一层裹一层，咬開就會体驗到层层酥脆和鮮美。"},"珍蟹醃篤鮮":{"ing":["蟹（紫色）","竹笋（item）","竹笋（item）"],"ingQty":[1,1,1],"stam":80,"eff":"大力敲伐 一階","tool":"煮鍋","cat":"招牌","style":"羹湯","region":"禾夏","taste":"鹹","lv":6,"luck":"奇蹟盛宴瓦罐湯","luckStam":180,"isMiracle":false,"desc":"不管在哪里都紧紧抓住眼前的一切的青蟹，即便在鍋中也從未放手。"},"夢幻三仙過海魚":{"ing":["海魚（金色）","蘑菇","番茄"],"ingQty":[1,1,1],"stam":130,"eff":"釣魚之力 三階","tool":"煮鍋","cat":"招牌","style":"炸物","region":"禾夏","taste":"鹹","lv":7,"luck":"奇蹟盛宴串炸碗","luckStam":180,"isMiracle":false,"desc":"蘑菇和青竹魚一起炸得酥脆，分不清鮮的是蘑菇，還是魚。"},"竹香蘋果冰":{"ing":["竹笋（item）","水果（紫色）"],"ingQty":[1,1],"stam":60,"eff":"大力敲伐 一階","tool":"煮鍋","cat":"祕製","style":"甜點","region":"禾夏","taste":"甜","lv":null,"luck":"奇蹟盛宴甜點塔","luckStam":180,"isMiracle":false,"desc":"雲果最愛的蘋果九九八十一種吃法，之一！"},"獨角仙米麵包":{"ing":["稻米（紫色）","水果"],"ingQty":[1,1],"stam":80,"eff":"大力敲伐 一階","tool":"煮鍋","cat":"祕製","style":"甜點","region":"禾夏","taste":"甜","lv":null,"luck":"奇蹟盛宴甜點塔","luckStam":180,"isMiracle":false,"desc":"独角仙模样的米麵包，包有甜蜜水果餡，松软可口。"},"轟炸大菇肉":{"ing":["蘑菇","海鮮（紫色）"],"ingQty":[1,1],"stam":90,"eff":"大力敲伐 二階","tool":"煮鍋","cat":"祕製","style":"炸物","region":"","taste":"鹹","lv":null,"luck":"奇蹟盛宴串炸碗","luckStam":180,"isMiracle":false,"desc":"像夜市“轰炸大鱿魚”的菜，\n看起來是肉，尝起來……"},"冬蟲夏草煲":{"ing":["蘑菇","竹笋（item）","蔬菜（紫色）"],"ingQty":[1,1,1],"stam":80,"eff":"大力播灑 一階","tool":"煮鍋","cat":"祕製","style":"燉煮料理","region":"禾夏","taste":"鹹","lv":null,"luck":"奇蹟盛宴大鍋燉","luckStam":180,"isMiracle":false,"desc":"不是你以為的那種虫，也不是你以為的那種草……"},"琉璃水果派":{"ing":["小麥","水果（紫色）","奶（item）"],"ingQty":[1,1,1],"stam":80,"eff":"大力敲伐 一階","tool":"烤箱","cat":"祕製","style":"甜點","region":"諾森","taste":"甜","lv":null,"luck":"奇蹟盛宴甜點塔","luckStam":180,"isMiracle":false,"desc":"以水果入料的美味小蛋糕，是下午茶桌上的常驻甜品。"},"番筍紅宋湯":{"ing":["番茄（紫色）","竹笋（item）","馬鈴薯"],"ingQty":[1,1,1],"stam":70,"eff":"快速翻土 一階","tool":"煮鍋","cat":"招牌","style":"燉煮料理","region":"禾夏","taste":"甜","lv":7,"luck":"奇蹟盛宴大鍋燉","luckStam":180,"isMiracle":false,"desc":"把好看的食物放在一起。味道？……哪有好看重要！"},"外婆菜飯":{"ing":["胡蘿蔔","番茄","卷心菜","穀物（紫色）"],"ingQty":[1,1,1,1],"stam":110,"eff":"快速翻土 二階","tool":"煮鍋","cat":"宴客","style":"主食","region":"禾夏","taste":"鹹","lv":8,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"把食材和米飯乱燉在一起，焖出一鍋喷香的米飯。"},"夢幻魚鮮壽司":{"ing":["魚（金色）","稻米","稻米","蔬菜"],"ingQty":[1,1,1,1],"stam":180,"eff":"釣魚之力 三階","tool":"煮鍋","cat":"宴客","style":"主食","region":"禾夏","taste":"甜｜鹹","lv":8,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"只用一把刀，還原魚本味。"},"家常什錦砂鍋":{"ing":["素菜 / 葷菜","素菜 / 葷菜"],"ingQty":[1,1],"stam":30,"eff":"","tool":"煮鍋","cat":"簡單","style":"燉煮料理","region":"","taste":"甜｜鹹","lv":null,"luck":"奇蹟盛宴大鍋燉","luckStam":180,"isMiracle":false,"desc":"采用新鮮食材煮制的家常砂鍋，\n暖香四溢，融合各類食材的鮮香與精华。"},"菌菇湯":{"ing":["蘑菇","蘑菇"],"ingQty":[1,1],"stam":30,"eff":"","tool":"煮鍋","cat":"簡單","style":"羹湯","region":"","taste":"鹹","lv":1,"luck":"奇蹟盛宴瓦罐湯","luckStam":180,"isMiracle":false,"desc":"用天然生長的菌菇做成的湯，铺在湯底，鮮美無比。"},"珍稀什錦砂鍋":{"ing":["素菜 / 葷菜（紫色）","素菜 / 葷菜"],"ingQty":[1,1],"stam":50,"eff":"釣魚之力 一階","tool":"煮鍋","cat":"簡單","style":"燉煮料理","region":"","taste":"甜｜鹹","lv":null,"luck":"奇蹟盛宴大鍋燉","luckStam":180,"isMiracle":false,"desc":"优选新鮮食材煮制的珍稀砂鍋，\n暖香四溢，融合各類食材的鮮香與精华。"},"夢幻什錦砂鍋":{"ing":["素菜 / 葷菜（金色）","素菜 / 葷菜"],"ingQty":[1,1],"stam":110,"eff":"輕盈潛行 二階","tool":"煮鍋","cat":"簡單","style":"燉煮料理","region":"","taste":"甜｜鹹","lv":null,"luck":"奇蹟盛宴大鍋燉","luckStam":180,"isMiracle":false,"desc":"甄选特等食材煮制的夢幻什锦砂鍋，\n砂鍋慢煨细燉，鮮醇美味，\n舀一勺，是沉甸甸的满足。"},"卡拉紅醬燉肉":{"ing":["葷菜（紫色）","穀物"],"ingQty":[1,1],"stam":90,"eff":"快速翻土 二階","tool":"煮鍋","cat":"祕製","style":"燉煮料理","region":"塔法","taste":"鹹","lv":null,"luck":"奇蹟盛宴大鍋燉","luckStam":180,"isMiracle":false,"desc":"哈佩諾家族流传下來的秘方。使用晒干的肉類燉煮，加入紅酒、香料等，形成棕紅色的浓稠燉煮料理。能量炸弹！"},"甜餅果茶":{"ing":["小麥","水果"],"ingQty":[1,1],"stam":35,"eff":"","tool":"煮鍋","cat":"祕製","style":"飲品","region":"","taste":"甜","lv":null,"luck":"奇蹟盛宴暢飲桶","luckStam":180,"isMiracle":false,"desc":"酥脆餅干包裹住甜甜的茶飲，\n咬一口杯子，口感酥脆又豐富！"},"新春水餃":{"ing":["穀物","魚"],"ingQty":[1,1],"stam":60,"eff":"","tool":"煮鍋","cat":"祕製","style":"主食","region":"","taste":"鹹","lv":null,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"新春必备菜肴，做成元寶形状。\n咬一口元寶，新春好运來报到！"},"新春湯圓":{"ing":["稻米","稻米"],"ingQty":[1,1],"stam":50,"eff":"","tool":"煮鍋","cat":"祕製","style":"主食","region":"","taste":"鹹","lv":null,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"用水稻磨粉制成的新春菜肴，\n圆~滚滚，胖~嘟嘟，\n愿新一年的生活像湯圆一样圆满！"},"羊羊得意糕":{"ing":["水果","稻米"],"ingQty":[1,1],"stam":50,"eff":"","tool":"煮鍋","cat":"祕製","style":"甜點","region":"","taste":"甜","lv":null,"luck":"奇蹟盛宴甜點塔","luckStam":180,"isMiracle":false,"desc":"用糯米和水果制成的新春特供甜點。\n吃了得意糕，新春喜洋洋！"},"年有餘慶羹":{"ing":["魚","稻米"],"ingQty":[1,1],"stam":60,"eff":"","tool":"煮鍋","cat":"祕製","style":"羹湯","region":"","taste":"鹹","lv":null,"luck":"奇蹟盛宴瓦罐湯","luckStam":180,"isMiracle":false,"desc":"优質魚肉搭配蔬菜制成的新春菜肴，\n魚跃新春送福來！"},"鳳梨燴飯":{"ing":["菠蘿（紫色）","穀物"],"ingQty":[1,1],"stam":60,"eff":"快速翻土 一階","tool":"煮鍋","cat":"簡單","style":"主食","region":"","taste":"甜","lv":null,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"酸甜菠蘿拱卫喷香米飯，粒粒饱满金黃，\n甜香與米香融合，让人欲罢不能。"},"地三鮮":{"ing":["馬鈴薯","茄子（紫色）","辣椒"],"ingQty":[1,1,1],"stam":80,"eff":"大力播灑 一階","tool":"煮鍋","cat":"祕製","style":"熱炒料理","region":"禾夏","taste":"甜｜鹹","lv":null,"luck":"奇蹟盛宴極火炒","luckStam":180,"isMiracle":false,"desc":"立夏“尝三鮮”真鮮。\n朴實無华家常菜，土生土長的咸鮮美味。\n三種食材搭配恰到好处，营养豐富，健康养生。"},"海膽龍蝦湯":{"ing":["海胆","龍蝦"],"ingQty":[1,1],"stam":40,"eff":"","tool":"煮鍋","cat":"簡單","style":"羹湯","region":"","taste":"甜｜鹹","lv":2,"luck":"奇蹟盛宴瓦罐湯","luckStam":180,"isMiracle":false,"desc":"将海胆和龍蝦一起燉煮的海味佳肴，\n湯碗里盛着一片鮮美的大海。"},"胡蘿蔔燉肉":{"ing":["胡蘿蔔（紫色）","肉（item）"],"ingQty":[1,1],"stam":50,"eff":"大力敲伐 一階","tool":"煮鍋","cat":"簡單","style":"燉煮料理","region":"","taste":"鹹","lv":4,"luck":"奇蹟盛宴大鍋燉","luckStam":180,"isMiracle":false,"desc":"清甜的胡蘿蔔搭配软爛肉塊，\n口感恰到好处，老少咸宜。"},"茄茄擂椒飯":{"ing":["茄子（紫色）","辣椒","稻米"],"ingQty":[1,1,1],"stam":70,"eff":"大力播灑 一階","tool":"煮鍋","cat":"招牌","style":"主食","region":"","taste":"甜","lv":6,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"紫茄鮮软，綠椒清脆，番茄酸甜，\n燉出浓缩湯汁，裹满每一粒米。"},"健康金玉沙拉":{"ing":["番茄","黃瓜（紫色）","卷心菜"],"ingQty":[1,1,1],"stam":80,"eff":"大力播灑 一階","tool":"煮鍋","cat":"招牌","style":"主食","region":"","taste":"鹹","lv":null,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"选用健康的蔬果搭配，\n清爽的口感，在風味與色彩間達成平衡。"},"莓果拌拌碗":{"ing":["火龍果","藍莓","奶（item）"],"ingQty":[1,1,1],"stam":50,"eff":"快樂傳遞 一階、快樂傳遞 一階","tool":"煮鍋","cat":"招牌","style":"甜點","region":"","taste":"甜","lv":null,"luck":"奇蹟盛宴甜點塔","luckStam":180,"isMiracle":false,"desc":"多種水果搭配酸奶混合而成，\n边吃边搅拌，似乎還有燃脂的功效。"},"夢幻海膽叢林筵":{"ing":["蔬菜","水果","馬鈴薯","海胆（金色）"],"ingQty":[1,1,1,1],"stam":150,"eff":"輕盈潛行 二階","tool":"煮鍋","cat":"宴客","style":"主食","region":"","taste":"鹹","lv":null,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"跟上那颗特等海胆，穿越馬鈴薯沼泽，\n进入蔬果构筑的爽脆世界——\n來品味鮮美可口的丛林盛宴！"},"夢幻胡蘿蔔濃湯":{"ing":["馬鈴薯","番茄","肉（item）","胡蘿蔔（金色）"],"ingQty":[1,1,1,1],"stam":170,"eff":"快速翻土 三階","tool":"煮鍋","cat":"宴客","style":"羹湯","region":"","taste":"鹹","lv":null,"luck":"奇蹟盛宴瓦罐湯","luckStam":180,"isMiracle":false,"desc":"用夢幻果王胡蘿蔔精燉，\n酸甜番茄和软糯馬鈴薯融化成浓厚湯底，\n一口醇厚，余味中，是胡蘿蔔的清甜滋味。"},"夢幻茄鯗丸子宴":{"ing":["肉（item）","蘑菇","竹笋（item）","茄子（金色）"],"ingQty":[1,1,1,1],"stam":170,"eff":"大力敲伐 三階","tool":"煮鍋","cat":"宴客","style":"炸物","region":"","taste":"鹹","lv":null,"luck":"奇蹟盛宴串炸碗","luckStam":180,"isMiracle":false,"desc":"茄子塞肉炸酥，充分萃取油脂精华——\n巨大的夢幻果王茄子，\n自然要大量的肉和蘑菇相配！"},"夢幻金玉滿堂飯":{"ing":["肉（item）","蛋（item）","蔬菜","稻米（金色）"],"ingQty":[1,1,1,1],"stam":170,"eff":"快速翻土 三階","tool":"煮鍋","cat":"宴客","style":"主食","region":"","taste":"鹹","lv":9,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"用夢幻果王水稻出產的大米炒制而成，\n乳白米粒仿若珍珠，被蛋液包裹，\n粒粒分明，喷香弹牙。"},"夢幻捲心仙春捲":{"ing":["肉（item）","肉（item）","蔬菜","卷心菜（金色）"],"ingQty":[1,1,1,1],"stam":160,"eff":"釣魚之力 三階","tool":"煮鍋","cat":"宴客","style":"主食","region":"","taste":"鹹","lv":null,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"用巨大的夢幻果王卷心菜制作外皮，\n卷上一层又一层的蔬菜和肉，\n快把春卷捆紧，當心美味外溢！"},"夢幻熗爆辣鮮飯":{"ing":["海鮮","蔬菜","稻米","辣椒（金色）"],"ingQty":[1,1,1,1],"stam":190,"eff":"大力播灑 三階","tool":"煮鍋","cat":"宴客","style":"主食","region":"","taste":"鹹","lv":null,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"将夢幻果王辣椒下鍋爆炒，\n口水涟涟地制作出呛鼻爆辣海鮮飯！\n海味與辣味结合，火热的美味由此诞生。"},"夢幻全家福塔可":{"ing":["蝦","肉（item）","蔬菜","玉米（金色）"],"ingQty":[1,1,1,1],"stam":180,"eff":"輕盈潛行 三階","tool":"煮鍋","cat":"宴客","style":"主食","region":"","taste":"鹹","lv":null,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"夢幻果王玉米磨粉，制成餅皮，\n脆口蔬菜、鮮香蝦肉，层层垒筑其中，\n種類多多，每一口，都是不同的体驗！"},"夢幻舒身沙拉":{"ing":["辣椒","蝦","蛋（item）","黃瓜（金色）"],"ingQty":[1,1,1,1],"stam":180,"eff":"大力播灑 三階","tool":"煮鍋","cat":"宴客","style":"主食","region":"","taste":"甜｜鹹","lv":null,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"夢幻果王黃瓜搭配清香菜蔬制成的沙拉，\n少许料汁增添風味，青蔬入口，\n黃瓜香氣弥漫口腔，令人通体舒泰。"},"夢幻蒜辣蟹肉煲":{"ing":["大蒜","辣椒","肉（item）","蟹（金色）"],"ingQty":[1,1,1,1],"stam":190,"eff":"輕盈潛行 三階","tool":"煮鍋","cat":"宴客","style":"燉煮料理","region":"","taste":"鹹","lv":null,"luck":"奇蹟盛宴大鍋燉","luckStam":180,"isMiracle":false,"desc":"特等螃蟹在鍋中“沉浮”一番，\n經過文火燉煮，将海的精华融进湯底，\n為恰到好处的辣味與蒜香，增添一份海味。"},"恰卡拉卡貝羹":{"ing":["辣椒","蔬菜","貝類（紫色）"],"ingQty":[1,1,1],"stam":80,"eff":"快速翻土 一階","tool":"煮鍋","cat":"招牌","style":"羹湯","region":"","taste":"鹹","lv":null,"luck":"奇蹟盛宴瓦罐湯","luckStam":180,"isMiracle":false,"desc":"柔软鮮美的貝肉制作出辣味羹湯，\n热情似火，仿佛置身烈日炙烤的海水中。"},"肉餅蒸蛋":{"ing":["肉（item）","蛋（item）"],"ingQty":[1,1],"stam":35,"eff":"","tool":"煮鍋","cat":"簡單","style":"羹湯","region":"","taste":"鹹","lv":null,"luck":"奇蹟盛宴瓦罐湯","luckStam":180,"isMiracle":false,"desc":"软嫩的蒸蛋搭配吸饱湯汁的肉餅，\n咸香滑嫩，营养與美味的结合！"},"莎莎醬辣捲餅":{"ing":["辣椒（紫色）","肉（item）","穀物"],"ingQty":[1,1,1],"stam":70,"eff":"大力播灑 一階","tool":"煮鍋","cat":"招牌","style":"主食","region":"","taste":"鹹","lv":null,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"用料扎實、口感清爽的塔法卷餅，\n風味独特的辣椒是點睛之笔，够辣才過瘾。"},"蔬山馬鈴薯泥":{"ing":["馬鈴薯（紫色）","蔬菜"],"ingQty":[1,1],"stam":60,"eff":"","tool":"煮鍋","cat":"簡單","style":"主食","region":"","taste":"鹹","lv":null,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"綿密沙软的馬鈴薯拌入脆嫩鮮蔬，\n柔滑咸香，刚放进嘴里就化開了！"},"天然沙拉":{"ing":["水果類／鮮花","蘑菇"],"ingQty":[1,1],"stam":35,"eff":"","tool":"煮鍋","cat":"簡單","style":"主食","region":"","taste":"甜｜鹹","lv":null,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"新鮮花果與蘑菇拌成的天然沙拉，\n清甜爽脆，不带厚重调味的自然本味。"},"無限捲心暖湯鍋":{"ing":["卷心菜（紫色）","肉（item）","大蒜"],"ingQty":[1,1,1],"stam":60,"eff":"快速翻土 一階","tool":"煮鍋","cat":"招牌","style":"羹湯","region":"","taste":"鹹","lv":null,"luck":"奇蹟盛宴瓦罐湯","luckStam":180,"isMiracle":false,"desc":"精选优質肉塊與蒜瓣慢燉而成的暖湯鍋，\n层层叠叠的主角卷心菜，好像怎么都吃不完。"},"鮮果叻沙海鮮":{"ing":["水果","海鮮"],"ingQty":[1,1],"stam":45,"eff":"","tool":"煮鍋","cat":"簡單","style":"熱炒料理","region":"","taste":"鹹","lv":null,"luck":"奇蹟盛宴極火炒","luckStam":180,"isMiracle":false,"desc":"鮮果熬制的浓香海鮮鍋，\n小火慢煮，用湯汁锁住鮮味的精华。"},"橙香桃包":{"ing":["小麥（紫色）","黃色水果（黃色）"],"ingQty":[1,1],"stam":80,"eff":"大力播灑 一階","tool":"煮鍋","cat":"祕製","style":"甜點","region":"禾夏","taste":"鹹","lv":null,"luck":"奇蹟盛宴甜點塔","luckStam":180,"isMiracle":false,"desc":"桃子外形的美味包子，散發甜橙清香。\n咬一口，心想事橙。"},"斑斕桃包":{"ing":["小麥（紫色）","綠色水果（綠色）"],"ingQty":[1,1],"stam":80,"eff":"快速翻土 一階","tool":"煮鍋","cat":"祕製","style":"甜點","region":"禾夏","taste":"甜","lv":null,"luck":"奇蹟盛宴甜點塔","luckStam":180,"isMiracle":false,"desc":"桃子外形的美味包子，散發草本清香。\n咬一口，清香四溢。"},"藍莓桃包":{"ing":["小麥（紫色）","藍色水果（藍色）"],"ingQty":[1,1],"stam":80,"eff":"大力播灑 一階","tool":"煮鍋","cat":"祕製","style":"甜點","region":"禾夏","taste":"鹹","lv":null,"luck":"奇蹟盛宴甜點塔","luckStam":180,"isMiracle":false,"desc":"桃子外形的美味包子，散發藍莓甜香。\n咬一口，甜甜蜜蜜。"},"絢爛果汁":{"ing":["水果","水果"],"ingQty":[1,1],"stam":30,"eff":"","tool":"榨汁機","cat":"簡單","style":"飲品","region":"","taste":"甜","lv":3,"luck":"奇蹟盛宴暢飲桶","luckStam":180,"isMiracle":false,"desc":"用缤纷水果做成的果蔬汁，水果在不同层次上碰撞出绚爛的口感。"},"漫香果麥奶":{"ing":["水果（紫色）","小麥","奶（item）"],"ingQty":[1,1,1],"stam":60,"eff":"快樂傳遞 一階、快樂傳遞 一階","tool":"榨汁機","cat":"招牌","style":"飲品","region":"","taste":"甜","lv":5,"luck":"奇蹟盛宴暢飲桶","luckStam":180,"isMiracle":false,"desc":"用水果和小麥制作的簡單果汁，仿佛扑麵而來的麥浪，堆倚在舌尖。"},"恬恬米果釀":{"ing":["水果","穀物"],"ingQty":[1,1],"stam":35,"eff":"","tool":"榨汁機","cat":"簡單","style":"飲品","region":"禾夏","taste":"甜","lv":3,"luck":"奇蹟盛宴暢飲桶","luckStam":180,"isMiracle":false,"desc":"禾夏特色的水稻和甜甜水果酿成，入口微甜，恍若禾夏初遇。"},"青蔬果汁":{"ing":["水果","蔬菜"],"ingQty":[1,1],"stam":35,"eff":"","tool":"榨汁機","cat":"簡單","style":"飲品","region":"","taste":"甜","lv":3,"luck":"奇蹟盛宴暢飲桶","luckStam":180,"isMiracle":false,"desc":"用吸收了饱满晴天能量的蔬果榨汁，仿佛看到养育出蔬果的晴空流雲。"},"綿綿麥奶":{"ing":["穀物（紫色）","奶（item）"],"ingQty":[1,1],"stam":50,"eff":"快速翻土 一階","tool":"榨汁機","cat":"簡單","style":"飲品","region":"","taste":"甜","lv":4,"luck":"奇蹟盛宴暢飲桶","luckStam":180,"isMiracle":false,"desc":"用小麥压成的綿綿麥奶，入口間仿佛尝到了大地豐收的滋味。"},"禾夏米麥奶":{"ing":["小麥","稻米","奶（item）"],"ingQty":[1,1,1],"stam":45,"eff":"","tool":"榨汁機","cat":"招牌","style":"飲品","region":"禾夏","taste":"甜","lv":5,"luck":"奇蹟盛宴暢飲桶","luckStam":180,"isMiracle":false,"desc":"禾夏特色的水稻和小麥酿成。口感豐富，似是一曲乡野的歌。"},"珍蔬麥飲":{"ing":["小麥","蔬菜（紫色）","小麥"],"ingQty":[1,1,1],"stam":70,"eff":"大力播灑 一階","tool":"榨汁機","cat":"招牌","style":"飲品","region":"","taste":"甜","lv":5,"luck":"奇蹟盛宴暢飲桶","luckStam":180,"isMiracle":false,"desc":"蔬果與小麥草鮮榨的汁，不知為什么，喝下就感觉很轻松。"},"禾夏果米釀":{"ing":["稻米","蘋果（item）","李子（item）"],"ingQty":[1,1,1],"stam":50,"eff":"","tool":"榨汁機","cat":"招牌","style":"飲品","region":"禾夏","taste":"甜","lv":6,"luck":"奇蹟盛宴暢飲桶","luckStam":180,"isMiracle":false,"desc":"禾夏特色的甜糯米酿，喝完只想……卧于田野，听稻乡合鸣。"},"甘蔬米酪":{"ing":["稻米","蔬菜"],"ingQty":[1,1],"stam":35,"eff":"","tool":"榨汁機","cat":"簡單","style":"飲品","region":"","taste":"甜","lv":3,"luck":"奇蹟盛宴暢飲桶","luckStam":180,"isMiracle":false,"desc":"用蔬菜和稻米發酵而成的米酪，兼有蔬菜独特的風味和米酪的酸甜。"},"多彩萃蔬汁":{"ing":["紅色水果（紅色）","綠色蔬菜（綠色）","黃色水果（黃色）"],"ingQty":[1,1,1],"stam":50,"eff":"","tool":"榨汁機","cat":"招牌","style":"飲品","region":"","taste":"甜","lv":5,"luck":"奇蹟盛宴暢飲桶","luckStam":180,"isMiracle":false,"desc":"用蔬菜萃取，让人放松的飲品，可以說是“群英荟萃”。"},"潮汐優格":{"ing":["水果（紫色）","貝類"],"ingQty":[1,1],"stam":90,"eff":"快速翻土 二階","tool":"榨汁機","cat":"祕製","style":"飲品","region":"","taste":"甜","lv":null,"luck":"奇蹟盛宴暢飲桶","luckStam":180,"isMiracle":false,"desc":"水果的清爽與略带咸味的酸奶混合，烈日的炎热和干渴一扫而空，凑近了听還能听到海浪的声音。"},"禾夏果一杯":{"ing":["蘋果（item）","李子（item）","甜瓜"],"ingQty":[1,1,1],"stam":40,"eff":"","tool":"榨汁機","cat":"招牌","style":"飲品","region":"","taste":"甜","lv":null,"luck":"奇蹟盛宴暢飲桶","luckStam":180,"isMiracle":false,"desc":"禾夏特產水果制作的果汁，\n酸甜清新，禾夏居民的下午茶首选。"},"花果罐罐奶":{"ing":["奶（item）","水果類／鮮花"],"ingQty":[1,1],"stam":35,"eff":"","tool":"榨汁機","cat":"簡單","style":"飲品","region":"","taste":"甜","lv":null,"luck":"奇蹟盛宴暢飲桶","luckStam":180,"isMiracle":false,"desc":"瓦罐現燉，奶香裹着花果香，\n暖手又暖身，最适合秋冬時來一罐。"},"火龍果芒酪酪":{"ing":["火龍果（紫色）","芒果（item）","奶（item）"],"ingQty":[1,1,1],"stam":60,"eff":"大力播灑 一階","tool":"榨汁機","cat":"招牌","style":"飲品","region":"","taste":"甜","lv":null,"luck":"奇蹟盛宴暢飲桶","luckStam":180,"isMiracle":false,"desc":"火龍果與芒果制作的冰酪，奶味香浓，\n挖一勺冰冰凉，热情果香扑麵而來。"},"烈火蘿蘿":{"ing":["菠蘿","胡蘿蔔"],"ingQty":[1,1],"stam":35,"eff":"","tool":"榨汁機","cat":"簡單","style":"飲品","region":"","taste":"甜","lv":null,"luck":"奇蹟盛宴暢飲桶","luckStam":180,"isMiracle":false,"desc":"菠蘿與胡蘿蔔制作的混合果飲，風味鮮明。\n烈火的颜色，“燃出”健康的味道。"},"莓莓花乳":{"ing":["草莓（紫色）","鮮花","奶（item）"],"ingQty":[1,1,1],"stam":60,"eff":"快樂傳遞 一階、快樂傳遞 一階","tool":"榨汁機","cat":"招牌","style":"飲品","region":"","taste":"甜","lv":null,"luck":"奇蹟盛宴暢飲桶","luckStam":180,"isMiracle":false,"desc":"草莓甜味與花香搭配，加入浓醇牛奶，\n调制出回味悠長的花香果飲，浪漫满杯。"},"夢幻百香溢滿杯":{"ing":["藍莓","芒果（item）","甜瓜","百香果（金色）"],"ingQty":[1,1,1,1],"stam":170,"eff":"大力播灑 二階","tool":"榨汁機","cat":"宴客","style":"飲品","region":"","taste":"鹹","lv":null,"luck":"奇蹟盛宴暢飲桶","luckStam":180,"isMiracle":false,"desc":"使用夢幻果王百香果制作的果汁，\n百香果的酸甜在味蕾跳跃，让人欲罢不能，\n杯杯加满，果味溢出！"},"夢幻甜瓜莓夢汁":{"ing":["草莓","藍莓","蘋果（item）","甜瓜（金色）"],"ingQty":[1,1,1,1],"stam":170,"eff":"快速翻土 二階","tool":"榨汁機","cat":"宴客","style":"飲品","region":"","taste":"甜","lv":null,"luck":"奇蹟盛宴暢飲桶","luckStam":180,"isMiracle":false,"desc":"将夢幻果王甜瓜切塊榨汁的果飲，\n尝一口，是裹着甜瓜與草莓果粒的鮮明口感，\n据說能让人想起夢幻般的美好回忆。"},"樹果一號派對":{"ing":["芒果（item）","李子（item）","牛油果（item）","蘋果（item）"],"ingQty":[1,1,1,1],"stam":60,"eff":"","tool":"榨汁機","cat":"宴客","style":"飲品","region":"","taste":"甜","lv":null,"luck":"奇蹟盛宴暢飲桶","luckStam":180,"isMiracle":false,"desc":"新鮮树果制作的氣泡果飲，\n咕嘟咕嘟，清热解暑，是時候來場树果派對了！"},"塔法果昔":{"ing":["仙人掌果（item）","牛油果（item）","芒果（item）"],"ingQty":[1,1,1],"stam":40,"eff":"","tool":"榨汁機","cat":"招牌","style":"飲品","region":"塔法","taste":"甜","lv":6,"luck":"奇蹟盛宴暢飲桶","luckStam":180,"isMiracle":false,"desc":"塔法特產水果制作的清凉果飲，\n果香馥郁，享受三種不同的塔法果味！"},"果酥烤魚":{"ing":["水果","魚（紫色）"],"ingQty":[1,1],"stam":70,"eff":"釣魚之力 一階","tool":"烤箱","cat":"簡單","style":"燒烤","region":"塔法","taste":"鹹","lv":4,"luck":"奇蹟盛宴大串燒","luckStam":180,"isMiracle":false,"desc":"先酥炸后烤的簡單烤魚，火候到位后，烤魚冒出滋滋的油。"},"炙魚烤蝦貝":{"ing":["海魚（紫色）","蝦","貝類"],"ingQty":[1,1,1],"stam":80,"eff":"釣魚之力 一階","tool":"烤箱","cat":"招牌","style":"燒烤","region":"塔法","taste":"鹹","lv":5,"luck":"奇蹟盛宴大串燒","luckStam":180,"isMiracle":false,"desc":"需要足够高温才能烤出的炙热海鮮，热情的温度仿佛燒干了一汪大洋。"},"菠香煨魚串":{"ing":["魚","菠蘿"],"ingQty":[1,1],"stam":45,"eff":"","tool":"烤箱","cat":"簡單","style":"燒烤","region":"塔法","taste":"鹹","lv":null,"luck":"奇蹟盛宴大串燒","luckStam":180,"isMiracle":false,"desc":"将新鮮果實去核，塞入魚肉腌制。這样烤出的魚肉，煨着淡淡的果香。"},"番茄炸魚披薩":{"ing":["番茄","魚","小麥"],"ingQty":[1,1,1],"stam":60,"eff":"釣魚之力 一階","tool":"烤箱","cat":"招牌","style":"主食","region":"","taste":"鹹","lv":5,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"将魚做成魚排，塞入小麥麵皮中烤制。星海旅行時很常见。"},"魚香焗飯":{"ing":["魚","穀物"],"ingQty":[1,1],"stam":45,"eff":"","tool":"烤箱","cat":"簡單","style":"主食","region":"","taste":"鹹","lv":4,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"让新鮮魚肉包裹在腌制多汁的米飯中，飘香米汁混合魚肉，烤后香酥四溢。"},"蔬食風烤魚":{"ing":["淡水魚","蔬菜"],"ingQty":[1,1],"stam":45,"eff":"","tool":"烤箱","cat":"簡單","style":"燒烤","region":"塔法","taste":"鹹","lv":4,"luck":"奇蹟盛宴大串燒","luckStam":180,"isMiracle":false,"desc":"用炸酥的蔬菜和流汁烤魚烤后的菜品，似是汪洋流动于唇齿，入嘴恣意酥脆。"},"夢幻水果烤蝦拼盤":{"ing":["水果（金色）","蝦","蝦"],"ingQty":[1,1,1],"stam":140,"eff":"輕盈潛行 二階","tool":"烤箱","cat":"宴客","style":"燒烤","region":"塔法","taste":"鹹","lv":null,"luck":"奇蹟盛宴大串燒","luckStam":180,"isMiracle":false,"desc":"满满一鍋海鮮做成的海鮮大咖，统统、放入烤盘！进到胃里！"},"海岸風情串燒":{"ing":["海鮮（紫色）","水果","肉（item）"],"ingQty":[1,1,1],"stam":70,"eff":"輕盈潛行 一階","tool":"烤箱","cat":"招牌","style":"燒烤","region":"塔法","taste":"鹹","lv":5,"luck":"奇蹟盛宴大串燒","luckStam":180,"isMiracle":false,"desc":"水果和海鮮串在一起，小火、慢慢烤，鮮香與果汁混合，定义夏日滋味。"},"美味海風披薩":{"ing":["海鮮","蔬菜","小麥（紫色）"],"ingQty":[1,1,1],"stam":110,"eff":"快速翻土 二階","tool":"烤箱","cat":"招牌","style":"主食","region":"","taste":"鹹","lv":7,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"美味海鮮做成的披萨，捕获激昂的海風，满满饱腹的味道！"},"海燴焗飯":{"ing":["海鮮（紫色）","穀物"],"ingQty":[1,1],"stam":70,"eff":"輕盈潛行 一階","tool":"烤箱","cat":"簡單","style":"主食","region":"","taste":"鹹","lv":null,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"米粒凝固了海浪的波涛，鮮美却從波涛里越洋而來。"},"夢幻奇蹟蒜龍蝦":{"ing":["龍蝦（金色）","蔬菜","大蒜"],"ingQty":[1,1,1],"stam":140,"eff":"輕盈潛行 三階","tool":"烤箱","cat":"招牌","style":"燒烤","region":"塔法","taste":"鹹","lv":7,"luck":"奇蹟盛宴大串燒","luckStam":180,"isMiracle":false,"desc":"蔬菜和海鮮的簡單燒烤。如果在户外尝試……海味将四处弥散！"},"熾汁多果串燒":{"ing":["水果","水果"],"ingQty":[1,1],"stam":30,"eff":"","tool":"烤箱","cat":"簡單","style":"燒烤","region":"塔法","taste":"甜","lv":4,"luck":"奇蹟盛宴大串燒","luckStam":180,"isMiracle":false,"desc":"用水果串成的簡單烤串。果香炽热，漫過烤串，唇齿留香。"},"草莓奶油蛋糕":{"ing":["奶（item）","小麥","草莓"],"ingQty":[1,1,1],"stam":50,"eff":"快樂傳遞 一階、快樂傳遞 一階","tool":"烤箱","cat":"招牌","style":"甜點","region":"","taste":"甜","lv":6,"luck":"奇蹟盛宴甜點塔","luckStam":180,"isMiracle":false,"desc":"水果做成的簡單蛋糕，任何時候都带來甜蜜的滋味。"},"三色果米製糕點":{"ing":["稻米（紫色）","綠色水果（綠色）","紅色水果（紅色）","黃色水果（黃色）"],"ingQty":[1,1,1,1],"stam":100,"eff":"大力播灑 二階","tool":"烤箱","cat":"宴客","style":"甜點","region":"","taste":"甜","lv":8,"luck":"奇蹟盛宴甜點塔","luckStam":180,"isMiracle":false,"desc":"果汁和稻米做的蒸米糕，丝丝淡淡的甜，织成舌尖的甜蜜。"},"蕈菇果蔬串燒":{"ing":["蘑菇","蔬菜","水果"],"ingQty":[1,1,1],"stam":40,"eff":"","tool":"烤箱","cat":"招牌","style":"燒烤","region":"塔法","taste":"甜","lv":null,"luck":"奇蹟盛宴大串燒","luckStam":180,"isMiracle":false,"desc":"水果和蔬菜互相依偎的烤串，将田間互相滋养的缘分延续到烤盘。"},"麥烘蛋糕":{"ing":["穀物","蛋（item）"],"ingQty":[1,1],"stam":35,"eff":"","tool":"烤箱","cat":"簡單","style":"甜點","region":"","taste":"甜","lv":4,"luck":"奇蹟盛宴甜點塔","luckStam":180,"isMiracle":false,"desc":"小麥做成的簡單蛋糕。仔细咀嚼，似乎有甜甜的味道。"},"香米製糕點":{"ing":["穀物","稻米","奶（item）"],"ingQty":[1,1,1],"stam":50,"eff":"快樂傳遞 一階、快樂傳遞 一階","tool":"烤箱","cat":"招牌","style":"甜點","region":"禾夏","taste":"甜","lv":5,"luck":"奇蹟盛宴甜點塔","luckStam":180,"isMiracle":false,"desc":"小米做成的米糕，充满了禾夏甜蜜的滋味。"},"田園蔬薈披薩":{"ing":["蘑菇","小麥","黃瓜"],"ingQty":[1,1,1],"stam":60,"eff":"快速翻土 一階","tool":"烤箱","cat":"招牌","style":"主食","region":"塔法","taste":"鹹","lv":6,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"田園蔬菜制成的披萨，蔬香荟萃，碰撞出不一样的田園味道。"},"烤米布丁":{"ing":["稻米","奶（item）"],"ingQty":[1,1],"stam":35,"eff":"大力敲伐 一階","tool":"烤箱","cat":"簡單","style":"甜點","region":"諾森","taste":"甜","lv":4,"luck":"奇蹟盛宴甜點塔","luckStam":180,"isMiracle":false,"desc":"大米制成的布丁，甜而不腻，十分爽口。"},"三色蔬焗飯":{"ing":["穀物（紫色）","綠色蔬菜（綠色）","紅色蔬菜（紅色）","黃色蔬菜（黃色）"],"ingQty":[1,1,1,1],"stam":110,"eff":"大力播灑 二階","tool":"烤箱","cat":"宴客","style":"主食","region":"","taste":"鹹","lv":8,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"用田園蔬菜制成的蔬菜飯，烤箱将蔬菜和米飯的香氣完全激發了。"},"時蔬燒烤派對":{"ing":["馬鈴薯（紫色）","番茄（紫色）","胡蘿蔔（紫色）","黃瓜（紫色）"],"ingQty":[1,1,1,1],"stam":100,"eff":"快速翻土 二階","tool":"烤箱","cat":"宴客","style":"燒烤","region":"塔法","taste":"鹹","lv":8,"luck":"奇蹟盛宴大串燒","luckStam":180,"isMiracle":false,"desc":"簡單的烤蔬菜，鮮蔬疏脆好入口。"},"露營簡易烤魚":{"ing":["魚（紫色）","魚"],"ingQty":[1,1],"stam":90,"eff":"釣魚之力 二階","tool":"烤箱","cat":"祕製","style":"燒烤","region":"塔法","taste":"鹹","lv":null,"luck":"奇蹟盛宴大串燒","luckStam":180,"isMiracle":false,"desc":"經過198次實驗，精準把握火候與時間的配比，随時随地享受的美味烤魚！"},"雲朵小餅乾":{"ing":["小麥（紫色）","奶（item）"],"ingQty":[1,1],"stam":70,"eff":"快樂傳遞 二階、快樂傳遞 二階","tool":"烤箱","cat":"祕製","style":"甜點","region":"","taste":"甜","lv":null,"luck":"奇蹟盛宴甜點塔","luckStam":180,"isMiracle":false,"desc":"雲朵形状的渐变藍白小餅干，很好看，适合在散步時携带。"},"百果甜甜圈":{"ing":["小麥","水果（紫色）"],"ingQty":[1,1],"stam":80,"eff":"快樂傳遞 二階、快樂傳遞 二階","tool":"烤箱","cat":"祕製","style":"甜點","region":"","taste":"甜","lv":null,"luck":"奇蹟盛宴甜點塔","luckStam":180,"isMiracle":false,"desc":"把树上摘的水果统统塞进甜甜圈，\n看着就好吃！\n不過不能多吃，小心蛀牙……"},"番茄烤薯餅":{"ing":["馬鈴薯","番茄"],"ingQty":[1,1],"stam":35,"eff":"","tool":"烤箱","cat":"簡單","style":"炸物","region":"","taste":"甜｜鹹","lv":null,"luck":"奇蹟盛宴串炸碗","luckStam":180,"isMiracle":false,"desc":"番茄切丁，混合馬鈴薯泥烤制而成，\n酸甜软糯，趁热吃風味最佳。"},"果味爆米花":{"ing":["玉米","紅色水果（紅色）","黃色水果（黃色）"],"ingQty":[1,1,1],"stam":50,"eff":"","tool":"烤箱","cat":"招牌","style":"甜點","region":"","taste":"甜","lv":null,"luck":"奇蹟盛宴甜點塔","luckStam":180,"isMiracle":false,"desc":"在玉米中加入水果果汁的爆米花，\n颗颗酥脆，果香芬芳，看電影的好搭档。"},"紅穗絳桃包":{"ing":["小麥（紫色）","紅色水果（紅色）"],"ingQty":[1,1],"stam":80,"eff":"大力播灑 一階","tool":"烤箱","cat":"祕製","style":"甜點","region":"禾夏","taste":"甜","lv":null,"luck":"奇蹟盛宴甜點塔","luckStam":180,"isMiracle":false,"desc":"以食后能强身健体的仙桃為靈感，\n制作出的甜蜜包子。\n形似，神更似。"},"藍莓厚乳鬆餅":{"ing":["藍莓（紫色）","小麥","奶（item）"],"ingQty":[1,1,1],"stam":70,"eff":"快速翻土 一階","tool":"烤箱","cat":"招牌","style":"甜點","region":"","taste":"甜","lv":null,"luck":"奇蹟盛宴甜點塔","luckStam":180,"isMiracle":false,"desc":"软软的松餅配上厚乳與藍莓，\n蓬松不腻，奶香浓郁，搭配藍莓让口感更加豐富。"},"夢幻草莓奶油蛋糕":{"ing":["蛋（item）","奶（item）","小麥","草莓（金色）"],"ingQty":[1,1,1,1],"stam":170,"eff":"大力敲伐 三階","tool":"烤箱","cat":"宴客","style":"甜點","region":"","taste":"待補充","lv":9,"luck":"奇蹟盛宴甜點塔","luckStam":180,"isMiracle":false,"desc":"用夢幻果王草莓制作的双层奶油蛋糕，\n酸酸甜甜，细腻软糯的草莓味，\n是夢中的那個味道！"},"夢幻衝擊馬鈴薯派":{"ing":["奶（item）","穀物","肉（item）","馬鈴薯（金色）"],"ingQty":[1,1,1,1],"stam":180,"eff":"大力播灑 三階","tool":"烤箱","cat":"宴客","style":"甜點","region":"","taste":"鹹","lv":null,"luck":"奇蹟盛宴甜點塔","luckStam":180,"isMiracle":false,"desc":"用夢幻果王馬鈴薯烤制的超大馬鈴薯派，\n表麵的馬鈴薯烘烤出浓郁焦香，覆盖油润肉餡，\n一勺挖到底，撬动多重满足！"},"夢幻流心鳳梨塔":{"ing":["蛋（item）","小麥","奶（item）","菠蘿（金色）"],"ingQty":[1,1,1,1],"stam":180,"eff":"大力播灑 三階","tool":"烤箱","cat":"宴客","style":"甜點","region":"","taste":"甜","lv":null,"luck":"奇蹟盛宴甜點塔","luckStam":180,"isMiracle":false,"desc":"穀物酥皮烘烤到酥至掉渣，\n再将烘烤后的夢幻果王菠蘿覆盖在酥皮上，\n切一塊，内餡是同样酸甜可口的菠蘿流心。"},"夢幻流心火蛋糕":{"ing":["小麥","奶（item）","蛋（item）","火龍果（金色）"],"ingQty":[1,1,1,1],"stam":180,"eff":"大力播灑 三階","tool":"烤箱","cat":"宴客","style":"甜點","region":"","taste":"甜","lv":null,"luck":"奇蹟盛宴甜點塔","luckStam":180,"isMiracle":false,"desc":"用夢幻果王火龍果熬制成浓郁果醬，\n再藏进蛋糕，随時準备喷涌而出——\n据說，有人在切蛋糕時看见了火山爆發。"},"夢幻麥千層漢堡":{"ing":["卷心菜","蛋（item）","肉（item）","小麥（金色）"],"ingQty":[1,1,1,1],"stam":170,"eff":"大力播灑 三階","tool":"烤箱","cat":"宴客","style":"主食","region":"","taste":"鹹","lv":null,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"用夢幻果王小麥制作层层汉堡片，\n加入各種豐富食材做成的超大汉堡，\n多汁美味，是果王實力的象征！"},"夢幻蒜蓉海鮮咖哩":{"ing":["龍蝦","海鮮","蟹","大蒜（金色）"],"ingQty":[1,1,1,1],"stam":170,"eff":"輕盈潛行 三階","tool":"烤箱","cat":"宴客","style":"燒烤","region":"","taste":"鹹","lv":null,"luck":"奇蹟盛宴大串燒","luckStam":180,"isMiracle":false,"desc":"使用夢幻果王大蒜进行多重调味，\n金黃蒜蓉激發海鮮香氣，\n海鮮汁水饱满，入口仿佛海浪席卷舌尖。"},"夢幻星莓漫遊派":{"ing":["魚","小麥","貝類","藍莓（金色）"],"ingQty":[1,1,1,1],"stam":170,"eff":"大力敲伐 三階","tool":"烤箱","cat":"宴客","style":"甜點","region":"","taste":"待補充","lv":9,"luck":"奇蹟盛宴甜點塔","luckStam":180,"isMiracle":false,"desc":"使用夢幻果王藍莓制作的派。\n外皮咸香，内里是香甜诱人的流心藍莓餡， \n不知為何，每個人吃了都想推荐给别人。"},"酥脆茄盒":{"ing":["茄子","肉（item）","穀物"],"ingQty":[1,1,1],"stam":45,"eff":"","tool":"烤箱","cat":"招牌","style":"炸物","region":"","taste":"鹹","lv":null,"luck":"奇蹟盛宴串炸碗","luckStam":180,"isMiracle":false,"desc":"茄子夹上肉餡，裹满淀粉，炸至金黃，\n就是一份油亮脆香的禾夏佳肴。"},"蒜香流心奶油麵包":{"ing":["大蒜（紫色）","穀物","奶（item）"],"ingQty":[1,1,1],"stam":50,"eff":"快速翻土 一階","tool":"烤箱","cat":"招牌","style":"甜點","region":"","taste":"待補充","lv":7,"luck":"奇蹟盛宴甜點塔","luckStam":180,"isMiracle":false,"desc":"浓郁的蒜香遇见融化的芝士， \n流心满满，一口咔嚓脆！"},"鮮莓慕雪蛋糕":{"ing":["草莓","小麥（紫色）","奶（item）","水果"],"ingQty":[1,1,1,1],"stam":90,"eff":"","tool":"烤箱","cat":"祕製","style":"甜點","region":"","taste":"待補充","lv":null,"luck":"奇蹟盛宴甜點塔","luckStam":180,"isMiracle":false,"desc":"用鮮草莓和淡奶油制作的生日蛋糕，\n祝你每天都有在皑皑的白雪中，\n發現酸酸甜甜鮮草莓的好心情！"},"陽光菠菠蛋糕":{"ing":["菠蘿","小麥（紫色）","奶（item）","水果"],"ingQty":[1,1,1,1],"stam":90,"eff":"","tool":"烤箱","cat":"祕製","style":"甜點","region":"","taste":"待補充","lv":null,"luck":"奇蹟盛宴甜點塔","luckStam":180,"isMiracle":false,"desc":"用菠蘿和奶酪制作的生日蛋糕，\n祝愿你每天都有甜甜的菠蘿般——\n阳光燦爛的好心情！"},"原香醇麥蛋糕":{"ing":["小麥","小麥（紫色）","奶（item）","水果"],"ingQty":[1,1,1,1],"stam":90,"eff":"","tool":"烤箱","cat":"祕製","style":"甜點","region":"","taste":"待補充","lv":null,"luck":"奇蹟盛宴甜點塔","luckStam":180,"isMiracle":false,"desc":"用百分百纯小麥制作的生日蛋糕，\n祝你每天都有站在麥田的尽头，\n拥抱暖阳的好心情！"},"薑餅曲奇":{"ing":["蛋（item）","奶（item）","小麥"],"ingQty":[1,1,1],"stam":50,"eff":"","tool":"烤箱","cat":"祕製","style":"甜點","region":"","taste":"待補充","lv":null,"luck":"奇蹟盛宴甜點塔","luckStam":180,"isMiracle":false,"desc":"加入姜粉制作，让曲奇酥脆香暖。\n节日中交换禮物的心意，\n也蕴藏在温暖的餅干中。"},"慶祝時刻蛋糕":{"ing":["水果","穀物"],"ingQty":[1,1],"stam":50,"eff":"","tool":"烤箱","cat":"祕製","style":"甜點","region":"","taste":"甜","lv":null,"luck":"奇蹟盛宴甜點塔","luckStam":180,"isMiracle":false,"desc":"鮮果與穀物搭配制作的慶祝蛋糕，\n谷香質朴，甜而不腻，\n為特别的日子添上特别的心情！"},"魚蔬大拉麵":{"ing":["魚","蔬菜","小麥（紫色）"],"ingQty":[1,1,1],"stam":90,"eff":"快速翻土 二階","tool":"煮鍋","cat":"招牌","style":"主食","region":"禾夏","taste":"鹹","lv":5,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"用簡單魚類做成的拉麵，迎麵恍若有海風扑來。"},"綜合海鮮麵":{"ing":["海鮮（紫色）","小麥"],"ingQty":[1,1],"stam":70,"eff":"輕盈潛行 一階","tool":"煮鍋","cat":"簡單","style":"主食","region":"","taste":"鹹","lv":3,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"用簡單海鮮做成的拉麵，海鮮排排铺在麵上，鮮活得像跳起來。"},"辣龍蝦過海":{"ing":["水果","辣椒","龍蝦（紫色）"],"ingQty":[1,1,1],"stam":90,"eff":"輕盈潛行 二階","tool":"煮鍋","cat":"招牌","style":"燉煮料理","region":"塔法","taste":"鹹","lv":6,"luck":"奇蹟盛宴大鍋燉","luckStam":180,"isMiracle":false,"desc":"水果、沙滩與斜阳，让人想到热情水果和海鮮的一鍋燉！"},"沁涼水果麵":{"ing":["水果","小麥（紫色）"],"ingQty":[1,1],"stam":60,"eff":"大力播灑 一階","tool":"煮鍋","cat":"簡單","style":"主食","region":"","taste":"鹹","lv":4,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"将麵煮熟后迅速放入果味湯底。晾凉的麵条筋道爽口，又沁出果香。"},"四季蔬果湯":{"ing":["水果（紫色）","蔬菜"],"ingQty":[1,1],"stam":50,"eff":"快速翻土 一階","tool":"煮鍋","cat":"簡單","style":"羹湯","region":"","taste":"鹹","lv":4,"luck":"奇蹟盛宴瓦罐湯","luckStam":180,"isMiracle":false,"desc":"使用四季鮮果時蔬制作的羹湯，羹湯味美，透出時节的氣息。"},"暖暖陽湯麵":{"ing":["小麥","小麥"],"ingQty":[1,1],"stam":40,"eff":"","tool":"煮鍋","cat":"簡單","style":"主食","region":"禾夏","taste":"鹹","lv":3,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"用阳光晒得暖暖的麥子制作的湯麵。阳光曾暖過麥子，現在也暖了胃。"},"年糕蔬菇麵":{"ing":["小麥","稻米","蘑菇","蔬菜"],"ingQty":[1,1,1,1],"stam":80,"eff":"大力敲伐 一階","tool":"煮鍋","cat":"宴客","style":"主食","region":"禾夏","taste":"鹹","lv":8,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"小米年糕配小麥湯麵，双份的主食，双份的满足！"},"鄉蔬小麥麵":{"ing":["小麥","蔬菜"],"ingQty":[1,1],"stam":40,"eff":"","tool":"煮鍋","cat":"簡單","style":"主食","region":"","taste":"鹹","lv":3,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"簡單蔬菜做成的小麥麵。菜汁将麵染上健康色彩，低卡又饱腹。"},"夢幻番茄湯麵":{"ing":["大蒜","小麥","奶（item）","番茄（金色）"],"ingQty":[1,1,1,1],"stam":190,"eff":"快速翻土 三階","tool":"煮鍋","cat":"宴客","style":"主食","region":"","taste":"鹹","lv":9,"luck":"奇蹟盛宴豐年飯","luckStam":180,"isMiracle":false,"desc":"使用夢幻果王番茄制作的湯汁麵，\n浓郁醇厚的番茄味，\n光是闻一闻，就让人胃口大開。"},"神祕的茶":{"ing":[],"ingQty":[],"stam":10,"eff":"","tool":"通用","cat":"簡單","style":"神祕料理","region":"","taste":"甜｜鹹","lv":null,"luck":null,"luckStam":null,"isMiracle":false,"desc":"有一丝神秘……甚至，很难称為是茶？"},"神祕的菜":{"ing":[],"ingQty":[],"stam":10,"eff":"神秘的味道","tool":"煮鍋","cat":"簡單","style":"神祕料理","region":"","taste":"甜｜鹹","lv":null,"luck":null,"luckStam":null,"isMiracle":false,"desc":"有一丝神秘……甚至，很难称為是菜？"},"神祕的果汁":{"ing":[],"ingQty":[],"stam":10,"eff":"神秘的味道","tool":"榨汁機","cat":"簡單","style":"神祕料理","region":"","taste":"甜｜鹹","lv":null,"luck":null,"luckStam":null,"isMiracle":false,"desc":"有一丝神秘……甚至，很难称為是果汁？"},"神祕的烘焙":{"ing":[],"ingQty":[],"stam":10,"eff":"神秘的味道","tool":"烤箱","cat":"簡單","style":"神祕料理","region":"","taste":"甜｜鹹","lv":null,"luck":null,"luckStam":null,"isMiracle":false,"desc":"有一丝神秘……\n甚至，很难称為是一道菜？"},"家常什錦飲品":{"ing":["素菜 / 葷菜","素菜 / 葷菜"],"ingQty":[1,1],"stam":30,"eff":"","tool":"榨汁機","cat":"簡單","style":"飲品","region":"","taste":"甜｜鹹","lv":null,"luck":"奇蹟盛宴暢飲桶","luckStam":180,"isMiracle":false,"desc":"采用新鮮食材调制的家常飲品，\n搭配多样，把自然的風味装进杯中。"},"珍稀什錦飲品":{"ing":["素菜 / 葷菜（紫色）","素菜 / 葷菜"],"ingQty":[1,1],"stam":50,"eff":"大力敲伐 一階","tool":"榨汁機","cat":"簡單","style":"飲品","region":"","taste":"甜｜鹹","lv":null,"luck":"奇蹟盛宴暢飲桶","luckStam":180,"isMiracle":false,"desc":"优选新鮮食材调制的珍稀飲品，\n什么都可以加，加什么都健康！"},"夢幻什錦飲品":{"ing":["素菜 / 葷菜（金色）","素菜 / 葷菜"],"ingQty":[1,1],"stam":110,"eff":"大力播灑 二階","tool":"榨汁機","cat":"簡單","style":"飲品","region":"","taste":"甜｜鹹","lv":null,"luck":"奇蹟盛宴暢飲桶","luckStam":180,"isMiracle":false,"desc":"甄选特等食材调制的夢幻什锦飲，\n色彩层叠，仿佛落入杯中的美夢，\n口感豐沛，却不失清爽的風味。"},"家常什錦燒烤":{"ing":["素菜 / 葷菜","素菜 / 葷菜"],"ingQty":[1,1],"stam":30,"eff":"","tool":"烤箱","cat":"簡單","style":"燒烤","region":"","taste":"甜｜鹹","lv":null,"luck":"奇蹟盛宴大串燒","luckStam":180,"isMiracle":false,"desc":"采用新鮮食材烤制的家常燒烤，\n外酥里嫩，烤法質朴却焦香诱人。"},"珍稀什錦燒烤":{"ing":["素菜 / 葷菜（紫色）","素菜 / 葷菜"],"ingQty":[1,1],"stam":50,"eff":"釣魚之力 一階","tool":"烤箱","cat":"簡單","style":"燒烤","region":"","taste":"甜｜鹹","lv":null,"luck":"奇蹟盛宴大串燒","luckStam":180,"isMiracle":false,"desc":"优选新鮮食材烤制的珍稀燒烤，\n刚刚烤出來的，還在滋滋作响！"},"夢幻什錦燒烤":{"ing":["素菜 / 葷菜（金色）","素菜 / 葷菜"],"ingQty":[1,1],"stam":110,"eff":"快速翻土 二階","tool":"烤箱","cat":"簡單","style":"燒烤","region":"","taste":"甜｜鹹","lv":null,"luck":"奇蹟盛宴大串燒","luckStam":180,"isMiracle":false,"desc":"甄选特等食材烤制的夢幻什锦燒烤，\n炙烤下，每種食材都能烤出最诱人的香氣，\n站在百米之外都能闻到！"},"奇蹟盛宴大鍋燉":{"ing":[],"ingQty":[],"stam":180,"eff":"","tool":"通用","cat":"簡單","style":"燉煮料理","region":"","taste":"甜｜鹹","lv":null,"luck":null,"luckStam":null,"isMiracle":true,"desc":"高端的食材，奇迹的烹饪，巨大的美味！\n丸子、蔬菜、燉肉塊——就是地道大鍋燉，\n愛吃什么尽管挑，鍋里都是热乎的。"},"奇蹟盛宴大串燒":{"ing":[],"ingQty":[],"stam":180,"eff":"","tool":"通用","cat":"簡單","style":"燒烤","region":"","taste":"甜｜鹹","lv":null,"luck":null,"luckStam":null,"isMiracle":true,"desc":"高端的食材，奇迹的烹饪，巨大的美味！\n精选大塊肉和蔬果制作的烤串，香喷喷，\n用料扎實，很少有人能一口氣吃完。"},"奇蹟盛宴豐年飯":{"ing":[],"ingQty":[],"stam":180,"eff":"","tool":"通用","cat":"簡單","style":"主食","region":"","taste":"甜｜鹹","lv":null,"luck":null,"luckStam":null,"isMiracle":true,"desc":"高端的食材，奇迹的烹饪，巨大的美味！\n豐盛到令人垂涎的海鮮飯，\n一口满足，舌尖的豪华海底游。"},"奇蹟盛宴極火炒":{"ing":[],"ingQty":[],"stam":180,"eff":"","tool":"通用","cat":"簡單","style":"熱炒料理","region":"","taste":"甜｜鹹","lv":null,"luck":null,"luckStam":null,"isMiracle":true,"desc":"高端的食材，奇迹的烹饪，巨大的美味！\n选用最新鮮的海鮮和蔬菜制作，\n煎炸焖煮样样不落，道道均是美味。"},"奇蹟盛宴甜點塔":{"ing":[],"ingQty":[],"stam":180,"eff":"","tool":"通用","cat":"簡單","style":"甜點","region":"","taste":"甜｜鹹","lv":null,"luck":null,"luckStam":null,"isMiracle":true,"desc":"高端的食材，奇迹的烹饪，巨大的美味！\n精制麵粉加上优質水果和奶酪\n华丽的外表下是更加华丽的口味。"},"奇蹟盛宴瓦罐湯":{"ing":[],"ingQty":[],"stam":180,"eff":"","tool":"通用","cat":"簡單","style":"羹湯","region":"","taste":"甜｜鹹","lv":null,"luck":null,"luckStam":null,"isMiracle":true,"desc":"高端的食材，奇迹的烹饪，巨大的美味！\n蔬菜和肉類長時間燉煮后溢出的精华，\n全部汇集在湯底，鮮香扑鼻。"},"奇蹟盛宴串炸碗":{"ing":[],"ingQty":[],"stam":180,"eff":"","tool":"通用","cat":"簡單","style":"炸物","region":"","taste":"甜｜鹹","lv":null,"luck":null,"luckStam":null,"isMiracle":true,"desc":"高端的食材，奇迹的烹饪，巨大的美味！\n海鮮和植物塊茎一起炸至金黃，\n组成香酥四溢的能量炸弹！"},"奇蹟盛宴暢飲桶":{"ing":[],"ingQty":[],"stam":180,"eff":"","tool":"通用","cat":"簡單","style":"飲品","region":"","taste":"甜｜鹹","lv":null,"luck":null,"luckStam":null,"isMiracle":true,"desc":"高端的食材，奇迹的烹饪，巨大的美味！\n满满一大桶果汁，由多種水果混合酿造而成。\n派對必备，和朋友分享甜蜜！"}};
@@ -5060,7 +5154,7 @@ const VIEW = {
   plants:   { sub: 'crops', cropType: '全部', flowerSeason: '不限', flowerQuality: '全部', materialType: '全部', page: 60 },
   furniture:{ cat: '全部', quality: '不限', color: '不限', material: '不限', diy: false, gacha: false, unowned: false, page: 60 },
   outfits:  { part: '全部', quality: '全部', source: '全部', color: '全部', style: '全部', page: 60, mode: 'item', q: '' },
-  ingredients:{ type: '全部', page: 60 },
+  ingredients:{ type: '全部', page: 100 },
   gather:   { type: '全部', page: 60 }
 };
 
@@ -5480,7 +5574,7 @@ function recipeMatches(){
     if (VIEW.recipes.effect !== '全部' && r.effect !== VIEW.recipes.effect) return false;
     if (VIEW.recipes.rank && r.rank !== VIEW.recipes.rank) return false;
     if (VIEW.recipes.tags.size){
-      for (const t of VIEW.recipes.tags){ if (!r.tags.includes(t)) return false; }
+      for (const t of VIEW.recipes.tags){ if (!(r.tags||[]).includes(t)) return false; }
     }
     if (q){
       const hay = (r.name + ' ' + r.tool + ' ' + r.cat + ' ' + r.effect + ' ' + r.taste + ' ' + r.tags.join(' ') + ' ' + r.desc + ' ' + r.obtain).toLowerCase();
@@ -5548,8 +5642,13 @@ function recipeCard(r){
     ? ('<div class="kv"><span>✨ 運氣好變成</span><b><span class="wiki-tag" data-entity-name="' + esc(r.luck) + '">' + esc(r.luck) + '</span>' + (r.luckStam ? (' · 體力 ' + r.luckStam) : '') + '</b></div>')
     : '';
   const lvTxt = (r.lv != null && r.lv !== '') ? ('廚藝 ' + r.lv + ' 級') : '待補充';
-  const stamTxt = (r.stam != null && r.stam !== '') ? ('體力 ' + r.stam) : '待補充';
-  return '<article class="card recipe-card" data-id="' + esc(r.id) + '">' +
+  const _stam = (r.stam != null && r.stam !== '') ? r.stam : r.stamina;
+  const stamTxt = (_stam != null && _stam !== '') ? ('體力 ' + _stam) : '待補充';
+  const obtainTxt = r.obtain || r.source || '';
+  const descTxt = r.desc || '';
+  const prepBtn = '<button class="mini-btn" type="button" data-prep-add="' + esc(r.id) + '" title="加入烹飪備料計算機">＋ 備料</button>';
+  return '<article class="card recipe-card' + (isCollected(r) ? ' collected' : '') + '" data-id="' + esc(r.id) + '">' +
+    collectBox(r) +
     '<h3><span class="wiki-tag" data-entity-name="' + esc(r.name) + '" title="查食譜">' + esc(r.name) + '</span></h3>' +
     '<div class="sub">' + (subParts.length ? esc(subParts.join(' · ')) : (hasMats ? '' : pending)) + '</div>' +
     (tagsMeta ? '<div class="recipe-tags">' + tagsMeta + '</div>' : '') +
@@ -5557,8 +5656,11 @@ function recipeCard(r){
     '<div class="kv"><span>廚藝等級</span><b>' + esc(String(lvTxt)) + '</b></div>' +
     '<div class="kv"><span>調味</span><b>' + esc(r.taste || '待補充') + '</b></div>' +
     '<div class="kv"><span>所需材料</span><b>' + matHtml + '</b></div>' +
-    (effTxt ? '<div class="kv"><span>特殊效果</span><b>' + esc(effTxt) + '</b></div>' : '<div class="kv"><span>特殊效果</span><b>待補充</b></div>') +
+    (effTxt ? '<div class="kv"><span>特殊效果</span><b>' + esc(effTxt) + '</b></div>' : '') +
     luckHtml +
+    (obtainTxt ? '<div class="kv"><span>食譜取得</span><b>' + esc(obtainTxt) + '</b></div>' : '') +
+    (descTxt ? '<div class="desc">' + esc(descTxt) + '</div>' : '') +
+    '<div class="card-actions">' + prepBtn + '</div>' +
     '</article>';
 }
 
@@ -6149,7 +6251,8 @@ function renderCrops(){
       return '<span class="rainbow-pill">' + esc(label) + '<b>' + (price == null ? '待補充' : price) + '</b></span>';
     });
     const rainbow = rainbowList.join('');
-    return '<article class="card plant-card" data-id="' + esc(c.id) + '">' +
+    return '<article class="card plant-card' + (isCollected(c) ? ' collected' : '') + '" data-id="' + esc(c.id) + '">' +
+      collectBox(c) +
       '<div class="plant-top"><div><h3>' + esc(c.name) + '</h3><div class="sub">' + esc(c.category) + ' · 5 種形態 · ' + (c.rainbowCount || c.rainbow.length || 4) + ' 種煥彩果王</div></div></div>' +
       '<div class="form-grid">' + forms + '</div>' +
       '<div class="crop-rainbow"><span style="font-size:10.5px;color:var(--muted);font-weight:800">煥彩果王：</span>' + rainbow + '</div>' +
@@ -6198,7 +6301,8 @@ function renderTrees(){
   let list = DB.trees.filter(t => !q || (t.name + ' ' + t.seedSource + ' ' + t.desc + ' ' + t.note).toLowerCase().includes(q));
   $('#treeCount').textContent = list.length;
   $('#treeGrid').innerHTML = list.map(t =>
-    '<article class="card plant-card" data-id="' + esc(t.id) + '">' +
+    '<article class="card plant-card' + (isCollected(t) ? ' collected' : '') + '" data-id="' + esc(t.id) + '">' +
+      collectBox(t) +
       '<h3>🌳 ' + esc(t.name) + '</h3>' +
       '<div class="sub">' + esc(t.size) + '</div>' +
       '<div class="kv"><span>種子來源</span><b>' + esc(t.seedSource) + '</b></div>' +
@@ -6509,18 +6613,26 @@ function renderBoat(){
 
 // ---------- 食材對照 ----------
 function renderIngredients(){
-  const typeCounts = countBy(DB.ingredients, i => i.type);
-  const q = ($('#ingredientSearch').value || '').trim().toLowerCase();
-  $('#ingredientTypes').innerHTML = chip('全部', VIEW.ingredients.type === '全部', 'ingredients.type', '全部', DB.ingredients.length) +
+  if (!VIEW.ingredients) VIEW.ingredients = { type: '全部', page: 60 };
+  if (VIEW.ingredients.page == null || VIEW.ingredients.page < 1) VIEW.ingredients.page = 100;
+  if (!VIEW.ingredients.type) VIEW.ingredients.type = '全部';
+  const ings = DB.ingredients || [];
+  const typeCounts = countBy(ings, i => i.type);
+  const q = (($('#ingredientSearch') || {}).value || '').trim().toLowerCase();
+  const typesEl = $('#ingredientTypes');
+  if (typesEl) typesEl.innerHTML = chip('全部', VIEW.ingredients.type === '全部', 'ingredients.type', '全部', ings.length) +
     Object.keys(typeCounts).map(t => chip(t + ' <b>' + typeCounts[t] + '</b>', VIEW.ingredients.type === t, 'ingredients.type', t)).join('');
-  let list = DB.ingredients.filter(i => {
+  let list = ings.filter(i => {
     if (VIEW.ingredients.type !== '全部' && i.type !== VIEW.ingredients.type) return false;
-    if (q && !(i.name + ' ' + i.type + ' ' + i.source + ' ' + i.desc).toLowerCase().includes(q)) return false;
+    if (q && !(i.name + ' ' + i.type + ' ' + (i.source||'') + ' ' + (i.desc||'')).toLowerCase().includes(q)) return false;
     return true;
   });
-  $('#ingredientCount').textContent = list.length;
-  $('#ingredientGrid').innerHTML = list.slice(0, VIEW.ingredients.page).map(i => {
-    const used = DB.recipes.filter(r => r.tags.includes(i.name) || r.name.includes(i.name)).slice(0, 5).map(r => r.name);
+  const countEl = $('#ingredientCount');
+  if (countEl) countEl.textContent = list.length;
+  const gridEl = $('#ingredientGrid');
+  if (!gridEl) { console.warn('ingredientGrid missing'); return; }
+  gridEl.innerHTML = list.slice(0, VIEW.ingredients.page).map(i => {
+    const used = DB.recipes.filter(r => ((r.tags || []).includes(i.name) || (r.name || '').includes(i.name))).slice(0, 5).map(r => r.name);
     const usedHtml = used.length
       ? used.map(n => '<span class="wiki-tag" data-entity-name="' + esc(n) + '" title="查食譜">' + esc(n) + '</span>').join('、')
       : '多道隱藏食譜';
@@ -6535,7 +6647,7 @@ function renderIngredients(){
       cardActions(i) +
     '</article>';
   }).join('') || emptyBox('找不到這種食材。');
-  $('#ingredientMore').innerHTML = pageButtons(list, VIEW.ingredients.page, 'ingredients');
+  const moreEl = $('#ingredientMore'); if (moreEl) moreEl.innerHTML = pageButtons(list, VIEW.ingredients.page, 'ingredients');
 }
 
 
@@ -6651,9 +6763,11 @@ function renderDaily(){
   if (bar) bar.style.width = (all.length ? (done / all.length * 100) : 0) + '%';
   const groupsEl = $('#dailyGroups');
   if (!groupsEl) return;
-  groupsEl.innerHTML = DAILY_GROUPS.map(g => {
+  groupsEl.innerHTML = DAILY_GROUPS.map((g, gi) => {
     const groupDone = g.tasks.filter(t => state.daily[t[0]]).length;
-    return '<div class="daily-group"><div class="daily-group-head"><span>' + g.icon + '</span><h3>' + esc(g.title) + '</h3><span class="count">' + groupDone + ' / ' + g.tasks.length + '</span></div><div class="daily-tasks">' +
+    const allOn = groupDone === g.tasks.length && g.tasks.length > 0;
+    const selLabel = allOn ? '☑ 取消全選' : '☑ 一鍵全選';
+    return '<div class="daily-group" data-daily-group="' + gi + '"><div class="daily-group-head"><button type="button" class="daily-select-all' + (allOn ? ' active' : '') + '" data-daily-select-all="' + gi + '" aria-label="一鍵全選此分區">' + selLabel + '</button><span>' + g.icon + '</span><h3>' + esc(g.title) + '</h3><span class="count">' + groupDone + ' / ' + g.tasks.length + '</span></div><div class="daily-tasks">' +
       g.tasks.map(t => {
         const checked = !!state.daily[t[0]];
         let desc = esc(t[2]);
@@ -6783,10 +6897,13 @@ function updateCountdowns(){
 // ---------- 收集進度 ----------
 function progressCategories(){
   return [
-    { key:'creatures', label:'生物圖鑑', icon:'🐟', items:DB.creatures, tab:'creatures' },
-    { key:'flowers', label:'花卉', icon:'🌺', items:DB.flowers, tab:'plants', sub:'flowers' },
-    { key:'furniture', label:'家具', icon:'🪑', items:DB.furniture, tab:'furniture' },
-    { key:'outfits', label:'穿搭', icon:'👗', items:DB.outfits, tab:'outfits' }
+    { key:'recipes', label:'食譜', icon:'🍲', items:DB.recipes || [], tab:'recipes' },
+    { key:'creatures', label:'生物圖鑑', icon:'🐟', items:DB.creatures || [], tab:'creatures' },
+    { key:'crops', label:'農作物', icon:'🌾', items:DB.crops || [], tab:'plants', sub:'crops' },
+    { key:'flowers', label:'花卉', icon:'🌺', items:DB.flowers || [], tab:'plants', sub:'flowers' },
+    { key:'trees', label:'樹木', icon:'🌳', items:DB.trees || [], tab:'plants', sub:'trees' },
+    { key:'furniture', label:'家具', icon:'🪑', items:DB.furniture || [], tab:'furniture' },
+    { key:'outfits', label:'穿搭', icon:'👗', items:DB.outfits || [], tab:'outfits' }
   ];
 }
 function renderProgress(){
@@ -7425,7 +7542,7 @@ function decorateCards(){
   const SCHEMA = {
     ingredients: ['取得','解鎖等級','可用於'],
     _drop_gather: [],
-    recipes: ['材料','效果','取得'],
+    recipes: [],  /* do not inject 材料/效果/取得 — card already has 所需材料/特殊效果/食譜取得 */
     creatures: ['出沒地點','時段／天氣','售價'],
     crops: ['種子來源','生長時間','售價','變異型態'],
     flowers: ['品種','季節','售價'],
@@ -8310,6 +8427,32 @@ function bindEvents(){
     const t = e.target;
     if (t && t.matches && t.matches('input[type="checkbox"][data-daily]')){
       onDailyCheckboxChange(t);
+      return;
+    }
+    // Catalog collect checkboxes — sync localStorage + progress page
+    if (t && t.matches && t.matches('input.collect[data-collect], input[type="checkbox"][data-collect]')){
+      const id = t.getAttribute('data-collect');
+      if (!id) return;
+      if (typeof toggleCollected === 'function') toggleCollected(id, !!t.checked);
+      const card = t.closest('.card');
+      if (card) card.classList.toggle('collected', !!t.checked);
+      // Live refresh progress counters if progress view is open or exists
+      if (typeof renderProgress === 'function') {
+        try { renderProgress(); } catch (_) {}
+      }
+      // Refresh tab-local collected counters without full re-render
+      try {
+        if (state.activeTab === 'creatures' && typeof renderCreatureFilters === 'function') renderCreatureFilters();
+        if (state.activeTab === 'furniture' && typeof renderFurnitureFilters === 'function') renderFurnitureFilters();
+        if (state.activeTab === 'outfits' && typeof renderOutfits === 'function') {
+          const oc = document.getElementById('outfitCollected');
+          if (oc && DB.outfits) oc.textContent = (DB.outfits||[]).filter(function(o){ return state.collected && state.collected[o.id]; }).length;
+        }
+        if (state.activeTab === 'plants') {
+          // crop/flower/tree counters update on next renderPlants if needed
+        }
+      } catch (_) {}
+      return;
     }
   }, true);
 
@@ -8324,6 +8467,24 @@ function bindEvents(){
     const modal = document.getElementById('dailyCompleteModal');
     if (modal && e.target === modal){
       hideDailyCompleteModal();
+    }
+    // Daily group one-click select / deselect all
+    const selAll = e.target.closest && e.target.closest('[data-daily-select-all]');
+    if (selAll){
+      e.preventDefault();
+      const gi = parseInt(selAll.getAttribute('data-daily-select-all'), 10);
+      const g = DAILY_GROUPS[gi];
+      if (!g) return;
+      if (!state.daily) state.daily = {};
+      const allOn = g.tasks.every(function(t){ return !!state.daily[t[0]]; });
+      g.tasks.forEach(function(t){
+        if (allOn) delete state.daily[t[0]];
+        else state.daily[t[0]] = true;
+      });
+      try { saveState(); } catch (_) {}
+      if (typeof renderDaily === 'function') renderDaily();
+      if (!allOn && typeof checkDailyAllComplete === 'function') checkDailyAllComplete();
+      return;
     }
   });
 
@@ -8465,6 +8626,27 @@ function bindEvents(){
           if (typeof toast === 'function') toast('複製失敗，請手動選取。');
         }
       })();
+      return;
+    }
+    // Catalog / islet collect toggle (button form)
+    const collectBtn = e.target.closest('button[data-collect], [data-collect].mini-btn');
+    if (collectBtn && !collectBtn.matches('input')){
+      e.preventDefault();
+      const id = collectBtn.getAttribute('data-collect');
+      if (id){
+        const next = !(state.collected && state.collected[id]);
+        if (typeof toggleCollected === 'function') toggleCollected(id, next);
+        const card = collectBtn.closest('.card');
+        if (card) card.classList.toggle('collected', next);
+        if (typeof renderProgress === 'function') { try { renderProgress(); } catch(_){} }
+        // Re-render current tab lightly when possible
+        if (state.activeTab === 'islets' && typeof renderIslets === 'function') renderIslets();
+        else if (state.activeTab === 'creatures' && typeof renderCreatures === 'function') renderCreatures();
+        else if (state.activeTab === 'plants' && typeof renderPlants === 'function') renderPlants();
+        else if (state.activeTab === 'furniture' && typeof renderFurniture === 'function') renderFurniture();
+        else if (state.activeTab === 'outfits' && typeof renderOutfits === 'function') renderOutfits();
+        else if (state.activeTab === 'recipes' && typeof renderRecipes === 'function') renderRecipes();
+      }
       return;
     }
     // Gift codes: mark claimed (localStorage)
@@ -8640,6 +8822,42 @@ function bindEvents(){
       }
       return;
     }
+    
+    // Prep calculator: add / remove / clear
+    const prepAdd = e.target.closest('[data-prep-add]');
+    if (prepAdd){
+      e.preventDefault();
+      const id = prepAdd.getAttribute('data-prep-add');
+      if (!id) return;
+      if (!Array.isArray(state.prep)) state.prep = [];
+      const existing = state.prep.find(p => p.id === id);
+      if (existing) existing.qty = (existing.qty || 1) + 1;
+      else state.prep.push({ id: id, qty: 1 });
+      try { if (typeof saveState === 'function') saveState(); } catch(_){}
+      if (typeof renderPrep === 'function') renderPrep();
+      if (typeof toast === 'function') toast('已加入備料');
+      return;
+    }
+    const prepRm = e.target.closest('[data-prep-remove]');
+    if (prepRm){
+      e.preventDefault();
+      const id = prepRm.getAttribute('data-prep-remove');
+      if (!Array.isArray(state.prep)) state.prep = [];
+      state.prep = state.prep.filter(p => p.id !== id);
+      try { if (typeof saveState === 'function') saveState(); } catch(_){}
+      if (typeof renderPrep === 'function') renderPrep();
+      return;
+    }
+    const prepClear = e.target.closest('[data-action="prep-clear"]');
+    if (prepClear){
+      e.preventDefault();
+      state.prep = [];
+      try { if (typeof saveState === 'function') saveState(); } catch(_){}
+      if (typeof renderPrep === 'function') renderPrep();
+      if (typeof toast === 'function') toast('已清空備料');
+      return;
+    }
+
     const clearCol = e.target.closest('[data-action="clear-collected"]');
     if (clearCol){
       e.preventDefault();
