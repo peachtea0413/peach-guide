@@ -595,6 +595,8 @@ tbody tr:hover td{background:var(--soft)}
 
 /* ============ 種植 ============ */
 .subtabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+/* Plant anchor targets: keep them clear of the sticky topbar when smooth-scrolling */
+[data-plant-target]{scroll-margin-top:100px}
 .subtab{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:11px;padding:7px 13px;font-size:12.5px;font-weight:800}
 .subtab.active{background:var(--purple);color:#fff;border-color:var(--purple)}
 .form-legend{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin:10px 0}
@@ -2214,7 +2216,7 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
 <!-- ============ 純農作物種植與異變培育全攻略 ============ -->
     <div class="subtabs" id="plantSubtabs"></div>
 
-    <div id="plantMaterialPanel" hidden>
+    <div id="plantMaterialPanel" data-plant-target="materials" hidden>
       <div class="panel">
         <div class="toolbar">
           <input class="search-input" id="materialSearch" data-view="materials" type="search" placeholder="搜尋採集素材、取得地點或用途，例如：原木、礦石、黏著劑">
@@ -2225,7 +2227,7 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
       </div>
       <div class="grid" id="materialGrid" style="margin-top:12px"></div>
     </div>
-    <div class="panel" id="fertilizerPanel" style="margin-bottom:12px">
+    <div class="panel" id="fertilizerPanel" data-plant-target="fertilizer" style="margin-bottom:12px">
       <div class="panel-title">🧪 肥料系統專區 <span class="spacer"></span><span class="tag gold">性價比攻略</span></div>
       <p class="note" style="margin-top:8px">施肥可提升果實品質與生長效率；雨天仍需留意缺肥狀態。以下整理常見肥料類型（以遊戲內說明為準）。</p>
       <div class="grid" style="margin-top:10px">
@@ -2458,7 +2460,7 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
       </div>
     </details>
 
-    <div class="panel" id="plantCropPanel">
+    <div class="panel" id="plantCropPanel" data-plant-target="crops-trees">
       <div class="toolbar">
         <input class="search-input" id="plantSearch" data-view="plants" type="search" placeholder="找作物或果王，例如：番茄、夢粉果王">
         <span class="count">共 <b id="cropCount">0</b> 種作物</span>
@@ -2471,7 +2473,7 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
 
     <div class="grid" id="cropGrid" style="margin-top:12px"></div>
 
-    <div id="plantFlowerPanel" hidden>
+    <div id="plantFlowerPanel" data-plant-target="flowers-hybrids" hidden>
       <div class="panel">
         <div class="toolbar">
           <input class="search-input" id="flowerSearch" data-view="flowers" type="search" placeholder="搜尋花卉名稱、花色或雜交配方">
@@ -3270,6 +3272,10 @@ const I18N = {
     'tab.creatures': '荒野大桃殺',
     'tab.islets': '桃逛星嶼',
     'tab.plants': '桃心桃肺種花草',
+    'plants.jump.fertilizer': '🧪 肥料專區',
+    'plants.jump.cropsTrees': '🌾 農作物及樹木',
+    'plants.jump.flowersHybrids': '🌸 花卉和雜交',
+    'plants.jump.materials': '🔍 搜尋與綜合圖鑑',
     'cropGuide.title': '🧬 純農作物種植與異變培育全攻略',
     'cropGuide.badge': '豐碩・奇異・夢幻果王',
     'cropGuide.sec1': '一、農作物推薦（開荒衝等與賺錢首選）',
@@ -3323,6 +3329,10 @@ const I18N = {
     'tab.creatures': '荒野大桃杀',
     'tab.islets': '桃逛星屿',
     'tab.plants': '桃心桃肺种花草',
+    'plants.jump.fertilizer': '🧪 肥料专区',
+    'plants.jump.cropsTrees': '🌾 农作物及树木',
+    'plants.jump.flowersHybrids': '🌸 花卉和杂交',
+    'plants.jump.materials': '🔍 搜索与综合图鉴',
     'cropGuide.title': '🧬 纯农作物种植与异变培育全攻略',
     'cropGuide.badge': '丰硕・奇异・梦幻果王',
     'cropGuide.sec1': '一、农作物推荐（开荒冲等与赚钱首选）',
@@ -3376,6 +3386,10 @@ const I18N = {
     'tab.creatures': 'Wild Peach Catch',
     'tab.islets': 'Star Islets',
     'tab.plants': 'Peach Garden',
+    'plants.jump.fertilizer': '🧪 Fertilizer',
+    'plants.jump.cropsTrees': '🌾 Crops & Trees',
+    'plants.jump.flowersHybrids': '🌸 Flowers & Hybrids',
+    'plants.jump.materials': '🔍 Search & Encyclopedia',
     'cropGuide.title': '🧬 Crops & Mutation Breeding Guide',
     'cropGuide.badge': 'Bumper · Strange · Dream Fruit King',
     'cropGuide.sec1': '1. Crop Picks for Leveling & Profit',
@@ -3428,6 +3442,10 @@ const I18N = {
     'tab.gifts': '桃のプレゼント',
     'tab.creatures': '荒野の桃ハント',
     'tab.plants': '桃のガーデニング',
+    'plants.jump.fertilizer': '🧪 肥料エリア',
+    'plants.jump.cropsTrees': '🌾 作物と樹木',
+    'plants.jump.flowersHybrids': '🌸 花と交配',
+    'plants.jump.materials': '🔍 検索・総合図鑑',
     'cropGuide.title': '🧬 純作物の栽培と変異育成ガイド',
     'cropGuide.badge': '豊作・異形・夢幻果王',
     'cropGuide.sec1': '1. おすすめ作物（育成と稼ぎ）',
@@ -6313,16 +6331,16 @@ function renderCreatures(){
 
 // ---------- 種植 ----------
 function renderPlantSubtabs(){
-  const sub = VIEW.plants.sub;
+  const anchor = VIEW.plants.anchor || '';
+  // Top anchor capsules: each jumps to its matching section on the long-scroll page.
   const items = [
-    ['crops','🥕 作物',DB.crops.length],
-    ['flowers','🌼 花卉',DB.flowers.length],
-    ['trees','🌳 樹木',DB.trees.length],
-    ['hybrids','🌿 花卉雜交',DB.hybrids.length],
-    ['materials','🪵 採集素材',DB.materials.length]
+    ['fertilizer',       'plants.jump.fertilizer',     '🧪 肥料專區'],
+    ['crops-trees',      'plants.jump.cropsTrees',     '🌾 農作物及樹木'],
+    ['flowers-hybrids',  'plants.jump.flowersHybrids', '🌸 花卉和雜交'],
+    ['materials',        'plants.jump.materials',      '🔍 搜尋與綜合圖鑑']
   ];
   $('#plantSubtabs').innerHTML = items.map(x =>
-    '<button class="subtab' + (sub === x[0] ? ' active' : '') + '" type="button" data-subtab="' + x[0] + '">' + x[1] + ' <b>' + x[2] + '</b></button>'
+    '<button class="subtab' + (anchor === x[0] ? ' active' : '') + '" type="button" data-plant-jump="' + x[0] + '" data-i18n="' + x[1] + '">' + x[2] + '</button>'
   ).join('');
 }
 const MARKET_NOTE = '※ 以上為基礎參考售價，實際賣出價格會受到「農市」每日價格波動影響（每日 12:00、20:00 刷新）。';
@@ -6462,20 +6480,21 @@ function renderMaterials(){
 }
 function renderPlants(){
   renderPlantSubtabs();
-  $('#plantCropPanel').hidden = VIEW.plants.sub !== 'crops';
+  // All plant sections stay visible on one long-scroll page; top capsules only smooth-scroll to a section.
+  $('#plantCropPanel').hidden = false;
   const fz = $('#fertilizerPanel'), cg = $('#cropGuidePanel');
-  if (fz) fz.hidden = VIEW.plants.sub !== 'crops';
-  if (cg) cg.style.display = VIEW.plants.sub === 'crops' ? '' : 'none';
-  $('#cropGrid').hidden = VIEW.plants.sub !== 'crops';
-  $('#plantFlowerPanel').hidden = VIEW.plants.sub !== 'flowers';
-  $('#plantTreePanel').hidden = VIEW.plants.sub !== 'trees';
-  $('#plantHybridPanel').hidden = VIEW.plants.sub !== 'hybrids';
-  $('#plantMaterialPanel').hidden = VIEW.plants.sub !== 'materials';
-  if (VIEW.plants.sub === 'crops') renderCrops();
-  else if (VIEW.plants.sub === 'flowers') renderFlowers();
-  else if (VIEW.plants.sub === 'trees') renderTrees();
-  else if (VIEW.plants.sub === 'materials') renderMaterials();
-  else renderHybrids();
+  if (fz) fz.hidden = false;
+  if (cg) cg.style.display = '';
+  $('#cropGrid').hidden = false;
+  $('#plantFlowerPanel').hidden = false;
+  $('#plantTreePanel').hidden = false;
+  $('#plantHybridPanel').hidden = false;
+  $('#plantMaterialPanel').hidden = false;
+  renderCrops();
+  renderFlowers();
+  renderTrees();
+  renderHybrids();
+  renderMaterials();
 }
 
 // ---------- 家具 ----------
@@ -8819,6 +8838,21 @@ function bindEvents(){
       return;
     }
 
+    // Plants top capsules: highlight the clicked capsule and smooth-scroll to its section.
+    const plantJump = e.target.closest('[data-plant-jump]');
+    if (plantJump){
+      e.preventDefault();
+      const anchor = plantJump.getAttribute('data-plant-jump') || '';
+      if (!VIEW.plants) VIEW.plants = {};
+      VIEW.plants.anchor = anchor;
+      document.querySelectorAll('#plantSubtabs .subtab').forEach(function(b){
+        b.classList.toggle('active', b.getAttribute('data-plant-jump') === anchor);
+      });
+      const target = document.querySelector('[data-plant-target="' + anchor + '"]');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+
     const openAdd = e.target.closest('[data-action="open-add"]');
     if (openAdd){
       e.preventDefault();
@@ -9212,3 +9246,4 @@ document.addEventListener('DOMContentLoaded', function(){
 </script>
 </body>
 </html>
+<!-- (註：內容由 AI 生成) -->
