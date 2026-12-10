@@ -1668,7 +1668,7 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
     </div>
     <div class="hero-credit" id="heroCredit">
       <div id="heroCreditLine">由 Twitch <a href="https://www.twitch.tv/peachtea0413" target="_blank" rel="noopener noreferrer">有毒多汁水蜜桃(peachtea0413)</a> 製作</div>
-      <div id="heroUpdatedLine">最後更新時間（香港時間）：2026-12-10 07:57</div>
+      <div id="heroUpdatedLine">最後更新時間（香港時間）：<span id="heroUpdatedTime">—</span></div>
     </div>
   </section>
 
@@ -2227,18 +2227,13 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
     <div class="plant-sidebar" id="plantSubtabs"></div>
     <div class="plant-content">
 
-    <div id="plantMaterialPanel" data-plant-target="materials" hidden>
-      <div class="panel">
-        <div class="toolbar">
-          <input class="search-input" id="materialSearch" data-view="materials" type="search" placeholder="搜尋採集素材、取得地點或用途，例如：原木、礦石、黏著劑">
-          <span class="count">共 <b id="materialCount">0</b> 項素材</span>
-        </div>
-        <div class="filter-line"><span class="filter-label">類型</span><div class="chips" id="materialTypes"></div></div>
-        <p class="note" style="margin:8px 0 0">純採集材料：木材、樹枝、礦石、黏著劑、野草、海灘與特殊素材。兌換券與活動代幣已移至《桃空心思百科》。</p>
-      </div>
-      <div class="grid" id="materialGrid" style="margin-top:12px"></div>
+    
+    <div id="plantMaterialPanel" data-plant-target="materials" class="panel" style="margin-bottom:12px">
+      <div class="panel-title">🪵 採集素材手冊 <span class="spacer"></span><span class="count">共 <b id="materialCount">0</b> 項素材</span></div>
+      <p class="note" style="margin-top:8px">純採集材料圖鑑：木材、樹枝、礦石、黏著劑、野草、海灘與特殊素材。請使用下方「綜合搜尋欄」搜尋名稱、取得地點或用途。兌換券與活動代幣請至《桃空心思百科》。</p>
+      <div class="filter-line" style="margin-top:8px"><span class="filter-label">類型</span><div class="chips" id="materialTypes"></div></div>
     </div>
-    <div class="panel" id="fertilizerPanel" data-plant-target="fertilizer" style="margin-bottom:12px">
+<div class="panel" id="fertilizerPanel" data-plant-target="fertilizer" style="margin-bottom:12px">
       <div class="panel-title">🧪 肥料系統專區 <span class="spacer"></span><span class="tag gold">性價比攻略</span></div>
       <p class="note" style="margin-top:8px">施肥可提升果實品質與生長效率；雨天仍需留意缺肥狀態。以下整理常見肥料類型（以遊戲內說明為準）。</p>
       <div class="grid" style="margin-top:10px">
@@ -2249,7 +2244,20 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
       </div>
       <p class="note" style="margin-top:10px"><b>最高性價比建議：</b>前期大面積用基礎肥料穩產量；鎖定目標作物再改品質肥料衝果王；趕活動截止再用速成肥料。</p>
     </div>
-    <details class="panel crop-guide" id="cropGuidePanel" data-id="cropguide" style="margin-bottom:12px">
+        <div class="panel" id="plantCropPanel" style="margin-bottom:12px">
+      <div class="toolbar">
+        <input class="search-input" id="plantSearch" data-view="plants" type="search" placeholder="綜合搜尋：作物、花朵、樹木、素材、花色、季節、品質、雜交…">
+        <span class="count">顯示 <b id="plantUnifiedCount">0</b> 項</span>
+      </div>
+      <div class="filter-line"><span class="filter-label">分類</span><div class="chips" id="plantUnifiedCats"></div></div>
+      <div class="filter-line" id="cropTypesRow"><span class="filter-label">作物種類</span><div class="chips" id="cropTypes"></div></div>
+      <div class="panel-title" style="margin-top:12px">🍅 收成的 5 種形態</div>
+      <div class="form-legend" id="cropFormLegend"></div>
+      <p class="note" style="margin:8px 0 0">外形框是遊戲裡的品質：瘦小＝普通、一般＝優質（藍）、奇異與豐碩＝珍稀（紫）、夢幻果王與煥彩果王＝特等（金）。料理時，珍稀算「特優」食材、特等算「頂級」食材。</p>
+      <p class="note" style="margin:6px 0 0">此為全頁唯一綜合搜尋欄，可同時搜尋農作物、花朵、樹木與採集素材。</p>
+    </div>
+<input type="search" id="materialSearch" hidden value="">
+<details class="panel crop-guide" id="cropGuidePanel" data-id="cropguide" data-plant-target="crops-trees" style="margin-bottom:12px">
       <summary>
         <span class="cg-arrow" aria-hidden="true">▸</span>
         <span data-i18n="cropGuide.title">🧬 純農作物種植與異變培育全攻略</span>
@@ -2407,7 +2415,7 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
       </div>
     </details>
 
-    <details class="panel" id="flowerBreedPanel" style="margin-bottom:12px">
+    <details class="panel" id="flowerBreedPanel" data-plant-target="flowers-hybrids" style="margin-bottom:12px">
       <summary class="panel-title collapse-sum" style="font-size:14.5px;padding:0"><span>🌸 花卉育種與雜交指南</span><span class="tag gold">完整配方總表</span><span class="collapse-hint">點擊展開／收合</span></summary>
       <p class="note" style="margin-top:8px">異色：不同色相鄰並留空格給新芽；同色自交：同色相鄰／棋盤格。每日澆水（雨天更佳）。稀有色請立刻隔離繁殖。</p>
       <div class="table-wrap" style="margin-top:10px; overflow-x:auto">
@@ -2468,40 +2476,27 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
             <b>擺放要點：</b>棋盤格斜對角相鄰，使每朵花在九宮格內與同色相鄰，周圍留足 0 號空地供新色生長；可無限延伸。
           </div>
         </article>
+      <p class="note" style="margin:14px 0 0">花朵異變與同變核心原理：在《星布谷地》中，花卉培育必須使用『同一品種』的兩株親本相鄰種植，並在周圍預留空地作為新花苞的生長格，搭配每日澆水（邀請好友幫忙澆水可大幅提升機率），才會在換日判定時於鄰近或斜對角空地長出新花株。培育方式分為兩種：『異變（異色雜交）』是將同品種但不同顏色的兩株花並排（例如白百合＋黃百合），有機率雜交出全新稀有花色；『同變（同色自交）』則是將兩株完全相同顏色的同種花相鄰種植（例如兩株青百合），透過自交培育出更進階的稀有色或高品質花朵。（小提醒：稀有花朵多次採摘後會發生品質退化，建議保留母株繼續繁殖！）</p>
+
       </div>
     </details>
 
-    <div class="panel" id="plantCropPanel" data-plant-target="crops-trees">
-      <div class="toolbar">
-        <input class="search-input" id="plantSearch" data-view="plants" type="search" placeholder="找作物或果王，例如：番茄、夢粉果王">
-        <span class="count">共 <b id="cropCount">0</b> 種作物</span>
-      </div>
-      <div class="filter-line"><span class="filter-label">種類</span><div class="chips" id="cropTypes"></div></div>
-      <div class="panel-title" style="margin-top:12px">🍅 收成的 5 種形態</div>
-      <div class="form-legend" id="cropFormLegend"></div>
-      <p class="note" style="margin:8px 0 0">外形框是遊戲裡的品質：瘦小＝普通、一般＝優質（藍）、奇異與豐碩＝珍稀（紫）、夢幻果王與煥彩果王＝特等（金）。料理時，珍稀算「特優」食材、特等算「頂級」食材。</p>
-    </div>
-
     <div class="grid" id="cropGrid" style="margin-top:12px"></div>
 
-    <div id="plantFlowerPanel" data-plant-target="flowers-hybrids" hidden>
-      <div class="panel">
-        <div class="toolbar">
-          <input class="search-input" id="flowerSearch" data-view="flowers" type="search" placeholder="搜尋花卉名稱、花色或雜交配方">
-          <span class="count">共 <b id="flowerCount">0</b> 個花色</span>
-        </div>
-        <div class="filter-line"><span class="filter-label">季節</span><div class="chips" id="flowerSeasons"></div></div>
+    <div id="plantFlowerPanel">
+      <div class="panel" style="margin-bottom:8px">
+        <div class="panel-title">🌸 花朵圖鑑 <span class="spacer"></span><span class="count">共 <b id="flowerCount">0</b> 個花色</span></div>
+        <div class="filter-line" style="margin-top:8px"><span class="filter-label">季節</span><div class="chips" id="flowerSeasons"></div></div>
         <div class="filter-line"><span class="filter-label">品質</span><div class="chips" id="flowerQuality"></div></div>
+        <p class="note" style="margin:8px 0 0">請使用頁面最上方「綜合搜尋欄」搜尋花名、花色、季節或雜交配方。</p>
       </div>
       <div class="grid" id="flowerGrid" style="margin-top:12px"></div>
     </div>
 
-    <div id="plantTreePanel" hidden>
-      <div class="panel">
-        <div class="toolbar">
-          <input class="search-input" id="treeSearch" data-view="trees" type="search" placeholder="搜尋樹木、灌木或種子來源">
-          <span class="count">共 <b id="treeCount">0</b> 種樹木・灌木</span>
-        </div>
+    <div id="plantTreePanel">
+      <div class="panel" style="margin-bottom:8px">
+        <div class="panel-title">🌳 樹木・灌木 <span class="spacer"></span><span class="count">共 <b id="treeCount">0</b> 種</span></div>
+        <p class="note" style="margin:8px 0 0">請使用頁面最上方「綜合搜尋欄」搜尋樹木名稱或種子來源。</p>
       </div>
       <div class="grid" id="treeGrid" style="margin-top:12px"></div>
     </div>
@@ -2513,6 +2508,12 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
       </div>
       <div class="grid" id="hybridGrid" style="margin-top:12px"></div>
     </div>
+    <div id="materialGridWrap" style="margin-top:12px">
+      <div class="panel-title" style="margin-bottom:8px">📦 採集素材清單</div>
+      <div class="grid" id="materialGrid"></div>
+    </div>
+
+
     </div>
     </div>
 
@@ -3286,8 +3287,8 @@ const I18N = {
     'tab.islets': '桃逛星嶼',
     'tab.plants': '桃心桃肺種花草',
     'plants.jump.fertilizer': '🧪 肥料專區',
-    'plants.jump.cropsTrees': '🌾 農作物',
-    'plants.jump.flowersHybrids': '🌸 花卉和雜交',
+    'plants.jump.cropsTrees': '🌾 農作物異變',
+    'plants.jump.flowersHybrids': '🌸 花與雜交',
     'plants.jump.materials': '🔍 搜尋與綜合圖鑑',
     'cropGuide.title': '🧬 純農作物種植與異變培育全攻略',
     'cropGuide.badge': '豐碩・奇異・夢幻果王',
@@ -3343,8 +3344,8 @@ const I18N = {
     'tab.islets': '桃逛星屿',
     'tab.plants': '桃心桃肺种花草',
     'plants.jump.fertilizer': '🧪 肥料专区',
-    'plants.jump.cropsTrees': '🌾 农作物',
-    'plants.jump.flowersHybrids': '🌸 花卉和杂交',
+    'plants.jump.cropsTrees': '🌾 农作物异变',
+    'plants.jump.flowersHybrids': '🌸 花与杂交',
     'plants.jump.materials': '🔍 搜索与综合图鉴',
     'cropGuide.title': '🧬 纯农作物种植与异变培育全攻略',
     'cropGuide.badge': '丰硕・奇异・梦幻果王',
@@ -3400,8 +3401,8 @@ const I18N = {
     'tab.islets': 'Star Islets',
     'tab.plants': 'Peach Garden',
     'plants.jump.fertilizer': '🧪 Fertilizer',
-    'plants.jump.cropsTrees': '🌾 Crops',
-    'plants.jump.flowersHybrids': '🌸 Flowers & Hybrids',
+    'plants.jump.cropsTrees': '🌾 Crop Mutations',
+    'plants.jump.flowersHybrids': '🌸 Flowers & Crossbreeding',
     'plants.jump.materials': '🔍 Search & Encyclopedia',
     'cropGuide.title': '🧬 Crops & Mutation Breeding Guide',
     'cropGuide.badge': 'Bumper · Strange · Dream Fruit King',
@@ -3456,7 +3457,7 @@ const I18N = {
     'tab.creatures': '荒野の桃ハント',
     'tab.plants': '桃のガーデニング',
     'plants.jump.fertilizer': '🧪 肥料エリア',
-    'plants.jump.cropsTrees': '🌾 作物',
+    'plants.jump.cropsTrees': '🌾 作物変異',
     'plants.jump.flowersHybrids': '🌸 花と交配',
     'plants.jump.materials': '🔍 検索・総合図鑑',
     'cropGuide.title': '🧬 純作物の栽培と変異育成ガイド',
@@ -4346,63 +4347,165 @@ try { SEA_CORE.forEach(function(row, i){
   });
 }); } catch(e){ console.warn('sea gen', e); }
 
-// ---------- 花卉 93 / 樹木 20 ----------
-const FLOWER_SPECIES = ['玫瑰','鬱金香','百合','繡球','向日葵','鈴蘭','牡丹','風信子','紫羅蘭','雛菊','康乃馨','梔子花','茉莉','薰衣草','天竺葵','三色堇','波斯菊','罌粟','鳶尾','蘭花','菊花','山茶花','杜鵑','梅花','櫻花','桃花','桂花','蓮花','睡蓮','滿天星','星辰花'];
-const FLOWER_COLORS = ['紫','白','粉'];
-const FLOWER_QUALITY = ['普通','優質','珍稀','特等'];
-const FLOWER_SEASONS = ['春季','夏季','冬季','全年'];
-let fid = 1;
-FLOWER_SPECIES.forEach((species, si) => {
-  FLOWER_COLORS.forEach((color, ci) => {
-    const name = color + species;
-    const idx = si * 3 + ci;
-    DB.flowers.push({
-      id: 'fl-' + (fid++),
-      name,
-      color,
-      type: '花卉',
-      quality: FLOWER_QUALITY[(si + ci) % 4],
-      season: FLOWER_SEASONS[si % FLOWER_SEASONS.length],
-      seedSource: ['花房購買','雜交取得','活動限定','星海商店'][idx % 4],
-      level: 1 + (idx % 8),
-      growTime: (2 + (idx % 4)) + ' 天',
-      price: 80 + (idx % 9) * 30 + (FLOWER_QUALITY[(si + ci) % 4] === '珍稀' ? 120 : 0),
-      hybrid: {
-        mother: FLOWER_COLORS[(ci + 1) % 3] + FLOWER_SPECIES[(si + 1) % FLOWER_SPECIES.length],
-        father: FLOWER_COLORS[(ci + 2) % 3] + FLOWER_SPECIES[(si + 2) % FLOWER_SPECIES.length],
-        rate: 3 + (idx % 16)
-      },
-      desc: color + '色系的' + species + '，' + (ci === 0 ? '香氣淡雅，適合做花茶。' : ci === 1 ? '花瓣潔白，夜晚會微微發光。' : '花色柔和，常用於花環與佈置。'),
-      note: ['需每日澆水，缺水會停止生長。','雜交時兩株必須相鄰，中間不能有雜物。','冬季成長較慢，建議在溫室種。','稀有花色請留著，別直接拔掉。'][idx % 4]
-    });
-  });
-});
+// ---------- 花卉／樹木（國際服繁中真實花系＋雜交） ----------
+const REAL_FLOWERS = [
+  {species:'百合', color:'白', quality:'普通', season:'全年', source:'格連商店（禾夏）', hybrid:null, desc:'百合基礎花色。可於禾夏格連商店購買種子。'},
+  {species:'百合', color:'黃', quality:'普通', season:'全年', source:'格連商店（禾夏）', hybrid:null, desc:'百合基礎花色。可於禾夏格連商店購買種子。'},
+  {species:'百合', color:'青', quality:'普通', season:'全年', source:'格連商店（禾夏）／高山區域', hybrid:null, desc:'百合基礎花色。部分青系需解鎖高山區域後取得。'},
+  {species:'百合', color:'燦黃', quality:'優質', season:'全年', source:'雜交取得', hybrid:{mother:'白百合', father:'黃百合'}, desc:'白百合與黃百合相鄰雜交取得。'},
+  {species:'百合', color:'紫霞', quality:'優質', season:'全年', source:'雜交取得', hybrid:{mother:'青百合', father:'青百合'}, desc:'青百合同色自交取得。'},
+  {species:'百合', color:'黑絨', quality:'珍稀', season:'全年', source:'雜交取得', hybrid:{mother:'紫霞百合', father:'紫霞百合'}, desc:'紫霞百合同色自交取得。'},
+  {species:'雛菊', color:'白', quality:'普通', season:'全年', source:'格連商店（禾夏）', hybrid:null, desc:'雛菊基礎花色。'},
+  {species:'雛菊', color:'黃', quality:'普通', season:'全年', source:'格連商店（禾夏）', hybrid:null, desc:'雛菊基礎花色。'},
+  {species:'雛菊', color:'青', quality:'普通', season:'全年', source:'格連商店（禾夏）／高山區域', hybrid:null, desc:'雛菊基礎花色。青系多需高山區域。'},
+  {species:'雛菊', color:'淡粉', quality:'優質', season:'全年', source:'雜交取得', hybrid:{mother:'白雛菊', father:'黃雛菊'}, desc:'白雛菊與黃雛菊相鄰雜交取得。'},
+  {species:'雛菊', color:'青夏', quality:'優質', season:'全年', source:'雜交取得', hybrid:{mother:'青雛菊', father:'青雛菊'}, desc:'青雛菊同色自交取得。'},
+  {species:'雛菊', color:'堇紫', quality:'珍稀', season:'全年', source:'雜交取得', hybrid:{mother:'淡粉雛菊', father:'青夏雛菊'}, desc:'淡粉雛菊與青夏雛菊雜交取得。'},
+  {species:'月季', color:'粉', quality:'普通', season:'全年', source:'格連商店（禾夏）', hybrid:null, desc:'月季基礎花色。'},
+  {species:'月季', color:'藍', quality:'普通', season:'全年', source:'格連商店（禾夏）', hybrid:null, desc:'月季基礎花色。'},
+  {species:'月季', color:'青', quality:'普通', season:'全年', source:'格連商店（禾夏）／高山區域', hybrid:null, desc:'月季基礎花色。青系多需高山區域。'},
+  {species:'月季', color:'紫霞', quality:'優質', season:'全年', source:'雜交取得', hybrid:{mother:'藍月季', father:'粉月季'}, desc:'藍月季與粉月季雜交取得。'},
+  {species:'月季', color:'奶黃', quality:'優質', season:'全年', source:'雜交取得', hybrid:{mother:'青月季', father:'青月季'}, desc:'青月季同色自交取得。'},
+  {species:'月季', color:'黑絨', quality:'珍稀', season:'全年', source:'雜交取得', hybrid:{mother:'紫霞月季', father:'紫霞月季'}, desc:'紫霞月季同色自交取得。'},
+  {species:'向日葵', color:'紅', quality:'普通', season:'全年', source:'格連商店（塔法）', hybrid:null, desc:'向日葵基礎花色。'},
+  {species:'向日葵', color:'綠', quality:'普通', season:'全年', source:'格連商店（塔法）／高山區域', hybrid:null, desc:'向日葵基礎花色。綠系多需高山區域。'},
+  {species:'向日葵', color:'黃', quality:'普通', season:'全年', source:'格連商店（塔法）', hybrid:null, desc:'向日葵基礎花色。'},
+  {species:'向日葵', color:'熾橙', quality:'優質', season:'全年', source:'雜交取得', hybrid:{mother:'紅向日葵', father:'黃向日葵'}, desc:'紅向日葵與黃向日葵雜交取得。'},
+  {species:'向日葵', color:'奶黃', quality:'優質', season:'全年', source:'雜交取得', hybrid:{mother:'綠向日葵', father:'綠向日葵'}, desc:'綠向日葵同色自交取得。'},
+  {species:'向日葵', color:'淡粉', quality:'珍稀', season:'全年', source:'雜交取得', hybrid:{mother:'熾橙向日葵', father:'奶黃向日葵'}, desc:'熾橙向日葵與奶黃向日葵雜交取得。'},
+  {species:'帝王花', color:'白', quality:'普通', season:'全年', source:'格連商店（塔法）', hybrid:null, desc:'帝王花基礎花色。'},
+  {species:'帝王花', color:'紅', quality:'普通', season:'全年', source:'格連商店（塔法）／高山區域', hybrid:null, desc:'帝王花基礎花色。紅系多需高山區域。'},
+  {species:'帝王花', color:'紫', quality:'普通', season:'全年', source:'格連商店（塔法）', hybrid:null, desc:'帝王花基礎花色。'},
+  {species:'帝王花', color:'奶桃', quality:'優質', season:'全年', source:'雜交取得', hybrid:{mother:'白帝王花', father:'紫帝王花'}, desc:'白帝王花與紫帝王花雜交取得。'},
+  {species:'帝王花', color:'瑰茶', quality:'優質', season:'全年', source:'雜交取得', hybrid:{mother:'紅帝王花', father:'紅帝王花'}, desc:'紅帝王花同色自交取得。'},
+  {species:'帝王花', color:'熾霞', quality:'珍稀', season:'全年', source:'雜交取得', hybrid:{mother:'瑰茶帝王花', father:'瑰茶帝王花'}, desc:'瑰茶帝王花同色自交取得。'},
+  {species:'朱頂紅', color:'橘', quality:'普通', season:'全年', source:'格連商店（塔法）／高山區域', hybrid:null, desc:'朱頂紅（孤挺花）基礎花色。橘系多需高山區域。'},
+  {species:'朱頂紅', color:'白', quality:'普通', season:'全年', source:'格連商店（塔法）', hybrid:null, desc:'朱頂紅基礎花色。'},
+  {species:'朱頂紅', color:'紅', quality:'普通', season:'全年', source:'格連商店（塔法）', hybrid:null, desc:'朱頂紅基礎花色。'},
+  {species:'朱頂紅', color:'奶桃', quality:'優質', season:'全年', source:'雜交取得', hybrid:{mother:'白朱頂紅', father:'紅朱頂紅'}, desc:'白朱頂紅與紅朱頂紅雜交取得。'},
+  {species:'朱頂紅', color:'雀黃', quality:'優質', season:'全年', source:'雜交取得', hybrid:{mother:'橘朱頂紅', father:'橘朱頂紅'}, desc:'橘朱頂紅同色自交取得。'},
+  {species:'朱頂紅', color:'青夏', quality:'珍稀', season:'全年', source:'雜交取得', hybrid:{mother:'雀黃朱頂紅', father:'雀黃朱頂紅'}, desc:'雀黃朱頂紅同色自交取得。'},
+  {species:'冰凌花', color:'橙', quality:'普通', season:'沐雪季', source:'沐雪季／星海', hybrid:null, desc:'沐雪季限定花卉基礎色。'},
+  {species:'冰凌花', color:'白', quality:'普通', season:'沐雪季', source:'沐雪季／星海', hybrid:null, desc:'沐雪季限定花卉基礎色。'},
+  {species:'冰凌花', color:'紅', quality:'普通', season:'沐雪季', source:'沐雪季／星海', hybrid:null, desc:'沐雪季限定花卉基礎色。'},
+  {species:'冰凌花', color:'奶桃', quality:'優質', season:'沐雪季', source:'雜交取得', hybrid:{mother:'白冰凌花', father:'紅冰凌花'}, desc:'白冰凌花與紅冰凌花雜交取得。'},
+  {species:'冰凌花', color:'奶黃', quality:'優質', season:'沐雪季', source:'雜交取得', hybrid:{mother:'白冰凌花', father:'橙冰凌花'}, desc:'白冰凌花與橙冰凌花雜交取得。'},
+  {species:'冰凌花', color:'淺藍', quality:'珍稀', season:'沐雪季', source:'雜交取得', hybrid:{mother:'白冰凌花', father:'奶黃冰凌花'}, desc:'白冰凌花與奶黃冰凌花雜交取得。'},
+  {species:'冰凌花', color:'寒霜', quality:'特等', season:'沐雪季', source:'雜交取得', hybrid:{mother:'白冰凌花', father:'淺藍冰凌花'}, desc:'白冰凌花與淺藍冰凌花雜交取得。'},
+  {species:'紫羅蘭', color:'粉', quality:'普通', season:'全年', source:'星海探索（禾夏）', hybrid:null, desc:'星海探索取得的基礎花色。'},
+  {species:'紫羅蘭', color:'紫', quality:'普通', season:'全年', source:'星海探索（禾夏）', hybrid:null, desc:'星海探索取得的基礎花色。'},
+  {species:'紫羅蘭', color:'青', quality:'普通', season:'全年', source:'星海探索（禾夏）', hybrid:null, desc:'星海探索取得的基礎花色。'},
+  {species:'紫羅蘭', color:'嫣紅', quality:'優質', season:'全年', source:'雜交取得', hybrid:{mother:'紫紫羅蘭', father:'粉紫羅蘭'}, desc:'紫紫羅蘭與粉紫羅蘭雜交取得。'},
+  {species:'紫羅蘭', color:'明黃', quality:'優質', season:'全年', source:'雜交取得', hybrid:{mother:'粉紫羅蘭', father:'青紫羅蘭'}, desc:'粉紫羅蘭與青紫羅蘭雜交取得。'},
+  {species:'紫羅蘭', color:'嫣夜', quality:'珍稀', season:'全年', source:'雜交取得', hybrid:{mother:'紫紫羅蘭', father:'嫣紅紫羅蘭'}, desc:'紫紫羅蘭與嫣紅紫羅蘭雜交取得。'},
+  {species:'紫羅蘭', color:'星什', quality:'特等', season:'全年', source:'雜交取得', hybrid:{mother:'嫣夜紫羅蘭', father:'明黃紫羅蘭'}, desc:'嫣夜與明黃紫羅蘭雜交取得。'},
+  {species:'紫羅蘭', color:'霧絨', quality:'特等', season:'全年', source:'雜交取得', hybrid:{mother:'嫣夜紫羅蘭', father:'嫣夜紫羅蘭'}, desc:'嫣夜紫羅蘭同色自交取得。'},
+  {species:'風鈴草', color:'白', quality:'普通', season:'全年', source:'星海探索（禾夏）', hybrid:null, desc:'星海探索取得的基礎花色。'},
+  {species:'風鈴草', color:'青', quality:'普通', season:'全年', source:'星海探索（禾夏）', hybrid:null, desc:'星海探索取得的基礎花色。'},
+  {species:'風鈴草', color:'黃', quality:'普通', season:'全年', source:'星海探索（禾夏）', hybrid:null, desc:'星海探索取得的基礎花色。'},
+  {species:'風鈴草', color:'淡藍', quality:'優質', season:'全年', source:'雜交取得', hybrid:{mother:'黃風鈴草', father:'青風鈴草'}, desc:'黃風鈴草與青風鈴草雜交取得。'},
+  {species:'風鈴草', color:'淺粉', quality:'優質', season:'全年', source:'雜交取得', hybrid:{mother:'白風鈴草', father:'白風鈴草'}, desc:'白風鈴草同色自交取得。'},
+  {species:'風鈴草', color:'緋粉', quality:'珍稀', season:'全年', source:'雜交取得', hybrid:{mother:'黃風鈴草', father:'淺粉風鈴草'}, desc:'黃風鈴草與淺粉風鈴草雜交取得。'},
+  {species:'風鈴草', color:'星漫', quality:'特等', season:'全年', source:'雜交取得', hybrid:{mother:'緋粉風鈴草', father:'淡藍風鈴草'}, desc:'緋粉與淡藍風鈴草雜交取得。'},
+  {species:'小麗花', color:'橙', quality:'普通', season:'全年', source:'星海探索（禾夏）', hybrid:null, desc:'星海探索取得的基礎花色。'},
+  {species:'小麗花', color:'青', quality:'普通', season:'全年', source:'星海探索（禾夏）', hybrid:null, desc:'星海探索取得的基礎花色。'},
+  {species:'小麗花', color:'黃', quality:'普通', season:'全年', source:'星海探索（禾夏）', hybrid:null, desc:'星海探索取得的基礎花色。'},
+  {species:'小麗花', color:'奶黃', quality:'優質', season:'全年', source:'雜交取得', hybrid:{mother:'黃小麗花', father:'青小麗花'}, desc:'黃小麗花與青小麗花雜交取得。'},
+  {species:'小麗花', color:'淡粉', quality:'優質', season:'全年', source:'雜交取得', hybrid:{mother:'黃小麗花', father:'橙小麗花'}, desc:'黃小麗花與橙小麗花雜交取得。'},
+  {species:'小麗花', color:'奶桃', quality:'珍稀', season:'全年', source:'雜交取得', hybrid:{mother:'奶黃小麗花', father:'淡粉小麗花'}, desc:'奶黃與淡粉小麗花雜交取得。'},
+  {species:'小麗花', color:'嫣紫', quality:'特等', season:'全年', source:'雜交取得', hybrid:{mother:'淡粉小麗花', father:'淡粉小麗花'}, desc:'淡粉小麗花同色自交取得。'},
+  {species:'百子蓮', color:'白', quality:'普通', season:'全年', source:'星海探索（塔法）', hybrid:null, desc:'星海探索取得的基礎花色。'},
+  {species:'百子蓮', color:'紫', quality:'普通', season:'全年', source:'星海探索（塔法）', hybrid:null, desc:'星海探索取得的基礎花色。'},
+  {species:'百子蓮', color:'藍', quality:'普通', season:'全年', source:'星海探索（塔法）', hybrid:null, desc:'星海探索取得的基礎花色。'},
+  {species:'百子蓮', color:'奶桃', quality:'優質', season:'全年', source:'雜交取得', hybrid:{mother:'白百子蓮', father:'紫百子蓮'}, desc:'白百子蓮與紫百子蓮雜交取得。'},
+  {species:'百子蓮', color:'藍白', quality:'優質', season:'全年', source:'雜交取得', hybrid:{mother:'白百子蓮', father:'藍百子蓮'}, desc:'白百子蓮與藍百子蓮雜交取得。'},
+  {species:'百子蓮', color:'搖藍', quality:'珍稀', season:'全年', source:'雜交取得', hybrid:{mother:'藍白百子蓮', father:'白百子蓮'}, desc:'藍白百子蓮與白百子蓮雜交取得。'},
+  {species:'百子蓮', color:'黑絨', quality:'特等', season:'全年', source:'雜交取得', hybrid:{mother:'奶桃百子蓮', father:'紫百子蓮'}, desc:'奶桃百子蓮與紫百子蓮雜交取得。'},
+  {species:'美人蕉', color:'橙', quality:'普通', season:'全年', source:'星海探索（塔法）', hybrid:null, desc:'星海探索取得的基礎花色。'},
+  {species:'美人蕉', color:'紅', quality:'普通', season:'全年', source:'星海探索（塔法）', hybrid:null, desc:'星海探索取得的基礎花色。'},
+  {species:'美人蕉', color:'黃', quality:'普通', season:'全年', source:'星海探索（塔法）', hybrid:null, desc:'星海探索取得的基礎花色。'},
+  {species:'美人蕉', color:'奶桃', quality:'優質', season:'全年', source:'雜交取得', hybrid:{mother:'紅美人蕉', father:'橙美人蕉'}, desc:'紅美人蕉與橙美人蕉雜交取得。'},
+  {species:'美人蕉', color:'熾金', quality:'優質', season:'全年', source:'雜交取得', hybrid:{mother:'黃美人蕉', father:'黃美人蕉'}, desc:'黃美人蕉同色自交取得。'},
+  {species:'美人蕉', color:'玉金', quality:'珍稀', season:'全年', source:'雜交取得', hybrid:{mother:'熾金美人蕉', father:'熾金美人蕉'}, desc:'熾金美人蕉同色自交取得。'},
+  {species:'美人蕉', color:'香檳', quality:'特等', season:'全年', source:'雜交取得', hybrid:{mother:'奶桃美人蕉', father:'玉金美人蕉'}, desc:'奶桃美人蕉與玉金美人蕉雜交取得。'},
+  {species:'馬齒莧', color:'白', quality:'普通', season:'全年', source:'星海探索（塔法）', hybrid:null, desc:'星海探索取得的基礎花色（松葉牡丹系）。'},
+  {species:'馬齒莧', color:'紫', quality:'普通', season:'全年', source:'星海探索（塔法）', hybrid:null, desc:'星海探索取得的基礎花色。'},
+  {species:'馬齒莧', color:'黃', quality:'普通', season:'全年', source:'星海探索（塔法）', hybrid:null, desc:'星海探索取得的基礎花色。'},
+  {species:'馬齒莧', color:'嫣紅', quality:'優質', season:'全年', source:'雜交取得', hybrid:{mother:'白馬齒莧', father:'紫馬齒莧'}, desc:'白馬齒莧與紫馬齒莧雜交取得。'},
+  {species:'馬齒莧', color:'熾橙', quality:'優質', season:'全年', source:'雜交取得', hybrid:{mother:'黃馬齒莧', father:'紫馬齒莧'}, desc:'黃馬齒莧與紫馬齒莧雜交取得。'},
+  {species:'馬齒莧', color:'奶桃', quality:'珍稀', season:'全年', source:'雜交取得', hybrid:{mother:'白馬齒莧', father:'嫣紅馬齒莧'}, desc:'白馬齒莧與嫣紅馬齒莧雜交取得。'},
+  {species:'馬齒莧', color:'綺霞', quality:'特等', season:'全年', source:'雜交取得', hybrid:{mother:'黃馬齒莧', father:'奶桃馬齒莧'}, desc:'黃馬齒莧與奶桃馬齒莧雜交取得。'},
+  {species:'馬齒莧', color:'霞粉', quality:'特等', season:'全年', source:'雜交取得', hybrid:{mother:'奶桃馬齒莧', father:'奶桃馬齒莧'}, desc:'奶桃馬齒莧同色自交取得。'}
+];
+DB.flowers = [];
 DB.hybrids = [];
-DB.flowers.forEach((f, i) => {
-  DB.hybrids.push({
-    id: 'hy-' + (i + 1),
-    mother: f.hybrid.mother,
-    father: f.hybrid.father,
-    child: f.name,
-    rate: f.hybrid.rate,
+let fid = 1;
+REAL_FLOWERS.forEach((f) => {
+  const name = (f.color === '紫' && f.species === '紫羅蘭') ? '紫紫羅蘭' : (f.color + f.species);
+  const hybrid = f.hybrid ? { mother: f.hybrid.mother, father: f.hybrid.father, rate: null } : { mother:'', father:'', rate:null };
+  const item = {
+    id: 'fl-' + (fid++),
+    name: name,
+    species: f.species,
+    color: f.color,
+    type: '花卉',
+    quality: f.quality,
+    qualityLabel: f.quality + '（' + f.color + '）',
     season: f.season,
-    note: f.note
-  });
+    seedSource: f.source,
+    level: f.quality === '普通' ? 1 : f.quality === '優質' ? 3 : f.quality === '珍稀' ? 5 : 8,
+    growTime: '約 1～2 天（每日澆水；雜交於次日判定）',
+    price: f.quality === '普通' ? 80 : f.quality === '優質' ? 150 : f.quality === '珍稀' ? 280 : 420,
+    hybrid: hybrid,
+    desc: f.desc,
+    note: '同品種相鄰種植並每日澆水，空地可能長出新花色。訪客澆水可提升機率。稀有花請少採以免退化。'
+  };
+  DB.flowers.push(item);
+  if (f.hybrid) {
+    DB.hybrids.push({
+      id: 'hy-' + (DB.hybrids.length + 1),
+      mother: hybrid.mother,
+      father: hybrid.father,
+      child: name,
+      rate: null,
+      season: f.season,
+      note: f.species + ' · ' + f.quality + '（' + f.color + '）'
+    });
+  }
 });
-
-const TREE_NAMES = ['蘋果樹','櫻桃樹','柑橘樹','星願樹','月光樹','橄欖樹','楓樹','銀杏樹','松樹','杉樹','棕櫚樹','柳樹','梧桐','白樺','紫藤','藍花楹','木槿','桂花樹','星海珊瑚樹'];
-TREE_NAMES.forEach((name, i) => {
+const REAL_TREES = [
+  {name:'蘋果樹', size:'果樹 · 2×2', seedSource:'星嶼探索／採集', growTime:'待補充', desc:'會結果的果樹，成熟後可採蘋果。', note:'星嶼常見果樹。'},
+  {name:'李樹', size:'果樹 · 2×2', seedSource:'禾夏／星嶼', growTime:'待補充', desc:'禾夏常見果樹，可採李子。', note:''},
+  {name:'銀杏樹', size:'景觀樹 · 3×3', seedSource:'星嶼特產', growTime:'待補充', desc:'金秋銀杏樹，常用於佈置與採集樹葉種子。', note:'星嶼特產。'},
+  {name:'竹子', size:'竹叢 · 2×2', seedSource:'星嶼探索', growTime:'待補充', desc:'可採集竹子與竹筍相關素材。', note:'勿先砍光再挖隱藏寶箱。'},
+  {name:'杉樹', size:'景觀樹 · 3×3', seedSource:'禾夏', growTime:'待補充', desc:'禾夏原生景觀樹。', note:''},
+  {name:'灌木叢', size:'灌木 · 1×1', seedSource:'禾夏', growTime:'待補充', desc:'環境灌木，可採集與佈置。', note:''},
+  {name:'梔子花叢', size:'灌木 · 1×1', seedSource:'星嶼特產', growTime:'待補充', desc:'星嶼常見花叢。', note:''},
+  {name:'杜鵑花叢', size:'灌木 · 1×1', seedSource:'星嶼特產', growTime:'待補充', desc:'星嶼常見花叢。', note:''},
+  {name:'禾夏花樹', size:'景觀樹 · 3×3', seedSource:'禾夏', growTime:'待補充', desc:'禾夏原生花樹。', note:''},
+  {name:'桂花樹', size:'果樹／景觀 · 2×2', seedSource:'星嶼／禾夏', growTime:'待補充', desc:'可採桂花相關素材。', note:''},
+  {name:'芒果樹', size:'果樹 · 2×2', seedSource:'塔法星嶼', growTime:'待補充', desc:'塔法熱帶果樹，可採芒果。', note:''},
+  {name:'酪梨樹', size:'果樹 · 2×2', seedSource:'塔法星嶼', growTime:'待補充', desc:'塔法果樹，可採酪梨。', note:''},
+  {name:'龍血樹', size:'景觀樹 · 3×3', seedSource:'塔法星嶼', growTime:'待補充', desc:'塔法原生龍血木，可採種子與素材。', note:''},
+  {name:'火龍果樹', size:'果樹 · 2×2', seedSource:'塔法星嶼', growTime:'待補充', desc:'塔法果樹，可採火龍果。', note:''},
+  {name:'迎客松', size:'景觀樹 · 3×3', seedSource:'沐雪季／星海', growTime:'待補充', desc:'沐雪季相關松樹，種子可送禮。', note:''},
+  {name:'南天竹', size:'灌木 · 1×1', seedSource:'沐雪季／星海', growTime:'待補充', desc:'沐雪季常見灌木。', note:''},
+  {name:'鵝蛋竹', size:'竹叢 · 2×2', seedSource:'塔法星嶼', growTime:'待補充', desc:'塔法竹類景觀。', note:''},
+  {name:'仙人掌', size:'多肉 · 1×1', seedSource:'塔法星嶼', growTime:'待補充', desc:'塔法沙漠生態，邊界挖掘時勿先鏟除。', note:''}
+];
+DB.trees = [];
+REAL_TREES.forEach((tr, i) => {
   DB.trees.push({
     id: 'tr-' + (i + 1),
-    name,
+    name: tr.name,
     type: '樹木·灌木',
-    seedSource: ['樹苗商店','森林採集','活動限定','星海喚舟'][i % 4],
+    seedSource: tr.seedSource,
     level: 1 + (i % 7),
-    growTime: (3 + (i % 6)) + ' 天',
-    price: 160 + i * 35,
-    size: i < 4 ? '果樹 · 2×2' : '景觀樹 · 3×3',
-    desc: i < 4 ? '會結果的樹木，成熟後每天可採一次。' : '主要用於佈置與遮蔭，成熟後可採集樹枝。',
-    note: ['需要 3×3 空間，旁邊不要放建築。','每天澆水一次，雨天可省略。','果實成熟後不採會掉在地上。','冬天會落葉，春天重新發芽。'][i % 4]
+    growTime: tr.growTime,
+    price: 160 + i * 20,
+    size: tr.size,
+    desc: tr.desc,
+    note: tr.note || ''
   });
 });
 
@@ -5203,7 +5306,7 @@ const VIEW = {
   gifts:    { npc: '全部' },
   reverse:  { mode: '全部' },
   creatures:{ type: '全部', quality: '全部', season: '不限', time: '不限', weather: '不限', location: '全部', region: '全部', unowned: false, sort: '', page: 60 },
-  plants:   { sub: 'crops', cropType: '全部', flowerSeason: '不限', flowerQuality: '全部', materialType: '全部', page: 60 },
+  plants:   { sub: 'crops', cropType: '全部', flowerSeason: '不限', flowerQuality: '全部', materialType: '全部', unifiedCat: '全部', page: 60, anchor: '' },
   furniture:{ cat: '全部', quality: '不限', color: '不限', material: '不限', diy: false, gacha: false, unowned: false, page: 60 },
   outfits:  { part: '全部', quality: '全部', source: '全部', color: '全部', style: '全部', page: 60, mode: 'item', q: '' },
   ingredients:{ type: '全部', page: 100 },
@@ -6348,8 +6451,8 @@ function renderPlantSubtabs(){
   // Top anchor capsules: each jumps to its matching section on the long-scroll page.
   const items = [
     ['fertilizer',       'plants.jump.fertilizer',     '🧪 肥料專區'],
-    ['crops-trees',      'plants.jump.cropsTrees',     '🌾 農作物'],
-    ['flowers-hybrids',  'plants.jump.flowersHybrids', '🌸 花卉和雜交'],
+    ['crops-trees',      'plants.jump.cropsTrees',     '🌾 農作物異變'],
+    ['flowers-hybrids',  'plants.jump.flowersHybrids', '🌸 花與雜交'],
     ['materials',        'plants.jump.materials',      '🔍 搜尋與綜合圖鑑']
   ];
   $('#plantSubtabs').innerHTML = items.map(x =>
@@ -6381,8 +6484,12 @@ function P(v){ return (v==null||v===''||String(v)==='null'||String(v)==='undefin
 function renderCrops(){
   const q = ($('#plantSearch').value || '').trim().toLowerCase();
   const typeCounts = countBy(DB.crops, c => c.category);
-  $('#cropTypes').innerHTML = chip('全部', VIEW.plants.cropType === '全部', 'plants.cropType', '全部', DB.crops.length) +
-    ['蔬菜作物','水果作物','穀類作物'].map(t => chip(t + ' <b>' + (typeCounts[t] || 0) + '</b>', VIEW.plants.cropType === t, 'plants.cropType', t)).join('');
+  let cropTypeHtml = chip('全部', VIEW.plants.cropType === '全部', 'plants.cropType', '全部', DB.crops.length);
+  ['蔬菜作物','水果作物','穀類作物'].forEach(function(t0){
+    const n0 = (typeCounts && typeCounts[t0]) || 0;
+    if (n0 > 0) cropTypeHtml += chip(t0, VIEW.plants.cropType === t0, 'plants.cropType', t0, n0);
+  });
+  $('#cropTypes').innerHTML = cropTypeHtml;
   $('#cropFormLegend').innerHTML = CROP_FORM_DEFS.map(f =>
     '<div class="form-item"><b>' + esc(f[0]) + '</b><span>' + esc(f[1]) + '</span></div>'
   ).join('');
@@ -6428,37 +6535,63 @@ function renderCrops(){
   }).join('') || emptyBox('找不到這種作物。');
 }
 function renderFlowers(){
-  const q = ($('#flowerSearch').value || '').trim().toLowerCase();
+  const q = (($('#plantSearch') && $('#plantSearch').value) || ($('#flowerSearch') && $('#flowerSearch').value) || '').trim().toLowerCase();
   const qc = countBy(DB.flowers, f => f.quality);
-  $('#flowerSeasons').innerHTML = ['不限','春季','夏季','冬季','全年'].map(s => chip(s, VIEW.plants.flowerSeason === s, 'plants.flowerSeason', s)).join('');
-  $('#flowerQuality').innerHTML = chip('全部', VIEW.plants.flowerQuality === '全部', 'plants.flowerQuality', '全部') +
-    ['普通','優質','珍稀','特等'].map(q2 => chip(q2 + ' <b>' + (qc[q2] || 0) + '</b>', VIEW.plants.flowerQuality === q2, 'plants.flowerQuality', q2)).join('');
+  const seasonCounts = countBy(DB.flowers, f => f.season || '全年');
+  let seasonChips = chip('不限', VIEW.plants.flowerSeason === '不限', 'plants.flowerSeason', '不限', DB.flowers.length);
+  ['全年','沐雪季','春季','夏季','秋季','冬季'].forEach(s => {
+    const n = seasonCounts[s] || 0;
+    if (n > 0) seasonChips += chip(s, VIEW.plants.flowerSeason === s, 'plants.flowerSeason', s, n);
+  });
+  $('#flowerSeasons').innerHTML = seasonChips;
+  let qChips = chip('全部', VIEW.plants.flowerQuality === '全部', 'plants.flowerQuality', '全部', DB.flowers.length);
+  ['普通','優質','珍稀','特等'].forEach(q2 => {
+    const n = qc[q2] || 0;
+    if (n > 0) qChips += chip(q2, VIEW.plants.flowerQuality === q2, 'plants.flowerQuality', q2, n);
+  });
+  $('#flowerQuality').innerHTML = qChips;
   let list = DB.flowers.filter(f => {
-    if (VIEW.plants.flowerSeason !== '不限' && f.season !== VIEW.plants.flowerSeason && f.season !== '全年') return false;
+    if (VIEW.plants.flowerSeason && VIEW.plants.flowerSeason !== '不限') {
+      if (f.season !== VIEW.plants.flowerSeason) return false;
+    }
     if (VIEW.plants.flowerQuality !== '全部' && f.quality !== VIEW.plants.flowerQuality) return false;
-    if (q && !(f.name + ' ' + f.color + ' ' + f.seedSource + ' ' + f.desc + ' ' + f.note).toLowerCase().includes(q)) return false;
+    if (q) {
+      const hay = (
+        (f.name||'') + ' ' + (f.color||'') + ' ' + (f.species||'') + ' ' +
+        (f.seedSource||'') + ' ' + (f.desc||'') + ' ' + (f.note||'') + ' ' +
+        (f.qualityLabel||'') + ' ' + (f.season||'') + ' ' +
+        ((f.hybrid && f.hybrid.mother) || '') + ' ' + ((f.hybrid && f.hybrid.father) || '')
+      ).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
     return true;
   });
   $('#flowerCount').textContent = list.length;
-  $('#flowerGrid').innerHTML = list.map(f =>
-    '<article class="card plant-card" data-id="' + esc(f.id) + '">' +
+  $('#flowerGrid').innerHTML = list.map(f => {
+    const qLabel = f.qualityLabel || ((f.quality||'') + (f.color ? '（' + f.color + '）' : ''));
+    let hybridTxt = '基礎色（商店／探索）';
+    if (f.hybrid && (f.hybrid.mother || f.hybrid.father)) {
+      hybridTxt = (f.hybrid.mother === f.hybrid.father)
+        ? (esc(f.hybrid.mother) + '（自交）')
+        : (esc(f.hybrid.mother) + ' ＋ ' + esc(f.hybrid.father));
+    }
+    return '<article class="card plant-card' + (isCollected(f) ? ' collected' : '') + '" data-id="' + esc(f.id) + '">' +
       collectBox(f) +
       '<h3>🌸 ' + esc(f.name) + '</h3>' +
-      '<div class="sub">' + (f.color?esc(f.color)+'色':'待補充') + ' · ' + esc(P(f.season)) + '</div>' +
-      '<div class="tags">' + qualityTag(f.quality) + (f.price!=null?tag('🪙 ' + f.price, 'gold'):'') + '</div>' +
+      '<div class="sub">' + esc(f.species||'') + ' · ' + esc(f.season||'') + '</div>' +
+      '<div class="tags">' + tag(qLabel, f.quality==='特等'?'gold':(f.quality==='珍稀'?'':'blue')) + qualityTag(f.quality) + (f.price!=null?tag('🪙 ' + f.price, 'gold'):'') + '</div>' +
       '<div class="kv"><span>種子來源</span><b>' + esc(f.seedSource) + '</b></div>' +
-      '<div class="kv"><span>成熟時間</span><b>' + esc(f.growTime) + '</b></div>' +
-      '' +
-      '<div class="kv"><span>雜交配方</span><b>' + ((f.hybrid.mother||f.hybrid.father) ? esc(P(f.hybrid.mother)) + ' ＋ ' + esc(P(f.hybrid.father)) : '待補充') + '</b></div>' +
+      '<div class="kv"><span>成熟時間</span><b>' + esc(f.growTime || '待補充') + '</b></div>' +
+      '<div class="kv"><span>雜交配方</span><b>' + hybridTxt + '</b></div>' +
       '<div class="desc">' + esc(f.desc) + '</div>' +
-      (f.note ? '<div class=\"desc\" style=\"color:var(--purple);font-weight:700\">⚠ ' + esc(f.note) + '</div>' : '') +
+      (f.note ? '<div class="desc" style="color:var(--purple);font-weight:700">⚠ ' + esc(f.note) + '</div>' : '') +
       cardActions(f) +
-    '</article>'
-  ).join('') || emptyBox('沒有符合的花色。');
+    '</article>';
+  }).join('') || emptyBox('沒有符合的花色。');
 }
 function renderTrees(){
-  const q = ($('#treeSearch').value || '').trim().toLowerCase();
-  let list = DB.trees.filter(t => !q || (t.name + ' ' + t.seedSource + ' ' + t.desc + ' ' + t.note).toLowerCase().includes(q));
+  const q = (($('#plantSearch') && $('#plantSearch').value) || ($('#treeSearch') && $('#treeSearch').value) || '').trim().toLowerCase();
+  let list = DB.trees.filter(t => !q || (t.name + ' ' + t.seedSource + ' ' + t.desc + ' ' + t.note + ' ' + (t.size||'') + ' ' + (t.growTime||'')).toLowerCase().includes(q));
   $('#treeCount').textContent = list.length;
   $('#treeGrid').innerHTML = list.map(t =>
     '<article class="card plant-card' + (isCollected(t) ? ' collected' : '') + '" data-id="' + esc(t.id) + '">' +
@@ -6466,10 +6599,9 @@ function renderTrees(){
       '<h3>🌳 ' + esc(t.name) + '</h3>' +
       '<div class="sub">' + esc(t.size) + '</div>' +
       '<div class="kv"><span>種子來源</span><b>' + esc(t.seedSource) + '</b></div>' +
-      '<div class="kv"><span>成熟時間</span><b>' + esc(t.growTime) + '</b></div>' +
-      '' +
+      '<div class="kv"><span>成熟時間</span><b>' + esc(t.growTime || '待補充') + '</b></div>' +
       '<div class="desc">' + esc(t.desc) + '</div>' +
-      (t.note ? '<div class=\"desc\" style=\"color:var(--purple);font-weight:700\">⚠ ' + esc(t.note) + '</div>' : '') +
+      (t.note ? '<div class="desc" style="color:var(--purple);font-weight:700">⚠ ' + esc(t.note) + '</div>' : '') +
       cardActions(t) +
     '</article>'
   ).join('') || emptyBox('找不到這種樹木。');
@@ -6487,11 +6619,15 @@ function renderHybrids(){
   ).join('');
 }
 function renderMaterials(){
-  const q = ($('#materialSearch').value || '').trim().toLowerCase();
+  const q = ((($('#plantSearch')&&$('#plantSearch').value)||($('#materialSearch')&&$('#materialSearch').value)||'')).trim().toLowerCase();
   const typeCounts = countBy(DB.materials, m => m.type);
   const types = ['木材','樹枝','礦石','黏著劑','野草','海灘','特殊素材'];
-  $('#materialTypes').innerHTML = chip('全部', VIEW.plants.materialType === '全部', 'plants.materialType', '全部', DB.materials.length) +
-    types.map(t => chip(t + ' <b>' + (typeCounts[t] || 0) + '</b>', VIEW.plants.materialType === t, 'plants.materialType', t)).join('');
+  let matChips = chip('全部', VIEW.plants.materialType === '全部', 'plants.materialType', '全部', DB.materials.length);
+  types.forEach(function(tp){
+    const n = typeCounts[tp] || 0;
+    if (n > 0) matChips += chip(tp, VIEW.plants.materialType === tp, 'plants.materialType', tp, n);
+  });
+  $('#materialTypes').innerHTML = matChips;
   let list = DB.materials.filter(m => {
     if (VIEW.plants.materialType !== '全部' && m.type !== VIEW.plants.materialType) return false;
     if (q && !(m.name + ' ' + m.en + ' ' + m.type + ' ' + m.desc + ' ' + m.source + ' ' + m.use).toLowerCase().includes(q)) return false;
@@ -6511,24 +6647,87 @@ function renderMaterials(){
     '</article>'
   ).join('') || emptyBox('找不到這種素材。');
 }
+function renderPlantUnifiedChips(){
+  try {
+    if (!VIEW.plants.unifiedCat) VIEW.plants.unifiedCat = '全部';
+    const nc = (DB.crops || []).length;
+    const nf = (DB.flowers || []).length;
+    const nt = (DB.trees || []).length;
+    const nm = (DB.materials || []).length;
+    const total = nc + nf + nt + nm;
+    let html = '';
+    const add = (label, key, n) => {
+      if (n <= 0 && key !== '全部') return;
+      html += chip(label, VIEW.plants.unifiedCat === key, 'plants.unifiedCat', key, key === '全部' ? null : n);
+    };
+    add('全部', '全部', total);
+    add('農作物', 'crops', nc);
+    add('花朵', 'flowers', nf);
+    add('樹木', 'trees', nt);
+    add('素材', 'materials', nm);
+    const el = $('#plantUnifiedCats');
+    if (el) el.innerHTML = html;
+  } catch (e) { console.error(e); }
+}
+function applyPlantUnifiedVisibility(){
+  const cat = (VIEW.plants && VIEW.plants.unifiedCat) || '全部';
+  const showC = cat === '全部' || cat === 'crops';
+  const showF = cat === '全部' || cat === 'flowers';
+  const showT = cat === '全部' || cat === 'trees';
+  const showM = cat === '全部' || cat === 'materials';
+  const cropGrid = $('#cropGrid'); if (cropGrid) cropGrid.style.display = showC ? '' : 'none';
+  const cropPanel = $('#plantCropPanel'); // keep search visible
+  const flowerPanel = $('#plantFlowerPanel'); if (flowerPanel) flowerPanel.style.display = showF ? '' : 'none';
+  const treePanel = $('#plantTreePanel'); if (treePanel) treePanel.style.display = showT ? '' : 'none';
+  const hybridPanel = $('#plantHybridPanel'); if (hybridPanel) hybridPanel.style.display = showF ? '' : 'none';
+  const matPanel = $('#plantMaterialPanel'); if (matPanel) matPanel.style.display = showM ? '' : 'none';
+  const matWrap = $('#materialGridWrap'); if (matWrap) matWrap.style.display = showM ? '' : 'none';
+
+  const breed = $('#flowerBreedPanel'); if (breed) breed.style.display = showF || cat === '全部' ? '' : 'none';
+  const cropGuide = $('#cropGuidePanel'); if (cropGuide) cropGuide.style.display = showC || cat === '全部' ? '' : 'none';
+  const cropTypesRow = $('#cropTypesRow'); if (cropTypesRow) cropTypesRow.style.display = showC ? '' : 'none';
+}
+function updatePlantUnifiedCount(){
+  const el = $('#plantUnifiedCount');
+  if (!el) return;
+  let n = 0;
+  const cc = $('#cropCount'); if (cc && (!$('#cropGrid') || $('#cropGrid').style.display !== 'none')) n += parseInt(cc.textContent, 10) || 0;
+  const fc = $('#flowerCount'); if (fc && (!$('#plantFlowerPanel') || $('#plantFlowerPanel').style.display !== 'none')) n += parseInt(fc.textContent, 10) || 0;
+  const tc = $('#treeCount'); if (tc && (!$('#plantTreePanel') || $('#plantTreePanel').style.display !== 'none')) n += parseInt(tc.textContent, 10) || 0;
+  const mc = $('#materialCount'); if (mc && (!$('#plantMaterialPanel') || $('#plantMaterialPanel').style.display !== 'none')) n += parseInt(mc.textContent, 10) || 0;
+  el.textContent = n;
+}
 function renderPlants(){
   renderPlantSubtabs();
-  // All plant sections stay visible on one long-scroll page; top capsules only smooth-scroll to a section.
+  renderPlantUnifiedChips();
   $('#plantCropPanel').hidden = false;
-  const fz = $('#fertilizerPanel'), cg = $('#cropGuidePanel');
+  const fz = $('#fertilizerPanel');
   if (fz) fz.hidden = false;
-  if (cg) cg.style.display = '';
-  $('#cropGrid').hidden = false;
-  $('#plantFlowerPanel').hidden = false;
-  $('#plantTreePanel').hidden = false;
-  $('#plantHybridPanel').hidden = false;
-  $('#plantMaterialPanel').hidden = false;
+  if ($('#cropGrid')) $('#cropGrid').hidden = false;
+  if ($('#plantFlowerPanel')) $('#plantFlowerPanel').hidden = false;
+  if ($('#plantTreePanel')) $('#plantTreePanel').hidden = false;
+  if ($('#plantHybridPanel')) $('#plantHybridPanel').hidden = false;
+  if ($('#plantMaterialPanel')) $('#plantMaterialPanel').hidden = false;
+  // sync material search from unified
+  try {
+    const u = $('#plantSearch');
+    const m = $('#materialSearch');
+    if (u && m) m.value = u.value;
+  } catch(_){}
   renderCrops();
   renderFlowers();
   renderTrees();
   renderHybrids();
   renderMaterials();
+  applyPlantUnifiedVisibility();
+  updatePlantUnifiedCount();
 }
+window.renderPlants = renderPlants;
+window.renderCrops = renderCrops;
+window.renderFlowers = renderFlowers;
+window.renderTrees = renderTrees;
+window.renderMaterials = renderMaterials;
+
 
 // ---------- 家具 ----------
 function furnitureMatches(){
@@ -6902,7 +7101,8 @@ const DAILY_GROUPS = [
     ['d13','每天 2 條魚王','鎖定魚王出沒水域與時段，品質與售價更高。','隨機'],
     ['d14','堆雪人 3 次','沐雪季／雪地玩法；完成次數以遊戲內為準。','隨機'],
     ['d15','採集野生素材','碎木、石頭、藤草與野果都順手撿；並留意沙灘上的漂流星。','重複'],
-    ['d16','飛流星 3 顆','星海／沙灘相關的漂流星或飛流星進度，以當日可採為準。','隨機']
+    ['d16','飛流星 3 顆','星海／沙灘相關的漂流星或飛流星進度，以當日可採為準。','隨機'],
+    ['d30','伐重要樹木如(竹子/龍血樹)','星嶼採伐竹子、龍血樹等重要樹木素材。','重複']
   ]},
   { title:'🧺 商店與整理', icon:'🛒', tasks:[
     ['d17','查看市集收購價','先看今天高價收購什麼，再決定賣哪一批。','隨機'],
@@ -6914,9 +7114,11 @@ const DAILY_GROUPS = [
     ['d23','好友星球採集','每日 3 次。','重複'],
     ['d24','寄售架（天 5 開放）','每格上架 1 次；購買其他玩家商品每日 3 次。','重複'],
     ['d25','友情禮盒（天 6 開放）','每個玩家可送 1 個；收取每日有上限。','重複'],
-    ['d26','見面禮（天 6 開放）','可上架 3 個；可無限拿，每位玩家各 1 個。','重複'],
-    ['d27','街樂果凍（可選）','星空街市 80、果凍飲料 50／日（以遊戲內為準）。','隨機'],
-    ['d28','魔術券（可選）','兌換 10 個；抽獎額外最多再得 3 個／日。','隨機']
+    ['d26','見面禮（天 6 開放）','可上架 3 個；可無限拿，每位玩家各 1 個。','重複']
+  ]},
+  { title:'✨ 可選行為', icon:'🎯', tasks:[
+    ['d27','街樂果凍','星空街市 80、果凍飲料 50／日（以遊戲內為準）。','隨機'],
+    ['d28','魔術券','兌換 10 個；抽獎額外最多再得 3 個／日。','隨機']
   ]}
 ];
 function renderDaily(){
@@ -8883,7 +9085,10 @@ function bindEvents(){
         b.classList.toggle('active', b.getAttribute('data-plant-jump') === anchor);
       });
       const target = document.querySelector('[data-plant-target="' + anchor + '"]');
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (target) {
+        if (target.tagName === 'DETAILS') target.open = true;
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
       return;
     }
 
@@ -9125,8 +9330,28 @@ function bindEvents(){
             wiki: 'renderWiki', ingredients: 'renderIngredients', islets: 'renderIslets'
           };
           const fn = renderMap[viewKey];
-          if (fn && typeof window[fn] === 'function') window[fn]();
-          else if (typeof renderTab === 'function' && state) renderTab(state.activeTab || viewKey);
+          try {
+            if (fn && typeof window[fn] === 'function') window[fn]();
+            else if (fn && typeof eval(fn) === 'function') { /* no-op */ }
+            else if (viewKey === 'plants' && typeof renderPlants === 'function') renderPlants();
+            else if (typeof renderTab === 'function' && state) renderTab(state.activeTab || viewKey);
+            else if (fn && typeof self[fn] === 'function') self[fn]();
+          } catch (err) {
+            if (viewKey === 'plants' && typeof renderPlants === 'function') renderPlants();
+            else if (typeof renderTab === 'function' && state) renderTab(state.activeTab || viewKey);
+          }
+          if (viewKey === 'plants') {
+            try {
+              const cat = VIEW.plants.unifiedCat || '全部';
+              let scrollTarget = null;
+              if (cat === 'flowers') scrollTarget = document.getElementById('plantFlowerPanel') || document.getElementById('flowerBreedPanel');
+              else if (cat === 'trees') scrollTarget = document.getElementById('plantTreePanel');
+              else if (cat === 'materials') scrollTarget = document.getElementById('materialGridWrap') || document.getElementById('plantMaterialPanel');
+              else if (cat === 'crops') scrollTarget = document.getElementById('cropGrid') || document.getElementById('cropGuidePanel');
+              else scrollTarget = document.getElementById('plantCropPanel');
+              if (scrollTarget) setTimeout(function(){ scrollTarget.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+            } catch (_){}
+          }
         }
       }
       return;
@@ -9157,7 +9382,44 @@ window.__goTab = function(tab){
   } catch (e) { console.error(e); }
 };
 
+
+function formatFileModifiedHKT(){
+  try {
+    var raw = document.lastModified;
+    if (!raw) return '';
+    var d = new Date(raw);
+    if (isNaN(d.getTime())) return '';
+    // Format in Asia/Hong_Kong
+    var fmt;
+    try {
+      fmt = new Intl.DateTimeFormat('zh-HK', {
+        timeZone: 'Asia/Hong_Kong',
+        year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', hour12: false
+      }).formatToParts(d);
+      var get = function(t){ for (var i=0;i<fmt.length;i++) if (fmt[i].type===t) return fmt[i].value; return ''; };
+      return get('year') + '-' + get('month') + '-' + get('day') + ' ' + get('hour') + ':' + get('minute');
+    } catch (e1) {
+      // Fallback pad
+      var y = d.getFullYear(), m = d.getMonth()+1, day = d.getDate();
+      var h = d.getHours(), mi = d.getMinutes();
+      function p(n){ return n < 10 ? '0'+n : ''+n; }
+      return y + '-' + p(m) + '-' + p(day) + ' ' + p(h) + ':' + p(mi);
+    }
+  } catch (e) { return ''; }
+}
+function updateHeroModifiedTime(){
+  try {
+    var el = document.getElementById('heroUpdatedTime');
+    if (!el) return;
+    var s = formatFileModifiedHKT();
+    if (s) el.textContent = s;
+  } catch (e) {}
+}
+
 document.addEventListener('DOMContentLoaded', function(){
+    if (typeof updateHeroModifiedTime === 'function') updateHeroModifiedTime();
+
   try {
     if (typeof sanitizeSite === 'function') sanitizeSite();
     if (typeof applyNpcRotation === 'function') applyNpcRotation();
