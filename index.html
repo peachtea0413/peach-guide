@@ -599,6 +599,15 @@ tbody tr:hover td{background:var(--soft)}
 [data-plant-target]{scroll-margin-top:100px}
 .subtab{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:11px;padding:7px 13px;font-size:12.5px;font-weight:800}
 .subtab.active{background:var(--purple);color:#fff;border-color:var(--purple)}
+/* Plant page: sticky left sidebar on desktop/tablet, sticky horizontal row on mobile */
+.plant-layout{display:grid;grid-template-columns:178px 1fr;gap:16px;align-items:start;margin-top:12px}
+.plant-sidebar{position:sticky;top:88px;align-self:flex-start;z-index:40;display:flex;flex-direction:column;gap:8px}
+.plant-sidebar .subtab{width:100%;text-align:left}
+@media (max-width:860px){
+  .plant-layout{grid-template-columns:1fr;gap:12px}
+  .plant-sidebar{position:sticky;top:56px;flex-direction:row;overflow-x:auto;align-self:stretch;gap:8px;padding:2px 0}
+  .plant-sidebar .subtab{flex:none;width:auto;white-space:nowrap}
+}
 .form-legend{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin:10px 0}
 .form-item{display:flex;gap:7px;align-items:flex-start;background:var(--soft);border-radius:9px;padding:6px 9px;font-size:11.5px;color:var(--muted)}
 .form-item b{color:var(--ink);flex:none}
@@ -2214,7 +2223,9 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
       <button class="jb-btn" type="button" data-jump-time="key" onclick="window.openTimeGuidePanel&&window.openTimeGuidePanel('key');return false;">查看全遊戲關鍵時間攻略 →</button>
     </div>
 <!-- ============ 純農作物種植與異變培育全攻略 ============ -->
-    <div class="subtabs" id="plantSubtabs"></div>
+    <div class="plant-layout">
+    <div class="plant-sidebar" id="plantSubtabs"></div>
+    <div class="plant-content">
 
     <div id="plantMaterialPanel" data-plant-target="materials" hidden>
       <div class="panel">
@@ -2238,7 +2249,7 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
       </div>
       <p class="note" style="margin-top:10px"><b>最高性價比建議：</b>前期大面積用基礎肥料穩產量；鎖定目標作物再改品質肥料衝果王；趕活動截止再用速成肥料。</p>
     </div>
-    <details class="panel crop-guide" id="cropGuidePanel" data-id="cropguide" open style="margin-bottom:12px">
+    <details class="panel crop-guide" id="cropGuidePanel" data-id="cropguide" style="margin-bottom:12px">
       <summary>
         <span class="cg-arrow" aria-hidden="true">▸</span>
         <span data-i18n="cropGuide.title">🧬 純農作物種植與異變培育全攻略</span>
@@ -2246,7 +2257,7 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
         <span class="hint">點擊展開／收合</span>
       </summary>
       <div class="crop-guide-body">
-      <details class="collapse-block cg-sec" open>
+      <details class="collapse-block cg-sec">
         <summary class="collapse-sum"><span>📌 攻略導言（玩法總覽）</span><span class="collapse-hint">點擊展開／收合</span></summary>
         <div class="collapse-body">
                   <p class="crop-lead">在《星布谷地》中，純農作物（蔬菜與穀物類）的核心玩法在於<strong>「品種選擇與收益最大化」</strong>與<strong>「空間佈局觸發作物異變」</strong>。以下依序說明開荒作物推薦、三種異變培育陣型，以及實用的田地管理技巧。</p>
@@ -2254,7 +2265,7 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
         </div>
       </details>
 
-      <details class="collapse-block cg-sec" open>
+      <details class="collapse-block cg-sec">
         <summary class="collapse-sum"><span data-i18n="cropGuide.sec1">一、農作物推薦（開荒衝等與賺錢首選）</span><span class="collapse-hint">點擊展開／收合</span></summary>
         <div class="collapse-body">
                   <ul>
@@ -2396,7 +2407,7 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
       </div>
     </details>
 
-    <details class="panel" id="flowerBreedPanel" open style="margin-bottom:12px">
+    <details class="panel" id="flowerBreedPanel" style="margin-bottom:12px">
       <summary class="panel-title collapse-sum" style="font-size:14.5px;padding:0"><span>🌸 花卉育種與雜交指南</span><span class="tag gold">完整配方總表</span><span class="collapse-hint">點擊展開／收合</span></summary>
       <p class="note" style="margin-top:8px">異色：不同色相鄰並留空格給新芽；同色自交：同色相鄰／棋盤格。每日澆水（雨天更佳）。稀有色請立刻隔離繁殖。</p>
       <div class="table-wrap" style="margin-top:10px; overflow-x:auto">
@@ -2502,7 +2513,9 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
       </div>
       <div class="grid" id="hybridGrid" style="margin-top:12px"></div>
     </div>
-  
+    </div>
+    </div>
+
 
     <div class="bottom-add">
       <button class="btn" type="button" data-action="open-add" data-add-type="crop" data-i18n="btn.bottomAdd">➕ 偷塞新桃桃圖鑑</button>
@@ -3273,7 +3286,7 @@ const I18N = {
     'tab.islets': '桃逛星嶼',
     'tab.plants': '桃心桃肺種花草',
     'plants.jump.fertilizer': '🧪 肥料專區',
-    'plants.jump.cropsTrees': '🌾 農作物及樹木',
+    'plants.jump.cropsTrees': '🌾 農作物',
     'plants.jump.flowersHybrids': '🌸 花卉和雜交',
     'plants.jump.materials': '🔍 搜尋與綜合圖鑑',
     'cropGuide.title': '🧬 純農作物種植與異變培育全攻略',
@@ -3330,7 +3343,7 @@ const I18N = {
     'tab.islets': '桃逛星屿',
     'tab.plants': '桃心桃肺种花草',
     'plants.jump.fertilizer': '🧪 肥料专区',
-    'plants.jump.cropsTrees': '🌾 农作物及树木',
+    'plants.jump.cropsTrees': '🌾 农作物',
     'plants.jump.flowersHybrids': '🌸 花卉和杂交',
     'plants.jump.materials': '🔍 搜索与综合图鉴',
     'cropGuide.title': '🧬 纯农作物种植与异变培育全攻略',
@@ -3387,7 +3400,7 @@ const I18N = {
     'tab.islets': 'Star Islets',
     'tab.plants': 'Peach Garden',
     'plants.jump.fertilizer': '🧪 Fertilizer',
-    'plants.jump.cropsTrees': '🌾 Crops & Trees',
+    'plants.jump.cropsTrees': '🌾 Crops',
     'plants.jump.flowersHybrids': '🌸 Flowers & Hybrids',
     'plants.jump.materials': '🔍 Search & Encyclopedia',
     'cropGuide.title': '🧬 Crops & Mutation Breeding Guide',
@@ -3443,7 +3456,7 @@ const I18N = {
     'tab.creatures': '荒野の桃ハント',
     'tab.plants': '桃のガーデニング',
     'plants.jump.fertilizer': '🧪 肥料エリア',
-    'plants.jump.cropsTrees': '🌾 作物と樹木',
+    'plants.jump.cropsTrees': '🌾 作物',
     'plants.jump.flowersHybrids': '🌸 花と交配',
     'plants.jump.materials': '🔍 検索・総合図鑑',
     'cropGuide.title': '🧬 純作物の栽培と変異育成ガイド',
@@ -6335,7 +6348,7 @@ function renderPlantSubtabs(){
   // Top anchor capsules: each jumps to its matching section on the long-scroll page.
   const items = [
     ['fertilizer',       'plants.jump.fertilizer',     '🧪 肥料專區'],
-    ['crops-trees',      'plants.jump.cropsTrees',     '🌾 農作物及樹木'],
+    ['crops-trees',      'plants.jump.cropsTrees',     '🌾 農作物'],
     ['flowers-hybrids',  'plants.jump.flowersHybrids', '🌸 花卉和雜交'],
     ['materials',        'plants.jump.materials',      '🔍 搜尋與綜合圖鑑']
   ];
@@ -6343,6 +6356,26 @@ function renderPlantSubtabs(){
     '<button class="subtab' + (anchor === x[0] ? ' active' : '') + '" type="button" data-plant-jump="' + x[0] + '" data-i18n="' + x[1] + '">' + x[2] + '</button>'
   ).join('');
 }
+// Plants scroll-spy: highlight the capsule matching the section currently in view.
+const PLANT_SPY_ORDER = ['fertilizer', 'crops-trees', 'flowers-hybrids', 'materials'];
+function plantScrollSpy(){
+  if (state.activeTab !== 'plants') return;
+  const spy = $('#plantSubtabs');
+  if (!spy) return;
+  // A section is "current" when its header has crossed the sticky line; pick the closest passed header.
+  const LINE = 260;
+  let current = '', bestTop = -Infinity;
+  $$('[data-plant-target]').forEach(function(el){
+    const top = el.getBoundingClientRect().top;
+    if (top <= LINE && top > bestTop){ bestTop = top; current = el.getAttribute('data-plant-target'); }
+  });
+  if (!current) current = PLANT_SPY_ORDER[0];
+  VIEW.plants.anchor = current;
+  spy.querySelectorAll('.subtab').forEach(function(b){
+    b.classList.toggle('active', b.getAttribute('data-plant-jump') === current);
+  });
+}
+window.addEventListener('scroll', function(){ plantScrollSpy(); }, { passive: true });
 const MARKET_NOTE = '※ 以上為基礎參考售價，實際賣出價格會受到「農市」每日價格波動影響（每日 12:00、20:00 刷新）。';
 function P(v){ return (v==null||v===''||String(v)==='null'||String(v)==='undefined')?'待補充':v; }
 function renderCrops(){
@@ -6899,7 +6932,7 @@ function renderDaily(){
     const groupDone = g.tasks.filter(t => state.daily[t[0]]).length;
     const allOn = groupDone === g.tasks.length && g.tasks.length > 0;
     const selLabel = allOn ? '☑ 取消全選' : '☑ 一鍵全選';
-    return '<div class="daily-group" data-daily-group="' + gi + '"><div class="daily-group-head"><button type="button" class="daily-select-all' + (allOn ? ' active' : '') + '" data-daily-select-all="' + gi + '" aria-label="一鍵全選此分區">' + selLabel + '</button><span>' + g.icon + '</span><h3>' + esc(g.title) + '</h3><span class="count">' + groupDone + ' / ' + g.tasks.length + '</span></div><div class="daily-tasks">' +
+    return '<div class="daily-group" data-daily-group="' + gi + '"><div class="daily-group-head"><button type="button" class="daily-select-all' + (allOn ? ' active' : '') + '" data-daily-select-all="' + gi + '" aria-label="一鍵全選此分區">' + selLabel + '</button><span>' + g.icon + '</span><h3>' + esc(g.title.replace(/^\S+\s+/, '')) + '</h3><span class="count">' + groupDone + ' / ' + g.tasks.length + '</span></div><div class="daily-tasks">' +
       g.tasks.map(t => {
         const checked = !!state.daily[t[0]];
         let desc = esc(t[2]);
@@ -7983,6 +8016,7 @@ function switchTab(tab, scroll = true, doRender = true){
   state.activeTab = tab;
   saveState();
   if (doRender) renderTab(tab);
+  if (tab === 'plants' && typeof plantScrollSpy === 'function') setTimeout(plantScrollSpy, 0);
   setTimeout(ensureClearFilterButtons, 0);
   if (scroll){
     const view = document.getElementById('view-' + tab);
