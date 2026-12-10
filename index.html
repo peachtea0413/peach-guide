@@ -1454,6 +1454,20 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
   border-color: rgba(167,139,250,.4);
 }
 
+
+/* Daily group one-click select-all */
+.daily-group-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.daily-select-all{
+  appearance:none;border:1px solid rgba(167,139,250,.45);
+  background:rgba(167,139,250,.12);color:var(--purple,#7c3aed);
+  border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800;
+  cursor:pointer;line-height:1.3;flex:none;
+}
+.daily-select-all:hover{background:rgba(167,139,250,.22)}
+.daily-select-all.active{
+  background:linear-gradient(135deg,#a855f7,#7c3aed);color:#fff;border-color:transparent;
+}
+
 /* Gift-code dual modules: stack + order swap + dimmed inactive server */
 #codesStack{
   display: flex;
@@ -1613,7 +1627,7 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
     </svg>
 
     <div class="hero-content">
-      <div class="eyebrow" data-i18n="hero.eyebrow">🍑 非官方玩家攻略 · 綜合攻略 · 前七天／抓蟹／圖鑑</div>
+      <div class="eyebrow" data-i18n="hero.eyebrow">🍑 非官方玩家攻略 · 圖鑑 · 小工具 · 可自定義</div>
       <h1><span data-i18n="hero.title1">星布谷地</span></h1>
       <p class="lead" data-i18n="hero.lead">把食譜、友鄰、生物、花卉、樹木、家具、穿搭、兌換碼與每日清單通通收進同一個抽屜：可搜尋、可篩選、可備料計算，也能隨手新增自己的圖鑑筆記。以遊戲內正式資料與公開測試整理為準；所有進度只存在你的瀏覽器。</p>
       <div class="stats" id="statPills"></div>
@@ -3189,7 +3203,7 @@ const I18N = {
     'guide.h2': '🍑 本該桃過的坑',
     'guide.newbieTitle': '🧭 新手開荒攻略',
     'guide.sub': '前七天、抓蟹與避坑',
-    'hero.eyebrow': '🍑 非官方玩家攻略 · 綜合攻略 · 前七天／抓蟹／圖鑑',
+    'hero.eyebrow': '🍑 非官方玩家攻略 · 圖鑑 · 小工具 · 可自定義',
     'hero.title1': '星布谷地',
     'hero.title2': '',
     'hero.lead': '把食譜、友鄰、生物、花卉、樹木、家具、穿搭、兌換碼與每日清單通通收進同一個抽屜：可搜尋、可篩選、可備料計算，也能隨手新增自己的圖鑑筆記。以遊戲內正式資料與公開測試整理為準；所有進度只存在你的瀏覽器。',
@@ -3235,7 +3249,7 @@ const I18N = {
     'reverse.count': '共 {n} 筆',
     'reverse.col1': '物品／標籤',
     'search.ph': '全站搜尋：食譜、生物、家具、穿搭…',
-    'hero.eyebrow': '🍑 非官方玩家攻略 · 綜合攻略 · 前七天／抓蟹／圖鑑',
+    'hero.eyebrow': '🍑 非官方玩家攻略 · 圖鑑 · 小工具 · 可自定義',
     'hero.lead': '把食譜、友鄰、生物、花卉、樹木、家具、穿搭、兌換碼與每日清單通通收進同一個抽屜：可搜尋、可篩選、可備料計算，也能隨手新增自己的圖鑑筆記。'
   },
   'zh-CN': {
@@ -3244,7 +3258,7 @@ const I18N = {
     'brand': '有毒多汁水蜜桃的星布谷地攻略',
     'guide.h2': '🍑 本该桃过的坑',
     'guide.sub': '前七天、抓蟹与避坑',
-    'hero.eyebrow': '🍑 非官方玩家攻略 · 综合攻略 · 前七天／抓蟹／图鉴',
+    'hero.eyebrow': '🍑 非官方玩家攻略 · 图鉴 · 小工具 · 可自定义',
     'hero.title1': '星布谷地',
     'hero.title2': '',
     'hero.lead': '把食谱、友邻、生物、花卉、树木、家具、穿搭、兑换码与每日清单通通收进同一个抽屉：可搜索、可筛选、可备料计算，也能随手新增自己的图鉴笔记。以游戏内正式资料与公开测试整理为准；所有进度只存在你的浏览器。',
@@ -3288,7 +3302,7 @@ const I18N = {
     'reverse.count': '共 {n} 笔',
     'reverse.col1': '物品／标签',
     'search.ph': '全站搜索：食谱、生物、家具、穿搭…',
-    'hero.eyebrow': '🍑 非官方玩家攻略 · 综合攻略 · 前七天／抓蟹／图鉴',
+    'hero.eyebrow': '🍑 非官方玩家攻略 · 图鉴 · 小工具 · 可自定义',
     'hero.lead': '把食谱、友邻、生物、花卉、树木、家具、穿搭、兑换码与每日清单通通收进同一个抽屉：可搜索、可筛选、可备料计算，也能随手新增自己的图鉴笔记。'
   },
   'en': {
@@ -3297,7 +3311,7 @@ const I18N = {
     'brand': 'Toxic Juicy Peach · Petit Planet Guide',
     'guide.h2': '🍑 Starter Pitfalls',
     'guide.sub': 'First 7 days · Crab tips',
-    'hero.eyebrow': '🍑 Fan guide · First 7 days / Crab / Catalog',
+    'hero.eyebrow': '🍑 Unofficial Fan Guide · Compendium · Tools · Customizable',
     'hero.title1': 'Petit Planet',
     'hero.title2': '',
     'hero.lead': 'Recipes, neighbors, creatures, flowers, trees, furniture, outfits, codes and daily list in one place. Searchable, filterable, with prep tools and notes. Based on public-beta / data; progress stays in your browser only.',
@@ -3341,7 +3355,7 @@ const I18N = {
     'reverse.count': '{n} results',
     'reverse.col1': 'Item / Tag',
     'search.ph': 'Search recipes, creatures, furniture, outfits…',
-    'hero.eyebrow': '🍑 Fan guide · First 7 days / Crab / Catalog',
+    'hero.eyebrow': '🍑 Unofficial Fan Guide · Compendium · Tools · Customizable',
     'hero.lead': 'Recipes, neighbors, creatures, flowers, trees, furniture, outfits, codes and daily list in one drawer: searchable, filterable, prep calculator, and custom notes.'
   },
   'ja': {
@@ -3350,7 +3364,7 @@ const I18N = {
     'brand': '有毒多汁水蜜桃の星布谷地攻略',
     'guide.h2': '🍑 初心者の落とし穴',
     'guide.sub': '最初の7日・カニ攻略',
-    'hero.eyebrow': '🍑 非公式ガイド · 最初の7日／カニ／図鑑',
+    'hero.eyebrow': '🍑 非公式ファン攻略・図鑑・ツール・カスタマイズ可能',
     'hero.title1': '星布谷地',
     'hero.title2': '',
     'hero.lead': 'レシピ・隣人・生物・花・木・家具・コーデ・コード・デイリーを一つに。検索・フィルタ・材料計算・メモ対応。公測／準拠。進捗はこのブラウザのみに保存。',
@@ -3393,7 +3407,7 @@ const I18N = {
     'reverse.count': '{n} 件',
     'reverse.col1': 'アイテム／タグ',
     'search.ph': 'レシピ・生物・家具・コーデを検索…',
-    'hero.eyebrow': '🍑 非公式ガイド · 最初の7日／カニ／図鑑',
+    'hero.eyebrow': '🍑 非公式ファン攻略・図鑑・ツール・カスタマイズ可能',
     'hero.lead': 'レシピ・隣人・生物・花・木・家具・コーデ・コード・デイリーを一つの引き出しに。検索・フィルタ・材料計算・カスタムメモ対応。'
   }
 };
@@ -5549,7 +5563,8 @@ function recipeCard(r){
     : '';
   const lvTxt = (r.lv != null && r.lv !== '') ? ('廚藝 ' + r.lv + ' 級') : '待補充';
   const stamTxt = (r.stam != null && r.stam !== '') ? ('體力 ' + r.stam) : '待補充';
-  return '<article class="card recipe-card" data-id="' + esc(r.id) + '">' +
+  return '<article class="card recipe-card' + (isCollected(r) ? ' collected' : '') + '" data-id="' + esc(r.id) + '">' +
+    collectBox(r) +
     '<h3><span class="wiki-tag" data-entity-name="' + esc(r.name) + '" title="查食譜">' + esc(r.name) + '</span></h3>' +
     '<div class="sub">' + (subParts.length ? esc(subParts.join(' · ')) : (hasMats ? '' : pending)) + '</div>' +
     (tagsMeta ? '<div class="recipe-tags">' + tagsMeta + '</div>' : '') +
@@ -6149,7 +6164,8 @@ function renderCrops(){
       return '<span class="rainbow-pill">' + esc(label) + '<b>' + (price == null ? '待補充' : price) + '</b></span>';
     });
     const rainbow = rainbowList.join('');
-    return '<article class="card plant-card" data-id="' + esc(c.id) + '">' +
+    return '<article class="card plant-card' + (isCollected(c) ? ' collected' : '') + '" data-id="' + esc(c.id) + '">' +
+      collectBox(c) +
       '<div class="plant-top"><div><h3>' + esc(c.name) + '</h3><div class="sub">' + esc(c.category) + ' · 5 種形態 · ' + (c.rainbowCount || c.rainbow.length || 4) + ' 種煥彩果王</div></div></div>' +
       '<div class="form-grid">' + forms + '</div>' +
       '<div class="crop-rainbow"><span style="font-size:10.5px;color:var(--muted);font-weight:800">煥彩果王：</span>' + rainbow + '</div>' +
@@ -6198,7 +6214,8 @@ function renderTrees(){
   let list = DB.trees.filter(t => !q || (t.name + ' ' + t.seedSource + ' ' + t.desc + ' ' + t.note).toLowerCase().includes(q));
   $('#treeCount').textContent = list.length;
   $('#treeGrid').innerHTML = list.map(t =>
-    '<article class="card plant-card" data-id="' + esc(t.id) + '">' +
+    '<article class="card plant-card' + (isCollected(t) ? ' collected' : '') + '" data-id="' + esc(t.id) + '">' +
+      collectBox(t) +
       '<h3>🌳 ' + esc(t.name) + '</h3>' +
       '<div class="sub">' + esc(t.size) + '</div>' +
       '<div class="kv"><span>種子來源</span><b>' + esc(t.seedSource) + '</b></div>' +
@@ -6651,9 +6668,11 @@ function renderDaily(){
   if (bar) bar.style.width = (all.length ? (done / all.length * 100) : 0) + '%';
   const groupsEl = $('#dailyGroups');
   if (!groupsEl) return;
-  groupsEl.innerHTML = DAILY_GROUPS.map(g => {
+  groupsEl.innerHTML = DAILY_GROUPS.map((g, gi) => {
     const groupDone = g.tasks.filter(t => state.daily[t[0]]).length;
-    return '<div class="daily-group"><div class="daily-group-head"><span>' + g.icon + '</span><h3>' + esc(g.title) + '</h3><span class="count">' + groupDone + ' / ' + g.tasks.length + '</span></div><div class="daily-tasks">' +
+    const allOn = groupDone === g.tasks.length && g.tasks.length > 0;
+    const selLabel = allOn ? '☑ 取消全選' : '☑ 一鍵全選';
+    return '<div class="daily-group" data-daily-group="' + gi + '"><div class="daily-group-head"><button type="button" class="daily-select-all' + (allOn ? ' active' : '') + '" data-daily-select-all="' + gi + '" aria-label="一鍵全選此分區">' + selLabel + '</button><span>' + g.icon + '</span><h3>' + esc(g.title) + '</h3><span class="count">' + groupDone + ' / ' + g.tasks.length + '</span></div><div class="daily-tasks">' +
       g.tasks.map(t => {
         const checked = !!state.daily[t[0]];
         let desc = esc(t[2]);
@@ -6783,10 +6802,13 @@ function updateCountdowns(){
 // ---------- 收集進度 ----------
 function progressCategories(){
   return [
-    { key:'creatures', label:'生物圖鑑', icon:'🐟', items:DB.creatures, tab:'creatures' },
-    { key:'flowers', label:'花卉', icon:'🌺', items:DB.flowers, tab:'plants', sub:'flowers' },
-    { key:'furniture', label:'家具', icon:'🪑', items:DB.furniture, tab:'furniture' },
-    { key:'outfits', label:'穿搭', icon:'👗', items:DB.outfits, tab:'outfits' }
+    { key:'recipes', label:'食譜', icon:'🍲', items:DB.recipes || [], tab:'recipes' },
+    { key:'creatures', label:'生物圖鑑', icon:'🐟', items:DB.creatures || [], tab:'creatures' },
+    { key:'crops', label:'農作物', icon:'🌾', items:DB.crops || [], tab:'plants', sub:'crops' },
+    { key:'flowers', label:'花卉', icon:'🌺', items:DB.flowers || [], tab:'plants', sub:'flowers' },
+    { key:'trees', label:'樹木', icon:'🌳', items:DB.trees || [], tab:'plants', sub:'trees' },
+    { key:'furniture', label:'家具', icon:'🪑', items:DB.furniture || [], tab:'furniture' },
+    { key:'outfits', label:'穿搭', icon:'👗', items:DB.outfits || [], tab:'outfits' }
   ];
 }
 function renderProgress(){
@@ -8310,6 +8332,32 @@ function bindEvents(){
     const t = e.target;
     if (t && t.matches && t.matches('input[type="checkbox"][data-daily]')){
       onDailyCheckboxChange(t);
+      return;
+    }
+    // Catalog collect checkboxes — sync localStorage + progress page
+    if (t && t.matches && t.matches('input.collect[data-collect], input[type="checkbox"][data-collect]')){
+      const id = t.getAttribute('data-collect');
+      if (!id) return;
+      if (typeof toggleCollected === 'function') toggleCollected(id, !!t.checked);
+      const card = t.closest('.card');
+      if (card) card.classList.toggle('collected', !!t.checked);
+      // Live refresh progress counters if progress view is open or exists
+      if (typeof renderProgress === 'function') {
+        try { renderProgress(); } catch (_) {}
+      }
+      // Refresh tab-local collected counters without full re-render
+      try {
+        if (state.activeTab === 'creatures' && typeof renderCreatureFilters === 'function') renderCreatureFilters();
+        if (state.activeTab === 'furniture' && typeof renderFurnitureFilters === 'function') renderFurnitureFilters();
+        if (state.activeTab === 'outfits' && typeof renderOutfits === 'function') {
+          const oc = document.getElementById('outfitCollected');
+          if (oc && DB.outfits) oc.textContent = (DB.outfits||[]).filter(function(o){ return state.collected && state.collected[o.id]; }).length;
+        }
+        if (state.activeTab === 'plants') {
+          // crop/flower/tree counters update on next renderPlants if needed
+        }
+      } catch (_) {}
+      return;
     }
   }, true);
 
@@ -8324,6 +8372,24 @@ function bindEvents(){
     const modal = document.getElementById('dailyCompleteModal');
     if (modal && e.target === modal){
       hideDailyCompleteModal();
+    }
+    // Daily group one-click select / deselect all
+    const selAll = e.target.closest && e.target.closest('[data-daily-select-all]');
+    if (selAll){
+      e.preventDefault();
+      const gi = parseInt(selAll.getAttribute('data-daily-select-all'), 10);
+      const g = DAILY_GROUPS[gi];
+      if (!g) return;
+      if (!state.daily) state.daily = {};
+      const allOn = g.tasks.every(function(t){ return !!state.daily[t[0]]; });
+      g.tasks.forEach(function(t){
+        if (allOn) delete state.daily[t[0]];
+        else state.daily[t[0]] = true;
+      });
+      try { saveState(); } catch (_) {}
+      if (typeof renderDaily === 'function') renderDaily();
+      if (!allOn && typeof checkDailyAllComplete === 'function') checkDailyAllComplete();
+      return;
     }
   });
 
@@ -8465,6 +8531,27 @@ function bindEvents(){
           if (typeof toast === 'function') toast('複製失敗，請手動選取。');
         }
       })();
+      return;
+    }
+    // Catalog / islet collect toggle (button form)
+    const collectBtn = e.target.closest('button[data-collect], [data-collect].mini-btn');
+    if (collectBtn && !collectBtn.matches('input')){
+      e.preventDefault();
+      const id = collectBtn.getAttribute('data-collect');
+      if (id){
+        const next = !(state.collected && state.collected[id]);
+        if (typeof toggleCollected === 'function') toggleCollected(id, next);
+        const card = collectBtn.closest('.card');
+        if (card) card.classList.toggle('collected', next);
+        if (typeof renderProgress === 'function') { try { renderProgress(); } catch(_){} }
+        // Re-render current tab lightly when possible
+        if (state.activeTab === 'islets' && typeof renderIslets === 'function') renderIslets();
+        else if (state.activeTab === 'creatures' && typeof renderCreatures === 'function') renderCreatures();
+        else if (state.activeTab === 'plants' && typeof renderPlants === 'function') renderPlants();
+        else if (state.activeTab === 'furniture' && typeof renderFurniture === 'function') renderFurniture();
+        else if (state.activeTab === 'outfits' && typeof renderOutfits === 'function') renderOutfits();
+        else if (state.activeTab === 'recipes' && typeof renderRecipes === 'function') renderRecipes();
+      }
       return;
     }
     // Gift codes: mark claimed (localStorage)
