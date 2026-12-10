@@ -1384,6 +1384,95 @@ html[data-theme="dark"] #privacyConsentModal .privacy-consent-card p{
 #privacyConsentModal .privacy-consent-close:hover{ background:#7c3aed; color:#fff; }
 #privacyConsentModal .privacy-consent-close[hidden]{ display:none !important; }
 
+/* Daily checklist completion celebration modal (body-level, mobile-safe) */
+#dailyCompleteModal.modal{
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  z-index: 99999 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(28, 9, 55, .62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-sizing: border-box;
+}
+#dailyCompleteModal[hidden]{ display: none !important; }
+#dailyCompleteModal .daily-complete-card{
+  width: min(420px, 100%);
+  max-height: min(80dvh, 560px);
+  overflow: auto;
+  background: var(--card, #fff);
+  color: var(--ink, #1f1630);
+  border: 1.5px solid rgba(167,139,250,.45);
+  border-radius: 20px;
+  padding: 28px 22px 20px;
+  box-shadow: 0 24px 60px rgba(91,33,182,.28);
+  text-align: center;
+}
+#dailyCompleteModal .daily-complete-card h2{
+  margin: 0 0 10px;
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: var(--purple, #7c3aed);
+  line-height: 1.35;
+}
+#dailyCompleteModal .daily-complete-lead{
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0 0 18px;
+  opacity: .92;
+}
+#dailyCompleteModal .daily-complete-actions{
+  display: flex;
+  justify-content: center;
+}
+#dailyCompleteModal .daily-complete-btn{
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  width: 100%;
+  max-width: 280px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 14px;
+  color: #fff;
+  background: linear-gradient(135deg, #a855f7, #7c3aed);
+  box-shadow: 0 10px 24px rgba(124,58,237,.35);
+}
+#dailyCompleteModal .daily-complete-btn:hover{
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
+  background: rgba(28, 16, 48, .96);
+  color: #f3e8ff;
+  border-color: rgba(167,139,250,.4);
+}
+
+/* Gift-code dual modules: stack + order swap + dimmed inactive server */
+#codesStack{
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.code-module{
+  transition: opacity .25s ease, filter .25s ease;
+}
+.code-module.server-dimmed{
+  opacity: 0.45;
+  filter: grayscale(100%);
+}
+.code-module-title{
+  font-weight: 900;
+  font-size: 15px;
+  margin: 0 0 10px;
+  color: var(--purple, #7c3aed);
+}
 
 .achieve-tag{
   cursor: pointer;
@@ -1706,12 +1795,15 @@ html[data-theme="dark"] #privacyConsentModal .privacy-consent-card p{
       <button class="chip" type="button" data-code-server="cn">🇨🇳 國服 / 大陸服</button>
     </div>
     <p class="note" id="codeSummary"></p>
-    <p class="source-line" id="codeSourceLine">官方活動與兌換碼請以遊戲內及官方公告為準。拼字以遊戲內實際兌換為準。</p>
-    <div class="grid" id="codeGrid"></div>
-    <div id="cnCodePanel" hidden>
-      <div class="panel" style="margin-top:4px">
-        <div class="panel-title">🇨🇳 國服加碼・平台頭像碼 <span class="spacer"></span><span class="count">不列入國際服統計</span></div>
-        <p class="note" style="margin:8px 0 10px">國際服與國服序號不通用；以下只給有玩國服的玩家備用。獎勵以遊戲內郵件為準，過期或額滿就無效。</p>
+    <p class="source-line" id="codeSourceLine">官方活動與兌換碼請以遊戲內及官方公告為準。拼字以遊戲內實際兌換為準。國際服與國服序號不通用。</p>
+    <div id="codesStack">
+      <div class="code-module" id="intlCodeModule" data-code-module="intl" style="order:1">
+        <div class="code-module-title">🌐 國際服 / 台港澳服 兌換碼專區</div>
+        <div class="grid" id="codeGrid"></div>
+      </div>
+      <div class="code-module" id="cnCodeModule" data-code-module="cn" style="order:2">
+        <div class="code-module-title">CN 國服 / 大陸服 兌換碼專區</div>
+        <p class="note" style="margin:0 0 10px">國際服與國服序號不通用；以下僅供國服玩家備用。獎勵以遊戲內郵件為準，過期或額滿即無效。</p>
         <div class="grid" id="cnCodeGrid"></div>
       </div>
     </div>
@@ -2476,101 +2568,30 @@ html[data-theme="dark"] #privacyConsentModal .privacy-consent-card p{
     </div>
     <div id="shopBuyPanel">
       <div class="panel">
-        <div class="panel-title">🛒 商店真實價目與每日限購清單</div>
-        <p class="note" style="margin-top:8px">價格與限購以遊戲內實際顯示為準；未公開冷門品項標示「待補充」。星錨每日限購 3 個，建議上線優先買滿。</p>
+        <div class="panel-title">🛒 常見商店商品（參考）</div>
         <div class="table-wrap" style="margin-top:10px">
           <table>
-            <thead><tr><th>商店／來源</th><th>商品</th><th>買入價</th><th>限購／備註</th></tr></thead>
+            <thead><tr><th>商店</th><th>商品</th><th>買入價</th><th>備註</th></tr></thead>
             <tbody id="shopBuyBody">
-              <tr><td>洛米電視／星海</td><td>⚓ 星錨</td><td>待補充</td><td><b>每日限購 3 個</b>（06:00 刷新）；星海旅行核心消耗</td></tr>
-              <tr><td>格連商店</td><td>小麥／稻米／玉米種子</td><td>待補充</td><td>常駐或依解鎖刷新；穩產主食</td></tr>
-              <tr><td>格連商店</td><td>番茄／馬鈴薯／胡蘿蔔種子</td><td>待補充</td><td>基礎蔬果；可作料理與農市</td></tr>
-              <tr><td>格連商店</td><td>辣椒種子（塔法）／甜瓜種子（禾夏）</td><td>待補充</td><td>星系特產；可跨星系於對應格連購買</td></tr>
-              <tr><td>格連商店</td><td>原生花種子（月季／雛菊／百合或向日葵／帝王花／朱頂紅）</td><td>待補充</td><td>依開局星系常駐；另一星系花種可於星海或好友購買</td></tr>
-              <tr><td>格連商店</td><td>基礎肥料／高級肥料</td><td>待補充</td><td>大面積田首選；雜草可自製基礎肥料</td></tr>
-              <tr><td>牧場相關</td><td>鮮奶／雞蛋</td><td>待補充</td><td>每日限量；早上購買較新鮮</td></tr>
-              <tr><td>工具／消耗</td><td>魚餌、鎬斧耗材、灑水相關</td><td>待補充</td><td>依工具等級解鎖；探索與釣魚必備</td></tr>
+              <tr><td>種子店</td><td>小麥種子</td><td>🪙 低價</td><td>前期穩產主食</td></tr>
+              <tr><td>種子店</td><td>番茄／辣椒種子</td><td>🪙 中價</td><td>經濟作物，適合衝售價</td></tr>
+              <tr><td>雜貨店</td><td>基礎肥料</td><td>🪙 低價</td><td>大面積田首選</td></tr>
+              <tr><td>雜貨店</td><td>魚餌／工具耗材</td><td>🪙 視等級</td><td>探索與釣魚必備</td></tr>
+              <tr><td>牧場相關</td><td>鮮奶／雞蛋</td><td>🪙 日更限量</td><td>早上購買較新鮮</td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </div>
     <div id="shopSellPanel" hidden>
-      <div class="panel" id="shopProfitPanel">
-        <div class="panel-title">💰 回本／加工利潤對比表</div>
-        <p class="note" style="margin-top:8px">判斷手上食材該「直接趁農市高價賣」還是「做成料理再賣」。菜名可點擊跳轉《桃醉大廚神》查看配方。</p>
-        <div class="table-wrap" style="margin-top:10px">
-          <table>
-            <thead><tr><th>食材／作物類型</th><th>建議處理方式</th><th>核心利潤邏輯</th><th>推薦加工料理</th></tr></thead>
-            <tbody>
-              <tr>
-                <td><b>夢幻果王／煥彩果王</b><br><small>稀有變異作物</small></td>
-                <td>🔥 絕對直接賣<br>（趁好友高價農市）</td>
-                <td>果王與煥彩果王基礎售價極高，搭配好友島農市高價倍率直接出售（單日上限約 50 個）收益遠超加工；拿去煮菜會被當普通食材消耗而大虧。</td>
-                <td>不建議加工<br>（直接農市高價出售）</td>
-              </tr>
-              <tr>
-                <td><b>一般品質基礎農作物</b><br><small>小麥、番茄、馬鈴薯、高麗菜、胡蘿蔔等</small></td>
-                <td>🍳 烹飪加工成料理後再賣</td>
-                <td>普通品質單賣碎錢較低；經煮鍋／烤箱加工後（尤其運氣好變成夢幻料理）價值與體力換算比提升，還能刷烹飪熟練度與探索食譜成就。</td>
-                <td>
-                  <a href="#" class="wiki-jump" data-entity-name="地三鮮">地三鮮</a>、
-                  <a href="#" class="wiki-jump" data-entity-name="番茄烤薯餅">番茄烤薯餅</a>、
-                  <a href="#" class="wiki-jump" data-entity-name="炒鮮蔬">炒鮮蔬</a>、
-                  <a href="#" class="wiki-jump" data-entity-name="外婆菜飯">外婆菜飯</a>
-                </td>
-              </tr>
-              <tr>
-                <td><b>多餘普通魚類／基礎趕海貝類</b></td>
-                <td>🍳 加工成海鮮／烤魚料理<br>（金色稀有魚則直接賣或進萬象館）</td>
-                <td>白色／紫色常見魚蝦蟹加工成料理可提升售價；金色特等稀有魚優先捐贈萬象館，重複的再高價出售。</td>
-                <td>
-                  <a href="#" class="wiki-jump" data-entity-name="果酥烤魚">果酥烤魚</a>、
-                  <a href="#" class="wiki-jump" data-entity-name="家常什錦砂鍋">家常什錦砂鍋</a>
-                </td>
-              </tr>
-              <tr>
-                <td><b>蘋果、酪梨、芒果、竹子等</b><br><small>果樹與採集產物</small></td>
-                <td>🎁 優先留作友鄰日常送禮<br>（300% 喜愛），多餘再加工甜點／飲品</td>
-                <td>零成本採集物送給對應友鄰換親密度獎勵性價比最高；倉庫爆滿時可製成水果甜點或花果茶出售。</td>
-                <td>
-                  <a href="#" class="wiki-jump" data-entity-name="和煦花果茶">和煦花果茶</a>、
-                  <a href="#" class="wiki-jump" data-entity-name="馥郁瓜果茶">馥郁瓜果茶</a>、
-                  <a href="#" class="wiki-jump" data-entity-name="熾汁多果串燒">熾汁多果串燒</a>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <div class="panel" id="shopMoneyGuidePanel" style="margin-top:14px">
-        <div class="panel-title">🏆 《星布谷地》最強賺碎錢終極攻略</div>
-        <p class="note" style="margin-top:8px">四大核心流派整合；依當日農市、體力與星海排程搭配使用。</p>
-        <div class="grid" style="margin-top:12px">
-          <article class="card">
-            <h3>① 農市「串門比價」高拋法</h3>
-            <div class="sub">每日核心收入</div>
-            <div class="desc"><b>黃金時間：</b>農市價格每日 <b>12:00</b> 與 <b>20:00</b> 準時刷新兩次。<br><br><b>操作技巧：</b>自家農市價格低迷時先囤貨，透過好友列表或小街角查看好友島農市收購倍率，挑選最高價島嶼一口氣賣出（每種作物／果王單日上限約 50 個），單日可賺取大量碎錢。</div>
-            <div class="tags"><span class="tag gold">核心日收</span><span class="tag">12:00／20:00</span></div>
-          </article>
-          <article class="card">
-            <h3>② 規模化種植與「刷果王」流</h3>
-            <div class="sub">穩定暴利</div>
-            <div class="desc"><b>操作技巧：</b>盡早解鎖並擴建農田（朝 40 格滿編邁進），每天按時澆水、拔雜草並施用肥料（可用免費雜草製作），提高收成時產出「豐碩」、「夢幻果王」與「煥彩果王」的機率——一顆果王可抵數十顆普通作物。</div>
-            <div class="tags"><span class="tag green">穩產暴利</span><span class="tag">果王優先</span></div>
-          </article>
-          <article class="card">
-            <h3>③ 退潮趕海與夜釣「金品水產」流</h3>
-            <div class="sub">零成本高回報</div>
-            <div class="desc"><b>黃金時間：</b>每日三次退潮窗口——<b>05:00–07:00 晨曦早潮</b>、<b>17:00–19:00 夕陽晚潮</b>、<b>20:00–23:00 星夜大潮</b>。<br><br>搭配料理的「釣魚之力」與「輕盈潛行」Buff，專攻金色／幻彩大魚影與高價甲殼類（螯龍蝦、稀有螃蟹），零成本純賺碎錢。</div>
-            <div class="tags"><span class="tag blue">零成本</span><span class="tag">退潮窗口</span></div>
-          </article>
-          <article class="card">
-            <h3>④ 日常訂單與高性價比加工清倉流</h3>
-            <div class="sub">清倉庫變現</div>
-            <div class="desc"><b>操作技巧：</b>每日 06:00 重置後優先完成高報酬日常訂單；倉庫裡堆積的低星級普通農作物與魚類，批量烹飪成高售價熟食料理後統一清倉變現，同時推進烹飪足跡與成就。</div>
-            <div class="tags"><span class="tag">訂單優先</span><span class="tag">加工清倉</span></div>
-          </article>
+      <div class="panel">
+        <div class="panel-title">💰 高價收購專區</div>
+        <p class="note" style="margin-top:8px">作物收購價每日約 <b>12:00</b>、<b>20:00</b> 更新（以伺服器時間為準）。蘑菇旁特殊收購、辣椒與小麥等經濟作物請對照當日高價再出手。</p>
+        <div class="grid" style="margin-top:10px">
+          <article class="card"><h3>🍄 蘑菇／菌類</h3><div class="desc">部分時段雜貨或特殊收購點會開高價；採集後先看收購看板再賣。</div><div class="tags"><span class="tag gold">高波動</span></div></article>
+          <article class="card"><h3>🌶️ 辣椒</h3><div class="desc">經濟作物代表；高價時整批賣出效益佳，低價可暫存倉庫。</div><div class="tags"><span class="tag gold">經濟作物</span></div></article>
+          <article class="card"><h3>🌾 小麥</h3><div class="desc">產量大、週轉快；適合作為穩定現金流，高價日可清倉。</div><div class="tags"><span class="tag green">穩產</span></div></article>
+          <article class="card"><h3>🍅 番茄等蔬果</h3><div class="desc">品質（奇異／豐碩／果王）越高售價越高；肥料＋澆水再出手。</div><div class="tags"><span class="tag">品質溢價</span></div></article>
         </div>
       </div>
     </div>
@@ -2791,6 +2812,17 @@ html[data-theme="dark"] #privacyConsentModal .privacy-consent-card p{
     </div>
   </div>
 </div>
+</div>
+
+<!-- Daily checklist 100% completion modal (mounted at body level for mobile) -->
+<div class="modal" id="dailyCompleteModal" hidden role="dialog" aria-modal="true" aria-labelledby="dailyCompleteTitle">
+  <div class="daily-complete-card" role="document">
+    <h2 id="dailyCompleteTitle">🎉 恭喜你肝帝！你真的太棒了！</h2>
+    <p class="daily-complete-lead" id="dailyCompleteLead">今日打卡清單已全部完成，休息一下再繼續種星吧～</p>
+    <div class="daily-complete-actions">
+      <button type="button" class="daily-complete-btn" id="dailyCompleteCloseBtn">太棒了 / 關閉</button>
+    </div>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -5020,7 +5052,6 @@ const VIEW = {
   guide:    { topic: 'newbie', newbieOpen: true },
   wiki:     { cat: '全部', device: 'phone', page: 60 },
   codes:    { server: 'intl' },
-  shops:    { sub: 'buy' },
   events:   { sub: 'official' },
   recipes:  { tool: '全部', cat: '全部', lv: '不限', effect: '全部', tags: new Set(), rank: '', sort: '', page: 60 },
   gifts:    { npc: '全部' },
@@ -5339,53 +5370,77 @@ function renderCodes(){
   const tabs = $('#codeServerTabs');
   if (tabs){
     tabs.querySelectorAll('[data-code-server]').forEach(b => {
-      b.classList.toggle('active', b.dataset.codeServer === VIEW.codes.server);
+      b.classList.toggle('active', (b.getAttribute('data-code-server') || b.dataset.codeServer) === VIEW.codes.server);
     });
   }
-  const cnPanel = $('#cnCodePanel');
-  if (cnPanel) cnPanel.hidden = !isCN;
-  const codeGrid = $('#codeGrid');
-  if (codeGrid) codeGrid.hidden = isCN;
 
-  if (isCN){
-    const claimedCN = (DB.codesCN || []).filter(c => state.codes[c.id]).length;
-    $('#codeSummary').innerHTML = '🇨🇳 國服平台碼 <b>' + (DB.codesCN || []).length + '</b> 組（已標記 <b>' + claimedCN + '</b>）。國際服序號與此不通用。';
-    const cnWrap = $('#cnCodeGrid');
-    if (cnWrap){
-      cnWrap.innerHTML = (DB.codesCN || []).map(c => {
-        const isClaimed = !!state.codes[c.id];
-        return '<article class="card" data-id="' + esc(c.id) + '"' + (isClaimed ? ' style="opacity:.72"' : '') + '>' +
-          '<h3>🇨🇳 ' + esc(c.code) + '</h3>' +
-          '<div class="sub">' + esc(c.source || '國服') + '</div>' +
-          '<div class="desc">' + esc(c.note || '國服專用，以遊戲內郵件為準。') + '</div>' +
-          '<div class="kv"><span>期限</span><b>' + esc(c.expiry || '以公告為準') + '</b></div>' +
-          '<div class="card-actions">' +
-            '<button class="mini-btn" type="button" data-copy-code="' + esc(c.id) + '">📋 一鍵複製</button>' +
-            '<button class="mini-btn" type="button" data-claim-code="' + esc(c.id) + '">' + (isClaimed ? '✓ 已領取' : '標記已領取') + '</button>' +
-          '</div></article>';
-      }).join('') || emptyBox('目前沒有國服碼。');
+  // Dual independent modules: reorder + dim inactive server
+  const intlMod = document.getElementById('intlCodeModule');
+  const cnMod = document.getElementById('cnCodeModule');
+  if (intlMod && cnMod){
+    if (isCN){
+      cnMod.style.order = '1';
+      intlMod.style.order = '2';
+      cnMod.classList.remove('server-dimmed');
+      intlMod.classList.add('server-dimmed');
+    } else {
+      intlMod.style.order = '1';
+      cnMod.style.order = '2';
+      intlMod.classList.remove('server-dimmed');
+      cnMod.classList.add('server-dimmed');
     }
-    return;
   }
 
-  const claimed = DB.codes.filter(c => state.codes[c.id]).length;
-  $('#codeSummary').innerHTML = '🌍 國際服 / 台港澳服 <b>' + DB.codes.length + '</b> 組、已領取 <b>' + claimed + '</b> 組。最後核對：2026-12-08。';
-  $('#codeGrid').innerHTML = DB.codes.map(c => {
-    const isClaimed = !!state.codes[c.id];
-    return '<article class="card" data-id="' + esc(c.id) + '"' + (isClaimed ? ' style="opacity:.72"' : '') + '>' +
-      '<h3>🎟️ ' + esc(c.code) + '</h3>' +
-      '<div class="sub">' + esc(c.source || '玩家整理') + '</div>' +
-      (c.rewards && c.rewards.length
-        ? '<div class="tags">' + c.rewards.map(r => tag((r.icon || '🎁') + ' ' + r.name + ' ×' + r.qty, 'gold')).join('') + '</div>'
-        : '<div class="desc">' + esc(c.note || '兌換後在遊戲內郵件箱領取獎勵。') + '</div>') +
-      '<div class="kv" style="margin-top:7px"><span>期限</span><b>' + esc(expiryLabel(c.expiry)) + '</b></div>' +
-      '<div class="kv"><span>來源</span><b>' + esc(c.source || '玩家整理') + '</b></div>' +
-      '<div class="card-actions">' +
-        '<button class="mini-btn" type="button" data-copy-code="' + esc(c.id) + '">📋 一鍵複製</button>' +
-        '<button class="mini-btn" type="button" data-claim-code="' + esc(c.id) + '">' + (isClaimed ? '✅ 已領取' : '標記已領取') + '</button>' +
-        (c.custom ? '<button class="mini-btn danger" type="button" data-del-custom="' + esc(c.id) + '">刪除</button>' : '') +
-      '</div></article>';
-  }).join('');
+  const claimedIntl = (DB.codes || []).filter(c => state.codes[c.id]).length;
+  const claimedCN = (DB.codesCN || []).filter(c => state.codes[c.id]).length;
+  const sumEl = $('#codeSummary');
+  if (sumEl){
+    if (isCN){
+      sumEl.innerHTML = '🇨🇳 國服兌換碼 <b>' + (DB.codesCN || []).length + '</b> 組（已標記 <b>' + claimedCN + '</b>）。國際服序號與此不通用。';
+    } else {
+      sumEl.innerHTML = '🌍 國際服 / 台港澳服 <b>' + (DB.codes || []).length + '</b> 組、已領取 <b>' + claimedIntl + '</b> 組。最後核對：2026-12-08。';
+    }
+  }
+
+  // Always render both grids so order swap keeps content visible
+  const cnWrap = $('#cnCodeGrid');
+  if (cnWrap){
+    cnWrap.innerHTML = (DB.codesCN || []).map(c => {
+      const isClaimed = !!state.codes[c.id];
+      // Avoid third-party site names on frontend; keep generic source labels
+      const src = String(c.source || '國服活動').replace(/TapTap|Bilibili|B站|米遊社|好遊快爆|微博|4399/gi, '官方／社群');
+      const note = String(c.note || '國服專用，以遊戲內郵件為準。').replace(/TapTap|Bilibili|B站|米遊社|好遊快爆|微博|4399/gi, '官方／社群');
+      return '<article class="card" data-id="' + esc(c.id) + '"' + (isClaimed ? ' style="opacity:.72"' : '') + '>' +
+        '<h3>🇨🇳 ' + esc(c.code) + '</h3>' +
+        '<div class="sub">' + esc(src) + '</div>' +
+        '<div class="desc">' + esc(note) + '</div>' +
+        '<div class="kv"><span>期限</span><b>' + esc(c.expiry || '以公告為準') + '</b></div>' +
+        '<div class="card-actions">' +
+          '<button class="mini-btn" type="button" data-copy-code="' + esc(c.id) + '">📋 一鍵複製</button>' +
+          '<button class="mini-btn" type="button" data-claim-code="' + esc(c.id) + '">' + (isClaimed ? '✓ 已領取' : '標記已領取') + '</button>' +
+        '</div></article>';
+    }).join('') || emptyBox('目前沒有國服碼。');
+  }
+
+  const codeGrid = $('#codeGrid');
+  if (codeGrid){
+    codeGrid.innerHTML = (DB.codes || []).map(c => {
+      const isClaimed = !!state.codes[c.id];
+      return '<article class="card" data-id="' + esc(c.id) + '"' + (isClaimed ? ' style="opacity:.72"' : '') + '>' +
+        '<h3>🎟️ ' + esc(c.code) + '</h3>' +
+        '<div class="sub">' + esc(c.source || '玩家整理') + '</div>' +
+        (c.rewards && c.rewards.length
+          ? '<div class="tags">' + c.rewards.map(r => tag((r.icon || '🎁') + ' ' + r.name + ' ×' + r.qty, 'gold')).join('') + '</div>'
+          : '<div class="desc">' + esc(c.note || '兌換後在遊戲內郵件箱領取獎勵。') + '</div>') +
+        '<div class="kv" style="margin-top:7px"><span>期限</span><b>' + esc(expiryLabel(c.expiry)) + '</b></div>' +
+        '<div class="kv"><span>來源</span><b>' + esc(c.source || '玩家整理') + '</b></div>' +
+        '<div class="card-actions">' +
+          '<button class="mini-btn" type="button" data-copy-code="' + esc(c.id) + '">📋 一鍵複製</button>' +
+          '<button class="mini-btn" type="button" data-claim-code="' + esc(c.id) + '">' + (isClaimed ? '✅ 已領取' : '標記已領取') + '</button>' +
+          (c.custom ? '<button class="mini-btn danger" type="button" data-del-custom="' + esc(c.id) + '">刪除</button>' : '') +
+        '</div></article>';
+    }).join('');
+  }
 }
 
 // ---------- 活動 ----------
@@ -6590,9 +6645,13 @@ const DAILY_GROUPS = [
 function renderDaily(){
   const all = DAILY_GROUPS.flatMap(g => g.tasks);
   const done = all.filter(t => state.daily[t[0]]).length;
-  $('#dailyDone').textContent = done + ' / ' + all.length;
-  $('#dailyBar').style.width = (done / all.length * 100) + '%';
-  $('#dailyGroups').innerHTML = DAILY_GROUPS.map(g => {
+  const doneEl = $('#dailyDone');
+  if (doneEl) doneEl.textContent = done + ' / ' + all.length;
+  const bar = $('#dailyBar');
+  if (bar) bar.style.width = (all.length ? (done / all.length * 100) : 0) + '%';
+  const groupsEl = $('#dailyGroups');
+  if (!groupsEl) return;
+  groupsEl.innerHTML = DAILY_GROUPS.map(g => {
     const groupDone = g.tasks.filter(t => state.daily[t[0]]).length;
     return '<div class="daily-group"><div class="daily-group-head"><span>' + g.icon + '</span><h3>' + esc(g.title) + '</h3><span class="count">' + groupDone + ' / ' + g.tasks.length + '</span></div><div class="daily-tasks">' +
       g.tasks.map(t => {
@@ -6604,6 +6663,85 @@ function renderDaily(){
         return '<label class="daily-task' + (checked ? ' done' : '') + '"><input type="checkbox" data-daily="' + t[0] + '"' + (checked ? ' checked' : '') + '><span class="task-text"><b>' + esc(t[1]) + '</b><span class="task-desc">' + desc + '</span></span><span class="mode">' + esc(t[3]) + '</span></label>';
       }).join('') + '</div></div>';
   }).join('');
+}
+
+// Daily 100% completion modal helpers (body-level, mobile-safe)
+function dailyCompleteI18n(){
+  const lang = (typeof state !== 'undefined' && state.lang) || document.documentElement.lang || 'zh-TW';
+  const map = {
+    'zh-TW': { title: '🎉 恭喜你肝帝！你真的太棒了！', lead: '今日打卡清單已全部完成，休息一下再繼續種星吧～', btn: '太棒了 / 關閉' },
+    'zh-CN': { title: '🎉 恭喜你肝帝！你真的太棒了！', lead: '今日打卡清单已全部完成，休息一下再继续种星吧～', btn: '太棒了 / 关闭' },
+    'en': { title: '🎉 Congrats, Hardcore Grinder! You are amazing!', lead: 'You finished every daily checklist item. Take a short break, then keep planting stars.', btn: 'Awesome / Close' },
+    'ja': { title: '🎉 お疲れさま！全部クリアだね！', lead: '今日のチェックリストを全部完了しました。少し休んでからまた星を育てよう。', btn: 'すごい / 閉じる' }
+  };
+  return map[lang] || map['zh-TW'];
+}
+function showDailyCompleteModal(){
+  const modal = document.getElementById('dailyCompleteModal');
+  if (!modal) return;
+  const t = dailyCompleteI18n();
+  const title = document.getElementById('dailyCompleteTitle');
+  const lead = document.getElementById('dailyCompleteLead');
+  const btn = document.getElementById('dailyCompleteCloseBtn');
+  if (title) title.textContent = t.title;
+  if (lead) lead.textContent = t.lead;
+  if (btn) btn.textContent = t.btn;
+  // Ensure modal is a direct child of body (avoid transform/overflow clipping on mobile)
+  if (modal.parentElement !== document.body){
+    document.body.appendChild(modal);
+  }
+  modal.hidden = false;
+  modal.removeAttribute('hidden');
+  modal.style.display = 'flex';
+}
+function hideDailyCompleteModal(){
+  const modal = document.getElementById('dailyCompleteModal');
+  if (!modal) return;
+  modal.hidden = true;
+  modal.setAttribute('hidden', '');
+  modal.style.display = 'none';
+}
+function checkDailyAllComplete(){
+  // Dynamic count from actual checkboxes in the DOM (includes newly added items)
+  const boxes = document.querySelectorAll('#dailyGroups input[type="checkbox"][data-daily]');
+  const totalItems = boxes.length;
+  if (totalItems <= 0) return;
+  let checkedItems = 0;
+  boxes.forEach(function(cb){ if (cb.checked) checkedItems++; });
+  if (checkedItems === totalItems){
+    showDailyCompleteModal();
+  }
+}
+function onDailyCheckboxChange(input){
+  if (!input || !input.getAttribute) return;
+  const id = input.getAttribute('data-daily');
+  if (!id) return;
+  if (!state.daily) state.daily = {};
+  // Read the NEW checked state after the change event has applied
+  state.daily[id] = !!input.checked;
+  try { saveState(); } catch (_) {}
+  // Update row style without full re-render (keeps focus / avoids mobile flicker)
+  const label = input.closest('.daily-task');
+  if (label) label.classList.toggle('done', !!input.checked);
+  // Refresh counters
+  const all = DAILY_GROUPS.flatMap(g => g.tasks);
+  const done = all.filter(t => state.daily[t[0]]).length;
+  const doneEl = $('#dailyDone');
+  if (doneEl) doneEl.textContent = done + ' / ' + all.length;
+  const bar = $('#dailyBar');
+  if (bar) bar.style.width = (all.length ? (done / all.length * 100) : 0) + '%';
+  // Group counts
+  document.querySelectorAll('#dailyGroups .daily-group').forEach(function(groupEl, gi){
+    const g = DAILY_GROUPS[gi];
+    if (!g) return;
+    const countEl = groupEl.querySelector('.daily-group-head .count');
+    if (countEl){
+      const groupDone = g.tasks.filter(t => state.daily[t[0]]).length;
+      countEl.textContent = groupDone + ' / ' + g.tasks.length;
+    }
+  });
+  // Trigger celebration after state + localStorage are updated
+  checkDailyAllComplete();
 }
 function dailyCycleKey(now = new Date()){
   const d = new Date(now);
@@ -7944,20 +8082,7 @@ const ACHIEVE_DATA = [
   { name:"同好的肯定", kind:"獨立稱號", cond:"在小街角主題活動中被他人點讚", reward:"其他成就・獎勵以遊戲內為準", cat:"其他成就", desc:"活動或特殊條件成就。" }
 ];
 function renderShops(){
-  if (!VIEW.shops) VIEW.shops = { sub: 'buy' };
-  const sub = VIEW.shops.sub || 'buy';
-  document.querySelectorAll('#shopSubtabs .subtab').forEach(function(b){
-    b.classList.toggle('active', (b.getAttribute('data-shop-sub') || '') === sub);
-  });
-  const buy = document.getElementById('shopBuyPanel');
-  const sell = document.getElementById('shopSellPanel');
-  if (buy) buy.hidden = sub !== 'buy';
-  if (sell) sell.hidden = sub !== 'sell';
-  // Smooth scroll into view for active panel
-  const target = sub === 'sell' ? sell : buy;
-  if (target && typeof target.scrollIntoView === 'function') {
-    try { target.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
-  }
+  // panels toggled by sub buttons
 }
 
 // ---------- 桃逛星嶼（星海小島出發對照） ----------
@@ -8180,6 +8305,28 @@ function renderAchievements(){
 
 
 function bindEvents(){
+  // Daily checklist: use change event so mobile touch sees the new checked state
+  document.addEventListener('change', function(e){
+    const t = e.target;
+    if (t && t.matches && t.matches('input[type="checkbox"][data-daily]')){
+      onDailyCheckboxChange(t);
+    }
+  }, true);
+
+  // Close daily complete modal
+  document.addEventListener('click', function(e){
+    const closeBtn = e.target.closest && e.target.closest('#dailyCompleteCloseBtn');
+    if (closeBtn){
+      e.preventDefault();
+      hideDailyCompleteModal();
+      return;
+    }
+    const modal = document.getElementById('dailyCompleteModal');
+    if (modal && e.target === modal){
+      hideDailyCompleteModal();
+    }
+  });
+
   document.addEventListener('click', (e) => {
     // 輕微觸覺回饋（主要互動元件）
     if (e.target.closest('.btn, .tab, .chip, .subtab, .mini-btn, .lang-btn, .collect, .privacy-btn, .font-size-bar button')){
@@ -8332,7 +8479,7 @@ function bindEvents(){
       if (typeof toast === 'function') toast(state.codes[id] ? '已標記領取' : '已取消標記');
       return;
     }
-    // Gift-code server toggle (intl / cn)
+    // Gift-code server toggle (intl / cn) — reorder modules + highlight
     const codeSrv = e.target.closest('[data-code-server]');
     if (codeSrv){
       e.preventDefault();
