@@ -405,6 +405,14 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(12px,2.5vw,26px) 64px}
 .section-head h2{font-size:clamp(20px,2.5vw,27px);font-weight:900}
 .section-head h2 em{font-style:normal;color:var(--purple)}
 .section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+/* Ingredient header: title on the left, reminder + jump buttons on the right */
+.head-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.head-reminder{display:flex;flex-direction:column;align-items:flex-end;gap:7px;max-width:400px}
+.reminder-note{font-size:12px;color:var(--muted);text-align:right;line-height:1.5}
+.reminder-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.reminder-btn{font-size:12.5px;font-weight:700;color:var(--purple);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:6px 12px;cursor:pointer;transition:background .15s ease,color .15s ease}
+.reminder-btn:hover{background:var(--purple);color:#fff}
+@media (max-width:760px){.head-reminder{align-items:flex-start}.reminder-note{text-align:left}}
 .note{
   font-size:12.5px;color:var(--muted);background:var(--soft);border-left:3px solid var(--purple);
   border-radius:9px;padding:9px 13px;margin:0 0 14px;
@@ -465,6 +473,10 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(12px,2.5vw,26px) 64px}
 .kv:last-child{border-bottom:0}
 .kv span{color:var(--muted);flex:none}
 .kv b{font-weight:800;text-align:right}
+/* Ingredient cards: long obtain / recipe values read better stacked and left aligned */
+.card .kv.kv-stack{flex-direction:column;align-items:flex-start;gap:2px}
+.card .kv.kv-stack b{text-align:left;font-weight:700;line-height:1.55;white-space:normal}
+.ing-icon{font-size:15px;line-height:1}
 .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
 .tag{font-size:10.5px;border-radius:999px;padding:1px 7px;background:var(--soft);border:1px solid var(--line);color:var(--purple);font-weight:700}
 .card.wiki-card h3{padding-right:58px}
@@ -487,6 +499,16 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(12px,2.5vw,26px) 64px}
 .collect:checked::after{content:"✓";color:#fff;font-size:11px;font-weight:900;line-height:1}
 .card.collected{border-color:rgba(124,58,237,.55)}
 .card.collected h3{color:var(--purple)}
+/* Outfit card header: part badge and round toggle sit side by side in flex, no absolute positioning */
+.outfit-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.outfit-head-right{display:inline-flex;align-items:center;gap:8px;flex:none}
+.outfit-check{
+  appearance:none;flex:none;width:22px;height:22px;border-radius:50%;
+  border:1.8px solid var(--line);background:var(--card);cursor:pointer;
+  display:grid;place-items:center;padding:0;margin:0;
+}
+.outfit-check:checked{background:var(--purple);border-color:var(--purple)}
+.outfit-check:checked::after{content:"✓";color:#fff;font-size:12px;font-weight:900;line-height:1}
 .card-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
 .mini-btn{
   border:1px solid var(--line);background:var(--soft);color:var(--purple);border-radius:9px;
@@ -1663,7 +1685,7 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
   <section class="view active" id="view-guide" data-view="guide">
     <div class="section-head">
       <h2><span data-i18n="guide.h2">🍑 本該桃過的坑</span> <em data-i18n="guide.sub">· 前七天、抓蟹與避坑</em></h2>
-      <p>先看「新手攻略前七天路線」，再看抓蟹／趕海生物、避坑與進階。內容整理自遊戲內實測與官方公開資訊（HoYoverse／HoYoLAB／TapTap）；版本不同以遊戲內顯示為準。</p>
+      <p>先看「新手攻略前七天路線」，再看抓蟹／趕海生物、避坑與進階。內容整理自遊戲內實測與官方公開資訊；版本不同以遊戲內顯示為準。</p>
     </div>
     <div class="chips" id="guideTopics" style="margin-bottom:14px"></div>
     <div id="guideContent"></div>
@@ -2517,6 +2539,16 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
 </section>
 
   <!-- ============ 穿搭 ============ -->
+  <!-- Outfits locked regions: preserve all of these on every future edit.
+       1. Title + subtitle (.section-head)
+       2. Search box + collected counter (#outfitCollected / #outfitTotal)
+       3. Item/set mode tabs (#outfitModeTabs)
+       4. Five filter rows: part / quality / source / color / style chips
+       5. Clear-all button (.btn-clear-filters[data-clear-view="outfits"])
+       6. Status bar: result count (#outfitCount) + collect-progress hint
+       7. Card grid (#outfitGrid): name, part badge, round toggle, property tags, detail kv list
+       8. Footer links and localStorage progress persistence
+       Card header: badge and 22x22 round toggle sit in flex with gap 8px; no absolute positioning. -->
   <section class="view" id="view-outfits" data-view="outfits">
     <div class="section-head">
       <h2 data-i18n="outfits.h2">👗 桃氣滿分穿搭 <em>· 871 件衣櫥</em></h2>
@@ -2550,9 +2582,18 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
 
   <!-- ============ 食材對照 ============ -->
   <section class="view" id="view-ingredients" data-view="ingredients">
-    <div class="section-head">
-      <h2 data-i18n="ingredients.h2">🧺 桃之助找食材 <em>· 取得與用途</em></h2>
-      <p>採集或購買前先看這張表，避免把稀有食材當雜物賣掉。</p>
+    <div class="section-head head-row">
+      <div class="head-text">
+        <h2 data-i18n="ingredients.h2">🧺 桃之助找食材 <em>· 取得與用途</em></h2>
+        <p>採集或購買前先看這張表，避免把稀有食材當雜物賣掉。</p>
+      </div>
+      <div class="head-reminder">
+        <span class="reminder-note">更多資訊請查看「桃心桃肺種花草」以及「荒野大桃殺」</span>
+        <div class="reminder-btns">
+          <button type="button" class="reminder-btn" onclick="window.__goTab && window.__goTab('plants')">🌱 桃心桃肺種花草</button>
+          <button type="button" class="reminder-btn" onclick="window.__goTab && window.__goTab('creatures')">🦋 荒野大桃殺</button>
+        </div>
+      </div>
     </div>
     <div class="panel">
       <div class="toolbar">
@@ -2710,11 +2751,11 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
       </div>
       <div class="privacy-block">
         <h3>2. 第三方外部連結</h3>
-        <p>點擊前往《星布谷地》官方網站、<a href="https://www.hoyolab.com/" target="_blank" rel="noopener noreferrer">HoYoLAB</a>、<a href="https://www.taptap.io/" target="_blank" rel="noopener noreferrer">TapTap</a> 或<a href="https://www.twitch.tv/peachtea0413" target="_blank" rel="noopener noreferrer">Twitch</a> 頻道後，適用各該第三方平台之私隱政策。</p>
+        <p>本站不設任何外部平台連結或推薦；如你自行開啟其他網站，適用各該第三方網站之私隱政策。</p>
       </div>
       <div class="privacy-block">
         <h3>3. 版權與免責聲明</h3>
-        <p>本站（有毒多汁水蜜桃的星布谷地攻略）為非官方玩家自製攻略網站，僅供非商業交流參考，與 HoYoverse（COGNOSPHERE）無任何官方關聯。《星布谷地》（Petit Planet）相關名稱、商標與美術圖像著作權均歸 HoYoverse 所有。網站資料僅供參考，實際數值與活動請以遊戲內官方公告為準。</p>
+        <p>本站（星布谷地攻略）為非官方玩家自製攻略網站，僅供非商業交流參考，與遊戲開發商、發行商及任何營運團隊均無官方關聯。《星布谷地》（Petit Planet）相關名稱、商標與美術圖像著作權均歸其權利人所有。網站資料僅供參考，實際數值與活動請以遊戲內公告為準。</p>
       </div>
       <div class="privacy-block">
         <h3>4. 聯絡製作人</h3>
@@ -2728,7 +2769,7 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
     <div class="footer-block">
       <h3>聲明</h3>
       <div class="footer-disclaimer">
-        本站為非官方玩家自製攻略整理站，遊戲內所有圖像、名稱與數據版權均屬 <a href="https://www.hoyoverse.com/" target="_blank" rel="noopener noreferrer">HoYoverse</a>（米哈遊／COGNOSPHERE）官方所有。僅供非商業交流參考，實際數值與活動請以遊戲內公告為準。官方社群：<a href="https://www.hoyolab.com/" target="_blank" rel="noopener noreferrer">HoYoLAB</a>、<a href="https://www.taptap.io/" target="_blank" rel="noopener noreferrer">TapTap</a>。如有疑問請聯絡製作人 <a href="mailto:peacht0413@gmail.com">peacht0413@gmail.com</a>。
+        本站為非官方玩家自製攻略整理站，遊戲內所有圖像、名稱與數據版權均屬其權利人所有。僅供非商業交流參考，實際數值與活動請以遊戲內公告為準。本站不列出、不連結、不鳴謝任何第三方非官方網站。如有疑問請聯絡製作人 <a href="mailto:peacht0413@gmail.com">peacht0413@gmail.com</a>。
       </div>
     </div>
 
@@ -2853,9 +2894,9 @@ const PRIVACY_I18N = {
     h1:'1. 純本地儲存（零伺服器收集）',
     p1:'本站為純前端靜態攻略工具，絕不會收集、追蹤或上傳任何個人資料至伺服器。您的圖鑑勾選、備料計算、自訂筆記與介面設定，100% 僅儲存在您個人瀏覽器的本地空間（LocalStorage）；若清除瀏覽器快取或更換裝置，紀錄將會重置。',
     h2:'2. 第三方外部連結',
-    p2:'點擊前往《星布谷地》官方網站、HoYoLAB、TapTap 或製作人 Twitch 頻道後，適用各該第三方平台之私隱政策。',
+    p2:'本站不設任何外部平台連結或推薦；如你自行開啟其他網站，適用各該第三方網站之私隱政策。',
     h3:'3. 版權與免責聲明',
-    p3:'本站（有毒多汁水蜜桃的星布谷地攻略）為非官方玩家自製攻略網站，僅供非商業交流參考，與 HoYoverse（COGNOSPHERE）無任何官方關聯。《星布谷地》（Petit Planet）相關名稱、商標與美術圖像著作權均歸 HoYoverse 所有。網站資料僅供參考，實際數值與活動請以遊戲內官方公告為準。',
+    p3:'本站（星布谷地攻略）為非官方玩家自製攻略網站，僅供非商業交流參考，與遊戲開發商、發行商及任何營運團隊均無官方關聯。《星布谷地》（Petit Planet）相關名稱、商標與美術圖像著作權均歸其權利人所有。網站資料僅供參考，實際數值與活動請以遊戲內公告為準。',
     h4:'4. 聯絡製作人',
     p4:'如有任何疑問或版權通知，請電郵至 peacht0413@gmail.com。'
   },
@@ -2865,9 +2906,9 @@ const PRIVACY_I18N = {
     h1:'1. 纯本地存储（零服务器收集）',
     p1:'本站为纯前端静态攻略工具，绝不会收集、追踪或上传任何个人资料至服务器。您的图鉴勾选、备料计算、自定义笔记与界面设置，100% 仅储存在您个人浏览器的本地空间（LocalStorage）；若清除浏览器缓存或更换装置，记录将会重置。',
     h2:'2. 第三方外部链接',
-    p2:'点击前往《星布谷地》官方网站、HoYoLAB、TapTap 或制作人 Twitch 频道后，适用各该第三方平台之隐私政策。',
+    p2:'本站不设任何外部平台链接或推荐；如你自行开启其他网站，适用各该第三方网站之隐私政策。',
     h3:'3. 版权与免责声明',
-    p3:'本站（有毒多汁水蜜桃的星布谷地攻略）为非官方玩家自制攻略网站，仅供非商业交流参考，与 HoYoverse（COGNOSPHERE）无任何官方关联。《星布谷地》（Petit Planet）相关名称、商标与美术图像著作权均归 HoYoverse 所有。网站资料仅供参考，实际数值与活动请以游戏内官方公告为准。',
+    p3:'本站（星布谷地攻略）为非官方玩家自制攻略网站，仅供非商业交流参考，与游戏开发商、发行商及任何运营团队均无官方关联。《星布谷地》（Petit Planet）相关名称、商标与美术图像著作权均归其权利人所有。网站资料仅供参考，实际数值与活动请以游戏内公告为准。',
     h4:'4. 联络制作人',
     p4:'如有任何疑问或版权通知，请电邮至 peacht0413@gmail.com。'
   },
@@ -2877,9 +2918,9 @@ const PRIVACY_I18N = {
     h1:'1. Local storage only (zero server collection)',
     p1:'This is a pure front-end static guide tool. It never collects, tracks, or uploads personal data to any server. Your catalog checks, prep calculator, custom notes and UI settings stay 100% in your browser LocalStorage. Clearing cache or switching devices will reset records.',
     h2:'2. Third-party links',
-    p2:'Links to the official Petit Planet site, HoYoLAB, TapTap, or the creator\'s Twitch channel are subject to those platforms\' own privacy policies.',
+    p2:'This site contains no external platform links or recommendations. Any other website you open is covered by its own privacy policy.',
     h3:'3. Copyright & disclaimer',
-    p3:'This fan site (Toxic Juicy Peach\'s Petit Planet Guide) is unofficial and non-commercial, with no affiliation to HoYoverse (COGNOSPHERE). Petit Planet names, trademarks and art belong to HoYoverse. Data is for reference only; follow in-game official notices for actual values and events.',
+    p3:'This fan site (Petit Planet Guide) is unofficial and non-commercial, with no affiliation to the developer, publisher or any operating team. Petit Planet names, trademarks and art belong to their respective owners. Data is for reference only; follow in-game notices for actual values and events.',
     h4:'4. Contact',
     p4:'For questions or copyright notices, email peacht0413@gmail.com.'
   },
@@ -2889,9 +2930,9 @@ const PRIVACY_I18N = {
     h1:'1. ローカル保存のみ（サーバー収集なし）',
     p1:'本サイトは完全フロントエンドの静的ガイドです。個人情報を収集・追跡・サーバーへ送信しません。図鑑チェック、材料計算、メモ、UI設定はすべてブラウザの LocalStorage のみに保存されます。キャッシュ削除や端末変更で記録はリセットされます。',
     h2:'2. 外部リンク',
-    p2:'公式サイト、HoYoLAB、TapTap、制作の Twitch へのリンク先では、各サービスのプライバシーポリシーが適用されます。',
+    p2:'本サイトは外部プラットフォームへのリンク・推薦を掲載していません。他のサイトを開いた場合は、そのサイトのポリシーが適用されます。',
     h3:'3. 著作権と免責',
-    p3:'本サイト（Toxic Juicy Peach の Petit Planet 攻略）は非公式・非商用のファン制作物であり、HoYoverse（COGNOSPHERE）とは無関係です。Petit Planet の名称・商標・画像の権利は HoYoverse に帰属します。数値は参考情報であり、正式な値はゲーム内の公式発表に従ってください。',
+    p3:'本サイト（Petit Planet 攻略）は非公式・非商用のファン制作物であり、開発元・販売元・運営チームとは無関係です。Petit Planet の名称・商標・画像の権利は各権利者に帰属します。数値は参考情報であり、正式な値はゲーム内のお知らせに従ってください。',
     h4:'4. 連絡先',
     p4:'ご質問や著作権に関するご連絡は peacht0413@gmail.com まで。'
   }
@@ -3546,7 +3587,6 @@ const LABEL_I18N = {
     '共':'共','道料理':'道料理','魚類':'鱼类','昆蟲':'昆虫','趕海生物':'赶海生物','金色品質':'金色品质','紫色品質':'紫色品质','白色品質':'白色品质',
     '河流':'河流','近海':'近海','潮間帶':'潮间带','瀑布下':'瀑布下','山地湖泊':'山地湖泊','平原湖泊':'平原湖泊',
     '空中':'空中','地上':'地上','樹木':'树木','花叢':'花丛','草地':'草地','私隱聲明':'隐私声明',
-    '由 Twitch 有毒多汁水蜜桃(peachtea0413) 製作':'由 Twitch 有毒多汁水蜜桃(peachtea0413) 制作',
     '最後更新時間（香港時間）':'最后更新时间（香港时间）',
     '非生物／食材／食譜才會進百科':'非生物／食材／食谱才会进百科',
     '小麥':'小麦','水果類':'水果类','蔬菜類':'蔬菜类','奶':'奶','穀物':'谷物','稻米':'稻米','魚':'鱼','肉':'肉','菇類':'菇类','番茄':'番茄','蛋':'蛋','海鮮':'海鲜','素菜/葷菜':'素菜/荤菜','貝類':'贝类','馬鈴薯':'马铃薯','辣椒':'辣椒',
@@ -3567,7 +3607,6 @@ const LABEL_I18N = {
     '共':'','道料理':'recipes','魚類':'Fish','昆蟲':'Insects','趕海生物':'Tide creatures','金色品質':'Gold','紫色品質':'Purple','白色品質':'White',
     '河流':'River','近海':'Near sea','潮間帶':'Intertidal','瀑布下':'Under waterfall','山地湖泊':'Mountain lake','平原湖泊':'Plains lake',
     '空中':'Air','地上':'Ground','樹木':'Trees','花叢':'Flower bed','草地':'Grass','私隱聲明':'Privacy Policy',
-    '由 Twitch 有毒多汁水蜜桃(peachtea0413) 製作':'Created by Twitch Toxic Juicy Peach (peachtea0413)',
     '最後更新時間（香港時間）':'Last Updated (HKT)',
     '非生物／食材／食譜才會進百科':'Non-creatures / ingredients / recipes go into Peach Wiki',
     '小麥':'Wheat','水果類':'Fruits','蔬菜類':'Veggies','奶':'Milk','穀物':'Grains','稻米':'Rice','魚':'Fish','肉':'Meat','菇類':'Mushrooms','番茄':'Tomato','蛋':'Egg','海鮮':'Seafood','素菜/葷菜':'Veg/Meat','貝類':'Shellfish','馬鈴薯':'Potato','辣椒':'Chili',
@@ -3589,7 +3628,6 @@ const LABEL_I18N = {
     '共':'','道料理':'品','魚類':'魚','昆蟲':'昆虫','趕海生物':'潮干狩り','金色品質':'金色','紫色品質':'紫色','白色品質':'白色',
     '河流':'川','近海':'近海','潮間帶':'潮間帯','瀑布下':'滝つぼ','山地湖泊':'山地の湖','平原湖泊':'平野の湖',
     '空中':'空中','地上':'地上','樹木':'木','花叢':'花畑','草地':'草地','私隱聲明':'プライバシーポリシー',
-    '由 Twitch 有毒多汁水蜜桃(peachtea0413) 製作':'Twitch Toxic Juicy Peach (peachtea0413) 制作',
     '最後更新時間（香港時間）':'最終更新（香港時間）',
     '非生物／食材／食譜才會進百科':'生物以外／食材／レシピは百科へ',
     '小麥':'小麦','水果類':'果物類','蔬菜類':'野菜類','奶':'乳','穀物':'穀物','稻米':'米','魚':'魚','肉':'肉','菇類':'キノコ','番茄':'トマト','蛋':'卵','海鮮':'海鮮','素菜/葷菜':'菜/肉','貝類':'貝','馬鈴薯':'じゃがいも','辣椒':'唐辛子',
@@ -3683,27 +3721,6 @@ function applyI18n(){
       // if privacy page is open, refresh it
       const pv = document.getElementById('view-privacy');
       if (pv && !pv.hidden && pv.classList.contains('active')) renderPrivacyPage();
-    }
-    const credit = document.getElementById('heroCreditLine');
-    if (credit) {
-      const lang = state.lang || 'zh-TW';
-      const link = '<a href="https://www.twitch.tv/peachtea0413" target="_blank" rel="noopener noreferrer">有毒多汁水蜜桃(peachtea0413)</a>';
-      if (lang === 'en') credit.innerHTML = 'Created by Twitch <a href="https://www.twitch.tv/peachtea0413" target="_blank" rel="noopener noreferrer">Toxic Juicy Peach (peachtea0413)</a>';
-      else if (lang === 'ja') credit.innerHTML = 'Twitch <a href="https://www.twitch.tv/peachtea0413" target="_blank" rel="noopener noreferrer">Toxic Juicy Peach (peachtea0413)</a> 制作';
-      else if (lang === 'zh-CN') credit.innerHTML = '由 Twitch ' + link + ' 制作';
-      else credit.innerHTML = '由 Twitch ' + link + ' 製作';
-    }
-    const upd = document.getElementById('heroUpdatedLine');
-    if (upd) {
-      const ts = (upd.textContent || '').replace(/^[^0-9]*/, '') || '';
-      // extract date part
-      const m = (upd.textContent || '').match(/(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2})/);
-      const time = m ? m[1] : '2026-12-10 06:20';
-      const lang = state.lang || 'zh-TW';
-      if (lang === 'en') upd.textContent = 'Last Updated (HKT): ' + time;
-      else if (lang === 'ja') upd.textContent = '最終更新（香港時間）：' + time;
-      else if (lang === 'zh-CN') upd.textContent = '最后更新时间（香港时间）：' + time;
-      else upd.textContent = '最後更新時間（香港時間）：' + time;
     }
     const wikiNote = document.getElementById('heroWikiNote');
     if (wikiNote && typeof L === 'function') wikiNote.textContent = L('非生物／食材／食譜才會進百科');
@@ -3917,86 +3934,89 @@ const DB = {
 };
 
 // ---------- 食材 ----------
+// Single source of truth: [name, type, icon, obtain]. No price / unlock level / codex text.
 const INGREDIENT_DEFS = [
-  ['小麥','穀物','農田種植','Lv.1','常見穀物，磨成麵粉後可做麵包與粥。',12],
-  ['番茄','蔬菜','農田種植','Lv.1','多汁酸甜，料理與沙拉都常用。',24],
-  ['百香果','水果','果園種植','Lv.3','香氣濃郁，果肉可做果汁與甜點。',30],
-  ['馬鈴薯','蔬菜','農田種植','Lv.1','飽足感高，煎烤燉煮都適合。',18],
-  ['胡蘿蔔','蔬菜','農田種植','Lv.2','帶甜味的根莖類，湯品常客。',20],
-  ['南瓜','蔬菜','農田種植','Lv.3','萬聖節與濃湯的靈魂。',36],
-  ['辣椒','蔬菜','農田種植','Lv.2','少量提味，加太多會辣到哭。',22],
-  ['竹筍','蔬菜','竹林採集','Lv.3','春季限定，雨後長得特別快。',28],
-  ['蘑菇','菇類','森林採集','Lv.2','潮濕處較多，部分品種有毒。',20],
-  ['洋蔥','蔬菜','農田種植','Lv.2','切的時候記得憋氣。',18],
-  ['草莓','水果','果園種植','Lv.2','嬌貴，成熟後要盡快採。',32],
-  ['藍莓','水果','果園種植','Lv.4','一小串一小串，做甜點很香。',35],
-  ['奇異果','水果','果園種植','Lv.4','外表毛茸茸，切開是綠色星星。',34],
-  ['櫻桃','水果','果樹採集','Lv.5','季節短暫，錯過要等一年。',48],
-  ['火龍果','水果','果園種植','Lv.3','外皮鮮豔，果肉帶籽，做沙拉與果汁都很適合。',40],
-  ['稻米','穀物','水田種植','Lv.2','需要水，收割後可煮飯或釀酒。',25],
-  ['玉米','穀物','農田種植','Lv.2','一根一根烤最香。',20],
-  ['鮮奶','乳製品','牧場購買','Lv.1','每日限量，早上買比較新鮮。',30],
-  ['雞蛋','蛋類','牧場購買','Lv.1','煎炒蒸煮都萬用。',22],
-  ['鱸魚','魚類','河流釣魚','釣竿 Lv.2','肉質細緻，清蒸最適合。',55],
-  ['鯉魚','魚類','河流釣魚','釣竿 Lv.1','常見魚種，偶爾會帶來好運。',30],
-  ['章魚','海鮮','近海捕撈','趕海','八隻腳，處理時要小心墨汁。',80],
-  ['蝦','海鮮','近海捕撈','趕海','燒烤或做湯都鮮甜。',60],
-  ['龍蝦','海鮮','近海捕撈','趕海','宴客料理的高級食材。',160],
-  ['貝類','海鮮','沙灘採集','Lv.2','退潮時比較好撿。',38],
-  ['海帶','海鮮','近海採集','Lv.2','涼拌或煮湯都不錯。',26],
-  ['牛肉','肉類','牧場購買','Lv.4','高等料理常用，煎太久會老。',95],
-  ['豬肉','肉類','牧場購買','Lv.2','炒、烤、燉都適合。',65],
-  ['雞肉','肉類','牧場購買','Lv.2','湯品與燒烤的基本盤。',58],
-  ['起司','乳製品','料理台製作','Lv.5','鮮奶發酵而成，濃郁牽絲。',72],
-  ['奶油','乳製品','料理台製作','Lv.4','烘焙與煎香的秘密。',55],
-  ['蜂蜜','調味','蜂巢採集','Lv.3','甜味來源，也可能引來昆蟲。',60],
-  ['香草','調味','花叢採集','Lv.2','一撮就能讓料理香氣升級。',25],
-  ['蒜頭','調味','農田種植','Lv.1','爆香必備。',16],
-  ['薑','調味','農田種植','Lv.2','冬天煮湯很暖。',18],
-  ['檸檬','水果','果園種植','Lv.2','酸味擔當，也能去腥。',28],
-  ['蘋果','水果','果樹採集','Lv.2','每天一顆，至少不會餓。',30],
-  ['柑橘','水果','果樹採集','Lv.3','皮可以做果醬，果肉多汁。',28],
-  ['葡萄','水果','果園種植','Lv.4','成串成熟，釀酒也很適合。',42],
-  ['可可','調味','商店購買','Lv.3','巧克力的原料。',80],
-  ['咖啡','調味','商店購買','Lv.3','熬夜整理圖鑑的好朋友。',75],
-  ['茶葉','調味','茶園採集','Lv.4','沖泡後帶清香。',58],
-  ['麵粉','穀物','料理台製作','Lv.1','小麥磨製，烘焙基礎。',26],
-  ['糖','調味','商店購買','Lv.1','甜點與飲料都需要的基礎調味。',24],
-  ['鹽','調味','商店購買','Lv.1','百味之首。',12],
-  ['醬油','調味','料理台製作','Lv.2','鹹香，炒菜與燉肉都適合。',30],
-  ['醋','調味','料理台製作','Lv.2','涼拌與醃漬用。',28],
-  ['香菇','菇類','森林採集','Lv.3','香氣濃，湯品常用。',36],
-  ['松露','菇類','森林採集','Lv.7','稀有且昂貴，別隨便賣掉。',220],
-  ['魚露','調味','料理台製作','Lv.3','海鮮料理的提味神器。',45],
-  ['海鹽','調味','海邊採集','Lv.2','比普通鹽多一點礦物味。',20],
-  ['辣椒粉','調味','料理台製作','Lv.3','一點點就很有存在感。',26],
-  ['肉桂','調味','商店購買','Lv.4','甜點與熱飲的溫暖香氣。',42],
-  ['薄荷','調味','花叢採集','Lv.2','清涼解膩。',18],
-  ['玫瑰','特殊','花園種植','Lv.5','可做花茶與糕點，香氣高雅。',90],
-  ['薰衣草','特殊','花園種植','Lv.5','安神香氣，常用於甜點。',85],
-  ['星塵','特殊','星海採集','Lv.6','夜裡才會發光，限量採集。',140],
-  ['露芽','特殊','星海商店','Lv.3','星海商店貨幣，也能入菜。',1],
-  ['氣泡水','特殊','料理台製作','Lv.2','讓飲料多一點刺激感。',20],
-  ['冰塊','特殊','商店購買','Lv.1','夏天飲料必備，會融化。',10],
-  ['優格','乳製品','料理台製作','Lv.3','酸甜滑順，沙拉與甜點都適合。',38],
-  ['鮮奶油','乳製品','料理台製作','Lv.4','蛋糕的雲朵。',48],
-  ['果醬','調味','料理台製作','Lv.3','水果加糖熬煮，保存期限較長。',52],
-  ['堅果','特殊','森林採集','Lv.3','香脆，沙拉與甜點都適合。',40],
-  ['燕麥','穀物','農田種植','Lv.2','早餐好朋友。',22],
-  ['藜麥','穀物','農田種植','Lv.4','口感細緻，沙拉常用。',46],
-  ['米酒','調味','料理台製作','Lv.3','去腥提味，但別喝太多。',36],
-  ['味噌','調味','料理台製作','Lv.4','發酵豆醬，湯品與醃漬都適合。',44]
+  ['小麥','穀物','🌾','農田種植（格連商店購買種子）｜禾夏・塔法皆可栽種'],
+  ['番茄','蔬菜','🍅','農田種植（格連商店購買種子）｜禾夏特產'],
+  ['百香果','水果','🍇','果樹／野外採集｜星海星嶼探索'],
+  ['馬鈴薯','蔬菜','🥔','農田種植（格連商店購買種子）｜塔法特產'],
+  ['胡蘿蔔','蔬菜','🥕','農田種植（格連商店購買種子）｜禾夏特產'],
+  ['南瓜','蔬菜','🎃','農田種植（格連商店購買種子）｜禾夏特產'],
+  ['辣椒','蔬菜','🌶️','農田種植（格連商店購買種子）｜塔法特產'],
+  ['竹筍','蔬菜','🎋','果樹／野外採集｜禾夏星系特產・星海星嶼'],
+  ['蘑菇','菇類','🍄','野外採集｜星海星嶼探索'],
+  ['洋蔥','蔬菜','🧅','農田種植（格連商店購買種子）｜禾夏特產'],
+  ['草莓','水果','🍓','農田種植（格連商店購買種子）｜禾夏特產'],
+  ['藍莓','水果','🫐','果樹／野外採集｜禾夏星系特產・星海星嶼'],
+  ['奇異果','水果','🥝','果樹／野外採集｜禾夏星系特產・星海星嶼'],
+  ['櫻桃','水果','🍒','果樹／野外採集｜禾夏星系特產・星海星嶼'],
+  ['火龍果','水果','🍈','果樹／野外採集｜塔法星系特產・星海星嶼'],
+  ['稻米','穀物','🍚','農田種植（格連商店購買種子）｜禾夏特產'],
+  ['玉米','穀物','🌽','農田種植（格連商店購買種子）｜禾夏特產'],
+  ['鮮奶','乳製品','🥛','牧場飼養取得｜格連商店購買'],
+  ['雞蛋','蛋類','🥚','牧場飼養取得｜格連商店購買'],
+  ['鱸魚','魚類','🐟','釣魚獲得｜河流・平原湖泊'],
+  ['鯉魚','魚類','🐠','釣魚獲得｜河流・山地湖泊'],
+  ['章魚','海鮮','🐙','退潮趕海獲得｜星海星嶼礁岩'],
+  ['蝦','海鮮','🦐','退潮趕海獲得｜潮間帶'],
+  ['龍蝦','海鮮','🦞','退潮趕海獲得｜星海星嶼礁岩'],
+  ['貝類','海鮮','🦪','退潮趕海獲得｜潮間帶・沙灘'],
+  ['海帶','海鮮','🌿','退潮趕海獲得｜近海・潮間帶'],
+  ['牛肉','肉類','🥩','牧場飼養取得｜格連商店購買'],
+  ['豬肉','肉類','🍖','格連商店購買'],
+  ['雞肉','肉類','🍗','格連商店購買'],
+  ['起司','乳製品','🧀','工作台加工製作（鮮奶）｜格連商店購買'],
+  ['奶油','乳製品','🧈','工作台加工製作（鮮奶）｜格連商店購買'],
+  ['蜂蜜','調味','🍯','野外採集｜禾夏花叢・蜂巢'],
+  ['香草','調味','🌿','野外採集｜禾夏・塔法花叢'],
+  ['蒜頭','調味','🧄','農田種植（格連商店購買種子）｜禾夏特產'],
+  ['薑','調味','🫚','農田種植（格連商店購買種子）｜塔法特產'],
+  ['檸檬','水果','🍋','果樹／野外採集｜塔法星系特產'],
+  ['蘋果','水果','🍎','果樹／野外採集｜禾夏星系特產・星海星嶼'],
+  ['柑橘','水果','🍊','果樹／野外採集｜禾夏星系特產'],
+  ['葡萄','水果','🍇','果樹／野外採集｜塔法星系特產'],
+  ['可可','調味','🍫','格連商店購買'],
+  ['咖啡','調味','☕','格連商店購買'],
+  ['茶葉','調味','🍵','野外採集｜禾夏茶園'],
+  ['麵粉','穀物','🥖','工作台加工製作（小麥）｜格連商店購買'],
+  ['糖','調味','🍬','格連商店購買'],
+  ['鹽','調味','🧂','格連商店購買'],
+  ['醬油','調味','🫙','工作台加工製作｜格連商店購買'],
+  ['醋','調味','🍶','工作台加工製作（穀物發酵）'],
+  ['香菇','菇類','🍄','野外採集｜星海星嶼探索'],
+  ['松露','菇類','🌰','野外採集｜星海星嶼探索（稀有）'],
+  ['魚露','調味','🐟','工作台加工製作（魚類）'],
+  ['海鹽','調味','🧂','退潮趕海獲得｜潮間帶鹽田'],
+  ['辣椒粉','調味','🌶️','工作台加工製作（辣椒）'],
+  ['肉桂','調味','🪵','格連商店購買'],
+  ['薄荷','調味','🌿','野外採集｜禾夏・星海花叢'],
+  ['玫瑰','特殊','🌹','農田種植（花圃）｜禾夏特產'],
+  ['薰衣草','特殊','🌸','農田種植（花圃）｜禾夏特產'],
+  ['星塵','特殊','✨','野外採集｜星海星嶼夜間探索'],
+  ['露芽','特殊','🌱','星海商店購買｜星海星嶼任務獎勵'],
+  ['氣泡水','特殊','🫧','工作台加工製作'],
+  ['冰塊','特殊','🧊','格連商店購買'],
+  ['優格','乳製品','🥣','工作台加工製作（鮮奶）'],
+  ['鮮奶油','乳製品','🍦','工作台加工製作（鮮奶）'],
+  ['果醬','調味','🍯','工作台加工製作（水果＋糖）'],
+  ['堅果','特殊','🥜','野外採集｜禾夏・塔法果樹下'],
+  ['燕麥','穀物','🌾','農田種植（格連商店購買種子）｜塔法特產'],
+  ['藜麥','穀物','🫘','農田種植（格連商店購買種子）｜塔法特產'],
+  ['米酒','調味','🍶','工作台加工製作（稻米）'],
+  ['味噌','調味','🍲','工作台加工製作（穀物發酵）']
 ];
 
+// Card shows only: icon + name + type badge, then "obtain" and "used in recipes".
 const INGREDIENTS = INGREDIENT_DEFS.map((d, i) => ({
   id: 'ing-' + (i + 1),
   name: d[0],
   type: d[1],
-  source: d[2],
-  level: d[3],
-  desc: d[4],
-  price: d[5],
-  note: ['每日購買上限 5 個。','雨天產量較多。','過季就要等下一季。','部分食譜需要兩個。','稀有食材，建議留著做宴客料理。','可冷藏保存，不會壞。'][i % 6]
+  icon: d[2],
+  source: d[3],
+  level: '',
+  price: null,
+  desc: '',
+  note: ''
 }));
 DB.ingredients = INGREDIENTS;
 
@@ -4576,16 +4596,16 @@ CODE_DATA.forEach((c, i) => {
 
 // 國服平台碼：不混入國際服統計，只作跨服玩家備用
 const CODE_CN_DATA = [
-  ['XBGD1204','國服開服紀念頭像「星布谷地」','TapTap／官方開服活動'],
+  ['XBGD1204','國服開服紀念頭像「星布谷地」','官方開服活動'],
   ['XBGD1204CC','國服頭像「燦爛」','官方社群活動'],
   ['XBGD666','國服新手禮包（獎勵以郵件為準）','國服社群'],
   ['XBGDYYDS','國服平台禮包（獎勵以郵件為準）','玩家整理'],
-  ['XBGDmysGZ','米遊社國服頭像碼','米遊社'],
-  ['XBGDbzYY','B站國服頭像碼','Bilibili'],
-  ['XBGDtapHP','TapTap 國服頭像碼','TapTap'],
-  ['XBGDhykbFX','好遊快爆國服頭像碼','好遊快爆'],
-  ['XBGDwbTT','微博國服頭像碼','微博'],
-  ['XBGD4399ICON','4399 國服頭像碼','4399']
+  ['XBGDmysGZ','國服頭像碼 A','國服活動'],
+  ['XBGDbzYY','國服頭像碼 B','國服活動'],
+  ['XBGDtapHP','國服頭像碼 C','國服活動'],
+  ['XBGDhykbFX','國服頭像碼 D','國服活動'],
+  ['XBGDwbTT','國服頭像碼 E','國服活動'],
+  ['XBGD4399ICON','國服頭像碼 F','國服活動']
 ];
 DB.codesCN = CODE_CN_DATA.map((c, i) => ({
   id: 'cn-' + (i + 1),
@@ -5066,6 +5086,7 @@ function jumpToEntity(name){
   if ((DB.creatures || []).some(function(c){ return normName(c.name) === nm; })){
     if (typeof resetCreatureFilters === 'function') resetCreatureFilters();
     else if (VIEW.creatures){ Object.assign(VIEW.creatures, {type:'全部', quality:'全部', season:'不限', time:'不限', weather:'不限', location:'全部', region:'全部'}); }
+    window.__creatureFilterGuard = true;   // deep link owns the filter state
     switchTab('creatures', true, true);
     setTimeout(function(){
       const inp = $('#creatureSearch');
@@ -5969,6 +5990,7 @@ function jumpCategoryTerm(term){
     if (cat.tab === 'creatures'){
       resetCreatureFilters();
       VIEW.creatures.type = cat.type || '全部';
+      window.__creatureFilterGuard = true;   // deep link owns the filter state
       switchTab('creatures', true, true);
       setTimeout(function(){
         const inp = $('#creatureSearch');
@@ -6129,65 +6151,151 @@ function renderReverse(){
 }
 
 // ---------- 生物圖鑑 ----------
+// Single source of truth: the dataset fields below are normalised ONCE, then every chip,
+// card and match rule reads those same canonical strings. No hard-coded tag arrays.
+const CREATURE_LOCATION_ALIASES = {
+  '樹木': '樹木枝幹上', '樹幹': '樹木枝幹上', '枝幹上': '樹木枝幹上', '樹木枝幹上': '樹木枝幹上',
+  '灌木叢': '灌木叢附近', '灌木叢附近': '灌木叢附近',
+  '原木場': '原木場／礦石堆', '礦石堆': '原木場／礦石堆', '原木場／礦石堆': '原木場／礦石堆',
+  '作物': '作物附近', '作物附近': '作物附近', '花欉': '花叢', '花叢': '花叢',
+  '花朵附近': '花叢', '草地': '地上', '地面': '地上', '海邊': '潮間帶', '沙灘': '潮間帶',
+  '潮汐帶': '潮間帶', '港間帶': '潮間帶', '礦石': '原木場／礦石堆', '濕布下': '瀑布下'
+};
+const CREATURE_LOCATION_ORDER = ['潮間帶','近海','河流','平原湖泊','山地湖泊','瀑布下','空中','地上','樹木枝幹上','灌木叢附近','花叢','作物附近','原木場／礦石堆','其他'];
+const CREATURE_REGION_ORDER = ['各地','禾夏','塔法','星海・禾夏','星海・塔法','星海・沐雪季','星海'];
+const CREATURE_SEASON_KEYS = ['春季','夏季','秋季','冬季'];
+const CREATURE_TIME_KEYS = ['白天','夜晚'];
+const CREATURE_WEATHER_KEYS = ['雨天限定','下雪限定'];
+const CREATURE_QUALITY_ORDER = ['特等','珍稀','普通'];
+const CREATURE_QUALITY_LABELS = { '特等': '金色品質', '珍稀': '紫色品質', '普通': '白色品質' };
+
+function normalizeCreatureRegion(v){
+  const s = String(v == null ? '' : v).trim();
+  if (!s || s === '全地區' || s === '全部' || s === '各地') return '各地';
+  const star = /星嶼|星海|H83|T31|沐雪|海闊|魚蕩|魚躍|冬魚|春水|潛淵|滄|澹|灘/;
+  if (/禾夏/.test(s)) return star.test(s) ? '星海・禾夏' : '禾夏';
+  if (/塔法/.test(s)) return star.test(s) ? '星海・塔法' : '塔法';
+  if (/沐雪/.test(s)) return '星海・沐雪季';
+  if (star.test(s)) return '星海';
+  return s;
+}
+function normalizeCreatureKeys(){
+  (DB.creatures || []).forEach(function(c){
+    const loc = String(c.location == null ? '' : c.location).trim();
+    c.location = CREATURE_LOCATION_ALIASES[loc] || loc || '其他';
+    c.region = normalizeCreatureRegion(c.region);
+  });
+}
+normalizeCreatureKeys();
+
+function seasonMatch(c, key){
+  if (key === '不限') return true;
+  const s = String(c.season == null ? '全年' : c.season);
+  if (!s || s === '全年') return true;          // all-year creatures are available in every season
+  return s.indexOf(key.charAt(0)) >= 0;
+}
+function sortedKeys(counts, order){
+  return Object.keys(counts).filter(function(k){ return counts[k] > 0; }).sort(function(a, b){
+    const ia = order.indexOf(a), ib = order.indexOf(b);
+    if (ia === -1 && ib === -1) return String(a).localeCompare(String(b), 'zh-Hant');
+    if (ia === -1) return 1;
+    if (ib === -1) return -1;
+    return ia - ib;
+  });
+}
+// Hard guardrail: a bucket whose count is 0 is never turned into a DOM button.
+function renderCountChips(sel, counts, order, key, current, allValue, allLabel, allCount, labelFn){
+  const el = $(sel);
+  if (!el) return [];
+  const keys = sortedKeys(counts, order);
+  el.innerHTML = chip(allLabel, current === allValue, key, allValue, allCount) +
+    keys.map(function(k){
+      const label = labelFn ? labelFn(k) : k;
+      return chip(label, current === k, key, k, counts[k]);
+    }).join('');
+  return keys;
+}
+function keepValid(obj, key, keys, allValue){
+  if (obj[key] !== allValue && keys.indexOf(obj[key]) === -1) obj[key] = allValue;
+}
+
 function creatureMatches(){
-  const q = ($('#creatureSearch').value || '').trim().toLowerCase();
-  return DB.creatures.filter(c => {
-    if (VIEW.creatures.type !== '全部' && c.category !== VIEW.creatures.type) return false;
-    if (VIEW.creatures.quality !== '全部' && c.quality !== VIEW.creatures.quality) return false;
-    if (VIEW.creatures.season !== '不限' && c.season !== VIEW.creatures.season && c.season !== '全年') return false;
-    if (VIEW.creatures.time !== '不限' && c.time !== VIEW.creatures.time && c.time !== '全天') return false;
-    if (VIEW.creatures.weather !== '不限' && c.weather !== VIEW.creatures.weather && c.weather !== '不限') return false;
-    if (VIEW.creatures.location !== '全部' && c.location !== VIEW.creatures.location) return false;
-    if (VIEW.creatures.region !== '全部' && c.region !== VIEW.creatures.region) return false;
-    if (VIEW.creatures.unowned && isCollected(c)) return false;
-    if (q && !(c.name + ' ' + c.nameEn + ' ' + c.category + ' ' + c.location + ' ' + c.region + ' ' + c.desc).toLowerCase().includes(q)) return false;
+  const q = (($('#creatureSearch') || {}).value || '').trim().toLowerCase();
+  const V = VIEW.creatures;
+  return (DB.creatures || []).filter(function(c){
+    if (V.type !== '全部' && c.category !== V.type) return false;
+    if (V.quality !== '全部' && c.quality !== V.quality) return false;
+    if (V.season !== '不限' && !seasonMatch(c, V.season)) return false;
+    if (V.time !== '不限' && c.time !== V.time && c.time !== '全天') return false;
+    if (V.weather !== '不限' && c.weather !== V.weather && c.weather !== '不限') return false;
+    if (V.location !== '全部' && c.location !== V.location) return false;
+    if (V.region !== '全部' && c.region !== V.region) return false;
+    if (V.unowned && isCollected(c)) return false;
+    if (q && !(c.name + ' ' + (c.nameEn || '') + ' ' + c.category + ' ' + c.location + ' ' + c.region + ' ' + (c.desc || '')).toLowerCase().includes(q)) return false;
     return true;
   });
 }
+
 function renderCreatureFilters(){
-  const typeCounts = countBy(DB.creatures, c => c.category);
-  const typeLabels = { '全部':'全部', '魚類':'魚類', '昆蟲':'昆蟲', '趕海生物':'趕海生物' };
-  $('#creatureTypes').innerHTML = ['全部','魚類','昆蟲','趕海生物'].map(t => {
-    const n = t === '全部' ? DB.creatures.length : (typeCounts[t] || 0);
-    const label = typeLabels[t] || t;
-    return '<button class="subtab' + (VIEW.creatures.type === t ? ' active' : '') + '" type="button" data-k="creatures.type" data-v="' + t + '">' + label + ' <b>' + n + '</b></button>';
-  }).join('');
-  const qc = countBy(DB.creatures, c => c.quality);
-  const qLabels = { '特等':'金色品質', '珍稀':'紫色品質', '普通':'白色品質' };
-  $('#creatureQuality').innerHTML = chip('全部', VIEW.creatures.quality === '全部', 'creatures.quality', '全部') +
-    ['特等','珍稀','普通'].map(q => chip((qLabels[q]||q) + ' <b>' + (qc[q] || 0) + '</b>', VIEW.creatures.quality === q, 'creatures.quality', q)).join('');
-  $('#creatureSeason').innerHTML = ['不限','春季','夏季','冬季'].map(s => chip(s, VIEW.creatures.season === s, 'creatures.season', s)).join('');
-  $('#creatureTime').innerHTML = ['不限','白天','夜晚'].map(s => chip(s, VIEW.creatures.time === s, 'creatures.time', s)).join('');
-  $('#creatureWeather').innerHTML = ['不限','雨天限定','下雪限定'].map(s => chip(s, VIEW.creatures.weather === s, 'creatures.weather', s)).join('');
-  const locCounts = countBy(DB.creatures, c => c.location);
-  const locList = ['潮間帶','近海','河流','山地湖泊','平原湖泊','瀑布下','空中','地上','樹木','枝幹上','灌木叢附近','花叢','作物附近','原木場／礦石堆','其他'];
-  $('#creatureLocation').innerHTML = chip('全部', VIEW.creatures.location === '全部', 'creatures.location', '全部') +
-    locList.map(l => chip(l + ' <b>' + (locCounts[l] || 0) + '</b>', VIEW.creatures.location === l, 'creatures.location', l)).join('');
-  const regCounts = countBy(DB.creatures, c => c.region);
-  $('#creatureRegion').innerHTML = chip('全部', VIEW.creatures.region === '全部', 'creatures.region', '全部') +
-    ['各地','星海·沐雪季','禾夏','塔法','星海·塔法','星海·禾夏','星海'].map(r => chip(r + ' <b>' + (regCounts[r] || 0) + '</b>', VIEW.creatures.region === r, 'creatures.region', r)).join('');
-  $('#creatureOther').innerHTML =
-    '<button class="chip' + (VIEW.creatures.unowned ? ' active' : '') + '" type="button" data-toggle="creatures.unowned">只看還沒收集</button>' +
-    '<button class="chip" type="button" data-action="creature-sort-price">' + (VIEW.creatures.sort === 'price-desc' ? '售價 低→高' : '售價 高→低') + '</button>';
-  const cc = collectedCount(DB.creatures);
+  const all = DB.creatures || [];
+  const V = VIEW.creatures;
+
+  // Counts are derived from the live dataset, never from a hard-coded list.
+  const typeCounts = countBy(all, function(c){ return c.category; });
+  const qualityCounts = countBy(all, function(c){ return c.quality; });
+  const locCounts = countBy(all, function(c){ return c.location; });
+  const regCounts = countBy(all, function(c){ return c.region; });
+  const seasonCounts = {};
+  CREATURE_SEASON_KEYS.forEach(function(s){ seasonCounts[s] = all.filter(function(c){ return seasonMatch(c, s); }).length; });
+  const timeCounts = {};
+  CREATURE_TIME_KEYS.forEach(function(t){ timeCounts[t] = all.filter(function(c){ return c.time === t || c.time === '全天'; }).length; });
+  const weatherCounts = {};
+  CREATURE_WEATHER_KEYS.forEach(function(w){ weatherCounts[w] = all.filter(function(c){ return c.weather === w; }).length; });
+
+  // Keep every selection inside the existing buckets (stale value -> back to 全部).
+  keepValid(V, 'type', sortedKeys(typeCounts, ['魚類','昆蟲','趕海生物']), '全部');
+  keepValid(V, 'quality', sortedKeys(qualityCounts, CREATURE_QUALITY_ORDER), '全部');
+  keepValid(V, 'season', sortedKeys(seasonCounts, CREATURE_SEASON_KEYS), '不限');
+  keepValid(V, 'time', sortedKeys(timeCounts, CREATURE_TIME_KEYS), '不限');
+  keepValid(V, 'weather', sortedKeys(weatherCounts, CREATURE_WEATHER_KEYS), '不限');
+  keepValid(V, 'location', sortedKeys(locCounts, CREATURE_LOCATION_ORDER), '全部');
+  keepValid(V, 'region', sortedKeys(regCounts, CREATURE_REGION_ORDER), '全部');
+
+  const typeEl = $('#creatureTypes');
+  if (typeEl){
+    typeEl.innerHTML = ['全部'].concat(sortedKeys(typeCounts, ['魚類','昆蟲','趕海生物'])).map(function(t){
+      const n = t === '全部' ? all.length : typeCounts[t];
+      return '<button class="subtab' + (V.type === t ? ' active' : '') + '" type="button" data-k="creatures.type" data-v="' + t + '">' + esc(t) + ' <b>' + n + '</b></button>';
+    }).join('');
+  }
+  renderCountChips('#creatureQuality', qualityCounts, CREATURE_QUALITY_ORDER, 'creatures.quality', V.quality, '全部', '全部', all.length, function(k){ return CREATURE_QUALITY_LABELS[k] || k; });
+  renderCountChips('#creatureSeason', seasonCounts, CREATURE_SEASON_KEYS, 'creatures.season', V.season, '不限', '不限', null);
+  renderCountChips('#creatureTime', timeCounts, CREATURE_TIME_KEYS, 'creatures.time', V.time, '不限', '不限', null);
+  renderCountChips('#creatureWeather', weatherCounts, CREATURE_WEATHER_KEYS, 'creatures.weather', V.weather, '不限', '不限', null);
+  renderCountChips('#creatureLocation', locCounts, CREATURE_LOCATION_ORDER, 'creatures.location', V.location, '全部', '全部', all.length);
+  renderCountChips('#creatureRegion', regCounts, CREATURE_REGION_ORDER, 'creatures.region', V.region, '全部', '全部', all.length);
+
+  const otherEl = $('#creatureOther');
+  if (otherEl){
+    otherEl.innerHTML = '<button class="chip' + (V.unowned ? ' active' : '') + '" type="button" data-toggle="creatures.unowned">只看還沒收集</button>';
+  }
+  const cc = collectedCount(all);
   $('#creatureCollected').textContent = cc;
-  $('#creatureTotal').textContent = DB.creatures.length;
+  $('#creatureTotal').textContent = all.length;
 }
 function creatureCard(c){
-  const locLine = [c.location, c.region].filter(Boolean).join(' · ') || '待補充';
+  const locLine = [c.location, c.region].filter(Boolean).join(' · ');
   const timeLine = [c.season || '全年', c.time || '全天', (c.weather && c.weather !== '不限' ? c.weather : '任意天氣')].join(' · ');
-  const priceTxt = (c.price == null || c.price === '') ? '' : String(c.price);
-  const stars = c.priceStars || null;
-  const sizeTxt = (c.size && String(c.size).trim()) ? String(c.size).replace(/釐|厘/g,'公分') : '';
-  return '<article class="card" data-id="' + esc(c.id) + '">' +
+  const sizeTxt = (c.size && String(c.size).trim() && String(c.size).trim() !== '待補充') ? String(c.size).replace(/釐|厘/g, '公分') : '';
+  return '<article class="card" data-id="' + esc(c.id) + '" data-skip-decorate="1">' +
+    '<span class="card-kind">' + esc(c.category || '生物') + '</span>' +
     collectBox(c) +
     '<h3><span class="wiki-tag" data-entity-name="' + esc(c.name) + '" title="查生物">' + esc(c.name) + '</span></h3>' +
-    '<div class="sub">' + esc(c.category || '') + (locLine ? ' · ' + esc(locLine) : '') + '</div>' +
-    '<div class="tags">' + qualityTag(c.quality) + tag(c.season || '全年', 'green') + tag(c.time || '全天') + tag(c.weather || '不限', c.weather && c.weather !== '不限' ? 'blue' : '') + tag('🪙 ' + priceTxt, 'gold') + '</div>' +
+    '<div class="sub">' + esc(locLine) + '</div>' +
+    '<div class="tags">' + qualityTag(c.quality) + tag(c.season || '全年', 'green') + tag(c.time || '全天') + tag(c.weather || '不限', c.weather && c.weather !== '不限' ? 'blue' : '') + '</div>' +
     '<div class="kv"><span>出沒地點</span><b>' + esc(locLine) + '</b></div>' +
     '<div class="kv"><span>時段／天氣</span><b>' + esc(timeLine) + '</b></div>' +
     (sizeTxt ? '<div class="kv"><span>體長</span><b>' + esc(sizeTxt) + '</b></div>' : '') +
-    '' +
     (c.desc ? '<div class="desc">' + esc(c.desc) + '</div>' : '') +
     (c.note ? '<div class="desc" style="color:var(--purple);font-weight:700">⚠ ' + esc(c.note) + '</div>' : '') +
     cardActions(c) +
@@ -6195,11 +6303,12 @@ function creatureCard(c){
 }
 function renderCreatures(){
   renderCreatureFilters();
-  let list = creatureMatches();
-  if (VIEW.creatures.sort === 'price-desc') list = list.slice().sort((a,b) => b.price - a.price);
+  const list = creatureMatches();
   $('#creatureCount').textContent = list.length;
-  $('#creatureGrid').innerHTML = list.slice(0, VIEW.creatures.page).map(creatureCard).join('') || emptyBox('沒有符合的生物，換個地點或季節試試。');
-  $('#creatureMore').innerHTML = pageButtons(list, VIEW.creatures.page, 'creatures');
+  // The catalog is rendered in full (no pagination) so the tab always shows every match.
+  $('#creatureGrid').innerHTML = list.map(creatureCard).join('') || emptyBox('沒有符合的生物，換個地點或季節試試。');
+  const moreEl = $('#creatureMore');
+  if (moreEl) moreEl.innerHTML = '';
 }
 
 // ---------- 種植 ----------
@@ -6550,10 +6659,12 @@ function renderOutfits(){
       ? o.materials.map(function(m){ return '<span class="wiki-tag" data-entity-name="' + esc(m.name) + '">' + esc(m.name) + '</span>×' + esc(m.qty); }).join('、')
       : '';
     return '<article class="card" data-id="' + esc(o.id) + '">' +
-      collectBox(o) +
-      '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">' +
+      '<div class="outfit-head">' +
         '<h3 style="margin:0">👗 ' + esc(o.name) + '</h3>' +
-        '<span class="tag" style="flex:none">' + esc(o.part || '') + '</span>' +
+        '<span class="outfit-head-right">' +
+          '<span class="tag">' + esc(o.part || '') + '</span>' +
+          '<input class="outfit-check" type="checkbox" data-collect="' + esc(o.id) + '" aria-label="標記 ' + esc(o.name || '') + ' 已收集"' + (isCollected(o) ? ' checked' : '') + '>' +
+        '</span>' +
       '</div>' +
       '<div class="tags" style="margin-top:6px">' + qualityTag(o.quality) + tag(o.source || '待補充') + tag(o.color || '待補充') + tag(o.style || o.setStyle || '待補充') + '</div>' +
       '<div class="kv" style="margin-top:6px"><span>品質</span><b>' + esc(o.quality || '待補充') + '</b></div>' +
@@ -6563,7 +6674,7 @@ function renderOutfits(){
       '<div class="kv"><span>所屬套裝</span><b>' + setLabel + (o.set && o.setPieces ? '（約 ' + o.setPieces + ' 件）' : '') + '</b></div>' +
       (mats ? '<div class="kv"><span>材料</span><b>' + mats + '</b></div>' : '') +
       '<div class="desc">' + esc(o.desc || o.note || '待補充') + '</div>' +
-      cardActions(o) +
+      (o.custom ? '<div class="card-actions"><button class="mini-btn danger" type="button" data-del-custom="' + esc(o.id) + '">刪除自訂</button></div>' : '') +
     '</article>';
   }).join('') || emptyBox('沒有符合的穿搭，試著清除篩選或換個關鍵字。');
   $('#outfitMore').innerHTML = pageButtons(list, VIEW.outfits.page, 'outfits');
@@ -6632,18 +6743,20 @@ function renderIngredients(){
   const gridEl = $('#ingredientGrid');
   if (!gridEl) { console.warn('ingredientGrid missing'); return; }
   gridEl.innerHTML = list.slice(0, VIEW.ingredients.page).map(i => {
-    const used = DB.recipes.filter(r => ((r.tags || []).includes(i.name) || (r.name || '').includes(i.name))).slice(0, 5).map(r => r.name);
+    // Recipes that actually consume this ingredient (material match first, then tag/name match).
+    const used = DB.recipes.filter(r => {
+      if ((r.mats || []).some(m => m && m.name && (m.name === i.name || m.name.indexOf(i.name) >= 0))) return true;
+      return (r.tags || []).includes(i.name);
+    }).slice(0, 6).map(r => r.name);
     const usedHtml = used.length
       ? used.map(n => '<span class="wiki-tag" data-entity-name="' + esc(n) + '" title="查食譜">' + esc(n) + '</span>').join('、')
       : '多道隱藏食譜';
-    return '<article class="card" data-id="' + esc(i.id) + '">' +
-      '<h3>🍑 <span class="wiki-tag" data-entity-name="' + esc(i.name) + '" title="查食材">' + esc(i.name) + '</span></h3>' +
-      '<div class="sub">' + esc(i.type) + ' · 🪙 ' + (i.price==null?'待補充':i.price) + '</div>' +
-      '<div class="kv"><span>取得</span><b>' + esc(i.source) + '</b></div>' +
-      '<div class="kv"><span>解鎖等級</span><b>' + esc(i.level) + '</b></div>' +
-      '<div class="kv"><span>可用於</span><b>' + usedHtml + '</b></div>' +
-      '<div class="desc">' + esc(i.desc) + '</div>' +
-      (i.note ? '<div class=\"desc\" style=\"color:var(--purple);font-weight:700\">⚠ ' + esc(i.note) + '</div>' : '') +
+    // Compact card: icon + name + type badge (top-right), then obtain / used-in rows only.
+    return '<article class="card" data-id="' + esc(i.id) + '" data-skip-decorate="1">' +
+      '<span class="card-kind">' + esc(i.type) + '</span>' +
+      '<h3><span class="ing-icon" aria-hidden="true">' + esc(i.icon || '🍑') + '</span> <span class="wiki-tag" data-entity-name="' + esc(i.name) + '" title="查食材">' + esc(i.name) + '</span></h3>' +
+      '<div class="kv kv-stack"><span>取得</span><b>' + esc(i.source) + '</b></div>' +
+      '<div class="kv kv-stack"><span>可用於</span><b>' + usedHtml + '</b></div>' +
       cardActions(i) +
     '</article>';
   }).join('') || emptyBox('找不到這種食材。');
@@ -7332,7 +7445,8 @@ function sanitizeSite(){
 
     outfits:   [],  // preserve quality/source/color/style/set/desc/materials
 
-    ingredients:['source','level','price','desc','note'],
+    // Ingredients keep their obtain text; never null out source here.
+    ingredients:[],
     npcs:      [],  // 保留平常送／小知識／偶遇資料，勿清空
     islets:    ['reward','puzzle','guide','eco','produce','note'],
     events:    [],  // keep event date/reward/desc/how
@@ -7476,6 +7590,10 @@ function sanitizeSite(){
     if (c.category === '海洋生物' || c.category === '海岸生物') c.category = '趕海生物';
   });
 
+  // Final pass: run AFTER every dataset merge, so location/region keys are canonical
+  // before the filter chips are built. Single source of truth for the creature tab.
+  if (typeof normalizeCreatureKeys === 'function') normalizeCreatureKeys();
+
 
 
   // 套用 WIKI_RECIPES 欄位到既有食譜
@@ -7539,11 +7657,13 @@ function decorateCards(){
   const v = view ? view.view : '';
   const junk = /null|undefined|NaN/;
   const PH = '待補充';
+  // Ingredient & creature cards are fully rendered by their own renderers (no placeholder injection).
+  if (v === 'ingredients' || v === 'creatures') return;
   const SCHEMA = {
-    ingredients: ['取得','解鎖等級','可用於'],
+    ingredients: [],
     _drop_gather: [],
     recipes: [],  /* do not inject 材料/效果/取得 — card already has 所需材料/特殊效果/食譜取得 */
-    creatures: ['出沒地點','時段／天氣','售價'],
+    creatures: [],
     crops: ['種子來源','生長時間','售價','變異型態'],
     flowers: ['品種','季節','售價'],
     furniture: ['材質','顏色','佔地','來源','製作材料'],
@@ -7620,8 +7740,8 @@ function decorateCards(){
       const tx = (t.textContent || '').trim();
       if (!tx || junk.test(tx)) t.remove();
     });
-    // 7) 右上角類型標籤
-    if (!card.querySelector('.card-kind') && !card.querySelector('.wiki-kind')){
+    // 7) 右上角類型標籤（outfits 卡片已在標題列內聯顯示部位標籤，不再注入絕對定位的 card-kind）
+    if (v !== 'outfits' && !card.querySelector('.card-kind') && !card.querySelector('.wiki-kind')){
       const FALLBACK = { islets:'星嶼探索', plants:'新手教學', shops:'常駐商品', progress:'成長紀錄' };
       const kind = (card.dataset.id && window.__KIND && window.__KIND[card.dataset.id]) || VIEW_DEFAULT_KIND[v] || FALLBACK[v];
       if (kind){
@@ -7637,6 +7757,7 @@ function decorateCards(){
   // 8) 第二輪：攻略卡等非圖鑑網格卡也補右上角類型標籤
   const FALLBACK2 = { islets:'星嶼探索', plants:'新手教學', shops:'常駐商品', progress:'成長紀錄', events:'節日活動', gifts:'定居友鄰', daily:'每日必做', recipes:'料理', creatures:'生物', wiki:'百科' };
   document.querySelectorAll('.card, .day-card').forEach(card => {
+    if (v === 'outfits') return;
     if (card.querySelector('.card-kind') || card.querySelector('.wiki-kind')) return;
     const kind = VIEW_DEFAULT_KIND[v] || FALLBACK2[v];
     if (!kind) return;
@@ -7834,6 +7955,12 @@ function switchTab(tab, scroll = true, doRender = true){
       if (on) v.style.display = '';
     }
   });
+  // Entering "荒野大桃殺" always starts from 全部 / 不限, so the grid can never open on 共 0 種.
+  // Deep links set window.__creatureFilterGuard = true just before switching, to keep their own filter.
+  if (tab === 'creatures' && state.activeTab !== 'creatures'){
+    if (!window.__creatureFilterGuard && typeof resetCreatureFilters === 'function') resetCreatureFilters();
+    window.__creatureFilterGuard = false;
+  }
   state.activeTab = tab;
   saveState();
   if (doRender) renderTab(tab);
@@ -8955,7 +9082,11 @@ function bindEvents(){
 }
 
 window.__goTab = function(tab){
-  try { switchTab(tab, true, true); } catch (e) { console.error(e); }
+  try {
+    // Clicking the tab itself always resets the creature filters to 全部 / 不限.
+    if (tab === 'creatures' && !window.__creatureFilterGuard && typeof resetCreatureFilters === 'function') resetCreatureFilters();
+    switchTab(tab, true, true);
+  } catch (e) { console.error(e); }
 };
 
 document.addEventListener('DOMContentLoaded', function(){
@@ -9071,6 +9202,8 @@ document.addEventListener('DOMContentLoaded', function(){
 
     const active = (typeof state !== 'undefined' && state.activeTab) ? state.activeTab : 'guide';
     if (typeof switchTab === 'function') switchTab(active, false, true);
+    // Fill the creature counters (已收集 X / 304) even before the tab is opened.
+    if (typeof renderCreatureFilters === 'function') renderCreatureFilters();
     if (typeof ensureClearFilterButtons === 'function') ensureClearFilterButtons();
   } catch (e) {
     console.error('DOMContentLoaded error', e);
