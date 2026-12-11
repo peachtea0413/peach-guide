@@ -1109,6 +1109,152 @@ details[open] > .collapse-sum::before{transform:rotate(90deg)}
 .tag.wiki-tag{text-decoration:none;border-bottom:1px dashed var(--purple)}
 .npc-encounter-tip{font-size:11px;color:var(--muted);font-weight:700;margin-top:2px;line-height:1.35}
 
+
+
+/* Hero 沐雪季跳轉按鈕 */
+.hero-eyebrow-row{
+  display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;
+}
+.hero-eyebrow-row .eyebrow{ margin-bottom:0; }
+.hero-snow-btn{
+  pointer-events:auto !important; position:relative; z-index:5;
+  appearance:none; border:1.5px solid rgba(255,255,255,.55);
+  background:linear-gradient(135deg,#fb7185,#e11d48);
+  color:#fff; font-weight:900; font-size:12px; letter-spacing:.02em;
+  padding:6px 14px; border-radius:999px; cursor:pointer;
+  box-shadow:0 6px 18px rgba(225,29,72,.35);
+  display:inline-flex; align-items:center; gap:4px;
+  transition:transform .15s, filter .15s;
+}
+.hero-snow-btn:hover{ transform:translateY(-2px); filter:brightness(1.08); }
+
+/* 沐雪季活動攻略區塊 */
+.snow-guide{ display:flex; flex-direction:column; gap:14px; }
+.snow-guide .panel{ margin:0; }
+.snow-guide .warn-line{ color:var(--red); font-weight:800; background:var(--red-bg); border-radius:8px; padding:2px 8px; display:inline; }
+.snow-npc-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin-top:10px; }
+.snow-npc-card{ background:var(--soft2); border:1px solid var(--line); border-radius:14px; padding:12px 14px; }
+.snow-npc-card h4{ margin:0 0 6px; font-size:14px; }
+.snow-npc-card p{ margin:0 0 10px; font-size:12.5px; color:var(--muted); line-height:1.6; }
+.snow-guide-list{ margin:8px 0 0; padding-left:1.2em; font-size:13px; line-height:1.75; }
+.snow-guide-list li{ margin:6px 0; }
+.snow-guide-actions{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.daily-group.snow-daily{
+  border-color:rgba(59,130,246,.35);
+  box-shadow:0 0 0 1px rgba(147,197,253,.35), var(--shadow);
+}
+.daily-group.snow-daily .daily-group-head{
+  background:linear-gradient(135deg,rgba(224,242,254,.95),rgba(237,233,254,.9));
+}
+[data-theme="dark"] .daily-group.snow-daily .daily-group-head{
+  background:linear-gradient(135deg,rgba(30,58,138,.35),rgba(76,29,149,.3));
+}
+.daily-group-head .snow-guide-link{
+  margin-left:8px; font-size:11.5px; font-weight:800; color:var(--blue);
+  text-decoration:underline; text-underline-offset:2px; cursor:pointer;
+}
+
+/* ============ 攻略頁左側懸浮膠囊導覽 ============ */
+.guide-sticky-nav{
+  position:fixed; left:14px; top:50%; transform:translateY(-50%);
+  z-index:850; display:flex; flex-direction:column; gap:8px;
+  width:148px; max-width:148px;
+  pointer-events:auto;
+}
+.guide-sticky-nav[hidden]{display:none!important}
+.guide-sticky-btn{
+  appearance:none; border:1.5px solid rgba(167,139,250,.55);
+  background:rgba(255,255,255,.92); color:#5b21b6; font-weight:800; font-size:11.5px;
+  padding:8px 10px; border-radius:999px; cursor:pointer; text-align:center;
+  box-shadow:0 6px 18px rgba(91,33,182,.14); backdrop-filter:blur(8px);
+  line-height:1.35; transition:transform .15s, filter .15s, background .15s;
+  width:100%; box-sizing:border-box;
+}
+.guide-sticky-btn:hover{ transform:translateY(-2px); filter:brightness(1.05); background:#ede9fe; }
+[data-theme="dark"] .guide-sticky-btn{
+  background:rgba(30,17,54,.92); color:#ede9fe; border-color:rgba(183,156,255,.35);
+}
+/* Desktop: leave space so sticky pills never cover main guide content */
+@media (min-width:1024px){
+  #view-guide.active{
+    padding-left:170px;
+    box-sizing:border-box;
+  }
+  #view-guide.active .section-head,
+  #view-guide.active #guideTopics,
+  #view-guide.active #guideContent,
+  #view-guide.active #personalNotePanel,
+  #view-guide.active .bottom-add{
+    max-width:100%;
+  }
+}
+/* Narrow screens: horizontal sticky bar under topbar, no overlap */
+@media (max-width:1023px){
+  .guide-sticky-nav{
+    position:sticky; top:56px; left:auto; right:auto; transform:none;
+    flex-direction:row; flex-wrap:nowrap; width:auto; max-width:none;
+    margin:0 0 12px; z-index:40;
+    overflow-x:auto; -webkit-overflow-scrolling:touch;
+    gap:8px; padding:6px 2px 8px;
+  }
+  .guide-sticky-btn{
+    flex:0 0 auto; width:auto; white-space:nowrap;
+    font-size:11px; padding:6px 12px;
+  }
+  #view-guide.active{ padding-left:0; }
+}
+.guide-collapse-block{ margin-bottom:14px; }
+.guide-collapse-block > summary.guide-sum{
+  list-style:none; cursor:pointer; display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  font-weight:900; font-size:1rem; padding:4px 0; color:var(--ink);
+}
+.guide-collapse-block > summary.guide-sum::-webkit-details-marker{display:none}
+.guide-collapse-block > summary.guide-sum::before{content:'▸'; color:var(--purple); transition:transform .15s}
+.guide-collapse-block[open] > summary.guide-sum::before{transform:rotate(90deg)}
+.guide-collapse-block .collapse-hint{ margin-left:auto; font-size:11px; font-weight:700; color:var(--muted); white-space:nowrap; }
+.guide-tips-list{ margin:8px 0 0; padding-left:1.2em; font-size:13px; line-height:1.75; }
+.guide-tips-list li{ margin:8px 0; }
+
+/* 兌換碼「新」角標：浮在卡片外緣 */
+#codeGrid .card,
+#cnCodeGrid .card{
+  position:relative;
+  overflow:visible !important;
+}
+.code-new-badge{
+  position:absolute !important;
+  top:-12px !important;
+  right:-10px !important;
+  z-index:10 !important;
+  display:inline-flex !important;
+  align-items:center;
+  gap:3px;
+  font-size:11px !important;
+  font-weight:900 !important;
+  color:#7c3aed !important;
+  background:#fff !important;
+  border:2px solid #8b5cf6 !important;
+  border-radius:999px !important;
+  padding:2px 10px !important;
+  box-shadow:0 2px 6px rgba(0,0,0,0.12) !important;
+  line-height:1.3;
+  pointer-events:none;
+}
+[data-theme="dark"] .code-new-badge{
+  background:#1e1136 !important;
+  color:#c4b5fd !important;
+  border-color:#a78bfa !important;
+}
+.npc-skill-tags{ display:inline-flex; flex-wrap:wrap; gap:6px; margin-left:8px; vertical-align:middle; }
+.npc-skill-tag{
+  display:inline-flex; align-items:center; gap:3px; font-size:10.5px; font-weight:800;
+  border-radius:999px; padding:2px 8px; border:1px solid var(--line);
+}
+.npc-skill-tag.ok{ background:var(--green-bg); color:var(--green); }
+.npc-skill-tag.no{ background:var(--red-bg); color:var(--red); }
+.npc-role-block{ font-size:12px; line-height:1.65; margin-top:8px; color:var(--ink); }
+.npc-role-block b{ color:var(--purple); }
+
 /* ============ 純農作物種植／異變培育攻略 ============ */
 .crop-guide.panel{padding:0;overflow:hidden;scroll-margin-top:124px}
 .crop-guide > summary{
@@ -1660,7 +1806,10 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
     </svg>
 
     <div class="hero-content">
-      <div class="eyebrow" data-i18n="hero.eyebrow">🍑 非官方玩家攻略 · 圖鑑 · 小工具 · 可自定義</div>
+      <div class="hero-eyebrow-row">
+        <div class="eyebrow" data-i18n="hero.eyebrow">🍑 非官方玩家攻略 · 圖鑑 · 小工具 · 可自定義</div>
+        <button type="button" class="hero-snow-btn" data-action="goto-snow-guide">❄️ 限定沐雪季攻略 ➔</button>
+      </div>
       <h1><span data-i18n="hero.title1">星布谷地</span></h1>
       <p class="lead" data-i18n="hero.lead">把食譜、友鄰、生物、花卉、樹木、家具、穿搭、兌換碼與每日清單通通收進同一個抽屜：可搜尋、可篩選、可備料計算，也能隨手新增自己的圖鑑筆記。以遊戲內正式資料與公開測試整理為準；所有進度只存在你的瀏覽器。</p>
       <div class="stats" id="statPills"></div>
@@ -1698,23 +1847,14 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
       <h2><span data-i18n="guide.h2">🍑 本該桃過的坑</span> <em data-i18n="guide.sub">· 前七天、抓蟹與避坑</em></h2>
       <p>先看「新手攻略前七天路線」，再看抓蟹／趕海生物、避坑與進階。內容整理自遊戲內實測與官方公開資訊；版本不同以遊戲內顯示為準。</p>
     </div>
+    <nav class="guide-sticky-nav" id="guideStickyNav" aria-label="攻略快速導覽">
+      <button type="button" class="guide-sticky-btn" data-guide-scroll="guideNewbieAnchor">新手開荒地</button>
+      <button type="button" class="guide-sticky-btn" data-guide-scroll="guideTipsAnchor">桃告訴你：小知識</button>
+      <button type="button" class="guide-sticky-btn" data-guide-scroll="guideEscapeAnchor">逃課攻略</button>
+      <button type="button" class="guide-sticky-btn" data-guide-scroll="lukaGrowthPanel">露卡樹等級獎勵</button>
+    </nav>
     <div class="chips" id="guideTopics" style="margin-bottom:14px"></div>
     <div id="guideContent"></div>
-    <div class="panel" id="lukaGrowthPanel" style="margin-top:16px">
-      <div class="panel-title">🌳 星球成長・露卡樹等級獎勵</div>
-      <p class="note" style="margin-top:8px">露卡樹升級會解鎖星球建設、裝飾與系統功能。下表為整理自公開攻略的等級方向（細節以遊戲內為準）。</p>
-      <div class="table-wrap" style="margin-top:8px">
-        <table>
-          <thead><tr><th>等級區間</th><th>重點解鎖方向</th><th>開荒建議</th></tr></thead>
-          <tbody>
-            <tr><td>Lv.1–3</td><td>基礎田地、簡易工具、初期友鄰互動</td><td>跟著前七天路線穩產量與體力</td></tr>
-            <tr><td>Lv.4–6</td><td>更多作物／捕蟲釣魚、裝飾空間擴大</td><td>開始雜交花與經濟作物</td></tr>
-            <tr><td>Lv.7–9</td><td>進階建設、星海相關內容入口</td><td>衝圖鑑與限時活動</td></tr>
-            <tr><td>更高</td><td>完整星球自訂、後期成就與套裝</td><td>對照「桃逃圖鑑」補齊收集</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
     <div class="panel" id="personalNotePanel" style="margin-top:12px">
       <div class="panel-title">📝 個人攻略筆記／自訂心得 <span class="spacer"></span><button class="btn ghost small" type="button" data-action="open-personal-guide">➕ 新增筆記</button></div>
       <p class="note" style="margin-top:8px">筆記只存在本機瀏覽器，可寫抓蟹路線、自訂流程或截圖說明。</p>
@@ -1835,7 +1975,7 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
   <section class="view" id="view-codes" data-view="codes">
     <div class="section-head">
       <h2 data-i18n="codes.h2">🎟️ 多汁禮包碼 <em>· 一鍵複製</em></h2>
-      <p>點複製後到遊戲內兌換頁貼上；期限以台灣時間（UTC+8）計算。國際服與國服序號<strong>不通用</strong>。</p>
+      <p>點複製後到遊戲內 設定-&gt;帳號-&gt;使用者中心 或 在<a href="https://hoyoverse.com" target="_blank" rel="noopener noreferrer">官方兌換網站</a> 兌換；期限以台灣時間（UTC+8）計算。國際服與國服序號<strong>不通用</strong>。</p>
     </div>
     <div class="chips" id="codeServerTabs" style="margin-bottom:12px">
       <button class="chip active" type="button" data-code-server="intl">🌍 國際服 / 台港澳服</button>
@@ -1871,7 +2011,7 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
       <button class="subtab" type="button" data-event-sub="snow">❄️ 沐雪季限定</button>
     </div>
     <div class="grid" id="eventGrid"></div>
-    <div class="grid" id="snowEventGrid" hidden></div>
+    <div id="snowEventGrid" hidden style="display:none"></div>
   
     <div class="bottom-add">
       <button class="btn" type="button" data-action="open-add" data-add-type="code" data-i18n="btn.bottomAdd">➕ 偷塞新桃桃圖鑑</button>
@@ -1935,7 +2075,25 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
     </div>
     <div class="legend" id="giftLegend"></div>
     <div class="panel">
+      <div class="toolbar" style="margin-bottom:10px">
+        <input class="search-input" id="giftSearch" data-view="gifts" type="search" placeholder="搜尋友鄰、擅長／不擅長、自家星球／星海旅行…">
+      </div>
       <div class="chips" id="npcChips"></div>
+      <div class="filter-line" style="margin-top:10px">
+        <span class="filter-label">擅長</span>
+        <div class="chips" id="npcSkillChips">
+          <button class="chip active" type="button" data-npc-skill="">全部</button>
+          <button class="chip" type="button" data-npc-skill="種植">擅長：種植</button>
+          <button class="chip" type="button" data-npc-skill="釣魚">擅長：釣魚</button>
+          <button class="chip" type="button" data-npc-skill="捕蟲">擅長：捕蟲</button>
+          <button class="chip" type="button" data-npc-skill="採礦">擅長：採礦</button>
+          <button class="chip" type="button" data-npc-skill="趕海">擅長：趕海</button>
+          <button class="chip" type="button" data-npc-skill="採集">擅長：採集</button>
+          <button class="chip" type="button" data-npc-skill="探索">擅長：探索</button>
+          <button class="chip" type="button" data-npc-skill="手作">擅長：手作兌換</button>
+          <button class="chip" type="button" data-npc-skill="生態">擅長：生態鑑定</button>
+        </div>
+      </div>
     </div>
     <div class="grid" id="giftGrid" style="margin-top:12px"></div>
     <div class="gift-tips-card" id="giftTipsCard">
@@ -4062,7 +4220,7 @@ const HIDDEN_TAGS = ['蜂蜜','香草','奶油','起司','檸檬','蘋果','茶�
 const RECIPE_TAG_POOL = bagFrom(VISIBLE_TAG_COUNTS).concat(HIDDEN_TAGS);
 const EXTRA_VISIBLE_TAGS = ['草莓','鮮奶'];
 
-const DISH_NAMES = ["百果甜甜圈", "斑斕桃包", "菠蘿燴飯", "菠香煨魚串", "草莓奶蛋糕", "潮汐優格", "炒鮮蔬", "炒蟹貝", "橙香桃包", "熾汁多果串燒", "刺鍋海膽蒸蛋", "地三鮮", "冬蟲夏草煲", "獨角仙米麵包", "多彩萃蔬汁", "多果流彩撈飯", "番茄烤薯餅", "番茄龍蝦湯", "番茄炸魚披薩", "番筍紅宋湯", "馥郁瓜果茶", "甘蔬米酪", "穀物粥", "裹裹蝦炸魚", "果蔬沙拉", "果酥烤魚", "果味爆米花", "果香魚壺", "海岸風情串燒", "海膽龍蝦湯", "海燴焗飯", "海鮮大鋪麵", "海鮮粥", "禾夏果米釀", "禾夏果一杯", "禾夏米麥奶", "和煦花果茶", "紅穗絳桃包", "轟炸大菇肉", "胡蘿蔔燉肉", "花果罐罐奶", "花香蜜瓜派", "火龍果芒酪酪", "家常什錦砂鍋", "家常什錦燒烤", "家常什錦飲", "茄茄擂辣飯", "健康金玉沙拉", "薑餅曲奇", "晶彩蒸魚飯", "靚仔魚蝦湯", "菌菇湯", "菌菇鮮魚羹", "卡拉紅醬燉肉", "烤米布丁", "辣龍蝦過海", "藍莓厚乳鬆餅", "藍莓桃包", "烈火蘿蘿", "琉璃水果派", "露營方便烤魚", "麥烘蛋糕", "滿滿大燴菜", "漫香果麥奶", "莓果拌拌碗", "莓莓花乳", "美味海風披薩", "夢幻百香溢滿杯", "夢幻草莓奶蛋糕", "夢幻衝擊馬鈴薯派", "夢幻番茄湯汁麵", "夢幻海岸蝦魚筵", "夢幻海貝海鮮燴", "夢幻海膽叢林筵", "夢幻胡蘿蔔濃湯", "夢幻茄鯗丸子宴", "夢幻錦繡香蔬宴", "夢幻金玉滿堂飯", "夢幻捲心仙春捲", "夢幻流心菠蘿撻", "夢幻流心火蛋糕", "夢幻麥千層漢堡", "夢幻奇蹟蒜龍蝦", "夢幻熗爆辣鮮飯", "夢幻全家福塔可", "夢幻三仙過海魚", "夢幻什錦砂鍋", "夢幻什錦燒烤", "夢幻什錦飲", "夢幻舒身沙拉", "夢幻雙色升魚筵", "夢幻水果烤蝦拼盤", "夢幻蒜辣蟹肉煲", "夢幻蒜蓉海鮮咖", "夢幻甜瓜莓夢汁", "夢幻星莓漫遊派", "夢幻魚鮮壽司", "綿綿麥奶", "蕈菇果蔬串燒", "年糕蔬菇麵", "年有餘慶羹", "暖暖陽湯麵", "奇蹟盛宴暢飲桶", "奇蹟盛宴大鍋燉", "奇蹟盛宴大烤串", "奇蹟盛宴豐年飯", "奇蹟盛宴極火炒", "奇蹟盛宴甜點塔", "奇蹟盛宴瓦罐湯", "奇蹟盛宴炸串碗", "恰卡貝羹", "沁涼水果麵", "青蔬果汁", "慶祝時刻蛋糕", "肉餅蒸蛋", "三色果米糕", "三色蔬焗飯", "莎莎醬辣捲餅", "神祕的菜", "神祕的茶", "神祕的果汁", "神祕的烘焙", "拾貝粥", "時蔬燒烤派對", "時魚湯", "蔬風烤魚", "樹果一號派對", "蔬山馬鈴薯泥", "四時蔬果湯", "酥脆茄盒", "蒜香流心奶麵包", "塔法果一杯", "湯汁番茄魚", "甜餅果茶", "甜瓜珍色花茶", "天然沙拉", "恬恬米果釀", "田園蔬薈披薩", "外婆菜飯", "握魚大手卷", "無限捲心暖湯鍋", "鮮篤魚湯", "鮮風龍蝦鍋", "鮮果叻沙海鮮", "鮮莓慕雪蛋糕", "香米糕", "鄉蔬小麥麵", "鄉村風味粥", "新春餃子", "新春湯圓", "絢爛果汁", "陽光菠菠蛋糕", "羊羊得意糕", "魚蔬大拉麵", "魚香焗飯", "原香醇麥蛋糕", "雲朵小餅乾", "珍蔬麥飲", "珍稀什錦砂鍋", "珍稀什錦燒烤", "珍稀什錦飲", "珍蟹醃篤鮮", "蒸海鮮", "炙魚烤蝦貝", "竹香蘋果冰"];
+const DISH_NAMES = ["百果甜甜圈", "斑斕桃包", "菠蘿燴飯", "菠香煨魚串", "草莓奶蛋糕", "潮汐優格", "炒鮮蔬", "炒蟹貝", "橙香桃包", "熾汁多果串燒", "刺鍋海膽蒸蛋", "地三鮮", "冬蟲夏草煲", "獨角仙米麵包", "多彩萃蔬汁", "多果流彩撈飯", "番茄烤薯餅", "番茄龍蝦湯", "番茄炸魚披薩", "番筍紅宋湯", "馥郁瓜果茶", "甘蔬米酪", "穀物粥", "裹裹蝦炸魚", "果蔬沙拉", "果酥烤魚", "果味爆米花", "果香魚壺", "海岸風情串燒", "海膽龍蝦湯", "海燴焗飯", "海鮮大鋪麵", "海鮮粥", "禾夏果米釀", "禾夏果一杯", "禾夏米麥奶", "和煦花果茶", "紅穗絳桃包", "轟炸大菇肉", "胡蘿蔔燉肉", "花果罐罐奶", "花香蜜瓜派", "火龍果芒酪酪", "家常什錦砂鍋", "家常什錦燒烤", "家常什錦飲", "茄茄擂辣飯", "健康金玉沙拉", "薑餅曲奇", "晶彩蒸魚飯", "靚仔魚蝦湯", "菌菇湯", "菌菇鮮魚羹", "卡拉紅醬燉肉", "烤米布丁", "辣龍蝦過海", "藍莓厚乳鬆餅", "藍莓桃包", "烈火蘿蘿", "琉璃水果派", "露營方便烤魚", "麥烘蛋糕", "滿滿大燴菜", "漫香果麥奶", "莓果拌拌碗", "莓莓花乳", "美味海風披薩", "夢幻百香溢滿杯", "夢幻草莓奶蛋糕", "夢幻衝擊馬鈴薯派", "夢幻番茄湯汁麵", "夢幻海岸蝦魚筵", "夢幻海貝海鮮燴", "夢幻海膽叢林筵", "夢幻胡蘿蔔濃湯", "夢幻茄鯗丸子宴", "夢幻錦繡香蔬宴", "夢幻金玉滿堂飯", "夢幻捲心仙春捲", "夢幻流心菠蘿撻", "夢幻流心火蛋糕", "夢幻麥千層漢堡", "夢幻奇蹟蒜龍蝦", "夢幻熗爆辣鮮飯", "夢幻全家福塔可", "夢幻三仙過海魚", "夢幻什錦砂鍋", "夢幻什錦燒烤", "夢幻什錦飲", "夢幻舒身沙拉", "夢幻雙色升魚筵", "夢幻水果烤蝦拼盤", "夢幻蒜辣蟹肉煲", "夢幻蒜蓉海鮮咖", "夢幻甜瓜莓夢汁", "夢幻星莓漫遊派", "夢幻魚鮮壽司", "綿綿麥奶", "蕈菇果蔬串燒", "年糕蔬菇麵", "年有餘慶羹", "暖暖陽湯麵", "奇蹟盛宴暢飲桶", "奇蹟盛宴大鍋燉", "奇蹟盛宴大烤串", "奇蹟盛宴豐年飯", "奇蹟盛宴極火炒", "奇蹟盛宴甜點塔", "奇蹟盛宴瓦罐湯", "奇蹟盛宴炸串碗", "恰卡貝羹", "沁涼水果麵", "青蔬果汁", "慶祝時刻蛋糕", "肉餅蒸蛋", "三色果米糕", "三色蔬焗飯", "莎莎醬辣捲餅", "神祕的菜", "神祕的茶", "神祕的果汁", "神祕的烘焙", "拾貝粥", "時蔬燒烤派對", "時魚湯", "蔬風烤魚", "樹果一號派對", "蔬山馬鈴薯泥", "四時蔬果湯", "酥脆茄盒", "蒜香流心奶麵包", "塔法果昔", "湯汁番茄魚", "甜餅果茶", "甜瓜珍色花茶", "天然沙拉", "恬恬米果釀", "田園蔬薈披薩", "外婆菜飯", "握魚大手卷", "無限捲心暖湯鍋", "鮮篤魚湯", "鮮風龍蝦鍋", "鮮果叻沙海鮮", "鮮莓慕雪蛋糕", "香米糕", "鄉蔬小麥麵", "鄉村風味粥", "新春餃子", "新春湯圓", "絢爛果汁", "陽光菠菠蛋糕", "羊羊得意糕", "魚蔬大拉麵", "魚香焗飯", "原香醇麥蛋糕", "雲朵小餅乾", "珍蔬麥飲", "珍稀什錦砂鍋", "珍稀什錦燒烤", "珍稀什錦飲", "珍蟹醃篤鮮", "蒸海鮮", "炙魚烤蝦貝", "竹香蘋果冰"];
 
 /* 僅保留已核對的菜名；其餘欄位一律留空，由校正表補上已驗證資料 */
 DISH_NAMES.forEach((name, i) => {
@@ -4702,19 +4860,22 @@ DB.outfitSets = OUTFIT_SETS.slice();
 
 // ---------- 兌換碼 13 ----------
 const CODE_DATA = [
+  ['PTPL1204LIFE3','期限未公布','創作者開服推廣',[{icon:'💎',name:'石英',qty:3}], true],
+  ['8BPTGJZNWM8Z','2026/12/17 23:59 前','官方（流星雨贈禮）',[{icon:'🪙',name:'碎錢',qty:50}], true],
+  ['PTPLCOZYGIFT','2027/1/5 23:59 前','官方（冬日贈禮）',[{icon:'🔷',name:'奇物海哨 ',qty:5}], true],
   ['PTPL1204','2027/1/3 10:00 前','公測前瞻直播',[{icon:'🔷',name:'奇物海哨',qty:10}]],
   ['CUPTPL1204','2027/2/24 23:59 前','上線倒數活動',[{icon:'💎',name:'石英',qty:1},{icon:'🪨',name:'碎石',qty:10},{icon:'🪙',name:'碎錢',qty:100}]],
   ['EB6BZW2FK4YV','2027/2/24 23:59 前','官方 X 帳號',[{icon:'🐚',name:'小海哨',qty:1},{icon:'🌱',name:'露芽',qty:60}]],
   ['PTPL1204MUFFIN','2027/2/24 23:59 前','聯名合作：マフィンマル',[{icon:'🪵',name:'碎木',qty:10},{icon:'🪙',name:'碎錢',qty:100}]],
-  ['PTPL1204WINX','2027/2/24 23:59 前','玩家整理',[{icon:'🪵',name:'原木',qty:10},{icon:'🪙',name:'碎錢',qty:100}]],
-  ['PTPL1204MIRALA','2027/2/24 23:59 前','玩家整理',[{icon:'🪵',name:'碎木',qty:10},{icon:'🪙',name:'碎錢',qty:100}]],
-  ['PTPL1204SMURFS','2027/2/24 前','聯名合作：藍色小精靈',[{icon:'🔥',name:'熱木',qty:10},{icon:'🪙',name:'碎錢',qty:100}]],
-  ['PTPL1204CHIITAN','期限未公布','聯名合作：ちぃたん☆',[{icon:'💎',name:'石英',qty:2},{icon:'🪙',name:'碎錢',qty:100}]],
-  ['PTPL1204LOOPY','期限未公布','聯名合作：Loopy',[{icon:'🟠',name:'爐礦石',qty:2},{icon:'🪙',name:'碎錢',qty:100}]],
-  ['PTPL1204COZY','期限未公布','媒體整理',[{icon:'🌱',name:'露芽',qty:60}]],
-  ['PTPL1204LIFESIM','期限未公布','媒體整理',[{icon:'🪵',name:'碎木',qty:10},{icon:'🪨',name:'碎石',qty:8},{icon:'🪙',name:'碎錢',qty:100}]],
-  ['PTPL1204GA','期限未公布','媒體整理',[{icon:'🪵',name:'碎木',qty:10},{icon:'🪨',name:'碎石',qty:8},{icon:'🪙',name:'碎錢',qty:100}]],
-  ['PTPL1204PLANET','期限未公布','媒體整理',[{icon:'🐚',name:'碎貝殼',qty:10},{icon:'🪙',name:'碎錢',qty:100}]]
+  ['PTPL1204WINX','2027/2/24 23:59 前','聯名合作（魔法俏佳人）',[{icon:'🪵',name:'原木',qty:10},{icon:'🪙',name:'碎錢',qty:100}]],
+  ['PTPL1204MIRALA','2027/2/24 23:59 前','聯名合作（魔法俏佳人）',[{icon:'🪵',name:'碎木',qty:10},{icon:'🪙',name:'碎錢',qty:100}]],
+  ['PTPL1204SMURFS','2027/2/24 前','聯名合作（藍色小精靈）',[{icon:'🔥',name:'熱木',qty:10},{icon:'🪙',name:'碎錢',qty:100}]],
+  ['PTPL1204CHIITAN','期限未公布','聯名合作（ちぃたん☆／Chiitan）',[{icon:'💎',name:'石英',qty:2},{icon:'🪙',name:'碎錢',qty:100}]],
+  ['PTPL1204LOOPY','期限未公布','聯名合作（贊露比／Loopy）',[{icon:'🟠',name:'爐礦石',qty:2},{icon:'🪙',name:'碎錢',qty:100}]],
+  ['PTPL1204COZY','2027/2/24 23:59 前','合作創作者（療癒系遊戲主題推廣）',[{icon:'🌱',name:'露芽',qty:60}]],
+  ['PTPL1204LIFESIM','期限未公布','合作創作者（生活模擬主題推廣）',[{icon:'🪵',name:'碎木',qty:10},{icon:'🪨',name:'碎石',qty:8},{icon:'🪙',name:'碎錢',qty:100}]],
+  ['PTPL1204GA','期限未公布','合作創作者（海外社群平台推廣）',[{icon:'🪵',name:'碎木',qty:10},{icon:'🪨',name:'碎石',qty:8},{icon:'🪙',name:'碎錢',qty:100}]],
+  ['PTPL1204PLANET','期限未公布','官方（開服慶祝推廣）',[{icon:'🐚',name:'碎貝殼',qty:10},{icon:'🪙',name:'碎錢',qty:100}]]
 ];
 CODE_DATA.forEach((c, i) => {
   DB.codes.push({
@@ -4724,7 +4885,8 @@ CODE_DATA.forEach((c, i) => {
     source: c[2],
     rewards: c[3],
     note: c[3].length ? '' : '獎勵內容：沒有資料（兌換後在遊戲內郵件箱領取）。',
-    available: true
+    available: true,
+    isNew: !!c[4]
   });
 });
 
@@ -4781,7 +4943,7 @@ const EVENTS = [
   },
   {
     name: '❄️ 沐雪季・奇季開啟',
-    date: '2026/12/11 06:00（UTC+8）起',
+    date: '2026/12/11 06:00 (UTC+8) 起',
     status: '奇季限定',
     cat: 'snow',
     how: '奇季開始後於活動介面進入沐雪季內容；完成首次星海旅行等前置後可解鎖旅行通行證相關進度。',
@@ -4789,20 +4951,20 @@ const EVENTS = [
     desc: '第一季「沐雪季」正式開始。可體驗冰雪主題玩法、季節星嶼與季節友鄰故事線。'
   },
   {
-    name: '❄️ 沐雪季・禾夏星嶼（H84）',
-    date: '沐雪季期間開放（2026/12/11 起）',
+    name: '❄️ 沐雪季・禾夏星嶼 (H84)',
+    date: '沐雪季期間開放 (2026/12/11 起)',
     status: '奇季限定',
     cat: 'snow',
-    how: '於星海旅行／活動選單前往「沐雪季・禾夏星嶼（H84）」探索；使用星錨出航。',
+    how: '於星海旅行／活動選單前往「沐雪季・禾夏星嶼 (H84)」探索；使用星錨出航。',
     reward: '季節星嶼探索、季節生物與素材、友鄰偶遇機率',
-    desc: '沐雪季專屬星海區域（禾夏星系 H84）。可在島上偶遇季節友鄰、採集雪季素材並推進奇季委託。'
+    desc: '沐雪專屬星嶼區域（禾夏星系 H84）。可在島上偶遇季節友鄰、採集雪季素材並推進奇季委託。'
   },
   {
     name: '❄️ 沐雪季友鄰・綿朵莉／鶴玉',
     date: '沐雪季期間（星海偶遇）',
     status: '奇季限定',
     cat: 'snow',
-    how: '於沐雪季・禾夏星嶼（H84）偶遇；完成見面備忘與贈禮提升好感，可邀請定居並兌換友鄰紀念禮。',
+    how: '於沐雪季・禾夏星嶼 (H84) 偶遇；完成見面備忘與贈禮提升好感，可邀請定居並兌換友鄰紀念禮。',
     reward: '友鄰定居、印象／紀念禮兌換（含季節主題獎勵）',
     desc: '沐雪季可於 H84 星嶼結識綿朵莉、鶴玉等友鄰。完成奇季每日足跡有助取得雪泉阿奇寶等贈禮素材。'
   },
@@ -4811,9 +4973,9 @@ const EVENTS = [
     date: '2026/12/11 起（通行證購買期限以遊戲內為準）',
     status: '奇季限定',
     cat: 'snow',
-    how: '完成沐雪季每日足跡累積進度；可選購旅行通行證／奇蹟旅行通行證解鎖額外紀念禮軌道。',
-    reward: '露芽、碎錢、季節家具／服飾、小海哨／奇物海哨、露卡果實等（軌道分級）',
-    desc: '奇季通行證分為友鄰紀念禮軌道。完成每日足跡推進等級，免費軌道與付費軌道獎勵不同。'
+    how: '完成沐雪季每日足跡累積進度；可選購旅行通行證／奇遇旅行通行證解鎖額外紀念禮軌道。',
+    reward: '露芽、碎錢、季節家具／服飾、小海吶／奇物海吶、露卡果實等（軌道分級）',
+    desc: '奇季通行證分為免費紀念禮軌道。完成每日足跡推進等級，免費軌道與付費軌道獎勵不同。'
   },
   {
     name: '❄️ 雪花／雪晶與冰雪主題兌換',
@@ -4822,7 +4984,7 @@ const EVENTS = [
     cat: 'snow',
     how: '於沐雪季星嶼與雪季天氣採集純淨雪花、雪晶等季節素材，於活動／商店頁兌換冰雪主題家具或相關道具。',
     reward: '冰雪主題家具與季節限定素材兌換',
-    desc: '雪季限定採集物多用於季節佈置與委託。實際刷新與兌換清單以遊戲內活動頁為準。'
+    desc: '雪季限定採集物多用於季節佈置與委託。實際兌換品項與限購次數以遊戲內活動商店為準。'
   }
 ];
 DB.events = [];
@@ -5383,7 +5545,7 @@ const GUIDE_TOPICS = [
 
 // 「條目索引」2026-12-04 的完整名錄，已轉繁體；只作查漏補缺，數值與配方仍以遊戲內圖鑑為準。
 const WIKI_FULL_FISH = ["暗雷龍","暗紋東方魨","白斑狗魚","白雲金絲魚","半光密光鰓魚","斑腰單孔魨","豹鰈","薄荷炫彩燈魚","暴君銀板","豹鰨","豹紋魟","鞭尾魟","伯氏妊麗魚","彩虹鯛","彩虹鱥","彩虹雷龍","彩虹鰍","彩虹仙女龍魚","彩石鰟鮍","草繩恐龍魚","草魚","赤紅","赤魟","池沼公魚","大黃魚","大馬哈魚","大頭蚓鰻","大牙斑鮃","帶紋狗魚","淡黑鑷麗魚","淡紅墨頭魚","地圖魚","帝王鮭","帝王三間魚","電光毒藥燈","東星斑","多寶魚","多鱗沙粒魟","鱷雀鱔","翻車魨","翡翠斑馬魚","費氏舌鰨","革鰺","弓紋刺蓋魚","鮭魚","海草龍魚","黑斑狗魚","黑斑條尾魟","黑帶軟棘魚","黑鮪","黑魚","黑珍珠鱂","黑珍珠鱂","橫帶唇魚","紅薄荷神仙魚","虹彩鸚嘴魚","紅點石斑魚","紅鮭","紅綠燈魚","紅衫魚","紅紋刺鰍","紅紋鱖","紅月雷龍","紅鑽吸鰍","虹鱒","虎河魨","花鰍","花尾燕魟","花鮨","花鯔","皇帝星斑","黃腳立","黃金蝶魚","黃金鰈魚","黃金鱂","黃金突額隆頭魚","黃鰭金槍魚","黃身海豬魚","鰉魚","鰶魚","鯽魚","甲尻魚","角扳機魨","角鰨","金翅雀鯛","金黃突額隆頭魚","金球魨","金鱒","巨骨舌魚","孔雀鮃","藍斑條尾魟","藍刺尾魚","藍帶荷包魚","藍刀魚","藍鰭金槍魚","藍唐王魚","藍翼藍珍珠","老虎斑","鹿斑淺黃錦鯉","羅非魚","馬口魚","玫瑰鿕","玫瑰鮍","美麗月蝶魚","七彩水晶旗","青點鸚嘴魚","青鱂","青鱔","青衣魚","青魚","青竹魚","三色錦鯉","沙丁魚","閃光銀板","蛇仔魚","獅鮃","食蚊魚","雙帶狐狸魚","水虎魚","四線拉隆魚","松毬魚","太陽魚","糖果斑點鰍","鯷魚","香擬花鮨","箱魨","香魚","小丑魚","小盾鱧","小黃魚","小鱗犬牙魚","寫鯉","雪麗旗鱂","鱈魚","亞東鮭","一眉道人魚","銀鯧","銀龍魚","陰影鈍鱸","銀魚","櫻鱒","月亮魚","雲紋蛇鱔","宅泥魚","哲羅鮭","遮目魚","真多棘鱗魨","主刺蓋魚","燭光魚"];
-const WIKI_FULL_DISHES = ["百果甜甜圈","斑斕桃包","菠蘿燴飯","菠香煨魚串","菠香煨魚串","草莓奶蛋糕","潮汐優格","炒鮮蔬","炒蟹貝","橙香桃包","熾汁多果串燒","刺鍋海膽蒸蛋","地三鮮","冬蟲夏草煲","獨角仙米麵包","多彩萃蔬汁","多果流彩撈飯","番茄烤薯餅","番茄龍蝦湯","番茄炸魚披薩","番筍紅宋湯","馥郁瓜果茶","甘蔬米酪","穀物粥","裹裹蝦炸魚","果蔬沙拉","果酥烤魚","果味爆米花","果香魚壺","海岸風情串燒","海膽龍蝦湯","海燴焗飯","海鮮大鋪麵","海鮮粥","禾夏果米釀","禾夏果一杯","禾夏米麥奶","和煦花果茶","紅穗絳桃包","轟炸大菇肉","胡蘿蔔燉肉","花果罐罐奶","花香蜜瓜派","火龍果芒酪酪","家常什錦砂鍋","家常什錦燒烤","家常什錦飲","茄茄擂辣飯","健康金玉沙拉","薑餅曲奇","晶彩蒸魚飯","靚仔魚蝦湯","菌菇湯","菌菇鮮魚羹","卡拉紅汁燉肉","烤米布丁","辣龍蝦過海","藍莓厚乳鬆餅","藍莓桃包","烈火蘿蘿","琉璃水果派","露營方便烤魚","麥烘蛋糕","滿滿大燴菜","漫香果麥奶","莓果拌拌碗","莓莓花乳","美味海風披薩","夢幻百香溢滿杯","夢幻草莓奶蛋糕","夢幻衝擊土豆派","夢幻番茄湯汁麵","夢幻海岸蝦魚筵","夢幻海貝海鮮燴","夢幻海膽叢林筵","夢幻胡蘿蔔濃湯","夢幻茄鯗丸子宴","夢幻錦繡香蔬宴","夢幻金玉滿堂飯","夢幻捲心仙春捲","夢幻流心菠蘿撻","夢幻流心火蛋糕","夢幻麥千層漢堡","夢幻奇蹟蒜龍蝦","夢幻熗爆辣鮮飯","夢幻全家福塔可","夢幻三仙過海魚","夢幻什錦砂鍋","夢幻什錦燒烤","夢幻什錦飲","夢幻舒身沙拉","夢幻雙色升魚筵","夢幻水果烤蝦拼盤","夢幻蒜辣蟹肉煲","夢幻蒜蓉海鮮咖","夢幻甜瓜莓夢汁","夢幻鮮風龍蝦鍋","夢幻星莓漫遊派","夢幻魚鮮壽司","綿綿麥奶","蕈菇果蔬串燒","年糕蔬菇麵","年有餘慶羹","暖暖陽湯麵","奇蹟盛宴暢飲桶","奇蹟盛宴大鍋燉","奇蹟盛宴大烤串","奇蹟盛宴豐年飯","奇蹟盛宴極火炒","奇蹟盛宴甜點塔","奇蹟盛宴瓦罐湯","奇蹟盛宴炸串碗","恰卡貝羹","沁涼水果麵","青蔬果汁","慶祝時刻蛋糕","肉餅蒸蛋","三色果米糕","三色蔬焗飯","莎莎醬辣捲餅","神秘的菜","神秘的茶","神秘的果汁","神秘的烘焙","拾貝粥","時蔬燒烤派對","時魚湯","蔬風烤魚","樹果一號派對","蔬山土豆泥","水果烤蝦拼盤","四時蔬果湯","酥脆茄盒","蒜香流心奶麵包","塔法果一杯","湯汁番茄魚","甜餅果茶","甜瓜花茶","甜瓜珍色花茶","天然沙拉","恬恬莓米釀","恬恬米果釀","田園蔬薈披薩","外婆菜飯","握魚大手卷","無限捲心暖湯鍋","鮮篤魚湯","鮮風龍蝦鍋","鮮果叻沙海鮮","鮮莓慕雪蛋糕","香米糕","鄉蔬小麥麵","鄉村風味粥","新春餃子","新春湯圓","絢爛果汁","陽光菠菠蛋糕","羊羊得意糕","魚蔬大拉麵","魚香焗飯","原香醇麥蛋糕","雲朵小餅乾","珍蔬麥飲","珍稀什錦砂鍋","珍稀什錦燒烤","珍稀什錦飲","珍蟹醃篤鮮","蒸海鮮","炙魚烤蝦貝","竹香蘋果冰"];
+const WIKI_FULL_DISHES = ["百果甜甜圈","斑斕桃包","菠蘿燴飯","菠香煨魚串","菠香煨魚串","草莓奶蛋糕","潮汐優格","炒鮮蔬","炒蟹貝","橙香桃包","熾汁多果串燒","刺鍋海膽蒸蛋","地三鮮","冬蟲夏草煲","獨角仙米麵包","多彩萃蔬汁","多果流彩撈飯","番茄烤薯餅","番茄龍蝦湯","番茄炸魚披薩","番筍紅宋湯","馥郁瓜果茶","甘蔬米酪","穀物粥","裹裹蝦炸魚","果蔬沙拉","果酥烤魚","果味爆米花","果香魚壺","海岸風情串燒","海膽龍蝦湯","海燴焗飯","海鮮大鋪麵","海鮮粥","禾夏果米釀","禾夏果一杯","禾夏米麥奶","和煦花果茶","紅穗絳桃包","轟炸大菇肉","胡蘿蔔燉肉","花果罐罐奶","花香蜜瓜派","火龍果芒酪酪","家常什錦砂鍋","家常什錦燒烤","家常什錦飲","茄茄擂辣飯","健康金玉沙拉","薑餅曲奇","晶彩蒸魚飯","靚仔魚蝦湯","菌菇湯","菌菇鮮魚羹","卡拉紅汁燉肉","烤米布丁","辣龍蝦過海","藍莓厚乳鬆餅","藍莓桃包","烈火蘿蘿","琉璃水果派","露營方便烤魚","麥烘蛋糕","滿滿大燴菜","漫香果麥奶","莓果拌拌碗","莓莓花乳","美味海風披薩","夢幻百香溢滿杯","夢幻草莓奶蛋糕","夢幻衝擊土豆派","夢幻番茄湯汁麵","夢幻海岸蝦魚筵","夢幻海貝海鮮燴","夢幻海膽叢林筵","夢幻胡蘿蔔濃湯","夢幻茄鯗丸子宴","夢幻錦繡香蔬宴","夢幻金玉滿堂飯","夢幻捲心仙春捲","夢幻流心菠蘿撻","夢幻流心火蛋糕","夢幻麥千層漢堡","夢幻奇蹟蒜龍蝦","夢幻熗爆辣鮮飯","夢幻全家福塔可","夢幻三仙過海魚","夢幻什錦砂鍋","夢幻什錦燒烤","夢幻什錦飲","夢幻舒身沙拉","夢幻雙色升魚筵","夢幻水果烤蝦拼盤","夢幻蒜辣蟹肉煲","夢幻蒜蓉海鮮咖","夢幻甜瓜莓夢汁","夢幻鮮風龍蝦鍋","夢幻星莓漫遊派","夢幻魚鮮壽司","綿綿麥奶","蕈菇果蔬串燒","年糕蔬菇麵","年有餘慶羹","暖暖陽湯麵","奇蹟盛宴暢飲桶","奇蹟盛宴大鍋燉","奇蹟盛宴大烤串","奇蹟盛宴豐年飯","奇蹟盛宴極火炒","奇蹟盛宴甜點塔","奇蹟盛宴瓦罐湯","奇蹟盛宴炸串碗","恰卡貝羹","沁涼水果麵","青蔬果汁","慶祝時刻蛋糕","肉餅蒸蛋","三色果米糕","三色蔬焗飯","莎莎醬辣捲餅","神秘的菜","神秘的茶","神秘的果汁","神秘的烘焙","拾貝粥","時蔬燒烤派對","時魚湯","蔬風烤魚","樹果一號派對","蔬山土豆泥","水果烤蝦拼盤","四時蔬果湯","酥脆茄盒","蒜香流心奶麵包","塔法果昔","湯汁番茄魚","甜餅果茶","甜瓜花茶","甜瓜珍色花茶","天然沙拉","恬恬莓米釀","恬恬米果釀","田園蔬薈披薩","外婆菜飯","握魚大手卷","無限捲心暖湯鍋","鮮篤魚湯","鮮風龍蝦鍋","鮮果叻沙海鮮","鮮莓慕雪蛋糕","香米糕","鄉蔬小麥麵","鄉村風味粥","新春餃子","新春湯圓","絢爛果汁","陽光菠菠蛋糕","羊羊得意糕","魚蔬大拉麵","魚香焗飯","原香醇麥蛋糕","雲朵小餅乾","珍蔬麥飲","珍稀什錦砂鍋","珍稀什錦燒烤","珍稀什錦飲","珍蟹醃篤鮮","蒸海鮮","炙魚烤蝦貝","竹香蘋果冰"];
 const WIKI_FULL_NPCS = ["艾莎莎尼","多傑朗","格連","哈佩諾","鶴玉","幻雪","蠻蠻","綿朵莉","莫白","墨爾斯","納蕾娜","熱貝爾","薩飛裡","緹卡","伊佐奇","雲果"];
 const WIKI_FULL_SEA = ["螯龍蝦","白對蝦","斑馬螳螂蝦","斑蘑海膽","扁趾寄居蟹","博比特蟲","波紋龍蝦","彩虹蝴蝶蝦","彩虹螳螂蝦","草莓蟹","醜招潮蟹","大王具足蟲","豆形拳蟹","斷溝龍蝦","肥胖禿頭蟹","疙瘩拳蟹","海螯蝦","海菠蘿","海膽","海葵岩蝦","海神後海螯蝦","海仙人掌","海燕海星","漢堡貝","紅斑新岩瓷蟹","紅石蟹","紅紋寄居蟹","紅紋新岩瓷蟹","紅星梭子蟹","虎紋對蝦","花斑箱蟹","皇金鮑","火焰海膽","寄居蟹","脊尾齒指蝦蛄","機械蝦","錦繡龍蝦","骷髏熊貓海鞘","藍巨海菊蛤","藍禮服海膽","藍龍蝦","六腕輻射海星","裸掌盾牌蟹","綠海膽","綠岩龍蝦","玫瑰龍蝦","美人蝦","美味優遊蟹","密刺盲龍蝦","蜜蜂蝦","密毛龍蝦","擬海螯蝦","女神鳥尾蛤","盤鮑","盤鯧","皮皮蝦","普通黃道蟹","清白招潮蟹","青蟹","雀尾螳螂蝦","深海珊瑚蟹","勝利黎明蟹","十三齒琴蝦蛄","水晶蟹","梭子蟹","太陽海星","糖果條紋蝦","天使紅蝦","心鳥蛤","猩猩海菊蛤","秀麗硬殼寄居蟹","眼斑龍蝦","椰子螺","醫生蝦","擁劍梭子蟹","油畫海扇蛤","雜色龍蝦","長矛龍蝦","掌頭海葵","招潮蟹","正直愛潔蟹","珠貝","竹蟶","紫海扇蛤","紫礁螯蝦"];
 
@@ -5539,21 +5701,53 @@ function renderGuide(){
       '<button class="chip' + ((VIEW.guide.topic||'newbie') === t[0] ? ' active' : '') + '" type="button" data-guide-topic="' + t[0] + '">' + t[1] + '</button>'
     ).join('');
   }
-  const newbieTitle = '<div class="section-head" id="guideNewbieAnchor" style="margin:10px 0 6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h2 data-i18n="guide.newbieTitle" style="margin:0">🧭 新手開荒攻略</h2><span class="collapse-hint">點擊展開／收合</span></div>';
-  const newbieBtn =
-    '<div style="margin:4px 0 14px;text-align:center">' +
-      '<button class="btn" type="button" data-action="toggle-newbie" style="min-width:min(100%,320px)">' +
-        (expanded ? '📖 收合新手開荒避坑指南' : '📖 展開新手開荒避坑指南') +
-      '</button>' +
-    '</div>';
   let newbie = '';
   let escape = '';
   try { newbie = guideNewbieHTML(); } catch(e){ newbie = '<p class="note">新手指南載入失敗</p>'; }
   try { escape = guideEscapeHTML(); } catch(e){ escape = '<p class="note">逃課攻略載入失敗</p>'; }
   if (expanded) newbie = newbie.replace(' hidden', '');
   else if (newbie.indexOf('hidden') === -1) newbie = newbie.replace('id="newbiePanel"', 'id="newbiePanel" hidden');
+  const tipsHTML = '<div class="panel" id="guideTipsPanel" style="margin-top:12px">' +
+    '<ul class="guide-tips-list">' +
+    '<li><b>小知識 1（送禮回饋與創想卡機制）</b>：友鄰回贈物品或家具創想卡時，若選擇「已經擁有」或「拒絕收下」，有機會改為回收該卡片並改送碎錢或其他資源。</li>' +
+    '<li><b>小知識 2（多餘創想卡用途）</b>：重複獲得或閒置多餘的家具創想卡不要浪費，可以留著找 <a href="#" class="wiki-jump" data-wiki-name="綿朵莉">羊羊NPC</a> 兌換獎勵。</li>' +
+    '<li><b>小知識 3（重複送禮好感遞減）</b>：連續兩天贈送同一位友鄰完全相同的禮物，會降低好感度加成，建議每天輪替不同喜好的物品贈送。</li>' +
+    '<li><b>小知識 4（異變花與果王培育關鍵）</b>：想要培育稀有 <a href="#" class="wiki-jump" data-guide-topic="flower-breed">異變花</a> 或農作物 <a href="#" class="wiki-jump" data-guide-topic="crop">果王</a>，必須依規定相鄰擺放且<strong>每日持續澆水</strong>維持濕潤（缺水會導致無法觸發變異），邀請好友或友鄰幫忙澆水還能大幅提升變異機率。</li>' +
+    '</ul></div>';
+
+  const lukaHTML = '<div class="panel" id="lukaGrowthPanel" style="margin-top:16px;scroll-margin-top:100px">' +
+    '<div class="panel-title">🌳 星球成長・露卡樹等級獎勵</div>' +
+    '<p class="note" style="margin-top:8px">露卡樹升級會解鎖星球建設、裝飾與系統功能。下表為整理自公開攻略的等級方向（細節以遊戲內為準）。</p>' +
+    '<div class="table-wrap" style="margin-top:8px"><table><thead><tr><th>等級區間</th><th>重點解鎖方向</th><th>開荒建議</th></tr></thead><tbody>' +
+    '<tr><td>Lv.1–3</td><td>基礎田地、簡易工具、初期友鄰互動</td><td>跟著前七天路線穩產量與體力</td></tr>' +
+    '<tr><td>Lv.4–6</td><td>更多作物／捕蟲釣魚、裝飾空間擴大</td><td>開始雜交花與經濟作物</td></tr>' +
+    '<tr><td>Lv.7–9</td><td>進階建設、星海相關內容入口</td><td>衝圖鑑與限時活動</td></tr>' +
+    '<tr><td>更高</td><td>完整星球自訂、後期成就與套裝</td><td>對照「桃逃圖鑑」補齊收集</td></tr>' +
+    '</tbody></table></div></div>';
+
   const el = $('#guideContent');
-  if (el) el.innerHTML = newbieTitle + newbieBtn + '<div id="guideNewbieBlock">' + newbie + '</div><div id="guideEscapeAnchor">' + escape + '</div>';
+  if (el) {
+    el.innerHTML =
+      '<details class="guide-collapse-block panel" id="guideNewbieAnchor" open style="scroll-margin-top:100px">' +
+        '<summary class="guide-sum">🧭 新手開荒攻略（新手開荒地）<span class="collapse-hint">點擊展開／收合</span></summary>' +
+        '<div class="collapse-body">' + newbie + '</div>' +
+      '</details>' +
+      '<details class="guide-collapse-block panel" id="guideTipsAnchor" open style="scroll-margin-top:100px;margin-top:12px">' +
+        '<summary class="guide-sum">💡 桃告訴你：小知識<span class="collapse-hint">點擊展開／收合</span></summary>' +
+        '<div class="collapse-body">' + tipsHTML + '</div>' +
+      '</details>' +
+      '<details class="guide-collapse-block panel" id="guideEscapeAnchor" open style="scroll-margin-top:100px;margin-top:12px">' +
+        '<summary class="guide-sum">🙈 桃避可恥但有用（逃課攻略）<span class="collapse-hint">點擊展開／收合</span></summary>' +
+        '<div class="collapse-body">' + escape + '</div>' +
+      '</details>' +
+      '<details class="guide-collapse-block panel" id="lukaGrowthPanelWrap" open style="scroll-margin-top:100px;margin-top:12px">' +
+        '<summary class="guide-sum">🌳 星球成長・露卡樹等級獎勵<span class="collapse-hint">點擊展開／收合</span></summary>' +
+        '<div class="collapse-body">' + lukaHTML + '</div>' +
+      '</details>';
+  }
+  // sticky nav visibility
+  const sticky = document.getElementById('guideStickyNav');
+  if (sticky) sticky.hidden = !(state && state.activeTab === 'guide');
 }
 
 
@@ -5659,8 +5853,10 @@ function renderCodes(){
       // Avoid third-party site names on frontend; keep generic source labels
       const src = String(c.source || '國服活動').replace(/TapTap|Bilibili|B站|米遊社|好遊快爆|微博|4399/gi, '官方／社群');
       const note = String(c.note || '國服專用，以遊戲內郵件為準。').replace(/TapTap|Bilibili|B站|米遊社|好遊快爆|微博|4399/gi, '官方／社群');
+      const redeemUrl = 'https://hoyoverse.com?code=' + encodeURIComponent(c.code);
+      const codeLink = '<a href="' + redeemUrl + '" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:2px">' + esc(c.code) + '</a>';
       return '<article class="card" data-id="' + esc(c.id) + '"' + (isClaimed ? ' style="opacity:.72"' : '') + '>' +
-        '<h3>🇨🇳 ' + esc(c.code) + '</h3>' +
+        '<h3>🇨🇳 ' + codeLink + '</h3>' +
         '<div class="sub">' + esc(src) + '</div>' +
         '<div class="desc">' + esc(note) + '</div>' +
         '<div class="kv"><span>期限</span><b>' + esc(c.expiry || '以公告為準') + '</b></div>' +
@@ -5675,8 +5871,12 @@ function renderCodes(){
   if (codeGrid){
     codeGrid.innerHTML = (DB.codes || []).map(c => {
       const isClaimed = !!state.codes[c.id];
-      return '<article class="card" data-id="' + esc(c.id) + '"' + (isClaimed ? ' style="opacity:.72"' : '') + '>' +
-        '<h3>🎟️ ' + esc(c.code) + '</h3>' +
+      const redeemUrl = 'https://hoyoverse.com?code=' + encodeURIComponent(c.code);
+      const codeLink = '<a href="' + redeemUrl + '" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:2px">' + esc(c.code) + '</a>';
+      const newBadge = c.isNew ? '<span class="code-new-badge">🍑 新</span>' : '';
+      return '<article class="card" data-id="' + esc(c.id) + '" style="position:relative;overflow:visible' + (isClaimed ? ';opacity:.72' : '') + '">' +
+        newBadge +
+        '<h3>🎟️ ' + codeLink + '</h3>' +
         '<div class="sub">' + esc(c.source || '玩家整理') + '</div>' +
         (c.rewards && c.rewards.length
           ? '<div class="tags">' + c.rewards.map(r => tag((r.icon || '🎁') + ' ' + r.name + ' ×' + r.qty, 'gold')).join('') + '</div>'
@@ -5693,16 +5893,95 @@ function renderCodes(){
 }
 
 // ---------- 活動 ----------
+function renderSnowGuideHTML(){
+  return '<div class="snow-guide" id="snowGuideRoot">' +
+    '<div class="panel" id="snowGuideTop">' +
+      '<div class="panel-title">❄️ 沐雪季・冬日得閒時 · 活動時間與季末提醒</div>' +
+      '<p style="margin:8px 0 6px;font-size:13px;line-height:1.7"><b>開放時間：</b>2026/12/11 06:00 ～ 2027/02/22 05:59（UTC+8，共約 73 天）。</p>' +
+      '<p style="margin:0 0 8px;font-size:13px;line-height:1.7"><b>參與條件：</b>完成前置「初見星海旅行」任務（最快遊玩第 2 天可達成）後自動解鎖。</p>' +
+      '<ul class="snow-guide-list">' +
+        '<li><span class="warn-line">限定友鄰入住期限</span>：必須在活動結束前於星海與鶴玉、綿朵莉、熱貝爾分別<strong>相遇兩次</strong>並將<strong>親密度提升至 2 級以上</strong>，才能邀請回自家星球定居；一旦季末奇季星球離開，未達標便無法再受邀入住。</li>' +
+        '<li><span class="warn-line">紀念禮兌換截止</span>：季末結束後「紀念禮」與「奇遇紀念禮」將關閉兌換，未用完的「雪泉阿奇寶」會自動轉化為一般「足跡」；未送出的雙人副卡則會退還「星果」（普通副卡 400、奇遇副卡 700）。</li>' +
+        '<li><span class="warn-line">星海地圖保留</span>：季節結束後「沐雪季星海（禾夏 H84 區）」依然會常駐保留，不怕絕版漏拿基礎特產。</li>' +
+      '</ul>' +
+    '</div>' +
+    '<div class="panel">' +
+      '<div class="panel-title">✅ 沐雪季每日必做清單</div>' +
+      '<ul class="snow-guide-list">' +
+        '<li><b>① 解完「每日足跡」4 項任務</b>：每天刷新 4 個雪季日常（如堆雪人、拜訪友鄰、星海採集、贈禮等），領取「雪泉阿奇寶」（有買旅行季卡每日額外多拿 1 個）。</li>' +
+        '<li><b>② 交付「雪泉阿奇寶」推進紀念禮</b>：將當天拿到的阿奇寶送給鶴玉、綿朵莉或熱貝爾，持續推進 0/72 階獎勵進度。</li>' +
+        '<li><b>③ 清掃自家星球「冬季小雪堆」</b>：季節期間每天在星球上會刷新小雪堆，清掃可收集「冰晶」用來兌換冬季限定家具。</li>' +
+        '<li><b>④ 買滿每日 3 個星錨＆探索雪嶼</b>：在「絡米星聯」買滿每日 3 個星錨（持有上限 10 個），前往沐雪季星海推動友鄰相遇次數、採集三色冰凌花並蒐集 48 種限定生物。</li>' +
+      '</ul>' +
+      '<div class="snow-guide-actions"><button type="button" class="btn small" data-action="goto-snow-daily">前往蜜桃社畜打卡鐘 ➔</button></div>' +
+    '</div>' +
+    '<div class="panel">' +
+      '<div class="panel-title">💌 三大限定友鄰</div>' +
+      '<div class="snow-npc-grid">' +
+        '<div class="snow-npc-card"><h4>♨️ 鶴玉（溫泉館老闆）</h4><p>負責經營古風溫泉館，擅長養生茶道與作物照料；喜歡古風裝飾，可解鎖專屬溫泉互動。</p><button type="button" class="mini-btn" data-action="goto-npc" data-npc-name="鶴玉">前往NPC詳細卡片 ➔</button></div>' +
+        '<div class="snow-npc-card"><h4>🐑 綿朵莉（玩偶設計師）</h4><p>擅長手作編織與園藝；親密度達 2 級後可用多餘家具創想卡兌換手工玩偶（每日限換 1 個）。</p><button type="button" class="mini-btn" data-action="goto-npc" data-npc-name="綿朵莉">前往NPC詳細卡片 ➔</button></div>' +
+        '<div class="snow-npc-card"><h4>🐺 熱貝爾（寶石小匠）</h4><p>擅長採礦與礦脈勘探；每日可玩猜石頭小遊戲拿流金石，親密度 6 級後能加速家園礦點刷新。</p><button type="button" class="mini-btn" data-action="goto-npc" data-npc-name="熱貝爾">前往NPC詳細卡片 ➔</button></div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="panel">' +
+      '<div class="panel-title">🧭 核心玩法指南（對應遊戲介面五大入口）</div>' +
+      '<ul class="snow-guide-list">' +
+        '<li><b>每日足跡（每日 4 項任務）</b>：每天刷新 4 個雪季日常任務，完成可獲得「雪泉阿奇寶」。<br><b>實用技巧：</b>堆雪人時將小雪球輕放疊起可合成大雪人；記得先解每日足跡拿阿奇寶，再去找三位友鄰推進進度。</li>' +
+        '<li><b>紀念禮（進度 0/72）</b>：將「雪泉阿奇寶」贈送給鶴玉、綿朵莉或熱貝爾，可累積各自進度（3 位共 72 階獎勵），兌換冬季限定服裝、家具藍圖（「不知寒梅」、「螢雪岩」、「毛絨偶憩」系列）與專屬互動動作。零氪玩家只要勤解每日足跡就能拿滿基礎免費線獎勵。</li>' +
+        '<li><b>沐雪季故事（共 6 卷・分階段解鎖）</b>：完成「星球的站牌」後持莫白贈送的「有名溫泉券」前往雪泉星球開啟劇情，隨活動天數推進陸續解鎖（開季後第 4 天開啟第 1 卷，共 6 卷），通關可獲得紀念代幣、露芽與奇蹟星鈴兌換資格。</li>' +
+        '<li><b>沐雪季星海（禾夏 H84 區）</b>：從禾夏星海地圖邊緣的「沐雪星門」進入，內含 12 座雪景星嶼、14 顆漂流星與 48 種當季限定生物（集齊 48 種可領限定家具「萬象之書」與稱號「風雨無阻的探索者」）。' +
+          '<div class="snow-guide-actions"><button type="button" class="btn ghost small" data-action="goto-flower-breed">查看冰凌花雜交配方 ➔</button></div></li>' +
+        '<li><b>旅行季卡選購指南</b>：分為免費線、一般「旅行季卡」與進階「奇遇旅行季卡」（奇遇版額外贈送 300 露芽、30 個雪泉阿奇寶、稱號「此時無事小神仙」，並能解鎖粉調「雪泉溫泉水」露卡果實、「霜華圓舞曲手杖」與「照雪棲梅溫泉池」等大獎）。若買雙人版季卡，記得在 24 小時內將副卡送出給好友（超時未領會自動退回背包）。</li>' +
+      '</ul>' +
+    '</div>' +
+    '<div class="panel">' +
+      '<div class="panel-title">⚠️ 沐雪季開荒避坑與高效率攻略</div>' +
+      '<ul class="snow-guide-list">' +
+        '<li><b>星錨規劃：</b>優先用星錨開滿 8 座一階雪嶼，才能解鎖 4 座二階隱藏雪嶼（如霜夜微風之嶼、雪原嶼等）。</li>' +
+        '<li><b>星嶼採集順序：</b>進入雪嶼先挖樹與採花草（扣除生態值較少），最後再敲石頭，最大化單次登島收益。</li>' +
+        '<li><b>多餘創想卡別丟：</b>活動期間抽到重複的家具創想卡，可留著找綿朵莉兌換每日手工玩偶。</li>' +
+      '</ul>' +
+    '</div>' +
+  '</div>';
+}
 function renderEvents(){
   if (!VIEW.events) VIEW.events = { sub: 'official' };
   const sub = VIEW.events.sub || 'official';
   document.querySelectorAll('#eventSubtabs .subtab').forEach(function(b){
     b.classList.toggle('active', (b.getAttribute('data-event-sub') || '') === sub);
   });
-  const list = (DB.events || []).filter(function(e){
-    if (sub === 'snow') return e.cat === 'snow';
-    return e.cat !== 'snow';
-  });
+  const grid = $('#eventGrid');
+  const snow = $('#snowEventGrid');
+  if (sub === 'snow') {
+    if (grid){
+      grid.hidden = true;
+      grid.setAttribute('hidden', '');
+      grid.style.display = 'none';
+      grid.innerHTML = '';
+    }
+    if (snow){
+      snow.hidden = false;
+      snow.removeAttribute('hidden');
+      snow.style.display = 'block';
+      snow.className = '';
+      const snowList = (DB.events || []).filter(function(e){ return e.cat === 'snow'; });
+      const cardsHtml = snowList.length
+        ? '<div class="grid" style="margin-bottom:18px">' + snowList.map(function(e){
+            return '<article class="card event-card" data-skip-decorate="1" data-id="' + esc(e.id) + '">' +
+              '<h3>' + esc(e.name) + '</h3>' +
+              '<div class="sub">' + esc(e.date || '') + ' · <span class="tag">' + esc(e.status || '奇季限定') + '</span></div>' +
+              '<div class="kv"><span>活動期間</span><b>' + esc(e.date || '待補充') + '</b></div>' +
+              '<div class="kv"><span>活動獎勵</span><b>' + esc(e.reward || '待補充') + '</b></div>' +
+              '<div class="kv"><span>參與／兌換方式</span><b>' + esc(e.how || e.desc || '待補充') + '</b></div>' +
+              '<div class="desc"><b>活動說明</b><br>' + esc(e.desc || '') + '</div>' +
+            '</article>';
+          }).join('') + '</div>'
+        : '';
+      snow.innerHTML = cardsHtml + renderSnowGuideHTML();
+    }
+    return;
+  }
+  const list = (DB.events || []).filter(function(e){ return e.cat !== 'snow'; });
   const html = list.map(function(e){
     return '<article class="card event-card" data-skip-decorate="1" data-id="' + esc(e.id) + '">' +
       '<h3>📣 ' + esc(e.name) + '</h3>' +
@@ -5712,12 +5991,21 @@ function renderEvents(){
       '<div class="kv"><span>參與／兌換方式</span><b>' + esc(e.how || e.desc || '待補充') + '</b></div>' +
       '<div class="desc"><b>活動說明</b><br>' + esc(e.desc || '') + '</div>' +
     '</article>';
-  }).join('') || emptyBox(sub === 'snow' ? '目前沒有沐雪季活動資料。' : '目前沒有官方活動資料。');
-  const grid = $('#eventGrid');
-  const snow = $('#snowEventGrid');
-  if (grid){ grid.hidden = false; grid.innerHTML = html; }
-  if (snow){ snow.hidden = true; snow.innerHTML = ''; }
+  }).join('') || emptyBox('目前沒有官方活動資料。');
+  if (grid){
+    grid.hidden = false;
+    grid.removeAttribute('hidden');
+    grid.style.display = '';
+    grid.innerHTML = html;
+  }
+  if (snow){
+    snow.hidden = true;
+    snow.setAttribute('hidden', '');
+    snow.style.display = 'none';
+    snow.innerHTML = '';
+  }
 }
+
 
 
 // ---------- 食譜 ----------
@@ -5873,7 +6161,11 @@ const NPC_DATA = [
   { name:'緹卡', emoji:'🌾', birthday:'8月16日', loves:['酪梨','時尚黑貓眼墨鏡','百果甜甜圈','果果樂實驗箱'], likes:['毛線','木製','綠色','水果','農牧裝飾','含水果'], hates:['雜草','學術用品'], normal:'酪梨（300%）、任意水果、含水果料理。', quote:'直接送酪梨就是喜愛（300%）！其他任意水果或含水果料理也有 200% 好感。雖反感「學術用品」標籤，但指定喜愛果果樂實驗箱；千萬不要把雜草送給她。', job:'農學生' },
   { name:'鶴玉', emoji:'♨️', birthday:'2月15日', loves:['鶴長生書法組','地三鮮','得閒茶爐','迎客松種子'], likes:['白色','黑色','甜點','浴缸','水景'], hates:['葷菜'], normal:'迎客松種子、地三鮮（300%）、甜點、白／黑色鮮花。', quote:'直接送迎客松種子或烹飪地三鮮即可拿 300%；平時可送甜點或白／黑色鮮花與物件；吃素，切記別送葷菜。', job:'温泉館老板' },
   { name:'納蕾娜', emoji:'🎻', birthday:'6月8日', loves:[], likes:[], hates:[], normal:'遊戲內目前尚無公開送禮資料。', quote:'遊戲的送禮資料裡沒有納蕾娜，喜愛、好感、反感都還沒有資料。', job:'譜曲師' },
-  { name:'幻雪', emoji:'❄️', birthday:'9月9日', loves:[], likes:[], hates:[], normal:'遊戲內目前尚無公開送禮資料。', quote:'遊戲的送禮資料裡沒有幻雪，喜愛、好感、反感都還沒有資料。', job:'星球居民' }
+  { name:'幻雪', emoji:'❄️', birthday:'9月9日', loves:[], likes:[], hates:[], normal:'遊戲內目前尚無公開送禮資料。', quote:'遊戲的送禮資料裡沒有幻雪，喜愛、好感、反感都還沒有資料。', job:'神秘學研習生' },
+  { name:'莫白', emoji:'🍵', birthday:'—', loves:[], likes:[], hates:[], normal:'待補充', quote:'星球生活協理員與友鄰調查員。', job:'生活協理員', type:'staff' },
+  { name:'艾莎莎尼', emoji:'🚀', birthday:'—', loves:[], likes:[], hates:[], normal:'待補充', quote:'負責星海航行與星嶼探索接駁。', job:'星海飛車手', type:'staff' },
+  { name:'格連', emoji:'🛒', birthday:'—', loves:[], likes:[], hates:[], normal:'待補充', quote:'經營格連商店，販售種子與日常道具。', job:'商店老闆', type:'staff' },
+  { name:'墨爾斯', emoji:'🔬', birthday:'—', loves:[], likes:[], hates:[], normal:'待補充', quote:'負責萬象館生物捐贈與生態研究。', job:'生態學家', type:'staff' }
 ];
 /* duplicate NPC_DATA removed */
 
@@ -5886,7 +6178,7 @@ const HOST_GUIDE = {
   '熱貝爾': { ok:'肉餅蒸蛋、胡蘿蔔燉肉、夢幻鄉村肉派（大塊肉食）', no:'素菜料理（炒鮮蔬、天然沙拉、青蔬果汁等）' },
   '納蕾娜': { ok:'潮汐優格、炒蟹貝、拾貝粥、花茶', no:'含辣椒料理（辣味蛤蜊濃湯、香辣捲餅等）、噴繪機械' },
   '綿朵莉': { ok:'雲朵餅乾、青蔬果汁、含番茄料理（番茄薯餅等）、鮮花茶', no:'含海鮮料理（魚、蝦、蟹、貝類）、金屬材質' },
-  '緹卡': { ok:'水果嘉年華甜甜圈、塔法果一杯、瓜果茶（所有水果／作物類）', no:'泥土類、工業機械元素' },
+  '緹卡': { ok:'水果嘉年華甜甜圈、塔法果昔、瓜果茶（所有水果／作物類）', no:'泥土類、工業機械元素' },
   '薩飛里': { ok:'蔬風烤魚、海岸風情烤串、高熱量戶外熱食', no:'精緻瓷器擺設' },
   '蠻蠻': { ok:'果香壺魚、和煦花果茶、水果烤串（運動／清爽風格）', no:'易碎瓷器、盆栽植物擺設' },
   '鶴玉': { ok:'地三鮮、馥郁瓜果茶、清淡茶飲與熱點', no:'生鮮魚腥（生魚片／壽司類）、冰冷金屬元素' }
@@ -5934,6 +6226,35 @@ function applyNpcRotation(){
 
 if (typeof applyNpcRotation === "function") applyNpcRotation();
 
+const NPC_EXTRA = {
+  '雲果': { skillOk: '種植、作物照料', skillNo: '採礦、釣魚', special: '解鎖「作物澆水」與「蔬果作物園」，定居並培養阿奇寶至 6 級可啟動全星球種植增益。', home: '可協助農田澆水、採摘花朵並擴展專屬種植區。', travel: '觸發「苗情巡視」，自動標示缺水、缺肥或生蟲作物並協助採集農產。' },
+  '緹卡': { skillOk: '除草、變異作物培育', skillNo: '捕蟲、趕海', special: '解鎖「除草實踐課」，專精於培育大型變異「八達達」與果王作物。', home: '協助清理田間雜草，提升變異作物與果王培育效率。', travel: '協助辨識與採集星嶼上的稀有植物及水果種子。' },
+  '幻雪': { skillOk: '深海釣魚、遠古遺物探索', skillNo: '趕海採集', special: '擁有「時空秘鑰」（每日 0 點與 12 點刷新遠古遺物點，開啟夜間限定活動）。', home: '推演星軌定時刷新遠古遺物點與夜間事件，提升採礦效率與種植經驗。', travel: '發動「星芒釣魚」，大幅提升釣起深海珍稀魚類的機率。' },
+  '納蕾娜': { skillOk: '趕海採集、吸引水產', skillNo: '採礦、伐木', special: '親密度 4 級解鎖「海邊獨唱會」，定居且羈絆 6 級後黃昏演奏可吸引海洋生物上岸，穩定獲得水產與聲紋材料。', home: '黃昏海邊演奏吸引海洋生物上岸，免跑遠即可收集海產。', travel: '啟動「潮音導引」，免消耗餌料即可精準感知螢光水母與聲紋貝位置。' },
+  '伊佐奇': { skillOk: '捕蟲、稀有昆蟲吸引', skillNo: '釣魚', special: '解鎖「傳奇鬥蟲對戰」，定居且羈絆 6 級開啟每週鬥蟲賽，累計 10 勝解鎖移速 +20% 加速載具。', home: '舉辦鬥蟲比賽提供獎勵，協助甲蟲與昆蟲生態互動。', travel: '大幅提高稀有昆蟲出現率，擴大野外捕蟲吸引範圍。' },
+  '熱貝爾': { skillOk: '採礦、礦脈感知', skillNo: '種植、趕海', special: '解鎖「好運猜石」小遊戲（猜對得流金石），定居且羈絆 6 級加快家園礦點刷新並提升高級礦石產出。', home: '提升家園礦脈刷新速度與高級礦石掉落，每日可玩猜石頭賺寶石。', travel: '自動感知並標示附近礦脈與稀有礦石點位，提升挖礦收益。' },
+  '綿朵莉': { skillOk: '花卉採集、手作玩偶兌換', skillNo: '採礦、捕蟲', special: '羈絆 2 級可解鎖玩偶兌換（可用多餘家具創想卡兌換手工玩偶，每日限換 1 個），定居 6 級玩偶製作耗時減少 20%。', home: '可用多餘創想卡兌換記憶玩偶擺件，解鎖回憶劇情。', travel: '發動「絮風導引」，高效定位植物分佈點、提升野花稀有產出並加快清雜草速度。' },
+  '多傑朗': { skillOk: '手工製帽、灘塗採集', skillNo: '捕蟲', special: '解鎖「製帽師的好運帽」，可量身製作漁夫帽、螃蟹帽等多款專屬頭飾。', home: '提供多款專屬手工頭飾製作與兌換。', travel: '陪同探索海島灘塗並協助收集編織素材與基礎海產。' },
+  '薩飛里': { skillOk: '星海探險、資源搜尋', skillNo: '種植照料', special: '解鎖「特別合作探險」，協助規劃探索路線並提高稀有物資搜尋效率。', home: '提供合作探險委託與額外物資獎勵。', travel: '精準搜尋隱藏資源點位、化解地形障礙，大幅提升登島資源收集效率。' },
+  '哈佩諾': { skillOk: '航路領航、探索減阻', skillNo: '農田種植', special: '解鎖「趣味交通問答」，提升星海旅行隨機事件觸發率。', home: '星空街市旁建立巡查小屋，提供交規問答獎勵與隨機事件增益。', travel: '降低迷航回退機率，遇航路擁堵時開啟臨時躍迁通道節省探索消耗。' },
+  '蠻蠻': { skillOk: '伐木敲擊、全能物資採集', skillNo: '釣魚、精細手作', special: '解鎖「詠春切磋」互動，體力充沛適合隨行開荒敲樹挖石。', home: '可進行體能切磋互動獲得好感回饋。', travel: '隨行護衛並協助快速敲擊樹木、石塊與各類星嶼物資。' },
+  '鶴玉': { skillOk: '草木採集、溫泉體力恢復', skillNo: '釣魚、捕蟲', special: '經營「有名溫泉館」，泡溫泉與茶道互動可放鬆身心並獲得養生增益。', home: '提供溫泉設施與茶道養生互動。', travel: '悠閒陪同漫步星嶼並協助採集草木與花果資源。' },
+  '莫白': { skillOk: '星球建設引導、基礎採集', skillNo: '高強度採礦', special: '負責星球生活協理與露卡樹建設引導（無額外兌換商店）。', home: '協助處理星球日常建設事務與居民引導。', travel: '提供新手星海調查指引並協助基礎物資收集。' },
+  '艾莎莎尼': { skillOk: '星海接駁、快速探索', skillNo: '農田種植', special: '負責星海航行接駁與星嶼探索導航。', home: '提供星海航行情報與載具互動。', travel: '協助快速穿梭星嶼並標示探索資源點位。' },
+  '格連': { skillOk: '種子販售、物資收購變現', skillNo: '野外探險', special: '經營格連商店，每日販售各星系基礎花種與作物種子，並收購魚蟲作物換取碎錢。', home: '提供每日種子、工具與物資買賣服務。', travel: '協助辨識高價值可出售物資。' },
+  '墨爾斯': { skillOk: '萬象館捐贈、稀有生態辨識', skillNo: '採礦、伐木', special: '負責萬象館生物捐贈（二、三星魚蟲賣出前優先找他捐贈，可解鎖圖鑑獎勵與票券）。', home: '接收魚類、昆蟲與趕海生物捐贈並發放圖鑑獎勵。', travel: '協助辨識星嶼上的稀有魚蟲棲息點與未收錄物種。' }
+};
+
+try {
+  (DB.npcs || []).forEach(function(n){
+    const x = NPC_EXTRA[n.name];
+    if (!x) return;
+    n.skillOk = x.skillOk; n.skillNo = x.skillNo;
+    n.special = x.special; n.homeRole = x.home; n.travelRole = x.travel;
+  });
+} catch (e) {}
+
+
 // ---------- 友鄰送禮 ----------
 const GIFT_LEGEND = [
   ['每天 1 次','每位友鄰每天可以送 1 次禮物。'],
@@ -5958,7 +6279,7 @@ function renderNpcChips(){
 
 const HOST_LINK_TERMS = [
   // —— 具體食譜全名（最長優先）——
-  '水果嘉年華甜甜圈','夢幻鄉村肉派','海岸風情烤串','和煦花果茶','馥郁瓜果茶','竹筍蘋果冰沙','胡蘿蔔燉肉','暖暖陽湯麵','肉餅蒸蛋','卡拉紅汁燉肉','卡拉紅醬燉肉','冬蟲夏草煲','轟炸大菇肉','天然沙拉','青蔬果汁','番茄薯餅','果蔬烤串','水果烤串','蔬風烤魚','果香壺魚','果香烤魚','甲蟲飯糰','潮汐優格','塔法果一杯','雲朵小餅乾','雲朵餅乾','外婆菜飯','地三鮮','炒蟹貝','拾貝粥','炒鮮蔬','清炒時蔬','鮮花茶','瓜果茶',
+  '水果嘉年華甜甜圈','夢幻鄉村肉派','海岸風情烤串','和煦花果茶','馥郁瓜果茶','竹筍蘋果冰沙','胡蘿蔔燉肉','暖暖陽湯麵','肉餅蒸蛋','卡拉紅汁燉肉','卡拉紅醬燉肉','冬蟲夏草煲','轟炸大菇肉','天然沙拉','青蔬果汁','番茄薯餅','果蔬烤串','水果烤串','蔬風烤魚','果香壺魚','果香烤魚','甲蟲飯糰','潮汐優格','塔法果昔','雲朵小餅乾','雲朵餅乾','外婆菜飯','地三鮮','炒蟹貝','拾貝粥','炒鮮蔬','清炒時蔬','鮮花茶','瓜果茶',
   // —— 「含XX料理／XX料理／XX菜餚」完整片語（顯示完整，搜尋只取前綴）——
   '含番茄料理','含海鮮料理','含水果料理','含魚料理','素菜料理','葷菜料理','魚類料理','肉類料理','水果料理','海鮮料理','蔬菜菜餚','肉類菜餚','燒烤菜餚','燉煮料理',
   // —— 具體物品／食材／生物 ——
@@ -5996,7 +6317,7 @@ const CATEGORY_JUMP = {
   '潮汐優格':{tab:'recipes', q:'潮汐優格', tag:''},
   '炒蟹貝':{tab:'recipes', q:'炒蟹貝', tag:''},
   '拾貝粥':{tab:'recipes', q:'拾貝粥', tag:''},
-  '塔法果一杯':{tab:'recipes', q:'塔法果一杯', tag:''},
+  '塔法果昔':{tab:'recipes', q:'塔法果昔', tag:''},
   '瓜果茶':{tab:'recipes', q:'瓜果茶', tag:''},
   '清炒時蔬':{tab:'recipes', q:'清炒時蔬', tag:''},
   '果蔬烤串':{tab:'recipes', q:'果蔬烤串', tag:''},
@@ -6168,16 +6489,30 @@ function giftCard(n){
        '<div class="hg-row"><b class="hg-ok">🍽️ 作客推薦：</b>' + linkifyHost(hg.ok) + '</div>' +
        '<div class="hg-row"><b class="hg-no">🚫 作客避雷：</b>' + linkifyHost(hg.no) + '</div></div>')
     : '';
-  const tip = (typeof NPC_ENCOUNTER_TIP !== 'undefined' && NPC_ENCOUNTER_TIP[n.name])
-    ? ('<div class="npc-encounter-tip">🧭 偶遇任務：' + esc(NPC_ENCOUNTER_TIP[n.name]) + '</div>')
-    : '<div class="npc-encounter-tip">🧭 偶遇任務：星海邂逅島可觸發尋物／採集／交付稀有物或初次結識互動。</div>';
-  return '<article class="card npc-card" data-id="' + esc(n.id) + '">' +
-    '<div class="npc-head"><span class="npc-avatar-big">' + n.emoji + '</span><div><h3>' + esc(n.name) + '</h3>' + tip + '<div class="birthday">🎂 ' + esc(n.birthday) + '</div></div></div>' +
+  const specialTip = n.special
+    ? ('<div class="npc-encounter-tip">💡 ' + esc(n.special) + '</div>')
+    : '';
+  const skillTags = (n.skillOk || n.skillNo)
+    ? ('<span class="npc-skill-tags">' +
+        (n.skillOk ? '<span class="npc-skill-tag ok">擅長：' + esc(n.skillOk) + '</span>' : '') +
+        (n.skillNo ? '<span class="npc-skill-tag no">不擅長：' + esc(n.skillNo) + '</span>' : '') +
+      '</span>')
+    : '';
+  const roleBlock = (n.homeRole || n.travelRole)
+    ? ('<div class="npc-role-block">' +
+        (n.homeRole ? '<div><b>🏠 自家星球：</b>' + esc(n.homeRole) + '</div>' : '') +
+        (n.travelRole ? '<div><b>🌊 星海旅行（同行）：</b>' + esc(n.travelRole) + '</div>' : '') +
+      '</div>')
+    : '';
+  return '<article class="card npc-card" data-id="' + esc(n.id) + '" data-skill-ok="' + esc(n.skillOk || '') + '" data-skill-no="' + esc(n.skillNo || '') + '">' +
+    '<div class="npc-head"><span class="npc-avatar-big">' + n.emoji + '</span><div><h3>' + esc(n.name) + (n.job ? ' <small style="font-weight:700;color:var(--muted)">｜' + esc(n.job) + '</small>' : '') + '</h3>' + specialTip +
+    '<div class="birthday" style="display:flex;align-items:center;flex-wrap:wrap;gap:6px">🎂 ' + esc(n.birthday) + skillTags + '</div></div></div>' +
     line('❤️ 喜愛 300%', n.loves, 'gold') +
     line('💛 好感 200%', n.likes, '') +
     line('😡 反感（退回）', n.hates, 'red') +
     '<div class="npc-note"><b>🎁 平常送：</b>' + linkifyHost(n.normal) + '</div>' +
-    '<div class="desc">💡 ' + linkifyHost(n.quote) + '</div>' +
+    roleBlock +
+    '<div class="desc">💡 ' + linkifyHost(n.quote || n.desc || '') + '</div>' +
     hostBlock +
     cardActions(n, '<button class="mini-btn" type="button" data-action="reverse-npc" data-npc-name="' + esc(n.name) + '">🔎 反查物品</button>') +
   '</article>';
@@ -6185,9 +6520,28 @@ function giftCard(n){
 function renderGifts(){
   renderGiftLegend();
   renderNpcChips();
-  let list = DB.npcs;
-  if (VIEW.gifts.npc !== '全部') list = list.filter(n => n.name === VIEW.gifts.npc);
-  $('#giftGrid').innerHTML = list.map(giftCard).join('') || emptyBox('沒有這位友鄰。');
+  if (!VIEW.gifts) VIEW.gifts = { npc: '全部', skill: '', q: '' };
+  let list = DB.npcs.slice();
+  if (VIEW.gifts.npc && VIEW.gifts.npc !== '全部') list = list.filter(n => n.name === VIEW.gifts.npc);
+  const skill = VIEW.gifts.skill || '';
+  if (skill) {
+    list = list.filter(function(n){
+      return ((n.skillOk || '') + (n.skillNo || '') + (n.homeRole || '') + (n.travelRole || '') + (n.special || '')).indexOf(skill) >= 0;
+    });
+  }
+  const qEl = document.getElementById('giftSearch');
+  const q = ((qEl && qEl.value) || VIEW.gifts.q || '').trim().toLowerCase();
+  VIEW.gifts.q = q;
+  if (q) {
+    list = list.filter(function(n){
+      return (n.name + ' ' + (n.job||'') + ' ' + (n.birthday||'') + ' ' + (n.skillOk||'') + ' ' + (n.skillNo||'') + ' ' + (n.special||'') + ' ' + (n.homeRole||'') + ' ' + (n.travelRole||'') + ' ' + (n.normal||'') + ' ' + (n.quote||'') + ' ' + (n.loves||[]).join(' ') + ' ' + (n.likes||[]).join(' ') + ' ' + (n.hates||[]).join(' ')).toLowerCase().indexOf(q) >= 0;
+    });
+  }
+  // skill chip active states
+  document.querySelectorAll('[data-npc-skill]').forEach(function(b){
+    b.classList.toggle('active', (b.getAttribute('data-npc-skill') || '') === skill);
+  });
+  $('#giftGrid').innerHTML = list.map(giftCard).join('') || emptyBox('沒有符合的友鄰。');
   if (typeof renderReverse === 'function') renderReverse();
 }
 
@@ -7076,6 +7430,12 @@ function initGather(){
 
 // ---------- 每日清單 ----------
 const DAILY_GROUPS = [
+  { title:'❄️ 沐雪季限定（冬日得閒時）', icon:'❄️', snow:true, tasks:[
+    ['s1','完成「每日足跡」4 項雪季任務','每日刷新，領取雪泉阿奇寶；季卡每日額外 +1 個','重複'],
+    ['s2','交付「雪泉阿奇寶」推進紀念禮','贈送給鶴玉、綿朵莉或熱貝爾，推進 0/72 階限定獎勵','重複'],
+    ['s3','清掃自家星球「冬季小雪堆」','每日刷新，清掃收集冰晶兌換冬季限定家具','重複'],
+    ['s4','探索「沐雪季星海（禾夏 H84 區）」','推進三位限定友鄰相遇次數、採三色冰凌花與 48 種限定生物','重複']
+  ]},
   { title:'🪐 星球上', icon:'🌍', tasks:[
     ['d0','⚓ 每日必買：星海旅行「星錨」（每日限購 3 個）','每日 06:00 刷新限購次數，星錨是前往星嶼探索、蒐集稀有木材礦石與偶遇新友鄰的核心消耗品，建議每天上線第一時間買滿 3 個！','重複'],
     ['d1','採作物和花澆水','遊戲說「每天澆水，作物才會長得好」；每天澆水，還有機會培育出新的花色。','重複'],
@@ -7134,7 +7494,9 @@ function renderDaily(){
     const groupDone = g.tasks.filter(t => state.daily[t[0]]).length;
     const allOn = groupDone === g.tasks.length && g.tasks.length > 0;
     const selLabel = allOn ? '☑ 取消全選' : '☑ 一鍵全選';
-    return '<div class="daily-group" data-daily-group="' + gi + '"><div class="daily-group-head"><button type="button" class="daily-select-all' + (allOn ? ' active' : '') + '" data-daily-select-all="' + gi + '" aria-label="一鍵全選此分區">' + selLabel + '</button><span>' + g.icon + '</span><h3>' + esc(g.title.replace(/^\S+\s+/, '')) + '</h3><span class="count">' + groupDone + ' / ' + g.tasks.length + '</span></div><div class="daily-tasks">' +
+    const snowCls = g.snow ? ' snow-daily' : '';
+    const snowLink = g.snow ? '<a href="#" class="snow-guide-link" data-action="goto-snow-guide">查看沐雪季攻略 ➔</a>' : '';
+    return '<div class="daily-group' + snowCls + '" data-daily-group="' + gi + '"' + (g.snow ? ' id="snowDailyGroup"' : '') + '><div class="daily-group-head"><button type="button" class="daily-select-all' + (allOn ? ' active' : '') + '" data-daily-select-all="' + gi + '" aria-label="一鍵全選此分區">' + selLabel + '</button><span>' + g.icon + '</span><h3>' + esc(g.title.replace(/^\S+\s+/, '')) + '</h3>' + snowLink + '<span class="count">' + groupDone + ' / ' + g.tasks.length + '</span></div><div class="daily-tasks">' +
       g.tasks.map(t => {
         const checked = !!state.daily[t[0]];
         let desc = esc(t[2]);
@@ -7637,7 +7999,7 @@ function applyWikiNature(){
 }
 
 // ---------- 食譜真實資料（站內整理，國際服繁體用語） ----------
-const WIKI_COOK = {"家常什錦飲":{"t":"榨汁機","c":"簡單","s":30,"e":"","m":["素菜/葷菜","素菜/葷菜"],"d":""},"家常什錦砂鍋":{"t":"煮鍋","c":"簡單","s":30,"e":"","m":["素菜/葷菜","素菜/葷菜"],"d":""},"家常什錦燒烤":{"t":"烤箱","c":"簡單","s":30,"e":"","m":["素菜/葷菜","素菜/葷菜"],"d":""},"珍稀什錦砂鍋":{"t":"煮鍋","c":"簡單","s":50,"e":"釣魚之力","m":["素菜/葷菜","素菜/葷菜"],"d":"釣魚之力一階*25秒"},"珍稀什錦飲":{"t":"榨汁機","c":"簡單","s":50,"e":"大力敲伐","m":["素菜/葷菜","素菜/葷菜"],"d":"大力敲伐一階*6次"},"珍稀什錦燒烤":{"t":"烤箱","c":"簡單","s":50,"e":"釣魚之力","m":["素菜/葷菜","素菜/葷菜"],"d":"釣魚之力一階*25秒"},"夢幻什錦飲":{"t":"榨汁機","c":"簡單","s":110,"e":"大力播灑","m":["素菜/葷菜","素菜/葷菜"],"d":"大力播灑二階*8次"},"夢幻什錦砂鍋":{"t":"煮鍋","c":"簡單","s":110,"e":"輕盈潛行","m":["素菜/葷菜","素菜/葷菜"],"d":"輕盈潛行二階*40秒"},"夢幻什錦燒烤":{"t":"烤箱","c":"簡單","s":110,"e":"快速翻土","m":["素菜/葷菜","素菜/葷菜"],"d":"快速翻土二階*70秒"},"甜餅果茶":{"t":"煮鍋","c":"秘製","s":35,"e":"","m":["小麥","水果類"],"d":""},"卡拉紅醬燉肉":{"t":"煮鍋","c":"秘製","s":90,"e":"快速翻土","m":["葷菜","穀物"],"d":"快速翻土二階*70秒"},"轟炸大菇肉":{"t":"煮鍋","c":"秘製","s":90,"e":"大力敲伐","m":["海鮮","菇類"],"d":"大力敲伐二階*9次"},"竹香蘋果冰":{"t":"煮鍋","c":"秘製","s":60,"e":"大力敲伐","m":["水果類","竹筍"],"d":"大力敲伐一階*6次"},"橙香桃包":{"t":"煮鍋","c":"秘製","s":80,"e":"大力播灑","m":["小麥","黃色水果"],"d":"大力播灑一階*4次"},"紅穗絳桃包":{"t":"烤箱","c":"秘製","s":80,"e":"大力播灑","m":["小麥","紅色水果"],"d":"大力播灑一階*4次"},"露營方便烤魚":{"t":"烤箱","c":"秘製","s":90,"e":"釣魚之力","m":["魚","魚"],"d":"釣魚之力二階*40秒"},"雲朵小餅乾":{"t":"烤箱","c":"秘製","s":70,"e":"快樂傳遞","m":["小麥","奶"],"d":"快樂傳遞二階*1秒"},"百果甜甜圈":{"t":"烤箱","c":"秘製","s":80,"e":"快樂傳遞","m":["水果類","小麥"],"d":"快樂傳遞二階*1秒"},"獨角仙米麵包":{"t":"煮鍋","c":"秘製","s":80,"e":"大力敲伐","m":["稻米","水果類"],"d":"大力敲伐一階*6次"},"冬蟲夏草煲":{"t":"煮鍋","c":"秘製","s":80,"e":"大力播灑","m":["蔬菜類","菇類","竹筍"],"d":"大力播灑一階*4次"},"琉璃水果派":{"t":"烤箱","c":"秘製","s":80,"e":"大力敲伐","m":["水果類","小麥","奶"],"d":"大力敲伐一階*6次"},"地三鮮":{"t":"煮鍋","c":"秘製","s":80,"e":"大力播灑","m":["茄子","土豆","辣椒"],"d":"大力播灑一階*4次"},"斑斕桃包":{"t":"煮鍋","c":"秘製","s":80,"e":"快速翻土","m":["小麥","綠色水果"],"d":"快速翻土一階*40秒"},"藍莓桃包":{"t":"煮鍋","c":"秘製","s":80,"e":"大力播灑","m":["小麥","藍色水果"],"d":"大力播灑一階*4次"},"潮汐優格":{"t":"榨汁機","c":"秘製","s":90,"e":"快速翻土","m":["水果類","貝類"],"d":"快速翻土二階*70秒"},"新春餃子":{"t":"煮鍋","c":"秘製","s":60,"e":"","m":["穀物","魚"],"d":""},"新春湯圓":{"t":"煮鍋","c":"秘製","s":50,"e":"","m":["稻米","稻米"],"d":""},"羊羊得意糕":{"t":"煮鍋","c":"秘製","s":50,"e":"","m":["水果類","稻米"],"d":""},"年有餘慶羹":{"t":"煮鍋","c":"秘製","s":60,"e":"","m":["魚","稻米"],"d":""},"鮮莓慕雪蛋糕":{"t":"烤箱","c":"秘製","s":90,"e":"","m":["小麥","草莓","奶","水果類"],"d":""},"陽光菠菠蛋糕":{"t":"烤箱","c":"秘製","s":90,"e":"","m":["小麥","菠蘿","奶","水果類"],"d":""},"原香醇麥蛋糕":{"t":"烤箱","c":"秘製","s":90,"e":"","m":["小麥","小麥","奶","水果類"],"d":""},"薑餅曲奇":{"t":"烤箱","c":"秘製","s":50,"e":"","m":["蛋","奶","小麥"],"d":""},"慶祝時刻蛋糕":{"t":"烤箱","c":"秘製","s":50,"e":"","m":["水果類","穀物"],"d":""},"和煦花果茶":{"t":"煮鍋","c":"簡單","s":30,"e":"","m":["水果/鮮花","鮮花"],"d":""},"馥郁瓜果茶":{"t":"煮鍋","c":"簡單","s":30,"e":"","m":["水果類","水果類"],"d":""},"菌菇湯":{"t":"煮鍋","c":"簡單","s":30,"e":"","m":["菇類","菇類"],"d":""},"絢爛果汁":{"t":"榨汁機","c":"簡單","s":30,"e":"","m":["水果類","水果類"],"d":""},"熾汁多果串燒":{"t":"烤箱","c":"簡單","s":30,"e":"","m":["水果類","水果類"],"d":""},"肉餅蒸蛋":{"t":"煮鍋","c":"簡單","s":35,"e":"","m":["肉","蛋"],"d":""},"天然沙拉":{"t":"煮鍋","c":"簡單","s":35,"e":"","m":["水果/鮮花","菇類"],"d":""},"恬恬米果釀":{"t":"榨汁機","c":"簡單","s":35,"e":"","m":["水果類","穀物"],"d":""},"青蔬果汁":{"t":"榨汁機","c":"簡單","s":35,"e":"","m":["水果類","蔬菜類"],"d":""},"甘蔬米酪":{"t":"榨汁機","c":"簡單","s":35,"e":"","m":["稻米","蔬菜類"],"d":""},"花果罐罐奶":{"t":"榨汁機","c":"簡單","s":35,"e":"","m":["奶","水果/鮮花"],"d":""},"烈火蘿蘿":{"t":"榨汁機","c":"簡單","s":35,"e":"","m":["菠蘿","胡蘿蔔"],"d":""},"麥烘蛋糕":{"t":"烤箱","c":"簡單","s":35,"e":"","m":["蛋","穀物"],"d":""},"烤米布丁":{"t":"烤箱","c":"簡單","s":35,"e":"大力敲伐","m":["奶","稻米"],"d":"大力敲伐一階*6次"},"番茄烤薯餅":{"t":"烤箱","c":"簡單","s":35,"e":"","m":["土豆","番茄"],"d":""},"時魚湯":{"t":"煮鍋","c":"簡單","s":40,"e":"","m":["魚","魚"],"d":""},"炒鮮蔬":{"t":"煮鍋","c":"簡單","s":40,"e":"大力播灑","m":["蔬菜類","蔬菜類"],"d":"大力播灑一階*4次"},"穀物粥":{"t":"煮鍋","c":"秘製","s":40,"e":"大力敲伐","m":["穀物","穀物"],"d":"大力敲伐一階*6次"},"番茄龍蝦湯":{"t":"煮鍋","c":"簡單","s":40,"e":"大力播灑","m":["番茄","龍蝦"],"d":"大力播灑一階*4次"},"鄉村風味粥":{"t":"煮鍋","c":"簡單","s":40,"e":"","m":["蔬菜類","穀物"],"d":""},"靚仔魚蝦湯":{"t":"煮鍋","c":"簡單","s":40,"e":"","m":["海魚","蝦"],"d":""},"菌菇鮮魚羹":{"t":"煮鍋","c":"簡單","s":40,"e":"","m":["菇類","魚"],"d":""},"海膽龍蝦湯":{"t":"煮鍋","c":"簡單","s":40,"e":"","m":["海膽","龍蝦"],"d":""},"暖暖陽湯麵":{"t":"煮鍋","c":"簡單","s":40,"e":"","m":["小麥","小麥"],"d":""},"鄉蔬小麥麵":{"t":"煮鍋","c":"簡單","s":40,"e":"","m":["小麥","蔬菜類"],"d":""},"蒸海鮮":{"t":"煮鍋","c":"簡單","s":45,"e":"","m":["海鮮","海鮮"],"d":""},"炒蟹貝":{"t":"煮鍋","c":"簡單","s":45,"e":"","m":["蟹類","貝類"],"d":""},"拾貝粥":{"t":"煮鍋","c":"簡單","s":45,"e":"","m":["貝類","穀物"],"d":""},"海鮮粥":{"t":"煮鍋","c":"簡單","s":45,"e":"","m":["海鮮","穀物"],"d":""},"湯汁番茄魚":{"t":"煮鍋","c":"簡單","s":45,"e":"","m":["番茄","淡水魚"],"d":""},"鮮果叻沙海鮮":{"t":"煮鍋","c":"簡單","s":45,"e":"","m":["水果類","海鮮"],"d":""},"菠香煨魚串":{"t":"烤箱","c":"簡單","s":45,"e":"","m":["菠蘿","魚"],"d":""},"魚香焗飯":{"t":"烤箱","c":"簡單","s":45,"e":"","m":["魚","穀物"],"d":""},"蔬風烤魚":{"t":"烤箱","c":"簡單","s":45,"e":"","m":["淡水魚","蔬菜類"],"d":""},"胡蘿蔔燉肉":{"t":"煮鍋","c":"簡單","s":50,"e":"大力敲伐","m":["胡蘿蔔","肉"],"d":"大力敲伐一階*6次"},"綿綿麥奶":{"t":"榨汁機","c":"簡單","s":50,"e":"快速翻土","m":["穀物","奶"],"d":"快速翻土一階*40秒"},"四時蔬果湯":{"t":"煮鍋","c":"簡單","s":50,"e":"快速翻土","m":["水果類","蔬菜類"],"d":"快速翻土一階*40秒"},"菠蘿燴飯":{"t":"煮鍋","c":"簡單","s":60,"e":"快速翻土","m":["菠蘿","穀物"],"d":"快速翻土一階*40秒"},"蔬山馬鈴薯泥":{"t":"煮鍋","c":"簡單","s":60,"e":"","m":["土豆","蔬菜類"],"d":""},"沁涼水果麵":{"t":"煮鍋","c":"簡單","s":60,"e":"大力播灑","m":["小麥","水果類"],"d":"大力播灑一階*4次"},"果香魚壺":{"t":"煮鍋","c":"簡單","s":70,"e":"釣魚之力","m":["魚","水果類"],"d":"釣魚之力一階*25秒"},"果酥烤魚":{"t":"烤箱","c":"簡單","s":70,"e":"釣魚之力","m":["魚","水果類"],"d":"釣魚之力一階*25秒"},"海燴焗飯":{"t":"烤箱","c":"簡單","s":70,"e":"輕盈潛行","m":["海鮮","穀物"],"d":"輕盈潛行一階*25秒"},"禾夏果一杯":{"t":"榨汁機","c":"招牌","s":40,"e":"","m":["甜瓜","蘋果","李子"],"d":""},"塔法果一杯":{"t":"榨汁機","c":"招牌","s":40,"e":"","m":["仙人掌果","酪梨","芒果"],"d":""},"蕈菇果蔬串燒":{"t":"烤箱","c":"招牌","s":40,"e":"","m":["菇類","蔬菜類","水果類"],"d":""},"禾夏米麥奶":{"t":"榨汁機","c":"招牌","s":45,"e":"","m":["小麥","奶","稻米"],"d":""},"酥脆茄盒":{"t":"烤箱","c":"招牌","s":45,"e":"","m":["茄子","肉","穀物"],"d":""},"莓果拌拌碗":{"t":"煮鍋","c":"招牌","s":50,"e":"快樂傳遞","m":["火龍果","藍莓","奶"],"d":"快樂傳遞一階*1秒"},"禾夏果米釀":{"t":"榨汁機","c":"招牌","s":50,"e":"","m":["稻米","蘋果","李子"],"d":""},"多彩萃蔬汁":{"t":"榨汁機","c":"招牌","s":50,"e":"","m":["紅色水果","綠色蔬菜","黃色水果"],"d":""},"草莓奶蛋糕":{"t":"烤箱","c":"招牌","s":50,"e":"快樂傳遞","m":["奶","小麥","草莓"],"d":"快樂傳遞一階*1秒"},"香米糕":{"t":"烤箱","c":"招牌","s":50,"e":"快樂傳遞","m":["奶","穀物","稻米"],"d":"快樂傳遞一階*1秒"},"果味爆米花":{"t":"烤箱","c":"招牌","s":50,"e":"","m":["玉米","紅色水果","黃色水果"],"d":""},"蒜香流心奶麵包":{"t":"烤箱","c":"招牌","s":50,"e":"快速翻土","m":["大蒜","奶","穀物"],"d":"快速翻土一階*40秒"},"果蔬沙拉":{"t":"煮鍋","c":"招牌","s":60,"e":"","m":["黃瓜","胡蘿蔔","水果類"],"d":""},"無限捲心暖湯鍋":{"t":"煮鍋","c":"招牌","s":60,"e":"快速翻土","m":["捲心菜","肉","大蒜"],"d":"快速翻土一階*40秒"},"漫香果麥奶":{"t":"榨汁機","c":"招牌","s":60,"e":"快樂傳遞","m":["水果類","小麥","奶"],"d":"快樂傳遞一階*1秒"},"火龍果芒酪酪":{"t":"榨汁機","c":"招牌","s":60,"e":"大力播灑","m":["火龍果","奶","芒果"],"d":"大力播灑一階*4次"},"莓莓花乳":{"t":"榨汁機","c":"招牌","s":60,"e":"快樂傳遞","m":["草莓","奶","鮮花"],"d":"快樂傳遞一階*1秒"},"番茄炸魚披薩":{"t":"烤箱","c":"招牌","s":60,"e":"釣魚之力","m":["番茄","小麥","魚"],"d":"釣魚之力一階*25秒"},"田園蔬薈披薩":{"t":"烤箱","c":"招牌","s":60,"e":"快速翻土","m":["小麥","黃瓜","菇類"],"d":"快速翻土一階*40秒"},"甜瓜珍色花茶":{"t":"煮鍋","c":"招牌","s":70,"e":"大力播灑","m":["鮮花","甜瓜","甜瓜"],"d":"大力播灑一階*4次"},"刺鍋海膽蒸蛋":{"t":"煮鍋","c":"招牌","s":70,"e":"輕盈潛行","m":["海膽","蛋","蟹類"],"d":"輕盈潛行一階*25秒"},"滿滿大燴菜":{"t":"煮鍋","c":"招牌","s":70,"e":"快速翻土","m":["玉米","菇類","蔬菜類"],"d":"快速翻土一階*40秒"},"花香蜜瓜派":{"t":"烤箱","c":"招牌","s":70,"e":"大力播灑","m":["甜瓜","小麥","鮮花"],"d":"大力播灑一階*4次"},"番筍紅宋湯":{"t":"煮鍋","c":"招牌","s":70,"e":"快速翻土","m":["番茄","土豆","竹筍"],"d":"快速翻土一階*40秒"},"茄茄擂辣飯":{"t":"煮鍋","c":"招牌","s":70,"e":"大力播灑","m":["茄子","辣椒","稻米"],"d":"大力播灑一階*4次"},"莎莎醬辣捲餅":{"t":"煮鍋","c":"招牌","s":70,"e":"大力播灑","m":["辣椒","肉","穀物"],"d":"大力播灑一階*4次"},"珍蔬麥飲":{"t":"榨汁機","c":"招牌","s":70,"e":"大力播灑","m":["蔬菜類","小麥","小麥"],"d":"大力播灑一階*4次"},"海岸風情串燒":{"t":"烤箱","c":"招牌","s":70,"e":"輕盈潛行","m":["海鮮","肉","水果類"],"d":"輕盈潛行一階*25秒"},"藍莓厚乳鬆餅":{"t":"烤箱","c":"招牌","s":70,"e":"快速翻土","m":["藍莓","小麥","奶"],"d":"快速翻土一階*40秒"},"鮮篤魚湯":{"t":"煮鍋","c":"招牌","s":80,"e":"釣魚之力","m":["魚","竹筍","蔬菜類"],"d":"釣魚之力一階*25秒"},"裹裹蝦炸魚":{"t":"煮鍋","c":"招牌","s":80,"e":"釣魚之力","m":["蝦","魚","穀物"],"d":"釣魚之力一階*25秒"},"珍蟹醃篤鮮":{"t":"煮鍋","c":"招牌","s":80,"e":"大力敲伐","m":["蟹類","竹筍","竹筍"],"d":"大力敲伐一階*6次"},"健康金玉沙拉":{"t":"煮鍋","c":"招牌","s":80,"e":"大力播灑","m":["黃瓜","番茄","捲心菜"],"d":"大力播灑一階*4次"},"恰卡貝羹":{"t":"煮鍋","c":"招牌","s":80,"e":"快速翻土","m":["貝類","辣椒","蔬菜類"],"d":"快速翻土一階*40秒"},"炙魚烤蝦貝":{"t":"烤箱","c":"招牌","s":80,"e":"釣魚之力","m":["海魚","蝦","貝類"],"d":"釣魚之力一階*25秒"},"握魚大手卷":{"t":"煮鍋","c":"招牌","s":90,"e":"快速翻土","m":["稻米","海魚","蔬菜類"],"d":"快速翻土二階*70秒"},"晶彩蒸魚飯":{"t":"煮鍋","c":"招牌","s":90,"e":"釣魚之力","m":["淡水魚","稻米","蔬菜類"],"d":"釣魚之力二階*40秒"},"魚蔬大拉麵":{"t":"煮鍋","c":"招牌","s":90,"e":"快速翻土","m":["小麥","魚","蔬菜類"],"d":"快速翻土二階*70秒"},"辣龍蝦過海":{"t":"煮鍋","c":"招牌","s":90,"e":"輕盈潛行","m":["龍蝦","辣椒","水果類"],"d":"輕盈潛行二階*40秒"},"美味海風披薩":{"t":"烤箱","c":"招牌","s":110,"e":"快速翻土","m":["小麥","海鮮","蔬菜類"],"d":"快速翻土二階*70秒"},"夢幻三仙過海魚":{"t":"煮鍋","c":"招牌","s":130,"e":"釣魚之力","m":["海魚","番茄","菇類"],"d":"釣魚之力三階*60秒"},"夢幻錦繡香蔬宴":{"t":"煮鍋","c":"招牌","s":140,"e":"快速翻土","m":["蔬菜類","竹筍","鮮花"],"d":"快速翻土二階*70秒"},"夢幻奇蹟蒜龍蝦":{"t":"烤箱","c":"招牌","s":140,"e":"輕盈潛行","m":["龍蝦","大蒜","蔬菜類"],"d":"輕盈潛行三階*60秒"},"樹果一號派對":{"t":"榨汁機","c":"宴客","s":60,"e":"","m":["芒果","李子","酪梨","蘋果"],"d":""},"年糕蔬菇麵":{"t":"煮鍋","c":"宴客","s":80,"e":"大力敲伐","m":["小麥","稻米","菇類","蔬菜類"],"d":"大力敲伐一階*6次"},"三色果米糕":{"t":"烤箱","c":"宴客","s":100,"e":"大力播灑","m":["稻米","綠色水果","紅色水果","黃色水果"],"d":"大力播灑二階*8次"},"時蔬燒烤派對":{"t":"烤箱","c":"宴客","s":100,"e":"快速翻土","m":["土豆","番茄","胡蘿蔔","黃瓜"],"d":"快速翻土二階*70秒"},"多果流彩撈飯":{"t":"煮鍋","c":"宴客","s":110,"e":"快樂傳遞","m":["穀物","黃色水果","綠色水果","紅色水果"],"d":"快樂傳遞二階*1秒"},"外婆菜飯":{"t":"煮鍋","c":"宴客","s":110,"e":"快速翻土","m":["穀物","胡蘿蔔","番茄","捲心菜"],"d":"快速翻土二階*70秒"},"三色蔬焗飯":{"t":"烤箱","c":"宴客","s":110,"e":"大力播灑","m":["穀物","綠色蔬菜","紅色蔬菜","黃色蔬菜"],"d":"大力播灑二階*8次"},"鮮風龍蝦鍋":{"t":"煮鍋","c":"宴客","s":120,"e":"釣魚之力","m":["龍蝦","淡水魚","貝類","菇類"],"d":"釣魚之力二階*40秒"},"夢幻雙色升魚筵":{"t":"煮鍋","c":"宴客","s":140,"e":"釣魚之力","m":["淡水魚","綠色蔬菜","紅色蔬菜"],"d":"釣魚之力三階*60秒"},"夢幻水果烤蝦拼盤":{"t":"烤箱","c":"宴客","s":140,"e":"輕盈潛行","m":["水果類","蝦","蝦"],"d":"輕盈潛行二階*40秒"},"夢幻海膽叢林筵":{"t":"煮鍋","c":"宴客","s":150,"e":"輕盈潛行","m":["海膽","土豆","蔬菜類","水果類"],"d":"輕盈潛行二階*40秒"},"夢幻捲心仙春捲":{"t":"煮鍋","c":"宴客","s":160,"e":"釣魚之力","m":["捲心菜","肉","肉","蔬菜類"],"d":"釣魚之力三階*60秒"},"夢幻海岸蝦魚筵":{"t":"煮鍋","c":"宴客","s":170,"e":"輕盈潛行","m":["蝦","魚","蔬菜類","菇類"],"d":"輕盈潛行三階*60秒"},"夢幻海貝海鮮燴":{"t":"烤箱","c":"宴客","s":170,"e":"輕盈潛行","m":["貝類","龍蝦","菇類","蟹類"],"d":"輕盈潛行三階*60秒"},"夢幻胡蘿蔔濃湯":{"t":"煮鍋","c":"宴客","s":170,"e":"快速翻土","m":["胡蘿蔔","土豆","番茄","肉"],"d":"快速翻土三階*100秒"},"夢幻茄鯗丸子宴":{"t":"煮鍋","c":"宴客","s":170,"e":"大力敲伐","m":["茄子","肉","菇類","竹筍"],"d":"大力敲伐三階*15次"},"夢幻金玉滿堂飯":{"t":"煮鍋","c":"宴客","s":170,"e":"快速翻土","m":["稻米","肉","蛋","蔬菜類"],"d":"快速翻土三階*100秒"},"夢幻百香溢滿杯":{"t":"榨汁機","c":"宴客","s":170,"e":"大力播灑","m":["百香果","藍莓","甜瓜","芒果"],"d":"大力播灑二階*8次"},"夢幻甜瓜莓夢汁":{"t":"榨汁機","c":"宴客","s":170,"e":"快速翻土","m":["甜瓜","草莓","藍莓","蘋果"],"d":"快速翻土二階*70秒"},"夢幻草莓奶蛋糕":{"t":"烤箱","c":"宴客","s":170,"e":"大力敲伐","m":["草莓","蛋","奶","小麥"],"d":"大力敲伐三階*15次"},"夢幻麥千層漢堡":{"t":"烤箱","c":"宴客","s":170,"e":"大力播灑","m":["小麥","捲心菜","蛋","肉"],"d":"大力播灑三階*10次"},"夢幻蒜蓉海鮮咖":{"t":"烤箱","c":"宴客","s":170,"e":"輕盈潛行","m":["大蒜","龍蝦","海鮮","蟹類"],"d":"輕盈潛行三階*60秒"},"夢幻星莓漫遊派":{"t":"烤箱","c":"宴客","s":170,"e":"大力敲伐","m":["藍莓","小麥","魚","貝類"],"d":"大力敲伐三階*15次"},"夢幻魚鮮壽司":{"t":"煮鍋","c":"宴客","s":180,"e":"釣魚之力","m":["魚","稻米","稻米","蔬菜類"],"d":"釣魚之力三階*60秒"},"夢幻全家福塔可":{"t":"煮鍋","c":"宴客","s":180,"e":"輕盈潛行","m":["玉米","肉","蝦","蔬菜類"],"d":"輕盈潛行三階*60秒"},"夢幻舒身沙拉":{"t":"煮鍋","c":"宴客","s":180,"e":"大力播灑","m":["黃瓜","辣椒","蛋","蝦"],"d":"大力播灑三階*10次"},"夢幻衝擊馬鈴薯派":{"t":"烤箱","c":"宴客","s":180,"e":"大力播灑","m":["土豆","奶","肉","穀物"],"d":"大力播灑三階*10次"},"夢幻流心菠蘿撻":{"t":"烤箱","c":"宴客","s":180,"e":"大力播灑","m":["菠蘿","蛋","小麥","奶"],"d":"大力播灑三階*10次"},"夢幻流心火蛋糕":{"t":"烤箱","c":"宴客","s":180,"e":"大力播灑","m":["火龍果","小麥","奶","蛋"],"d":"大力播灑三階*10次"},"夢幻熗爆辣鮮飯":{"t":"煮鍋","c":"宴客","s":190,"e":"大力播灑","m":["辣椒","海鮮","蔬菜類","稻米"],"d":"大力播灑三階*10次"},"夢幻蒜辣蟹肉煲":{"t":"煮鍋","c":"宴客","s":190,"e":"輕盈潛行","m":["蟹類","大蒜","辣椒","肉"],"d":"輕盈潛行三階*60秒"},"夢幻番茄湯汁麵":{"t":"煮鍋","c":"宴客","s":190,"e":"快速翻土","m":["番茄","大蒜","小麥","奶"],"d":"快速翻土三階*100秒"},"海鮮大鋪麵":{"t":"煮鍋","c":"簡單","s":70,"e":"輕盈潛行","m":["海鮮","小麥"],"d":"輕盈潛行一階*25秒"},"奇蹟盛宴大鍋燉":{"t":"","c":"","s":180,"e":"","m":["燉菜"],"d":"使用對應類型食材烹飪時機率產出"},"奇蹟盛宴大烤串":{"t":"","c":"","s":180,"e":"","m":["烤串"],"d":"使用對應類型食材烹飪時機率產出"},"奇蹟盛宴豐年飯":{"t":"","c":"","s":180,"e":"","m":["主食"],"d":"使用對應類型食材烹飪時機率產出"},"奇蹟盛宴極火炒":{"t":"","c":"","s":180,"e":"","m":["炒菜"],"d":"使用對應類型食材烹飪時機率產出"},"奇蹟盛宴甜點塔":{"t":"","c":"","s":180,"e":"","m":["甜點"],"d":"使用對應類型食材烹飪時機率產出"},"奇蹟盛宴瓦罐湯":{"t":"","c":"","s":180,"e":"","m":["湯羹"],"d":"使用對應類型食材烹飪時機率產出"},"奇蹟盛宴暢飲桶":{"t":"","c":"","s":180,"e":"","m":["飲品"],"d":"使用對應類型食材烹飪時機率產出"},"奇蹟盛宴炸串碗":{"t":"","c":"","s":180,"e":"","m":["炸物"],"d":"使用對應類型食材烹飪時機率產出"},"神祕的菜":{"t":"煮鍋","c":"","s":10,"e":"","m":["無固定食材"],"d":"神祕的味道"},"神祕的茶":{"t":"煮鍋","c":"","s":null,"e":"","m":["無固定食材"],"d":"烹飪失敗產出"},"神祕的果汁":{"t":"榨汁機","c":"","s":null,"e":"","m":["無固定食材"],"d":"神祕的味道"},"神祕的烘焙":{"t":"烤箱","c":"","s":null,"e":"","m":["無固定食材"],"d":"神祕的味道"}};
+const WIKI_COOK = {"家常什錦飲":{"t":"榨汁機","c":"簡單","s":30,"e":"","m":["素菜/葷菜","素菜/葷菜"],"d":""},"家常什錦砂鍋":{"t":"煮鍋","c":"簡單","s":30,"e":"","m":["素菜/葷菜","素菜/葷菜"],"d":""},"家常什錦燒烤":{"t":"烤箱","c":"簡單","s":30,"e":"","m":["素菜/葷菜","素菜/葷菜"],"d":""},"珍稀什錦砂鍋":{"t":"煮鍋","c":"簡單","s":50,"e":"釣魚之力","m":["素菜/葷菜","素菜/葷菜"],"d":"釣魚之力一階*25秒"},"珍稀什錦飲":{"t":"榨汁機","c":"簡單","s":50,"e":"大力敲伐","m":["素菜/葷菜","素菜/葷菜"],"d":"大力敲伐一階*6次"},"珍稀什錦燒烤":{"t":"烤箱","c":"簡單","s":50,"e":"釣魚之力","m":["素菜/葷菜","素菜/葷菜"],"d":"釣魚之力一階*25秒"},"夢幻什錦飲":{"t":"榨汁機","c":"簡單","s":110,"e":"大力播灑","m":["素菜/葷菜","素菜/葷菜"],"d":"大力播灑二階*8次"},"夢幻什錦砂鍋":{"t":"煮鍋","c":"簡單","s":110,"e":"輕盈潛行","m":["素菜/葷菜","素菜/葷菜"],"d":"輕盈潛行二階*40秒"},"夢幻什錦燒烤":{"t":"烤箱","c":"簡單","s":110,"e":"快速翻土","m":["素菜/葷菜","素菜/葷菜"],"d":"快速翻土二階*70秒"},"甜餅果茶":{"t":"煮鍋","c":"秘製","s":35,"e":"","m":["小麥","水果類"],"d":""},"卡拉紅醬燉肉":{"t":"煮鍋","c":"秘製","s":90,"e":"快速翻土","m":["葷菜","穀物"],"d":"快速翻土二階*70秒"},"轟炸大菇肉":{"t":"煮鍋","c":"秘製","s":90,"e":"大力敲伐","m":["海鮮","菇類"],"d":"大力敲伐二階*9次"},"竹香蘋果冰":{"t":"煮鍋","c":"秘製","s":60,"e":"大力敲伐","m":["水果類","竹筍"],"d":"大力敲伐一階*6次"},"橙香桃包":{"t":"煮鍋","c":"秘製","s":80,"e":"大力播灑","m":["小麥","黃色水果"],"d":"大力播灑一階*4次"},"紅穗絳桃包":{"t":"烤箱","c":"秘製","s":80,"e":"大力播灑","m":["小麥","紅色水果"],"d":"大力播灑一階*4次"},"露營方便烤魚":{"t":"烤箱","c":"秘製","s":90,"e":"釣魚之力","m":["魚","魚"],"d":"釣魚之力二階*40秒"},"雲朵小餅乾":{"t":"烤箱","c":"秘製","s":70,"e":"快樂傳遞","m":["小麥","奶"],"d":"快樂傳遞二階*1秒"},"百果甜甜圈":{"t":"烤箱","c":"秘製","s":80,"e":"快樂傳遞","m":["水果類","小麥"],"d":"快樂傳遞二階*1秒"},"獨角仙米麵包":{"t":"煮鍋","c":"秘製","s":80,"e":"大力敲伐","m":["稻米","水果類"],"d":"大力敲伐一階*6次"},"冬蟲夏草煲":{"t":"煮鍋","c":"秘製","s":80,"e":"大力播灑","m":["蔬菜類","菇類","竹筍"],"d":"大力播灑一階*4次"},"琉璃水果派":{"t":"烤箱","c":"秘製","s":80,"e":"大力敲伐","m":["水果類","小麥","奶"],"d":"大力敲伐一階*6次"},"地三鮮":{"t":"煮鍋","c":"秘製","s":80,"e":"大力播灑","m":["茄子","土豆","辣椒"],"d":"大力播灑一階*4次"},"斑斕桃包":{"t":"煮鍋","c":"秘製","s":80,"e":"快速翻土","m":["小麥","綠色水果"],"d":"快速翻土一階*40秒"},"藍莓桃包":{"t":"煮鍋","c":"秘製","s":80,"e":"大力播灑","m":["小麥","藍色水果"],"d":"大力播灑一階*4次"},"潮汐優格":{"t":"榨汁機","c":"秘製","s":90,"e":"快速翻土","m":["水果類","貝類"],"d":"快速翻土二階*70秒"},"新春餃子":{"t":"煮鍋","c":"秘製","s":60,"e":"","m":["穀物","魚"],"d":""},"新春湯圓":{"t":"煮鍋","c":"秘製","s":50,"e":"","m":["稻米","稻米"],"d":""},"羊羊得意糕":{"t":"煮鍋","c":"秘製","s":50,"e":"","m":["水果類","稻米"],"d":""},"年有餘慶羹":{"t":"煮鍋","c":"秘製","s":60,"e":"","m":["魚","稻米"],"d":""},"鮮莓慕雪蛋糕":{"t":"烤箱","c":"秘製","s":90,"e":"","m":["小麥","草莓","奶","水果類"],"d":""},"陽光菠菠蛋糕":{"t":"烤箱","c":"秘製","s":90,"e":"","m":["小麥","菠蘿","奶","水果類"],"d":""},"原香醇麥蛋糕":{"t":"烤箱","c":"秘製","s":90,"e":"","m":["小麥","小麥","奶","水果類"],"d":""},"薑餅曲奇":{"t":"烤箱","c":"秘製","s":50,"e":"","m":["蛋","奶","小麥"],"d":""},"慶祝時刻蛋糕":{"t":"烤箱","c":"秘製","s":50,"e":"","m":["水果類","穀物"],"d":""},"和煦花果茶":{"t":"煮鍋","c":"簡單","s":30,"e":"","m":["水果/鮮花","鮮花"],"d":""},"馥郁瓜果茶":{"t":"煮鍋","c":"簡單","s":30,"e":"","m":["水果類","水果類"],"d":""},"菌菇湯":{"t":"煮鍋","c":"簡單","s":30,"e":"","m":["菇類","菇類"],"d":""},"絢爛果汁":{"t":"榨汁機","c":"簡單","s":30,"e":"","m":["水果類","水果類"],"d":""},"熾汁多果串燒":{"t":"烤箱","c":"簡單","s":30,"e":"","m":["水果類","水果類"],"d":""},"肉餅蒸蛋":{"t":"煮鍋","c":"簡單","s":35,"e":"","m":["肉","蛋"],"d":""},"天然沙拉":{"t":"煮鍋","c":"簡單","s":35,"e":"","m":["水果/鮮花","菇類"],"d":""},"恬恬米果釀":{"t":"榨汁機","c":"簡單","s":35,"e":"","m":["水果類","穀物"],"d":""},"青蔬果汁":{"t":"榨汁機","c":"簡單","s":35,"e":"","m":["水果類","蔬菜類"],"d":""},"甘蔬米酪":{"t":"榨汁機","c":"簡單","s":35,"e":"","m":["稻米","蔬菜類"],"d":""},"花果罐罐奶":{"t":"榨汁機","c":"簡單","s":35,"e":"","m":["奶","水果/鮮花"],"d":""},"烈火蘿蘿":{"t":"榨汁機","c":"簡單","s":35,"e":"","m":["菠蘿","胡蘿蔔"],"d":""},"麥烘蛋糕":{"t":"烤箱","c":"簡單","s":35,"e":"","m":["蛋","穀物"],"d":""},"烤米布丁":{"t":"烤箱","c":"簡單","s":35,"e":"大力敲伐","m":["奶","稻米"],"d":"大力敲伐一階*6次"},"番茄烤薯餅":{"t":"烤箱","c":"簡單","s":35,"e":"","m":["土豆","番茄"],"d":""},"時魚湯":{"t":"煮鍋","c":"簡單","s":40,"e":"","m":["魚","魚"],"d":""},"炒鮮蔬":{"t":"煮鍋","c":"簡單","s":40,"e":"大力播灑","m":["蔬菜類","蔬菜類"],"d":"大力播灑一階*4次"},"穀物粥":{"t":"煮鍋","c":"秘製","s":40,"e":"大力敲伐","m":["穀物","穀物"],"d":"大力敲伐一階*6次"},"番茄龍蝦湯":{"t":"煮鍋","c":"簡單","s":40,"e":"大力播灑","m":["番茄","龍蝦"],"d":"大力播灑一階*4次"},"鄉村風味粥":{"t":"煮鍋","c":"簡單","s":40,"e":"","m":["蔬菜類","穀物"],"d":""},"靚仔魚蝦湯":{"t":"煮鍋","c":"簡單","s":40,"e":"","m":["海魚","蝦"],"d":""},"菌菇鮮魚羹":{"t":"煮鍋","c":"簡單","s":40,"e":"","m":["菇類","魚"],"d":""},"海膽龍蝦湯":{"t":"煮鍋","c":"簡單","s":40,"e":"","m":["海膽","龍蝦"],"d":""},"暖暖陽湯麵":{"t":"煮鍋","c":"簡單","s":40,"e":"","m":["小麥","小麥"],"d":""},"鄉蔬小麥麵":{"t":"煮鍋","c":"簡單","s":40,"e":"","m":["小麥","蔬菜類"],"d":""},"蒸海鮮":{"t":"煮鍋","c":"簡單","s":45,"e":"","m":["海鮮","海鮮"],"d":""},"炒蟹貝":{"t":"煮鍋","c":"簡單","s":45,"e":"","m":["蟹類","貝類"],"d":""},"拾貝粥":{"t":"煮鍋","c":"簡單","s":45,"e":"","m":["貝類","穀物"],"d":""},"海鮮粥":{"t":"煮鍋","c":"簡單","s":45,"e":"","m":["海鮮","穀物"],"d":""},"湯汁番茄魚":{"t":"煮鍋","c":"簡單","s":45,"e":"","m":["番茄","淡水魚"],"d":""},"鮮果叻沙海鮮":{"t":"煮鍋","c":"簡單","s":45,"e":"","m":["水果類","海鮮"],"d":""},"菠香煨魚串":{"t":"烤箱","c":"簡單","s":45,"e":"","m":["菠蘿","魚"],"d":""},"魚香焗飯":{"t":"烤箱","c":"簡單","s":45,"e":"","m":["魚","穀物"],"d":""},"蔬風烤魚":{"t":"烤箱","c":"簡單","s":45,"e":"","m":["淡水魚","蔬菜類"],"d":""},"胡蘿蔔燉肉":{"t":"煮鍋","c":"簡單","s":50,"e":"大力敲伐","m":["胡蘿蔔","肉"],"d":"大力敲伐一階*6次"},"綿綿麥奶":{"t":"榨汁機","c":"簡單","s":50,"e":"快速翻土","m":["穀物","奶"],"d":"快速翻土一階*40秒"},"四時蔬果湯":{"t":"煮鍋","c":"簡單","s":50,"e":"快速翻土","m":["水果類","蔬菜類"],"d":"快速翻土一階*40秒"},"菠蘿燴飯":{"t":"煮鍋","c":"簡單","s":60,"e":"快速翻土","m":["菠蘿","穀物"],"d":"快速翻土一階*40秒"},"蔬山馬鈴薯泥":{"t":"煮鍋","c":"簡單","s":60,"e":"","m":["土豆","蔬菜類"],"d":""},"沁涼水果麵":{"t":"煮鍋","c":"簡單","s":60,"e":"大力播灑","m":["小麥","水果類"],"d":"大力播灑一階*4次"},"果香魚壺":{"t":"煮鍋","c":"簡單","s":70,"e":"釣魚之力","m":["魚","水果類"],"d":"釣魚之力一階*25秒"},"果酥烤魚":{"t":"烤箱","c":"簡單","s":70,"e":"釣魚之力","m":["魚","水果類"],"d":"釣魚之力一階*25秒"},"海燴焗飯":{"t":"烤箱","c":"簡單","s":70,"e":"輕盈潛行","m":["海鮮","穀物"],"d":"輕盈潛行一階*25秒"},"禾夏果一杯":{"t":"榨汁機","c":"招牌","s":40,"e":"","m":["甜瓜","蘋果","李子"],"d":""},"塔法果昔":{"t":"榨汁機","c":"招牌","s":40,"e":"","m":["仙人掌果","酪梨","芒果"],"d":""},"蕈菇果蔬串燒":{"t":"烤箱","c":"招牌","s":40,"e":"","m":["菇類","蔬菜類","水果類"],"d":""},"禾夏米麥奶":{"t":"榨汁機","c":"招牌","s":45,"e":"","m":["小麥","奶","稻米"],"d":""},"酥脆茄盒":{"t":"烤箱","c":"招牌","s":45,"e":"","m":["茄子","肉","穀物"],"d":""},"莓果拌拌碗":{"t":"煮鍋","c":"招牌","s":50,"e":"快樂傳遞","m":["火龍果","藍莓","奶"],"d":"快樂傳遞一階*1秒"},"禾夏果米釀":{"t":"榨汁機","c":"招牌","s":50,"e":"","m":["稻米","蘋果","李子"],"d":""},"多彩萃蔬汁":{"t":"榨汁機","c":"招牌","s":50,"e":"","m":["紅色水果","綠色蔬菜","黃色水果"],"d":""},"草莓奶蛋糕":{"t":"烤箱","c":"招牌","s":50,"e":"快樂傳遞","m":["奶","小麥","草莓"],"d":"快樂傳遞一階*1秒"},"香米糕":{"t":"烤箱","c":"招牌","s":50,"e":"快樂傳遞","m":["奶","穀物","稻米"],"d":"快樂傳遞一階*1秒"},"果味爆米花":{"t":"烤箱","c":"招牌","s":50,"e":"","m":["玉米","紅色水果","黃色水果"],"d":""},"蒜香流心奶麵包":{"t":"烤箱","c":"招牌","s":50,"e":"快速翻土","m":["大蒜","奶","穀物"],"d":"快速翻土一階*40秒"},"果蔬沙拉":{"t":"煮鍋","c":"招牌","s":60,"e":"","m":["黃瓜","胡蘿蔔","水果類"],"d":""},"無限捲心暖湯鍋":{"t":"煮鍋","c":"招牌","s":60,"e":"快速翻土","m":["捲心菜","肉","大蒜"],"d":"快速翻土一階*40秒"},"漫香果麥奶":{"t":"榨汁機","c":"招牌","s":60,"e":"快樂傳遞","m":["水果類","小麥","奶"],"d":"快樂傳遞一階*1秒"},"火龍果芒酪酪":{"t":"榨汁機","c":"招牌","s":60,"e":"大力播灑","m":["火龍果","奶","芒果"],"d":"大力播灑一階*4次"},"莓莓花乳":{"t":"榨汁機","c":"招牌","s":60,"e":"快樂傳遞","m":["草莓","奶","鮮花"],"d":"快樂傳遞一階*1秒"},"番茄炸魚披薩":{"t":"烤箱","c":"招牌","s":60,"e":"釣魚之力","m":["番茄","小麥","魚"],"d":"釣魚之力一階*25秒"},"田園蔬薈披薩":{"t":"烤箱","c":"招牌","s":60,"e":"快速翻土","m":["小麥","黃瓜","菇類"],"d":"快速翻土一階*40秒"},"甜瓜珍色花茶":{"t":"煮鍋","c":"招牌","s":70,"e":"大力播灑","m":["鮮花","甜瓜","甜瓜"],"d":"大力播灑一階*4次"},"刺鍋海膽蒸蛋":{"t":"煮鍋","c":"招牌","s":70,"e":"輕盈潛行","m":["海膽","蛋","蟹類"],"d":"輕盈潛行一階*25秒"},"滿滿大燴菜":{"t":"煮鍋","c":"招牌","s":70,"e":"快速翻土","m":["玉米","菇類","蔬菜類"],"d":"快速翻土一階*40秒"},"花香蜜瓜派":{"t":"烤箱","c":"招牌","s":70,"e":"大力播灑","m":["甜瓜","小麥","鮮花"],"d":"大力播灑一階*4次"},"番筍紅宋湯":{"t":"煮鍋","c":"招牌","s":70,"e":"快速翻土","m":["番茄","土豆","竹筍"],"d":"快速翻土一階*40秒"},"茄茄擂辣飯":{"t":"煮鍋","c":"招牌","s":70,"e":"大力播灑","m":["茄子","辣椒","稻米"],"d":"大力播灑一階*4次"},"莎莎醬辣捲餅":{"t":"煮鍋","c":"招牌","s":70,"e":"大力播灑","m":["辣椒","肉","穀物"],"d":"大力播灑一階*4次"},"珍蔬麥飲":{"t":"榨汁機","c":"招牌","s":70,"e":"大力播灑","m":["蔬菜類","小麥","小麥"],"d":"大力播灑一階*4次"},"海岸風情串燒":{"t":"烤箱","c":"招牌","s":70,"e":"輕盈潛行","m":["海鮮","肉","水果類"],"d":"輕盈潛行一階*25秒"},"藍莓厚乳鬆餅":{"t":"烤箱","c":"招牌","s":70,"e":"快速翻土","m":["藍莓","小麥","奶"],"d":"快速翻土一階*40秒"},"鮮篤魚湯":{"t":"煮鍋","c":"招牌","s":80,"e":"釣魚之力","m":["魚","竹筍","蔬菜類"],"d":"釣魚之力一階*25秒"},"裹裹蝦炸魚":{"t":"煮鍋","c":"招牌","s":80,"e":"釣魚之力","m":["蝦","魚","穀物"],"d":"釣魚之力一階*25秒"},"珍蟹醃篤鮮":{"t":"煮鍋","c":"招牌","s":80,"e":"大力敲伐","m":["蟹類","竹筍","竹筍"],"d":"大力敲伐一階*6次"},"健康金玉沙拉":{"t":"煮鍋","c":"招牌","s":80,"e":"大力播灑","m":["黃瓜","番茄","捲心菜"],"d":"大力播灑一階*4次"},"恰卡貝羹":{"t":"煮鍋","c":"招牌","s":80,"e":"快速翻土","m":["貝類","辣椒","蔬菜類"],"d":"快速翻土一階*40秒"},"炙魚烤蝦貝":{"t":"烤箱","c":"招牌","s":80,"e":"釣魚之力","m":["海魚","蝦","貝類"],"d":"釣魚之力一階*25秒"},"握魚大手卷":{"t":"煮鍋","c":"招牌","s":90,"e":"快速翻土","m":["稻米","海魚","蔬菜類"],"d":"快速翻土二階*70秒"},"晶彩蒸魚飯":{"t":"煮鍋","c":"招牌","s":90,"e":"釣魚之力","m":["淡水魚","稻米","蔬菜類"],"d":"釣魚之力二階*40秒"},"魚蔬大拉麵":{"t":"煮鍋","c":"招牌","s":90,"e":"快速翻土","m":["小麥","魚","蔬菜類"],"d":"快速翻土二階*70秒"},"辣龍蝦過海":{"t":"煮鍋","c":"招牌","s":90,"e":"輕盈潛行","m":["龍蝦","辣椒","水果類"],"d":"輕盈潛行二階*40秒"},"美味海風披薩":{"t":"烤箱","c":"招牌","s":110,"e":"快速翻土","m":["小麥","海鮮","蔬菜類"],"d":"快速翻土二階*70秒"},"夢幻三仙過海魚":{"t":"煮鍋","c":"招牌","s":130,"e":"釣魚之力","m":["海魚","番茄","菇類"],"d":"釣魚之力三階*60秒"},"夢幻錦繡香蔬宴":{"t":"煮鍋","c":"招牌","s":140,"e":"快速翻土","m":["蔬菜類","竹筍","鮮花"],"d":"快速翻土二階*70秒"},"夢幻奇蹟蒜龍蝦":{"t":"烤箱","c":"招牌","s":140,"e":"輕盈潛行","m":["龍蝦","大蒜","蔬菜類"],"d":"輕盈潛行三階*60秒"},"樹果一號派對":{"t":"榨汁機","c":"宴客","s":60,"e":"","m":["芒果","李子","酪梨","蘋果"],"d":""},"年糕蔬菇麵":{"t":"煮鍋","c":"宴客","s":80,"e":"大力敲伐","m":["小麥","稻米","菇類","蔬菜類"],"d":"大力敲伐一階*6次"},"三色果米糕":{"t":"烤箱","c":"宴客","s":100,"e":"大力播灑","m":["稻米","綠色水果","紅色水果","黃色水果"],"d":"大力播灑二階*8次"},"時蔬燒烤派對":{"t":"烤箱","c":"宴客","s":100,"e":"快速翻土","m":["土豆","番茄","胡蘿蔔","黃瓜"],"d":"快速翻土二階*70秒"},"多果流彩撈飯":{"t":"煮鍋","c":"宴客","s":110,"e":"快樂傳遞","m":["穀物","黃色水果","綠色水果","紅色水果"],"d":"快樂傳遞二階*1秒"},"外婆菜飯":{"t":"煮鍋","c":"宴客","s":110,"e":"快速翻土","m":["穀物","胡蘿蔔","番茄","捲心菜"],"d":"快速翻土二階*70秒"},"三色蔬焗飯":{"t":"烤箱","c":"宴客","s":110,"e":"大力播灑","m":["穀物","綠色蔬菜","紅色蔬菜","黃色蔬菜"],"d":"大力播灑二階*8次"},"鮮風龍蝦鍋":{"t":"煮鍋","c":"宴客","s":120,"e":"釣魚之力","m":["龍蝦","淡水魚","貝類","菇類"],"d":"釣魚之力二階*40秒"},"夢幻雙色升魚筵":{"t":"煮鍋","c":"宴客","s":140,"e":"釣魚之力","m":["淡水魚","綠色蔬菜","紅色蔬菜"],"d":"釣魚之力三階*60秒"},"夢幻水果烤蝦拼盤":{"t":"烤箱","c":"宴客","s":140,"e":"輕盈潛行","m":["水果類","蝦","蝦"],"d":"輕盈潛行二階*40秒"},"夢幻海膽叢林筵":{"t":"煮鍋","c":"宴客","s":150,"e":"輕盈潛行","m":["海膽","土豆","蔬菜類","水果類"],"d":"輕盈潛行二階*40秒"},"夢幻捲心仙春捲":{"t":"煮鍋","c":"宴客","s":160,"e":"釣魚之力","m":["捲心菜","肉","肉","蔬菜類"],"d":"釣魚之力三階*60秒"},"夢幻海岸蝦魚筵":{"t":"煮鍋","c":"宴客","s":170,"e":"輕盈潛行","m":["蝦","魚","蔬菜類","菇類"],"d":"輕盈潛行三階*60秒"},"夢幻海貝海鮮燴":{"t":"烤箱","c":"宴客","s":170,"e":"輕盈潛行","m":["貝類","龍蝦","菇類","蟹類"],"d":"輕盈潛行三階*60秒"},"夢幻胡蘿蔔濃湯":{"t":"煮鍋","c":"宴客","s":170,"e":"快速翻土","m":["胡蘿蔔","土豆","番茄","肉"],"d":"快速翻土三階*100秒"},"夢幻茄鯗丸子宴":{"t":"煮鍋","c":"宴客","s":170,"e":"大力敲伐","m":["茄子","肉","菇類","竹筍"],"d":"大力敲伐三階*15次"},"夢幻金玉滿堂飯":{"t":"煮鍋","c":"宴客","s":170,"e":"快速翻土","m":["稻米","肉","蛋","蔬菜類"],"d":"快速翻土三階*100秒"},"夢幻百香溢滿杯":{"t":"榨汁機","c":"宴客","s":170,"e":"大力播灑","m":["百香果","藍莓","甜瓜","芒果"],"d":"大力播灑二階*8次"},"夢幻甜瓜莓夢汁":{"t":"榨汁機","c":"宴客","s":170,"e":"快速翻土","m":["甜瓜","草莓","藍莓","蘋果"],"d":"快速翻土二階*70秒"},"夢幻草莓奶蛋糕":{"t":"烤箱","c":"宴客","s":170,"e":"大力敲伐","m":["草莓","蛋","奶","小麥"],"d":"大力敲伐三階*15次"},"夢幻麥千層漢堡":{"t":"烤箱","c":"宴客","s":170,"e":"大力播灑","m":["小麥","捲心菜","蛋","肉"],"d":"大力播灑三階*10次"},"夢幻蒜蓉海鮮咖":{"t":"烤箱","c":"宴客","s":170,"e":"輕盈潛行","m":["大蒜","龍蝦","海鮮","蟹類"],"d":"輕盈潛行三階*60秒"},"夢幻星莓漫遊派":{"t":"烤箱","c":"宴客","s":170,"e":"大力敲伐","m":["藍莓","小麥","魚","貝類"],"d":"大力敲伐三階*15次"},"夢幻魚鮮壽司":{"t":"煮鍋","c":"宴客","s":180,"e":"釣魚之力","m":["魚","稻米","稻米","蔬菜類"],"d":"釣魚之力三階*60秒"},"夢幻全家福塔可":{"t":"煮鍋","c":"宴客","s":180,"e":"輕盈潛行","m":["玉米","肉","蝦","蔬菜類"],"d":"輕盈潛行三階*60秒"},"夢幻舒身沙拉":{"t":"煮鍋","c":"宴客","s":180,"e":"大力播灑","m":["黃瓜","辣椒","蛋","蝦"],"d":"大力播灑三階*10次"},"夢幻衝擊馬鈴薯派":{"t":"烤箱","c":"宴客","s":180,"e":"大力播灑","m":["土豆","奶","肉","穀物"],"d":"大力播灑三階*10次"},"夢幻流心菠蘿撻":{"t":"烤箱","c":"宴客","s":180,"e":"大力播灑","m":["菠蘿","蛋","小麥","奶"],"d":"大力播灑三階*10次"},"夢幻流心火蛋糕":{"t":"烤箱","c":"宴客","s":180,"e":"大力播灑","m":["火龍果","小麥","奶","蛋"],"d":"大力播灑三階*10次"},"夢幻熗爆辣鮮飯":{"t":"煮鍋","c":"宴客","s":190,"e":"大力播灑","m":["辣椒","海鮮","蔬菜類","稻米"],"d":"大力播灑三階*10次"},"夢幻蒜辣蟹肉煲":{"t":"煮鍋","c":"宴客","s":190,"e":"輕盈潛行","m":["蟹類","大蒜","辣椒","肉"],"d":"輕盈潛行三階*60秒"},"夢幻番茄湯汁麵":{"t":"煮鍋","c":"宴客","s":190,"e":"快速翻土","m":["番茄","大蒜","小麥","奶"],"d":"快速翻土三階*100秒"},"海鮮大鋪麵":{"t":"煮鍋","c":"簡單","s":70,"e":"輕盈潛行","m":["海鮮","小麥"],"d":"輕盈潛行一階*25秒"},"奇蹟盛宴大鍋燉":{"t":"","c":"","s":180,"e":"","m":["燉菜"],"d":"使用對應類型食材烹飪時機率產出"},"奇蹟盛宴大烤串":{"t":"","c":"","s":180,"e":"","m":["烤串"],"d":"使用對應類型食材烹飪時機率產出"},"奇蹟盛宴豐年飯":{"t":"","c":"","s":180,"e":"","m":["主食"],"d":"使用對應類型食材烹飪時機率產出"},"奇蹟盛宴極火炒":{"t":"","c":"","s":180,"e":"","m":["炒菜"],"d":"使用對應類型食材烹飪時機率產出"},"奇蹟盛宴甜點塔":{"t":"","c":"","s":180,"e":"","m":["甜點"],"d":"使用對應類型食材烹飪時機率產出"},"奇蹟盛宴瓦罐湯":{"t":"","c":"","s":180,"e":"","m":["湯羹"],"d":"使用對應類型食材烹飪時機率產出"},"奇蹟盛宴暢飲桶":{"t":"","c":"","s":180,"e":"","m":["飲品"],"d":"使用對應類型食材烹飪時機率產出"},"奇蹟盛宴炸串碗":{"t":"","c":"","s":180,"e":"","m":["炸物"],"d":"使用對應類型食材烹飪時機率產出"},"神祕的菜":{"t":"煮鍋","c":"","s":10,"e":"","m":["無固定食材"],"d":"神祕的味道"},"神祕的茶":{"t":"煮鍋","c":"","s":null,"e":"","m":["無固定食材"],"d":"烹飪失敗產出"},"神祕的果汁":{"t":"榨汁機","c":"","s":null,"e":"","m":["無固定食材"],"d":"神祕的味道"},"神祕的烘焙":{"t":"烤箱","c":"","s":null,"e":"","m":["無固定食材"],"d":"神祕的味道"}};
 
 function applyWikiCook(){
   (DB.recipes || []).forEach(r => {
@@ -7662,7 +8024,7 @@ function applyWikiCook(){
 }
 
 // ---------- 百科詳情補全（站內整理，國際服繁體） ----------
-const EXTRA_COOK={"和煦花果茶":{"desc":"莫白用當地特產製作的茶飲。嚯嚯，陽光正好，慢慢飲。","obtain":"烹飪"},"甜瓜花茶":{"desc":"甜甜的香瓜做成的茶飲，香氣順着甜味溢滿心間。","obtain":"烹飪"},"馥郁瓜果茶":{"desc":"常見的瓜果煮成的簡單茶湯，將疲憊一掃而光。","obtain":"烹飪"},"時魚湯":{"desc":"用時下鮮魚做成的簡單魚湯，是捕魚客驕傲的證明。","obtain":"烹飪"},"蒸海鮮":{"desc":"用常見的趕海所得製作，不需太多佐料已足夠鮮美。","obtain":"烹飪"},"炒鮮蔬":{"desc":"用蔬菜炒制的簡單料理，疲憊時喫很快就有了力氣。","obtain":"烹飪"},"穀物粥":{"desc":"穀物做成的簡單菜餚，片片穀物如雲灑落胃中。","obtain":"烹飪"},"夢幻鮮風龍蝦鍋":{"desc":"魚獲和海鮮做成的簡單菜餚，就像海風一樣讓人激越！","obtain":"烹飪"},"番茄龍蝦湯":{"desc":"禾夏人鍾愛的菜餚。用不同的食材作爲“心意”。","obtain":"烹飪"},"果蔬沙拉":{"desc":"簡單的瓜果和蔬菜，補充水分和維生素。","obtain":"烹飪"},"鄉村風味粥":{"desc":"用蔬菜做成的簡單粥品，彷彿鄉野的風告慰心間。","obtain":"烹飪"},"握魚大手卷":{"desc":"稻米包裹着鮮嫩的魚肉，握在手中，喫下卻一口滿足。","obtain":"烹飪"},"炒蟹貝":{"desc":"用蟹和貝類蒸成的蒸汽海鮮，彷彿螃蟹吞吐着潮水。","obtain":"烹飪"},"靚仔魚蝦湯":{"desc":"喝完湯感覺精神抖擻，禾夏也稱爲“靚仔湯”。","obtain":"烹飪"},"夢幻海岸蝦魚筵":{"desc":"滿滿都是豐收的食物！喫完立刻就有了幹勁！","obtain":"烹飪"},"拾貝粥":{"desc":"用貝類和小麥做成的粥品，麥香與鮮甜貝類的完美融合。","obtain":"烹飪"},"刺鍋海膽蒸蛋":{"desc":"用海膽和蟹做成的菜餚，寓意美好，也叫“上岸菜”。","obtain":"烹飪"},"菌菇鮮魚羹":{"desc":"菌菇和鮮魚煮在一起，激發了彼此的鮮味。","obtain":"烹飪"},"海鮮粥":{"desc":"熬煮海鮮做成的粥，鮮得掉眉。","obtain":"烹飪"},"滿滿大燴菜":{"desc":"滿溢的食材做出的讓人滿意的菜，喫完也會有意猶未盡、大飽口福的感覺！","obtain":"烹飪"},"多果流彩撈飯":{"desc":"用水果做成的酸甜撈飯，炎炎熾日，也能激發食慾。","obtain":"烹飪"},"晶彩蒸魚飯":{"desc":"用晶粒般的頂級穀物蒸的魚。盎然的生機晶亮地溢出鍋。","obtain":"烹飪"},"湯汁番茄魚":{"desc":"水果熗煮後的湯汁進入魚肉，酸甜多汁，讓人脣齒生津。","obtain":"烹飪"},"夢幻錦繡香蔬宴":{"desc":"蔬菜如錦繡花朵包裹住肉餡，入口酥脆，咀嚼時芬芳多汁。","obtain":"烹飪"},"花香蜜瓜派":{"desc":"甜瓜和小麥做成的水果派，擁有酸甜口感，又十分飽腹。","obtain":"烹飪"},"果香魚壺":{"desc":"糖度很高的甜甜蜜瓜與魚燉煮後，彰顯出甜蜜微酸的青春質感。","obtain":"烹飪"},"夢幻雙色升魚筵":{"desc":"頂級食材已足夠驚豔，做成魚筵才恰好相配。","obtain":"烹飪"},"夢幻海貝海鮮燴":{"desc":"用罕見海鮮和鮮菇做成，是對趕海所得的至高褒獎。","obtain":"烹飪"},"鮮篤魚湯":{"desc":"竹子和鮮嫩魚肉做成的魚湯。魚肉吸飽了竹香，很鮮美。","obtain":"烹飪"},"裹裹蝦炸魚":{"desc":"彩虹螳螂蝦和魚做成的炸物。聽說在鍋裏，螳螂蝦會跳魚。","obtain":"烹飪"},"珍蟹醃篤鮮":{"desc":"不管在哪裏都緊緊抓住眼前的一切的青蟹，即便在鍋中也從未放手。","obtain":"烹飪"},"夢幻三仙過海魚":{"desc":"蘑菇和青竹魚一起炸得酥脆，分不清鮮的是蘑菇，還是魚。","obtain":"烹飪"},"竹香蘋果冰":{"desc":"雲果最愛的蘋果九九八十一種喫法，之一！","obtain":"烹飪"},"獨角仙米麪包":{"desc":"獨角仙模樣的米麪包，包有甜蜜水果餡，鬆軟可口。","obtain":"烹飪"},"轟炸大菇肉":{"desc":"像夜市“轟炸大魷魚”的菜， 看起來是肉，嚐起來……","obtain":"烹飪"},"冬蟲夏草煲":{"desc":"不是你以爲的那種蟲，也不是你以爲的那種草……","obtain":"烹飪"},"琉璃水果派":{"desc":"以水果入料的美味小蛋糕，是下午茶桌上的常駐甜品。","obtain":"烹飪"},"番筍紅宋湯":{"desc":"把好看的食物放在一起。味道？……哪有好看重要！","obtain":"烹飪"},"外婆菜飯":{"desc":"把食材和米飯亂燉在一起，燜出一鍋噴香的米飯。","obtain":"烹飪"},"夢幻魚鮮壽司":{"desc":"只用一把刀，還原魚本味。","obtain":"烹飪"},"珍稀什錦砂鍋":{"desc":"秉承匠心的珍稀什錦砂鍋，以多種珍貴食材精心煨制。","obtain":"烹飪"},"菌菇湯":{"desc":"用天然生長的菌菇做成的湯，鋪在湯底，鮮美無比。","obtain":"烹飪"},"家常什錦砂鍋":{"desc":"盛行於星系的家常什錦砂鍋，用各種特優的食材燉煮。","obtain":"烹飪"},"夢幻什錦砂鍋":{"desc":"傳說級別的奇蹟什錦砂鍋，匯聚山海精華於一鍋之中。","obtain":"烹飪"},"卡拉紅汁燉肉":{"desc":"哈佩諾家族流傳下來的祕方。使用曬乾的肉類燉煮，加入紅酒、香料等，形成棕紅色的濃稠燉菜。能量炸彈！","obtain":"烹飪"},"甜餅果茶":{"desc":"酥脆餅乾包裹住甜甜的茶飲， 咬一口杯子，口感酥脆又豐富！","obtain":"烹飪"},"地三鮮":{"desc":"立夏“嘗三鮮”真鮮。 樸實無華家常菜，土生土長的鹹鮮美味。 三種食材搭配恰到好處，營養豐富，健康養生。","obtain":"烹飪"},"海膽龍蝦湯":{"desc":"將海膽和龍蝦一起燉煮的海味佳餚， 湯碗裏盛着一片鮮美的大海。","obtain":"烹飪"},"胡蘿蔔燉肉":{"desc":"清甜的胡蘿蔔搭配軟爛肉塊， 口感恰到好處，老少咸宜。","obtain":"烹飪"},"茄茄擂辣飯":{"desc":"紫茄鮮軟，綠椒清脆，番茄酸甜， 燉出濃縮湯汁，裹滿每一粒米。","obtain":"烹飪"},"夢幻金玉滿堂飯":{"desc":"用夢幻果王水稻出產的大米炒制而成， 乳白米粒仿若珍珠，被蛋液包裹， 粒粒分明，噴香彈牙。","obtain":"烹飪"},"橙香桃包":{"desc":"桃子外形的美味包子，散發甜橙清香。 咬一口，心想事橙。","obtain":"烹飪"},"斑斕桃包":{"desc":"桃子外形的美味包子，散發草本清香。 咬一口，清香四溢。","obtain":"烹飪"},"藍莓桃包":{"desc":"桃子外形的美味包子，散發藍莓甜香。 咬一口，甜甜蜜蜜。","obtain":"烹飪"},"絢爛果汁":{"desc":"用繽紛水果做成的果蔬汁，水果在不同層次上碰撞出絢爛的口感。","obtain":"烹飪"},"漫香果麥奶":{"desc":"用水果和小麥製作的簡單果汁，彷彿撲面而來的麥浪，堆倚在舌尖。","obtain":"烹飪"},"恬恬莓米釀":{"desc":"禾夏特色的水稻和甜甜水果釀成，入口微甜，恍若禾夏初遇。","obtain":"烹飪"},"青蔬果汁":{"desc":"用吸收了飽滿晴天能量的蔬果榨汁，彷彿看到養育出蔬果的晴空流雲。","obtain":"烹飪"},"綿綿麥奶":{"desc":"用小麥壓成的綿綿麥奶，入口間彷彿嚐到了大地豐收的滋味。","obtain":"烹飪"},"禾夏米麥奶":{"desc":"禾夏特色的水稻和小麥釀成。口感豐富，似是一曲鄉野的歌。","obtain":"烹飪"},"珍蔬麥飲":{"desc":"蔬果與小麥草鮮榨的汁，不知爲什麼，喝下就感覺很輕鬆。","obtain":"烹飪"},"禾夏果米釀":{"desc":"禾夏特色的甜糯米釀，喝完只想……臥于田野，聽稻鄉合鳴。","obtain":"烹飪"},"甘蔬米酪":{"desc":"用蔬菜和稻米發酵而成的米酪，兼有蔬菜獨特的風味和米酪的酸甜。","obtain":"烹飪"},"多彩萃蔬汁":{"desc":"用蔬菜萃取，讓人放鬆的飲品，可以說是“羣英薈萃”。","obtain":"烹飪"},"潮汐優格":{"desc":"水果的清爽與略帶鹹味的酸奶混合，烈日的炎熱和乾渴一掃而空，湊近了聽還能聽到海浪的聲音。","obtain":"烹飪"},"夢幻百香溢滿杯":{"desc":"使用夢幻果王百香果製作的果汁， 百香果的酸甜在味蕾跳躍，讓人欲罷不能， 杯杯加滿，果味溢出！","obtain":"烹飪"},"塔法果一杯":{"desc":"「塔法果一杯」是圖鑑收錄的飲品。 風味標籤：塔法風味。 使用玻璃杯盛裝，帶有手持食物標籤。 已關聯烹飪配方；具體食材及解鎖條件以對應配方爲準。","obtain":"烹飪"},"果酥烤魚":{"desc":"先酥炸後烤的簡單烤魚，火候到位後，烤魚冒出滋滋的油。","obtain":"烹飪"},"炙魚烤蝦貝":{"desc":"需要足夠高溫才能烤出的炙熱海鮮，熱情的溫度彷彿燒乾了一汪大洋。","obtain":"烹飪"},"菠香烤魚串":{"desc":"將新鮮果實去核，塞入魚肉醃製。這樣烤出的魚肉，煨着淡淡的果香。","obtain":"烹飪"},"番茄炸魚披薩":{"desc":"將魚做成魚排，塞入小麥麪皮中烤制。星海旅行時很常見。","obtain":"烹飪"},"魚香焗飯":{"desc":"讓新鮮魚肉包裹在醃製多汁的米飯中，飄香米汁混合魚肉，烤後香酥四溢。","obtain":"烹飪"},"蔬風烤魚":{"desc":"用炸酥的蔬菜和流汁烤魚烤後的菜品，似是汪洋流動於脣齒，入嘴恣意酥脆。","obtain":"烹飪"},"水果烤蝦拼盤":{"desc":"滿滿一鍋海鮮做成的海鮮大咖，統統、放入烤盤！進到胃裏！","obtain":"烹飪"},"海岸風情烤串":{"desc":"水果和海鮮串在一起，小火、慢慢烤，鮮香與果汁混合，定義夏日滋味。","obtain":"烹飪"},"美味海風披薩":{"desc":"美味海鮮做成的披薩，捕獲激昂的海風，滿滿飽腹的味道！","obtain":"烹飪"},"海燴焗飯":{"desc":"米粒凝固了海浪的波濤，鮮美卻從波濤裏越洋而來。","obtain":"烹飪"},"夢幻奇蹟蒜龍蝦":{"desc":"蔬菜和海鮮的簡單燒烤。如果在戶外嘗試……海味將四處彌散！","obtain":"烹飪"},"熾汁多果烤串":{"desc":"用水果串成的簡單烤串。果香熾熱，漫過烤串，脣齒留香。","obtain":"烹飪"},"草莓奶蛋糕":{"desc":"水果做成的簡單蛋糕，任何時候都帶來甜蜜的滋味。","obtain":"烹飪"},"三色果米糕":{"desc":"果汁和稻米做的蒸米糕，絲絲淡淡的甜，織成舌尖的甜蜜。","obtain":"烹飪"},"蘑菇果蔬烤串":{"desc":"水果和蔬菜互相依偎的烤串，將田間互相滋養的緣分延續到烤盤。","obtain":"烹飪"},"麥烘蛋糕":{"desc":"小麥做成的簡單蛋糕。仔細咀嚼，似乎有甜甜的味道。","obtain":"烹飪"},"香米糕":{"desc":"小米做成的米糕，充滿了禾夏甜蜜的滋味。","obtain":"烹飪"},"田園蔬薈披薩":{"desc":"田園蔬菜製成的披薩，蔬香薈萃，碰撞出不一樣的田園味道。","obtain":"烹飪"},"烤米布丁":{"desc":"大米制成的布丁，甜而不膩，十分爽口。","obtain":"烹飪"},"三色蔬焗飯":{"desc":"用田園蔬菜製成的蔬菜飯，烤箱將蔬菜和米飯的香氣完全激發了。","obtain":"烹飪"},"時蔬燒烤派對":{"desc":"簡單的烤蔬菜，鮮蔬疏脆好入口。","obtain":"烹飪"},"露營方便烤魚":{"desc":"經過198次實驗，精準把握火候與時間的配比，隨時隨地享受的美味烤魚！","obtain":"烹飪"},"雲朵小餅乾":{"desc":"雲朵形狀的漸變藍白小餅乾，很好看，適合在散步時攜帶。","obtain":"烹飪"},"百果甜甜圈":{"desc":"把樹上摘的水果統統塞進甜甜圈， 看着就好喫！ 不過不能多喫，小心蛀牙……","obtain":"烹飪"},"紅穗絳桃包":{"desc":"以食後能強身健體的仙桃爲靈感， 製作出的甜蜜包子。 形似，神更似。","obtain":"烹飪"},"夢幻草莓奶蛋糕":{"desc":"用夢幻果王草莓製作的雙層奶油蛋糕， 酸酸甜甜，細膩軟糯的草莓味， 是夢中的那個味道！","obtain":"烹飪"},"夢幻星莓漫遊派":{"desc":"使用夢幻果王藍莓製作的派。 外皮鹹香，內裏是香甜誘人的流心藍莓餡， 不知爲何，每個人喫了都想推薦給別人。","obtain":"烹飪"},"蒜香流心奶麪包":{"desc":"濃郁的蒜香遇見融化的芝士， 流心滿滿，一口咔嚓脆！","obtain":"烹飪"},"鮮莓慕雪蛋糕":{"desc":"用鮮草莓和淡奶油製作的生日蛋糕， 祝你每天都有在皚皚的白雪中， 發現酸酸甜甜鮮草莓的好心情！","obtain":"烹飪"},"陽光菠菠蛋糕":{"desc":"用菠蘿和奶酪製作的生日蛋糕， 祝願你每天都有甜甜的菠蘿般—— 陽光燦爛的好心情！","obtain":"烹飪"},"原香醇麥蛋糕":{"desc":"用百分百純小麥製作的生日蛋糕， 祝你每天都有站在麥田的盡頭， 擁抱暖陽的好心情！","obtain":"烹飪"},"魚蔬大拉麪":{"desc":"用簡單魚類做成的拉麪，迎面恍若有海風撲來。","obtain":"烹飪"},"海鮮大鋪麵":{"desc":"用簡單海鮮做成的拉麪，海鮮排排鋪在面上，鮮活得像跳起來。","obtain":"烹飪"},"辣龍蝦過海":{"desc":"水果、沙灘與斜陽，讓人想到熱情水果和海鮮的一鍋燉！","obtain":"烹飪"},"沁涼水果面":{"desc":"將面煮熟後迅速放入果味湯底。晾涼的麪條筋道爽口，又沁出果香。","obtain":"烹飪"},"四時蔬果湯":{"desc":"使用四季鮮果時蔬製作的湯羹，湯羹味美，透出時節的氣息。","obtain":"烹飪"},"暖暖陽湯麪":{"desc":"用陽光曬得暖暖的麥子製作的湯麪。陽光曾暖過麥子，現在也暖了胃。","obtain":"烹飪"},"年糕蔬菇面":{"desc":"小米年糕配小麥湯麪，雙份的主食，雙份的滿足！","obtain":"烹飪"},"鄉蔬小麥麵":{"desc":"簡單蔬菜做成的小麥面。菜汁將面染上健康色彩，低卡又飽腹。","obtain":"烹飪"},"夢幻番茄湯汁面":{"desc":"使用夢幻果王番茄製作的湯汁面， 濃郁醇厚的番茄味， 光是聞一聞，就讓人胃口大開。","obtain":"烹飪"},"家常什錦飲":{"desc":"「家常什錦飲」是圖鑑收錄的飲品。 使用玻璃杯盛裝，帶有手持食物標籤。 已關聯烹飪配方；具體食材及解鎖條件以對應配方爲準。","obtain":"烹飪"},"珍稀什錦飲":{"desc":"「珍稀什錦飲」是圖鑑收錄的飲品。 使用玻璃杯盛裝，帶有手持食物標籤。 已關聯烹飪配方；具體食材及解鎖條件以對應配方爲準。","obtain":"烹飪"},"夢幻什錦飲":{"desc":"「夢幻什錦飲」是圖鑑收錄的飲品。 使用玻璃杯盛裝，帶有手持食物標籤。 已關聯烹飪配方；具體食材及解鎖條件以對應配方爲準。","obtain":"烹飪"},"家常什錦燒烤":{"desc":"「家常什錦燒烤」是圖鑑收錄的燒烤。 帶有手持食物標籤。 已關聯烹飪配方；具體食材及解鎖條件以對應配方爲準。","obtain":"烹飪"},"珍稀什錦燒烤":{"desc":"「珍稀什錦燒烤」是圖鑑收錄的燒烤。 帶有手持食物標籤。 已關聯烹飪配方；具體食材及解鎖條件以對應配方爲準。","obtain":"烹飪"},"夢幻什錦燒烤":{"desc":"「夢幻什錦燒烤」是圖鑑收錄的燒烤。 帶有手持食物標籤。 已關聯烹飪配方；具體食材及解鎖條件以對應配方爲準。","obtain":"烹飪"},"奇蹟盛宴大鍋燉":{"desc":"高端的食材，奇蹟的烹飪，巨大的美味！ 丸子、蔬菜、燉肉塊——就是地道大鍋燉， 愛喫什麼儘管挑，鍋裏都是熱乎的。","obtain":"烹飪"},"奇蹟盛宴大烤串":{"desc":"高端的食材，奇蹟的烹飪，巨大的美味！ 精選大塊肉和蔬果製作的烤串，香噴噴， 用料紮實，很少有人能一口氣喫完。","obtain":"烹飪"},"奇蹟盛宴豐年飯":{"desc":"高端的食材，奇蹟的烹飪，巨大的美味！ 豐盛到令人垂涎的海鮮飯， 一口滿足，舌尖的豪華海底遊。","obtain":"烹飪"},"奇蹟盛宴極火炒":{"desc":"高端的食材，奇蹟的烹飪，巨大的美味！ 選用最新鮮的海鮮和蔬菜製作， 煎炸燜煮樣樣不落，道道均是美味。","obtain":"烹飪"},"奇蹟盛宴甜點塔":{"desc":"高端的食材，奇蹟的烹飪，巨大的美味！ 精製麪粉加上優質水果和奶酪 華麗的外表下是更加華麗的口味。","obtain":"烹飪"},"奇蹟盛宴瓦罐湯":{"desc":"高端的食材，奇蹟的烹飪，巨大的美味！ 蔬菜和肉類長時間燉煮後溢出的精華， 全部彙集在湯底，鮮香撲鼻。","obtain":"烹飪"},"奇蹟盛宴炸串碗":{"desc":"高端的食材，奇蹟的烹飪，巨大的美味！ 海鮮和植物塊莖一起炸至金黃， 組成香酥四溢的能量炸彈！","obtain":"烹飪"},"奇蹟盛宴暢飲桶":{"desc":"高端的食材，奇蹟的烹飪，巨大的美味！ 滿滿一大桶果汁，由多種水果混合釀造而成。 派對必備，和朋友分享甜蜜！","obtain":"烹飪"},"恬恬米果釀":{"desc":"禾夏特色的水稻和甜甜水果釀成，入口微甜，恍若禾夏初遇。","obtain":"烹飪"},"樹果一號派對":{"desc":"新鮮樹果製作的氣泡果飲， 咕嘟咕嘟，清熱解暑，是時候來場樹果派對了！","obtain":"烹飪"},"夢幻甜瓜莓夢汁":{"desc":"將夢幻果王甜瓜切塊榨汁的果飲， 嘗一口，是裹着甜瓜與草莓果粒的鮮明口感， 據說能讓人想起夢幻般的美好回憶。","obtain":"烹飪"},"火龍果芒酪酪":{"desc":"火龍果與芒果製作的冰酪，奶味香濃， 挖一勺冰冰涼，熱情果香撲面而來。","obtain":"烹飪"},"烈火蘿蘿":{"desc":"菠蘿與胡蘿蔔製作的混合果飲，風味鮮明。 烈火的顏色，“燃出”健康的味道。","obtain":"烹飪"},"神祕的果汁":{"desc":"有一絲神祕……甚至，很難稱爲是果汁？","obtain":"烹飪"},"禾夏果一杯":{"desc":"禾夏特產水果製作的果汁， 酸甜清新，禾夏居民的下午茶首選。","obtain":"烹飪"},"花果罐罐奶":{"desc":"瓦罐現燉，奶香裹着花果香， 暖手又暖身，最適合秋冬時來一罐。","obtain":"烹飪"},"莓莓花乳":{"desc":"草莓甜味與花香搭配，加入濃醇牛奶， 調製出回味悠長的花香果飲，浪漫滿杯。","obtain":"烹飪"},"健康金玉沙拉":{"desc":"選用健康的蔬果搭配， 清爽的口感，在風味與色彩間達成平衡。","obtain":"烹飪"},"天然沙拉":{"desc":"新鮮花果與蘑菇拌成的天然沙拉， 清甜爽脆，不帶厚重調味的自然本味。","obtain":"烹飪"},"年有餘慶羹":{"desc":"優質魚肉搭配蔬菜製成的新春菜餚， 魚躍新春送福來！","obtain":"烹飪"},"恰卡貝羹":{"desc":"柔軟鮮美的貝肉製作出辣味湯羹， 熱情似火，彷彿置身烈日炙烤的海水中。","obtain":"烹飪"},"新春湯圓":{"desc":"用水稻磨粉製成的新春菜餚， 圓\~滾滾，胖\~嘟嘟， 願新一年的生活像湯圓一樣圓滿！","obtain":"烹飪"},"新春餃子":{"desc":"新春必備菜餚，做成元寶形狀。 咬一口元寶，新春好運來報到！","obtain":"烹飪"},"無限捲心暖湯鍋":{"desc":"精選優質肉塊與蒜瓣慢燉而成的暖湯鍋， 層層疊疊的主角捲心菜，好像怎麼都喫不完。","obtain":"烹飪"},"夢幻全家福塔可":{"desc":"夢幻果王玉米磨粉，製成餅皮， 脆口蔬菜、鮮香蝦肉，層層壘築其中， 種類多多，每一口，都是不同的體驗！","obtain":"烹飪"},"夢幻捲心仙春捲":{"desc":"用巨大的夢幻果王捲心菜製作外皮， 捲上一層又一層的蔬菜和肉， 快把春捲捆緊，當心美味外溢！","obtain":"烹飪"},"夢幻海膽叢林筵":{"desc":"跟上那顆特等海膽，穿越土豆沼澤， 進入蔬果構築的爽脆世界—— 來品味鮮美可口的叢林盛宴！","obtain":"烹飪"},"夢幻熗爆辣鮮飯":{"desc":"將夢幻果王辣椒下鍋爆炒， 口水漣漣地製作出嗆鼻爆辣海鮮飯！ 海味與辣味結合，火熱的美味由此誕生。","obtain":"烹飪"},"夢幻胡蘿蔔濃湯":{"desc":"用夢幻果王胡蘿蔔精燉， 酸甜番茄和軟糯土豆融化成濃厚湯底， 一口醇厚，餘味中，是胡蘿蔔的清甜滋味。","obtain":"烹飪"},"夢幻舒身沙拉":{"desc":"夢幻果王黃瓜搭配清香菜蔬製成的沙拉， 少許料汁增添風味，青蔬入口， 黃瓜香氣瀰漫口腔，令人通體舒泰。","obtain":"烹飪"},"夢幻茄鯗丸子宴":{"desc":"茄子塞肉炸酥，充分萃取油脂精華—— 巨大的夢幻果王茄子， 自然要大量的肉和蘑菇相配！","obtain":"烹飪"},"夢幻蒜辣蟹肉煲":{"desc":"特等螃蟹在鍋中“沉浮”一番， 經過文火燉煮，將海的精華融進湯底， 爲恰到好處的辣味與蒜香，增添一份海味。","obtain":"烹飪"},"甜瓜珍色花茶":{"desc":"甜甜的香瓜做成的茶飲，香氣順着甜味溢滿心間。","obtain":"烹飪"},"神祕的菜":{"desc":"有一絲神祕……甚至，很難稱爲是菜？","obtain":"烹飪"},"羊羊得意糕":{"desc":"用糯米和水果製成的新春特供甜點。 喫了得意糕，新春喜洋洋！","obtain":"烹飪"},"肉餅蒸蛋":{"desc":"軟嫩的蒸蛋搭配吸飽湯汁的肉餅， 鹹香滑嫩，營養與美味的結合！","obtain":"烹飪"},"莎莎醬辣捲餅":{"desc":"用料紮實、口感清爽的塔法風味捲餅， 風味獨特的辣椒是點睛之筆，夠辣才過癮。","obtain":"烹飪"},"莓果拌拌碗":{"desc":"多種水果搭配酸奶混合而成， 邊喫邊攪拌，似乎還有燃脂的功效。","obtain":"烹飪"},"菠蘿燴飯":{"desc":"酸甜菠蘿拱衛噴香米飯，粒粒飽滿金黃， 甜香與米香融合，讓人欲罷不能。","obtain":"烹飪"},"蔬山土豆泥":{"desc":"綿密沙軟的土豆拌入脆嫩鮮蔬， 柔滑鹹香，剛放進嘴裏就化開了！","obtain":"烹飪"},"鮮果叻沙海鮮":{"desc":"鮮果熬製的濃香海鮮鍋， 小火慢煮，用湯汁鎖住鮮味的精華。","obtain":"烹飪"},"鮮風龍蝦鍋":{"desc":"優選特等龍蝦，和其他魚貝做成的簡單菜餚， 喫完，就像海風一樣讓人激越！","obtain":"烹飪"},"薑餅曲奇":{"desc":"加入姜粉製作，讓曲奇酥脆香暖。 節日中交換禮物的心意， 也蘊藏在溫暖的餅乾中。","obtain":"烹飪"},"慶祝時刻蛋糕":{"desc":"鮮果與穀物搭配製作的慶祝蛋糕， 谷香質樸，甜而不膩， 爲特別的日子添上特別的心情！","obtain":"烹飪"},"果味爆米花":{"desc":"在玉米中加入水果果汁的爆米花， 顆顆酥脆，果香芬芳，看電影的好搭檔。","obtain":"烹飪"},"夢幻衝擊土豆派":{"desc":"用夢幻果王土豆烤制的超大土豆派， 表面的土豆烘烤出濃郁焦香，覆蓋油潤肉餡， 一勺挖到底，撬動多重滿足！","obtain":"烹飪"},"夢幻水果烤蝦拼盤":{"desc":"滿滿一鍋海鮮做成的海鮮大咖，統統、放入烤盤！進到胃裏！","obtain":"烹飪"},"夢幻流心火蛋糕":{"desc":"用夢幻果王火龍果熬製成濃郁果醬， 再藏進蛋糕，隨時準備噴湧而出—— 據說，有人在切蛋糕時看見了火山爆發。","obtain":"烹飪"},"夢幻流心菠蘿撻":{"desc":"穀物酥皮烘烤到酥至掉渣， 再將烘烤後的夢幻果王菠蘿覆蓋在酥皮上， 切一塊，內餡是同樣酸甜可口的菠蘿流心。","obtain":"烹飪"},"夢幻蒜蓉海鮮咖":{"desc":"使用夢幻果王大蒜進行多重調味， 金黃蒜蓉激發海鮮香氣， 海鮮汁水飽滿，入口彷彿海浪席捲舌尖。","obtain":"烹飪"},"夢幻麥千層漢堡":{"desc":"用夢幻果王小麥製作層層漢堡片， 加入各種豐富食材做成的超大漢堡， 多汁美味，是果王實力的象徵！","obtain":"烹飪"},"番茄烤薯餅":{"desc":"番茄切丁，混合土豆泥烤制而成， 酸甜軟糯，趁熱喫風味最佳。","obtain":"烹飪"},"神祕的烘焙":{"desc":"有一絲神祕…… 甚至，很難稱爲是一道菜？","obtain":"烹飪"},"菠香煨魚串":{"desc":"將新鮮果實去核，塞入魚肉醃製。這樣烤出的魚肉，煨着淡淡的果香。","obtain":"烹飪"},"藍莓厚乳鬆餅":{"desc":"軟軟的鬆餅配上厚乳與藍莓， 蓬鬆不膩，奶香濃郁，搭配藍莓讓口感更加豐富。","obtain":"烹飪"},"酥脆茄盒":{"desc":"茄子夾上肉餡，裹滿澱粉，炸至金黃， 就是一份油亮脆香的禾夏風味佳餚。","obtain":"烹飪"},"神祕的茶":{"desc":"有一絲神祕……甚至，很難稱爲是茶？","obtain":"烹飪"},"鄉村風味粥":{"desc":"用蔬菜做成的簡單粥品，彷彿鄉野的風告慰心間。","obtain":"烹飪"}};
+const EXTRA_COOK={"和煦花果茶":{"desc":"莫白用當地特產製作的茶飲。嚯嚯，陽光正好，慢慢飲。","obtain":"烹飪"},"甜瓜花茶":{"desc":"甜甜的香瓜做成的茶飲，香氣順着甜味溢滿心間。","obtain":"烹飪"},"馥郁瓜果茶":{"desc":"常見的瓜果煮成的簡單茶湯，將疲憊一掃而光。","obtain":"烹飪"},"時魚湯":{"desc":"用時下鮮魚做成的簡單魚湯，是捕魚客驕傲的證明。","obtain":"烹飪"},"蒸海鮮":{"desc":"用常見的趕海所得製作，不需太多佐料已足夠鮮美。","obtain":"烹飪"},"炒鮮蔬":{"desc":"用蔬菜炒制的簡單料理，疲憊時喫很快就有了力氣。","obtain":"烹飪"},"穀物粥":{"desc":"穀物做成的簡單菜餚，片片穀物如雲灑落胃中。","obtain":"烹飪"},"夢幻鮮風龍蝦鍋":{"desc":"魚獲和海鮮做成的簡單菜餚，就像海風一樣讓人激越！","obtain":"烹飪"},"番茄龍蝦湯":{"desc":"禾夏人鍾愛的菜餚。用不同的食材作爲“心意”。","obtain":"烹飪"},"果蔬沙拉":{"desc":"簡單的瓜果和蔬菜，補充水分和維生素。","obtain":"烹飪"},"鄉村風味粥":{"desc":"用蔬菜做成的簡單粥品，彷彿鄉野的風告慰心間。","obtain":"烹飪"},"握魚大手卷":{"desc":"稻米包裹着鮮嫩的魚肉，握在手中，喫下卻一口滿足。","obtain":"烹飪"},"炒蟹貝":{"desc":"用蟹和貝類蒸成的蒸汽海鮮，彷彿螃蟹吞吐着潮水。","obtain":"烹飪"},"靚仔魚蝦湯":{"desc":"喝完湯感覺精神抖擻，禾夏也稱爲“靚仔湯”。","obtain":"烹飪"},"夢幻海岸蝦魚筵":{"desc":"滿滿都是豐收的食物！喫完立刻就有了幹勁！","obtain":"烹飪"},"拾貝粥":{"desc":"用貝類和小麥做成的粥品，麥香與鮮甜貝類的完美融合。","obtain":"烹飪"},"刺鍋海膽蒸蛋":{"desc":"用海膽和蟹做成的菜餚，寓意美好，也叫“上岸菜”。","obtain":"烹飪"},"菌菇鮮魚羹":{"desc":"菌菇和鮮魚煮在一起，激發了彼此的鮮味。","obtain":"烹飪"},"海鮮粥":{"desc":"熬煮海鮮做成的粥，鮮得掉眉。","obtain":"烹飪"},"滿滿大燴菜":{"desc":"滿溢的食材做出的讓人滿意的菜，喫完也會有意猶未盡、大飽口福的感覺！","obtain":"烹飪"},"多果流彩撈飯":{"desc":"用水果做成的酸甜撈飯，炎炎熾日，也能激發食慾。","obtain":"烹飪"},"晶彩蒸魚飯":{"desc":"用晶粒般的頂級穀物蒸的魚。盎然的生機晶亮地溢出鍋。","obtain":"烹飪"},"湯汁番茄魚":{"desc":"水果熗煮後的湯汁進入魚肉，酸甜多汁，讓人脣齒生津。","obtain":"烹飪"},"夢幻錦繡香蔬宴":{"desc":"蔬菜如錦繡花朵包裹住肉餡，入口酥脆，咀嚼時芬芳多汁。","obtain":"烹飪"},"花香蜜瓜派":{"desc":"甜瓜和小麥做成的水果派，擁有酸甜口感，又十分飽腹。","obtain":"烹飪"},"果香魚壺":{"desc":"糖度很高的甜甜蜜瓜與魚燉煮後，彰顯出甜蜜微酸的青春質感。","obtain":"烹飪"},"夢幻雙色升魚筵":{"desc":"頂級食材已足夠驚豔，做成魚筵才恰好相配。","obtain":"烹飪"},"夢幻海貝海鮮燴":{"desc":"用罕見海鮮和鮮菇做成，是對趕海所得的至高褒獎。","obtain":"烹飪"},"鮮篤魚湯":{"desc":"竹子和鮮嫩魚肉做成的魚湯。魚肉吸飽了竹香，很鮮美。","obtain":"烹飪"},"裹裹蝦炸魚":{"desc":"彩虹螳螂蝦和魚做成的炸物。聽說在鍋裏，螳螂蝦會跳魚。","obtain":"烹飪"},"珍蟹醃篤鮮":{"desc":"不管在哪裏都緊緊抓住眼前的一切的青蟹，即便在鍋中也從未放手。","obtain":"烹飪"},"夢幻三仙過海魚":{"desc":"蘑菇和青竹魚一起炸得酥脆，分不清鮮的是蘑菇，還是魚。","obtain":"烹飪"},"竹香蘋果冰":{"desc":"雲果最愛的蘋果九九八十一種喫法，之一！","obtain":"烹飪"},"獨角仙米麪包":{"desc":"獨角仙模樣的米麪包，包有甜蜜水果餡，鬆軟可口。","obtain":"烹飪"},"轟炸大菇肉":{"desc":"像夜市“轟炸大魷魚”的菜， 看起來是肉，嚐起來……","obtain":"烹飪"},"冬蟲夏草煲":{"desc":"不是你以爲的那種蟲，也不是你以爲的那種草……","obtain":"烹飪"},"琉璃水果派":{"desc":"以水果入料的美味小蛋糕，是下午茶桌上的常駐甜品。","obtain":"烹飪"},"番筍紅宋湯":{"desc":"把好看的食物放在一起。味道？……哪有好看重要！","obtain":"烹飪"},"外婆菜飯":{"desc":"把食材和米飯亂燉在一起，燜出一鍋噴香的米飯。","obtain":"烹飪"},"夢幻魚鮮壽司":{"desc":"只用一把刀，還原魚本味。","obtain":"烹飪"},"珍稀什錦砂鍋":{"desc":"秉承匠心的珍稀什錦砂鍋，以多種珍貴食材精心煨制。","obtain":"烹飪"},"菌菇湯":{"desc":"用天然生長的菌菇做成的湯，鋪在湯底，鮮美無比。","obtain":"烹飪"},"家常什錦砂鍋":{"desc":"盛行於星系的家常什錦砂鍋，用各種特優的食材燉煮。","obtain":"烹飪"},"夢幻什錦砂鍋":{"desc":"傳說級別的奇蹟什錦砂鍋，匯聚山海精華於一鍋之中。","obtain":"烹飪"},"卡拉紅汁燉肉":{"desc":"哈佩諾家族流傳下來的祕方。使用曬乾的肉類燉煮，加入紅酒、香料等，形成棕紅色的濃稠燉菜。能量炸彈！","obtain":"烹飪"},"甜餅果茶":{"desc":"酥脆餅乾包裹住甜甜的茶飲， 咬一口杯子，口感酥脆又豐富！","obtain":"烹飪"},"地三鮮":{"desc":"立夏“嘗三鮮”真鮮。 樸實無華家常菜，土生土長的鹹鮮美味。 三種食材搭配恰到好處，營養豐富，健康養生。","obtain":"烹飪"},"海膽龍蝦湯":{"desc":"將海膽和龍蝦一起燉煮的海味佳餚， 湯碗裏盛着一片鮮美的大海。","obtain":"烹飪"},"胡蘿蔔燉肉":{"desc":"清甜的胡蘿蔔搭配軟爛肉塊， 口感恰到好處，老少咸宜。","obtain":"烹飪"},"茄茄擂辣飯":{"desc":"紫茄鮮軟，綠椒清脆，番茄酸甜， 燉出濃縮湯汁，裹滿每一粒米。","obtain":"烹飪"},"夢幻金玉滿堂飯":{"desc":"用夢幻果王水稻出產的大米炒制而成， 乳白米粒仿若珍珠，被蛋液包裹， 粒粒分明，噴香彈牙。","obtain":"烹飪"},"橙香桃包":{"desc":"桃子外形的美味包子，散發甜橙清香。 咬一口，心想事橙。","obtain":"烹飪"},"斑斕桃包":{"desc":"桃子外形的美味包子，散發草本清香。 咬一口，清香四溢。","obtain":"烹飪"},"藍莓桃包":{"desc":"桃子外形的美味包子，散發藍莓甜香。 咬一口，甜甜蜜蜜。","obtain":"烹飪"},"絢爛果汁":{"desc":"用繽紛水果做成的果蔬汁，水果在不同層次上碰撞出絢爛的口感。","obtain":"烹飪"},"漫香果麥奶":{"desc":"用水果和小麥製作的簡單果汁，彷彿撲面而來的麥浪，堆倚在舌尖。","obtain":"烹飪"},"恬恬莓米釀":{"desc":"禾夏特色的水稻和甜甜水果釀成，入口微甜，恍若禾夏初遇。","obtain":"烹飪"},"青蔬果汁":{"desc":"用吸收了飽滿晴天能量的蔬果榨汁，彷彿看到養育出蔬果的晴空流雲。","obtain":"烹飪"},"綿綿麥奶":{"desc":"用小麥壓成的綿綿麥奶，入口間彷彿嚐到了大地豐收的滋味。","obtain":"烹飪"},"禾夏米麥奶":{"desc":"禾夏特色的水稻和小麥釀成。口感豐富，似是一曲鄉野的歌。","obtain":"烹飪"},"珍蔬麥飲":{"desc":"蔬果與小麥草鮮榨的汁，不知爲什麼，喝下就感覺很輕鬆。","obtain":"烹飪"},"禾夏果米釀":{"desc":"禾夏特色的甜糯米釀，喝完只想……臥于田野，聽稻鄉合鳴。","obtain":"烹飪"},"甘蔬米酪":{"desc":"用蔬菜和稻米發酵而成的米酪，兼有蔬菜獨特的風味和米酪的酸甜。","obtain":"烹飪"},"多彩萃蔬汁":{"desc":"用蔬菜萃取，讓人放鬆的飲品，可以說是“羣英薈萃”。","obtain":"烹飪"},"潮汐優格":{"desc":"水果的清爽與略帶鹹味的酸奶混合，烈日的炎熱和乾渴一掃而空，湊近了聽還能聽到海浪的聲音。","obtain":"烹飪"},"夢幻百香溢滿杯":{"desc":"使用夢幻果王百香果製作的果汁， 百香果的酸甜在味蕾跳躍，讓人欲罷不能， 杯杯加滿，果味溢出！","obtain":"烹飪"},"塔法果昔":{"desc":"「塔法果昔」是圖鑑收錄的飲品。 風味標籤：塔法風味。 使用玻璃杯盛裝，帶有手持食物標籤。 已關聯烹飪配方；具體食材及解鎖條件以對應配方爲準。","obtain":"烹飪"},"果酥烤魚":{"desc":"先酥炸後烤的簡單烤魚，火候到位後，烤魚冒出滋滋的油。","obtain":"烹飪"},"炙魚烤蝦貝":{"desc":"需要足夠高溫才能烤出的炙熱海鮮，熱情的溫度彷彿燒乾了一汪大洋。","obtain":"烹飪"},"菠香烤魚串":{"desc":"將新鮮果實去核，塞入魚肉醃製。這樣烤出的魚肉，煨着淡淡的果香。","obtain":"烹飪"},"番茄炸魚披薩":{"desc":"將魚做成魚排，塞入小麥麪皮中烤制。星海旅行時很常見。","obtain":"烹飪"},"魚香焗飯":{"desc":"讓新鮮魚肉包裹在醃製多汁的米飯中，飄香米汁混合魚肉，烤後香酥四溢。","obtain":"烹飪"},"蔬風烤魚":{"desc":"用炸酥的蔬菜和流汁烤魚烤後的菜品，似是汪洋流動於脣齒，入嘴恣意酥脆。","obtain":"烹飪"},"水果烤蝦拼盤":{"desc":"滿滿一鍋海鮮做成的海鮮大咖，統統、放入烤盤！進到胃裏！","obtain":"烹飪"},"海岸風情烤串":{"desc":"水果和海鮮串在一起，小火、慢慢烤，鮮香與果汁混合，定義夏日滋味。","obtain":"烹飪"},"美味海風披薩":{"desc":"美味海鮮做成的披薩，捕獲激昂的海風，滿滿飽腹的味道！","obtain":"烹飪"},"海燴焗飯":{"desc":"米粒凝固了海浪的波濤，鮮美卻從波濤裏越洋而來。","obtain":"烹飪"},"夢幻奇蹟蒜龍蝦":{"desc":"蔬菜和海鮮的簡單燒烤。如果在戶外嘗試……海味將四處彌散！","obtain":"烹飪"},"熾汁多果烤串":{"desc":"用水果串成的簡單烤串。果香熾熱，漫過烤串，脣齒留香。","obtain":"烹飪"},"草莓奶蛋糕":{"desc":"水果做成的簡單蛋糕，任何時候都帶來甜蜜的滋味。","obtain":"烹飪"},"三色果米糕":{"desc":"果汁和稻米做的蒸米糕，絲絲淡淡的甜，織成舌尖的甜蜜。","obtain":"烹飪"},"蘑菇果蔬烤串":{"desc":"水果和蔬菜互相依偎的烤串，將田間互相滋養的緣分延續到烤盤。","obtain":"烹飪"},"麥烘蛋糕":{"desc":"小麥做成的簡單蛋糕。仔細咀嚼，似乎有甜甜的味道。","obtain":"烹飪"},"香米糕":{"desc":"小米做成的米糕，充滿了禾夏甜蜜的滋味。","obtain":"烹飪"},"田園蔬薈披薩":{"desc":"田園蔬菜製成的披薩，蔬香薈萃，碰撞出不一樣的田園味道。","obtain":"烹飪"},"烤米布丁":{"desc":"大米制成的布丁，甜而不膩，十分爽口。","obtain":"烹飪"},"三色蔬焗飯":{"desc":"用田園蔬菜製成的蔬菜飯，烤箱將蔬菜和米飯的香氣完全激發了。","obtain":"烹飪"},"時蔬燒烤派對":{"desc":"簡單的烤蔬菜，鮮蔬疏脆好入口。","obtain":"烹飪"},"露營方便烤魚":{"desc":"經過198次實驗，精準把握火候與時間的配比，隨時隨地享受的美味烤魚！","obtain":"烹飪"},"雲朵小餅乾":{"desc":"雲朵形狀的漸變藍白小餅乾，很好看，適合在散步時攜帶。","obtain":"烹飪"},"百果甜甜圈":{"desc":"把樹上摘的水果統統塞進甜甜圈， 看着就好喫！ 不過不能多喫，小心蛀牙……","obtain":"烹飪"},"紅穗絳桃包":{"desc":"以食後能強身健體的仙桃爲靈感， 製作出的甜蜜包子。 形似，神更似。","obtain":"烹飪"},"夢幻草莓奶蛋糕":{"desc":"用夢幻果王草莓製作的雙層奶油蛋糕， 酸酸甜甜，細膩軟糯的草莓味， 是夢中的那個味道！","obtain":"烹飪"},"夢幻星莓漫遊派":{"desc":"使用夢幻果王藍莓製作的派。 外皮鹹香，內裏是香甜誘人的流心藍莓餡， 不知爲何，每個人喫了都想推薦給別人。","obtain":"烹飪"},"蒜香流心奶麪包":{"desc":"濃郁的蒜香遇見融化的芝士， 流心滿滿，一口咔嚓脆！","obtain":"烹飪"},"鮮莓慕雪蛋糕":{"desc":"用鮮草莓和淡奶油製作的生日蛋糕， 祝你每天都有在皚皚的白雪中， 發現酸酸甜甜鮮草莓的好心情！","obtain":"烹飪"},"陽光菠菠蛋糕":{"desc":"用菠蘿和奶酪製作的生日蛋糕， 祝願你每天都有甜甜的菠蘿般—— 陽光燦爛的好心情！","obtain":"烹飪"},"原香醇麥蛋糕":{"desc":"用百分百純小麥製作的生日蛋糕， 祝你每天都有站在麥田的盡頭， 擁抱暖陽的好心情！","obtain":"烹飪"},"魚蔬大拉麪":{"desc":"用簡單魚類做成的拉麪，迎面恍若有海風撲來。","obtain":"烹飪"},"海鮮大鋪麵":{"desc":"用簡單海鮮做成的拉麪，海鮮排排鋪在面上，鮮活得像跳起來。","obtain":"烹飪"},"辣龍蝦過海":{"desc":"水果、沙灘與斜陽，讓人想到熱情水果和海鮮的一鍋燉！","obtain":"烹飪"},"沁涼水果面":{"desc":"將面煮熟後迅速放入果味湯底。晾涼的麪條筋道爽口，又沁出果香。","obtain":"烹飪"},"四時蔬果湯":{"desc":"使用四季鮮果時蔬製作的湯羹，湯羹味美，透出時節的氣息。","obtain":"烹飪"},"暖暖陽湯麪":{"desc":"用陽光曬得暖暖的麥子製作的湯麪。陽光曾暖過麥子，現在也暖了胃。","obtain":"烹飪"},"年糕蔬菇面":{"desc":"小米年糕配小麥湯麪，雙份的主食，雙份的滿足！","obtain":"烹飪"},"鄉蔬小麥麵":{"desc":"簡單蔬菜做成的小麥面。菜汁將面染上健康色彩，低卡又飽腹。","obtain":"烹飪"},"夢幻番茄湯汁面":{"desc":"使用夢幻果王番茄製作的湯汁面， 濃郁醇厚的番茄味， 光是聞一聞，就讓人胃口大開。","obtain":"烹飪"},"家常什錦飲":{"desc":"「家常什錦飲」是圖鑑收錄的飲品。 使用玻璃杯盛裝，帶有手持食物標籤。 已關聯烹飪配方；具體食材及解鎖條件以對應配方爲準。","obtain":"烹飪"},"珍稀什錦飲":{"desc":"「珍稀什錦飲」是圖鑑收錄的飲品。 使用玻璃杯盛裝，帶有手持食物標籤。 已關聯烹飪配方；具體食材及解鎖條件以對應配方爲準。","obtain":"烹飪"},"夢幻什錦飲":{"desc":"「夢幻什錦飲」是圖鑑收錄的飲品。 使用玻璃杯盛裝，帶有手持食物標籤。 已關聯烹飪配方；具體食材及解鎖條件以對應配方爲準。","obtain":"烹飪"},"家常什錦燒烤":{"desc":"「家常什錦燒烤」是圖鑑收錄的燒烤。 帶有手持食物標籤。 已關聯烹飪配方；具體食材及解鎖條件以對應配方爲準。","obtain":"烹飪"},"珍稀什錦燒烤":{"desc":"「珍稀什錦燒烤」是圖鑑收錄的燒烤。 帶有手持食物標籤。 已關聯烹飪配方；具體食材及解鎖條件以對應配方爲準。","obtain":"烹飪"},"夢幻什錦燒烤":{"desc":"「夢幻什錦燒烤」是圖鑑收錄的燒烤。 帶有手持食物標籤。 已關聯烹飪配方；具體食材及解鎖條件以對應配方爲準。","obtain":"烹飪"},"奇蹟盛宴大鍋燉":{"desc":"高端的食材，奇蹟的烹飪，巨大的美味！ 丸子、蔬菜、燉肉塊——就是地道大鍋燉， 愛喫什麼儘管挑，鍋裏都是熱乎的。","obtain":"烹飪"},"奇蹟盛宴大烤串":{"desc":"高端的食材，奇蹟的烹飪，巨大的美味！ 精選大塊肉和蔬果製作的烤串，香噴噴， 用料紮實，很少有人能一口氣喫完。","obtain":"烹飪"},"奇蹟盛宴豐年飯":{"desc":"高端的食材，奇蹟的烹飪，巨大的美味！ 豐盛到令人垂涎的海鮮飯， 一口滿足，舌尖的豪華海底遊。","obtain":"烹飪"},"奇蹟盛宴極火炒":{"desc":"高端的食材，奇蹟的烹飪，巨大的美味！ 選用最新鮮的海鮮和蔬菜製作， 煎炸燜煮樣樣不落，道道均是美味。","obtain":"烹飪"},"奇蹟盛宴甜點塔":{"desc":"高端的食材，奇蹟的烹飪，巨大的美味！ 精製麪粉加上優質水果和奶酪 華麗的外表下是更加華麗的口味。","obtain":"烹飪"},"奇蹟盛宴瓦罐湯":{"desc":"高端的食材，奇蹟的烹飪，巨大的美味！ 蔬菜和肉類長時間燉煮後溢出的精華， 全部彙集在湯底，鮮香撲鼻。","obtain":"烹飪"},"奇蹟盛宴炸串碗":{"desc":"高端的食材，奇蹟的烹飪，巨大的美味！ 海鮮和植物塊莖一起炸至金黃， 組成香酥四溢的能量炸彈！","obtain":"烹飪"},"奇蹟盛宴暢飲桶":{"desc":"高端的食材，奇蹟的烹飪，巨大的美味！ 滿滿一大桶果汁，由多種水果混合釀造而成。 派對必備，和朋友分享甜蜜！","obtain":"烹飪"},"恬恬米果釀":{"desc":"禾夏特色的水稻和甜甜水果釀成，入口微甜，恍若禾夏初遇。","obtain":"烹飪"},"樹果一號派對":{"desc":"新鮮樹果製作的氣泡果飲， 咕嘟咕嘟，清熱解暑，是時候來場樹果派對了！","obtain":"烹飪"},"夢幻甜瓜莓夢汁":{"desc":"將夢幻果王甜瓜切塊榨汁的果飲， 嘗一口，是裹着甜瓜與草莓果粒的鮮明口感， 據說能讓人想起夢幻般的美好回憶。","obtain":"烹飪"},"火龍果芒酪酪":{"desc":"火龍果與芒果製作的冰酪，奶味香濃， 挖一勺冰冰涼，熱情果香撲面而來。","obtain":"烹飪"},"烈火蘿蘿":{"desc":"菠蘿與胡蘿蔔製作的混合果飲，風味鮮明。 烈火的顏色，“燃出”健康的味道。","obtain":"烹飪"},"神祕的果汁":{"desc":"有一絲神祕……甚至，很難稱爲是果汁？","obtain":"烹飪"},"禾夏果一杯":{"desc":"禾夏特產水果製作的果汁， 酸甜清新，禾夏居民的下午茶首選。","obtain":"烹飪"},"花果罐罐奶":{"desc":"瓦罐現燉，奶香裹着花果香， 暖手又暖身，最適合秋冬時來一罐。","obtain":"烹飪"},"莓莓花乳":{"desc":"草莓甜味與花香搭配，加入濃醇牛奶， 調製出回味悠長的花香果飲，浪漫滿杯。","obtain":"烹飪"},"健康金玉沙拉":{"desc":"選用健康的蔬果搭配， 清爽的口感，在風味與色彩間達成平衡。","obtain":"烹飪"},"天然沙拉":{"desc":"新鮮花果與蘑菇拌成的天然沙拉， 清甜爽脆，不帶厚重調味的自然本味。","obtain":"烹飪"},"年有餘慶羹":{"desc":"優質魚肉搭配蔬菜製成的新春菜餚， 魚躍新春送福來！","obtain":"烹飪"},"恰卡貝羹":{"desc":"柔軟鮮美的貝肉製作出辣味湯羹， 熱情似火，彷彿置身烈日炙烤的海水中。","obtain":"烹飪"},"新春湯圓":{"desc":"用水稻磨粉製成的新春菜餚， 圓\~滾滾，胖\~嘟嘟， 願新一年的生活像湯圓一樣圓滿！","obtain":"烹飪"},"新春餃子":{"desc":"新春必備菜餚，做成元寶形狀。 咬一口元寶，新春好運來報到！","obtain":"烹飪"},"無限捲心暖湯鍋":{"desc":"精選優質肉塊與蒜瓣慢燉而成的暖湯鍋， 層層疊疊的主角捲心菜，好像怎麼都喫不完。","obtain":"烹飪"},"夢幻全家福塔可":{"desc":"夢幻果王玉米磨粉，製成餅皮， 脆口蔬菜、鮮香蝦肉，層層壘築其中， 種類多多，每一口，都是不同的體驗！","obtain":"烹飪"},"夢幻捲心仙春捲":{"desc":"用巨大的夢幻果王捲心菜製作外皮， 捲上一層又一層的蔬菜和肉， 快把春捲捆緊，當心美味外溢！","obtain":"烹飪"},"夢幻海膽叢林筵":{"desc":"跟上那顆特等海膽，穿越土豆沼澤， 進入蔬果構築的爽脆世界—— 來品味鮮美可口的叢林盛宴！","obtain":"烹飪"},"夢幻熗爆辣鮮飯":{"desc":"將夢幻果王辣椒下鍋爆炒， 口水漣漣地製作出嗆鼻爆辣海鮮飯！ 海味與辣味結合，火熱的美味由此誕生。","obtain":"烹飪"},"夢幻胡蘿蔔濃湯":{"desc":"用夢幻果王胡蘿蔔精燉， 酸甜番茄和軟糯土豆融化成濃厚湯底， 一口醇厚，餘味中，是胡蘿蔔的清甜滋味。","obtain":"烹飪"},"夢幻舒身沙拉":{"desc":"夢幻果王黃瓜搭配清香菜蔬製成的沙拉， 少許料汁增添風味，青蔬入口， 黃瓜香氣瀰漫口腔，令人通體舒泰。","obtain":"烹飪"},"夢幻茄鯗丸子宴":{"desc":"茄子塞肉炸酥，充分萃取油脂精華—— 巨大的夢幻果王茄子， 自然要大量的肉和蘑菇相配！","obtain":"烹飪"},"夢幻蒜辣蟹肉煲":{"desc":"特等螃蟹在鍋中“沉浮”一番， 經過文火燉煮，將海的精華融進湯底， 爲恰到好處的辣味與蒜香，增添一份海味。","obtain":"烹飪"},"甜瓜珍色花茶":{"desc":"甜甜的香瓜做成的茶飲，香氣順着甜味溢滿心間。","obtain":"烹飪"},"神祕的菜":{"desc":"有一絲神祕……甚至，很難稱爲是菜？","obtain":"烹飪"},"羊羊得意糕":{"desc":"用糯米和水果製成的新春特供甜點。 喫了得意糕，新春喜洋洋！","obtain":"烹飪"},"肉餅蒸蛋":{"desc":"軟嫩的蒸蛋搭配吸飽湯汁的肉餅， 鹹香滑嫩，營養與美味的結合！","obtain":"烹飪"},"莎莎醬辣捲餅":{"desc":"用料紮實、口感清爽的塔法風味捲餅， 風味獨特的辣椒是點睛之筆，夠辣才過癮。","obtain":"烹飪"},"莓果拌拌碗":{"desc":"多種水果搭配酸奶混合而成， 邊喫邊攪拌，似乎還有燃脂的功效。","obtain":"烹飪"},"菠蘿燴飯":{"desc":"酸甜菠蘿拱衛噴香米飯，粒粒飽滿金黃， 甜香與米香融合，讓人欲罷不能。","obtain":"烹飪"},"蔬山土豆泥":{"desc":"綿密沙軟的土豆拌入脆嫩鮮蔬， 柔滑鹹香，剛放進嘴裏就化開了！","obtain":"烹飪"},"鮮果叻沙海鮮":{"desc":"鮮果熬製的濃香海鮮鍋， 小火慢煮，用湯汁鎖住鮮味的精華。","obtain":"烹飪"},"鮮風龍蝦鍋":{"desc":"優選特等龍蝦，和其他魚貝做成的簡單菜餚， 喫完，就像海風一樣讓人激越！","obtain":"烹飪"},"薑餅曲奇":{"desc":"加入姜粉製作，讓曲奇酥脆香暖。 節日中交換禮物的心意， 也蘊藏在溫暖的餅乾中。","obtain":"烹飪"},"慶祝時刻蛋糕":{"desc":"鮮果與穀物搭配製作的慶祝蛋糕， 谷香質樸，甜而不膩， 爲特別的日子添上特別的心情！","obtain":"烹飪"},"果味爆米花":{"desc":"在玉米中加入水果果汁的爆米花， 顆顆酥脆，果香芬芳，看電影的好搭檔。","obtain":"烹飪"},"夢幻衝擊土豆派":{"desc":"用夢幻果王土豆烤制的超大土豆派， 表面的土豆烘烤出濃郁焦香，覆蓋油潤肉餡， 一勺挖到底，撬動多重滿足！","obtain":"烹飪"},"夢幻水果烤蝦拼盤":{"desc":"滿滿一鍋海鮮做成的海鮮大咖，統統、放入烤盤！進到胃裏！","obtain":"烹飪"},"夢幻流心火蛋糕":{"desc":"用夢幻果王火龍果熬製成濃郁果醬， 再藏進蛋糕，隨時準備噴湧而出—— 據說，有人在切蛋糕時看見了火山爆發。","obtain":"烹飪"},"夢幻流心菠蘿撻":{"desc":"穀物酥皮烘烤到酥至掉渣， 再將烘烤後的夢幻果王菠蘿覆蓋在酥皮上， 切一塊，內餡是同樣酸甜可口的菠蘿流心。","obtain":"烹飪"},"夢幻蒜蓉海鮮咖":{"desc":"使用夢幻果王大蒜進行多重調味， 金黃蒜蓉激發海鮮香氣， 海鮮汁水飽滿，入口彷彿海浪席捲舌尖。","obtain":"烹飪"},"夢幻麥千層漢堡":{"desc":"用夢幻果王小麥製作層層漢堡片， 加入各種豐富食材做成的超大漢堡， 多汁美味，是果王實力的象徵！","obtain":"烹飪"},"番茄烤薯餅":{"desc":"番茄切丁，混合土豆泥烤制而成， 酸甜軟糯，趁熱喫風味最佳。","obtain":"烹飪"},"神祕的烘焙":{"desc":"有一絲神祕…… 甚至，很難稱爲是一道菜？","obtain":"烹飪"},"菠香煨魚串":{"desc":"將新鮮果實去核，塞入魚肉醃製。這樣烤出的魚肉，煨着淡淡的果香。","obtain":"烹飪"},"藍莓厚乳鬆餅":{"desc":"軟軟的鬆餅配上厚乳與藍莓， 蓬鬆不膩，奶香濃郁，搭配藍莓讓口感更加豐富。","obtain":"烹飪"},"酥脆茄盒":{"desc":"茄子夾上肉餡，裹滿澱粉，炸至金黃， 就是一份油亮脆香的禾夏風味佳餚。","obtain":"烹飪"},"神祕的茶":{"desc":"有一絲神祕……甚至，很難稱爲是茶？","obtain":"烹飪"},"鄉村風味粥":{"desc":"用蔬菜做成的簡單粥品，彷彿鄉野的風告慰心間。","obtain":"烹飪"}};
 const EXTRA_CRE={"銀魚":{"q":"白色品質","size":"3.00 - 5.00 公分","grp":"魚躍河川·冰雪","reg":"沐雪季星嶼特產","loc":"河流","sea":"全年","time":"全天","wea":"任意天氣","desc":"銀魚的生物習性，尚在研究中……"},"淡紅墨頭魚":{"q":"白色品質","size":"1.50 - 2.50 公分","grp":"魚躍河川·冰雪","reg":"沐雪季星嶼特產","loc":"河流","sea":"全年","time":"全天","wea":"任意天氣","desc":"淡紅墨頭魚的生物習性，尚在研究中……"},"薄荷炫彩燈魚":{"q":"紫色品質","size":"1.50 - 2.50 公分","grp":"魚躍河川·冰雪","reg":"沐雪季星嶼特產","loc":"河流","sea":"全年","time":"全天","wea":"任意天氣","desc":"薄荷炫彩燈魚的生物習性，尚在研究中……"},"伯氏妊麗魚":{"q":"紫色品質","size":"16.00 - 32.00 公分","grp":"魚躍河川·冰雪","reg":"沐雪季星嶼特產","loc":"河流","sea":"全年","time":"全天","wea":"任意天氣","desc":"伯氏妊麗魚的生物習性，尚在研究中……"},"雪麗旗鱂":{"q":"紫色品質","size":"4.00 - 8.00 公分","grp":"魚躍河川·冰雪","reg":"沐雪季星嶼特產","loc":"河流","sea":"全年","time":"全天","wea":"任意天氣","desc":"雪麗旗鱂的生物習性，尚在研究中……"},"帶紋狗魚":{"q":"紫色品質","size":"12.00 - 24.00 公分","grp":"魚躍河川·冰雪","reg":"沐雪季星嶼特產","loc":"河流","sea":"全年","time":"全天","wea":"任意天氣","desc":"帶紋狗魚的生物習性，尚在研究中……"},"寫鯉":{"q":"紫色品質","size":"36.00 - 72.00 公分","grp":"魚躍河川·冰雪","reg":"沐雪季星嶼特產","loc":"河流","sea":"全年","time":"全天","wea":"任意天氣","desc":"寫鯉的生物習性，尚在研究中……"},"黑魚":{"q":"紫色品質","size":"30.00 - 60.00 公分","grp":"魚躍河川·冰雪","reg":"沐雪季星嶼特產","loc":"河流","sea":"全年","time":"全天","wea":"任意天氣","desc":"黑魚的生物習性，尚在研究中……"},"角扳機魨":{"q":"白色品質","size":"8.00 - 16.00 公分","grp":"魚躍海淵·冰雪","reg":"沐雪季星嶼特產","loc":"近海","sea":"全年","time":"全天","wea":"任意天氣","desc":"角扳機魨的生物習性，尚在研究中……"},"老虎斑":{"q":"白色品質","size":"60.00 - 120.00 公分","grp":"魚躍海淵·冰雪","reg":"沐雪季星嶼特產","loc":"近海","sea":"全年","time":"全天","wea":"任意天氣","desc":"老虎斑的生物習性，尚在研究中……"},"帝王鮭":{"q":"紫色品質","size":"36.00 - 72.00 公分","grp":"魚躍海淵·冰雪","reg":"沐雪季星嶼特產","loc":"近海","sea":"全年","time":"全天","wea":"任意天氣","desc":"帝王鮭的生物習性，尚在研究中……"},"真多棘鱗魨":{"q":"紫色品質","size":"8.00 - 16.00 公分","grp":"魚躍海淵·冰雪","reg":"沐雪季星嶼特產","loc":"近海","sea":"全年","time":"全天","wea":"任意天氣","desc":"真多棘鱗魨的生物習性，尚在研究中……"},"半光密光鰓魚":{"q":"紫色品質","size":"3.00 - 5.00 公分","grp":"魚躍海淵·冰雪","reg":"沐雪季星嶼特產","loc":"近海","sea":"全年","time":"全天","wea":"任意天氣","desc":"半光密光鰓魚的生物習性，尚在研究中……"},"獅鮃":{"q":"紫色品質","size":"16.00 - 32.00 公分","grp":"魚躍海淵·冰雪","reg":"沐雪季星嶼特產","loc":"近海","sea":"全年","time":"全天","wea":"任意天氣","desc":"獅鮃的生物習性，尚在研究中……"},"豹鰈":{"q":"紫色品質","size":"16.00 - 32.00 公分","grp":"魚躍海淵·冰雪","reg":"沐雪季星嶼特產","loc":"近海","sea":"全年","time":"全天","wea":"任意天氣","desc":"豹鰈的生物習性，尚在研究中……"},"藍斑條尾魟":{"q":"紫色品質","size":"60.00 - 95.00 公分","grp":"魚躍海淵·冰雪","reg":"沐雪季星嶼特產","loc":"近海","sea":"全年","time":"全天","wea":"任意天氣","desc":"藍斑條尾魟的生物習性，尚在研究中……"},"黑鮪":{"q":"金色品質","size":"100.00 - 190.00 公分","grp":"魚躍海淵·冰雪","reg":"沐雪季星嶼特產","loc":"近海","sea":"全年","time":"全天","wea":"任意天氣","desc":"黑鮪的生物習性，尚在研究中……"},"黃金突額隆頭魚":{"q":"金色品質","size":"110.00 - 209.00 公分","grp":"魚躍海淵·冰雪","reg":"沐雪季星嶼特產","loc":"近海","sea":"全年","time":"全天","wea":"任意天氣","desc":"黃金突額隆頭魚的生物習性，尚在研究中……"},"草魚":{"q":"白色品質","size":"36.00 - 72.00 公分","grp":"魚蕩四季","reg":"全地區","loc":"河流","sea":"全年","time":"全天","wea":"任意天氣","desc":"很常見的食用魚，缺點是刺太多。"},"虹鱒":{"q":"紫色品質","size":"36.00 - 72.00 公分","grp":"魚蕩四季","reg":"全地區","loc":"山地湖泊","sea":"全年","time":"白天","wea":"任意天氣","desc":"有些水下彩虹奇觀，有可能只是虹鱒經過。"},"食蚊魚":{"q":"白色品質","size":"1.50 - 2.50 公分","grp":"魚蕩四季","reg":"全地區","loc":"河流","sea":"全年","time":"全天","wea":"任意天氣","desc":"人類希望食蚊魚多多食蚊，但它還是要喫一些不該喫的。"},"一眉道人魚":{"q":"紫色品質","size":"1.50 - 2.50 公分","grp":"魚蕩四季","reg":"禾夏","loc":"平原湖泊","sea":"全年","time":"全天","wea":"任意天氣","desc":"請注意！它喜歡對比自己小的魚類重拳出擊。"},"紅月雷龍":{"q":"金色品質","size":"30.00 - 60.00 公分","grp":"魚蕩四季","reg":"全地區","loc":"瀑布下","sea":"全年","time":"夜晚","wea":"任意天氣","desc":"當原應是黑色的月鱧呈現出紅色，就變成身成“紅月雷龍”。"},"太陽魚":{"q":"紫色品質","size":"8.00 - 16.00 公分","grp":"魚蕩四季","reg":"全地區","loc":"河流","sea":"全年","time":"白天","wea":"任意天氣","desc":"它應該不希望自己可以剛好放在煎鍋裏。"},"青鱔":{"q":"紫色品質","size":"1.50 - 2.50 公分","grp":"魚蕩四季","reg":"全地區","loc":"平原湖泊","sea":"全年","time":"全天","wea":"任意天氣","desc":"觀賞青鱔的最好角度，是自上而下。"},"陰影鈍鱸":{"q":"紫色品質","size":"8.00 - 16.00 公分","grp":"魚蕩四季","reg":"全地區","loc":"河流","sea":"全年","time":"夜晚","wea":"任意天氣","desc":"“光即是影”，陰影鈍鱸也是一種太陽魚。"},"金鱒":{"q":"金色品質","size":"36.00 - 72.00 公分","grp":"魚蕩四季","reg":"全地區","loc":"山地湖泊","sea":"全年","time":"全天","wea":"任意天氣","desc":"金鱒比虹鱒更尊貴，但喫着沒有明顯區別。"},"紅鮭":{"q":"金色品質","size":"36.00 - 72.00 公分","grp":"魚蕩四季","reg":"全地區","loc":"河流","sea":"全年","time":"白天","wea":"任意天氣","desc":"紅鮭在回到河流的時候，纔會變成紅色。"},"羅非魚":{"q":"白色品質","size":"8.00 - 16.00 公分","grp":"魚蕩四季","reg":"全地區","loc":"河流","sea":"全年","time":"全天","wea":"任意天氣","desc":"請不要隨意放生羅非魚，不然河裏就會全是羅非魚。"},"蛇仔魚":{"q":"白色品質","size":"3.00 - 5.00 公分","grp":"魚蕩四季","reg":"全地區","loc":"瀑布下","sea":"全年","time":"全天","wea":"任意天氣","desc":"很多人還是更習慣喊它苦力泥鰍。"},"鹿斑淺黃錦鯉":{"q":"紫色品質","size":"36.00 - 72.00 公分","grp":"魚蕩四季","reg":"全地區","loc":"山地湖泊","sea":"全年","time":"全天","wea":"下雨","desc":"在缸裏，還是在鍋裏，很多時候取決於外表。"},"馬口魚":{"q":"白色品質","size":"12.00 - 24.00 公分","grp":"魚蕩四季","reg":"全地區","loc":"河流","sea":"全年","time":"全天","wea":"任意天氣","desc":"“馬口”好胃口。"},"彩石鰟鮍":{"q":"紫色品質","size":"8.00 - 16.00 公分","grp":"魚蕩四季","reg":"全地區","loc":"河流","sea":"全年","time":"全天","wea":"任意天氣","desc":"河蚌也會依賴它來生小河蚌。"},"紅紋鱖":{"q":"紫色品質","size":"8.00 - 16.00 公分","grp":"魚蕩四季","reg":"全地區","loc":"河流","sea":"全年","time":"全天","wea":"任意天氣","desc":"長得好看，也不影響食用。"},"花鰍":{"q":"紫色品質","size":"3.00 - 5.00 公分","grp":"魚蕩四季","reg":"全地區","loc":"河流","sea":"全年","time":"夜晚","wea":"任意天氣","desc":"觀賞花鰍的同時，也可以練就非凡觀察力。"},"大馬哈魚":{"q":"紫色品質","size":"36.00 - 72.00 公分","grp":"魚蕩四季","reg":"全地區","loc":"河流","sea":"冬季","time":"全天","wea":"雪天","desc":"大馬哈魚的生物習性，尚在研究中……"},"池沼公魚":{"q":"紫色品質","size":"3.00 - 5.00 公分","grp":"魚蕩四季","reg":"全地區","loc":"河流","sea":"冬季","time":"全天","wea":"雪天","desc":"池沼公魚的生物習性，尚在研究中……"},"青魚":{"q":"白色品質","size":"36.00 - 72.00 公分","grp":"魚蕩四季·特產","reg":"禾夏","loc":"河流","sea":"全年","time":"全天","wea":"任意天氣","desc":"和草魚很像，和草魚一樣美味。"},"白雲金絲魚":{"q":"紫色品質","size":"1.50 - 2.50 公分","grp":"魚蕩四季·特產","reg":"禾夏","loc":"平原湖泊","sea":"全年","time":"全天","wea":"任意天氣","desc":"冬天來臨之前，它會喫得比平時更多。"},"水虎魚":{"q":"白色品質","size":"8.00 - 16.00 公分","grp":"魚蕩四季·特產","reg":"塔法","loc":"河流","sea":"全年","time":"全天","wea":"任意天氣","desc":"很兇，但僅限在水裏的時候。"},"地圖魚":{"q":"紫色品質","size":"20.00 - 40.00 公分","grp":"魚蕩四季·特產","reg":"塔法","loc":"平原湖泊","sea":"全年","time":"白天","wea":"任意天氣","desc":"地圖魚的“地圖”沒有標註寶藏的位置。"},"花鯔":{"q":"紫色品質","size":"8.00 - 16.00 公分","grp":"魚蕩四季·特產","reg":"禾夏","loc":"近海","sea":"全年","time":"夜晚","wea":"任意天氣","desc":"美麗很少能和美味並重，但花鯔做到了。"},"藍帶荷包魚":{"q":"白色品質","size":"20.00 - 40.00 公分","grp":"魚蕩四季·特產","reg":"禾夏","loc":"近海","sea":"全年","time":"全天","wea":"任意天氣","desc":"像個荷包，但裝不了食物之外的東西。"},"鰶魚":{"q":"白色品質","size":"3.00 - 5.00 公分","grp":"魚蕩四季·特產","reg":"塔法","loc":"近海","sea":"全年","time":"白天","wea":"任意天氣","desc":"在被發掘出價值之前，它被叫做“爛船丁”。"},"紅點石斑魚":{"q":"紫色品質","size":"36.00 - 72.00 公分","grp":"魚蕩四季·特產","reg":"塔法","loc":"近海","sea":"全年","time":"夜晚","wea":"任意天氣","desc":"比章魚更會偷襲。"},"紅衫魚":{"q":"白色品質","size":"16.00 - 32.00 公分","grp":"海闊任魚躍","reg":"全地區","loc":"近海","sea":"全年","time":"全天","wea":"任意天氣","desc":"因爲過於美味，讓人忽略它其實也很美麗。"},"青衣魚":{"q":"金色品質","size":"36.00 - 72.00 公分","grp":"海闊任魚躍","reg":"全地區","loc":"近海","sea":"全年","time":"全天","wea":"任意天氣","desc":"“青衣”聽上去很柔弱，實際上它能一口咬碎海膽。"},"銀鯧":{"q":"白色品質","size":"20.00 - 40.00 公分","grp":"海闊任魚躍","reg":"全地區","loc":"近海","sea":"全年","time":"全天","wea":"任意天氣","desc":"釣上了銀色的盤子不要扔，那可能是銀鯧。"},"花尾燕魟":{"q":"金色品質","size":"75.00 - 150.00 公分","grp":"海闊任魚躍","reg":"全地區","loc":"近海","sea":"全年","time":"全天","wea":"任意天氣","desc":"不要被它的柔軟所迷惑，尾刺的毒性有致命危險。"},"藍唐王魚":{"q":"紫色品質","size":"8.00 - 16.00 公分","grp":"海闊任魚躍","reg":"全地區","loc":"近海","sea":"全年","time":"全天","wea":"任意天氣","desc":"尾巴那一抹明亮的黃，實在太搶眼了。"},"黑帶軟棘魚":{"q":"紫色品質","size":"20.00 - 40.00 公分","grp":"海闊任魚躍","reg":"全地區","loc":"近海","sea":"全年","time":"夜晚","wea":"任意天氣","desc":"爲了在洞穴裏生存，它只得將棘刺變軟。"},"月亮魚":{"q":"金色品質","size":"110.00 - 209.00 公分","grp":"海闊任魚躍","reg":"全地區","loc":"近海","sea":"全年","time":"夜晚","wea":"任意天氣","desc":"它的存在，打破了魚都是冷血動物的刻板印象。"},"主刺蓋魚":{"q":"紫色品質","size":"20.00 - 40.00 公分","grp":"海闊任魚躍","reg":"全地區","loc":"近海","sea":"全年","time":"全天","wea":"任意天氣","desc":"一種很好地詮釋了什麼叫“魚大十八變”的魚。"},"大黃魚":{"q":"紫色品質","size":"36.00 - 72.00 公分","grp":"海闊任魚躍","reg":"全地區","loc":"近海","sea":"全年","time":"全天","wea":"任意天氣","desc":"學名就是大黃魚，不是長大了的小黃魚。"},"沙丁魚":{"q":"白色品質","size":"3.00 - 5.00 公分","grp":"海闊任魚躍","reg":"全地區","loc":"近海","sea":"全年","time":"全天","wea":"任意天氣","desc":"它們喜歡擠在一起，不代表它們想要成爲罐頭。"},"美麗月蝶魚":{"q":"金色品質","size":"8.00 - 16.00 公分","grp":"海闊任魚躍","reg":"全地區","loc":"近海","sea":"全年","time":"白天","wea":"任意天氣","desc":"顧名思義，它真的很美麗。"},"鮭魚":{"q":"白色品質","size":"36.00 - 72.00 公分","grp":"海闊任魚躍","reg":"全地區","loc":"近海","sea":"全年","time":"全天","wea":"任意天氣","desc":"生活在海水裏的鮭魚，都是成年的鮭魚。"},"遮目魚":{"q":"白色品質","size":"12.00 - 24.00 公分","grp":"海闊任魚躍","reg":"全地區","loc":"近海","sea":"全年","time":"全天","wea":"任意天氣","desc":"喫得雜，所以長得快。"},"小丑魚":{"q":"紫色品質","size":"1.50 - 2.50 公分","grp":"海闊任魚躍","reg":"全地區","loc":"近海","sea":"全年","time":"全天","wea":"任意天氣","desc":"三文魚刺身未必有它鮮豔。"},"雙帶狐狸魚":{"q":"紫色品質","size":"20.00 - 40.00 公分","grp":"海闊任魚躍","reg":"全地區","loc":"近海","sea":"全年","time":"全天","wea":"任意天氣","desc":"有劇毒，不過去掉毒刺後可放心食用。"},"巨骨舌魚":{"q":"金色品質","size":"100.00 - 190.00 公分","grp":"冬魚潛淵","reg":"塔法","loc":"河流","sea":"冬季、春季","time":"全天","wea":"任意天氣","desc":"巨骨舌魚的生物習性，尚在研究中……"},"櫻鱒":{"q":"紫色品質","size":"36.00 - 72.00 公分","grp":"冬魚潛淵","reg":"全地區","loc":"瀑布下","sea":"冬季","time":"全天","wea":"任意天氣","desc":"櫻鱒的生物習性，尚在研究中……"},"翡翠斑馬魚":{"q":"紫色品質","size":"1.50 - 2.50 公分","grp":"冬魚潛淵","reg":"全地區","loc":"河流","sea":"冬季","time":"全天","wea":"任意天氣","desc":"翡翠斑馬魚的生物習性，尚在研究中……"},"暗紋東方魨":{"q":"白色品質","size":"16.00 - 32.00 公分","grp":"冬魚潛淵","reg":"全地區","loc":"山地湖泊","sea":"冬季","time":"全天","wea":"任意天氣","desc":"暗紋東方魨的生物習性，尚在研究中……"},"鯽魚":{"q":"白色品質","size":"8.00 - 16.00 公分","grp":"冬魚潛淵","reg":"全地區","loc":"河流","sea":"冬季","time":"全天","wea":"任意天氣","desc":"鯽魚的生物習性，尚在研究中……"},"彩虹鰍":{"q":"紫色品質","size":"1.50 - 2.50 公分","grp":"冬魚潛淵","reg":"全地區","loc":"山地湖泊","sea":"冬季","time":"全天","wea":"任意天氣","desc":"彩虹鰍的生物習性，尚在研究中……"},"閃光銀板":{"q":"紫色品質","size":"8.00 - 16.00 公分","grp":"冬魚潛淵","reg":"塔法","loc":"河流","sea":"冬季、春季","time":"白天","wea":"任意天氣","desc":"閃光銀板的生物習性，尚在研究中……"},"糖果斑點鰍":{"q":"紫色品質","size":"20.00 - 40.00 公分","grp":"冬魚潛淵","reg":"禾夏","loc":"河流","sea":"冬季、春季","time":"夜晚","wea":"任意天氣","desc":"糖果斑點鰍的生物習性，尚在研究中……"},"鱈魚":{"q":"紫色品質","size":"36.00 - 72.00 公分","grp":"冬魚潛淵","reg":"全地區","loc":"近海","sea":"冬季","time":"全天","wea":"雪天","desc":"鱈魚的生物習性，尚在研究中……"},"虎河魨":{"q":"紫色品質","size":"16.00 - 32.00 公分","grp":"冬魚潛淵","reg":"禾夏","loc":"近海","sea":"冬季、春季","time":"夜晚","wea":"任意天氣","desc":"虎河魨的生物習性，尚在研究中……"},"小鱗犬牙魚":{"q":"紫色品質","size":"36.00 - 72.00 公分","grp":"冬魚潛淵","reg":"塔法","loc":"近海","sea":"冬季、春季","time":"白天","wea":"任意天氣","desc":"小鱗犬牙魚的生物習性，尚在研究中……"},"黃腳立":{"q":"白色品質","size":"8.00 - 16.00 公分","grp":"冬魚潛淵","reg":"全地區","loc":"近海","sea":"冬季","time":"全天","wea":"任意天氣","desc":"黃腳立的生物習性，尚在研究中……"},"赤紅":{"q":"紫色品質","size":"60.00 - 95.00 公分","grp":"冬魚潛淵","reg":"全地區","loc":"近海","sea":"全年","time":"全天","wea":"任意天氣","desc":"赤紅的生物習性，尚在研究中……"},"雲紋蛇鱔":{"q":"紫色品質","size":"60.00 - 120.00 公分","grp":"冬魚潛淵","reg":"全地區","loc":"近海","sea":"冬季","time":"夜晚","wea":"任意天氣","desc":"雲紋蛇鱔的生物習性，尚在研究中……"},"翻車魨":{"q":"金色品質","size":"120.00 - 216.00 公分","grp":"冬魚潛淵","reg":"全地區","loc":"近海","sea":"冬季","time":"全天","wea":"雪天","desc":"翻車魨的生物習性，尚在研究中……"},"東星斑":{"q":"紫色品質","size":"8.00 - 16.00 公分","grp":"冬魚潛淵","reg":"全地區","loc":"近海","sea":"全年","time":"全天","wea":"任意天氣","desc":"東星斑的生物習性，尚在研究中……"},"斑腰單孔魨":{"q":"紫色品質","size":"8.00 - 16.00 公分","grp":"春水魚遊","reg":"全地區","loc":"河流","sea":"春季、夏季","time":"白天","wea":"任意天氣","desc":"非常兇的河魨，可能有毒，不要把手指伸到它嘴邊。"},"金球魨":{"q":"紫色品質","size":"6.00 - 10.00 公分","grp":"春水魚遊","reg":"全地區","loc":"河流","sea":"春季、夏季","time":"全天","wea":"任意天氣","desc":"不會膨脹的河魨，可能有毒，請不要食用。"},"紅紋刺鰍":{"q":"紫色品質","size":"42.00 - 84.00 公分","grp":"春水魚遊","reg":"全地區","loc":"平原湖泊","sea":"春季、夏季","time":"夜晚","wea":"任意天氣","desc":"雖然長得像鰻魚，但它不是鰻魚的親戚。"},"玫瑰鮍":{"q":"紫色品質","size":"1.50 - 2.50 公分","grp":"春水魚遊","reg":"禾夏","loc":"平原湖泊","sea":"春季、夏季","time":"全天","wea":"任意天氣","desc":"對住的環境非常挑剔，住得不舒服絕對不發光。"},"哲羅鮭":{"q":"金色品質","size":"100.00 - 190.00 公分","grp":"春水魚遊","reg":"禾夏","loc":"山地湖泊","sea":"春季、夏季","time":"全天","wea":"任意天氣","desc":"傳言中的“大紅魚水怪”，會是哲羅鮭嗎？"},"香魚":{"q":"白色品質","size":"12.00 - 24.00 公分","grp":"春水魚遊","reg":"全地區","loc":"河流","sea":"春季、夏季","time":"全天","wea":"任意天氣","desc":"不只有黃瓜會有黃瓜香，香魚也有。"},"紅綠燈魚":{"q":"紫色品質","size":"1.50 - 2.50 公分","grp":"春水魚遊","reg":"塔法","loc":"河流","sea":"春季、夏季","time":"全天","wea":"任意天氣","desc":"在水裏，不需要遵守它“制定”的交通規則。"},"藍刀魚":{"q":"白色品質","size":"3.00 - 5.00 公分","grp":"春水魚遊","reg":"全地區","loc":"山地湖泊","sea":"春季、夏季","time":"全天","wea":"任意天氣","desc":"以前是噩夢，現在是香餑餑。"},"亞東鮭":{"q":"金色品質","size":"36.00 - 72.00 公分","grp":"春水魚遊","reg":"全地區","loc":"瀑布下","sea":"春季、夏季","time":"全天","wea":"任意天氣","desc":"來去自如，是它的信條。"},"金翅雀鯛":{"q":"白色品質","size":"3.00 - 5.00 公分","grp":"春水魚遊","reg":"全地區","loc":"近海","sea":"春季、夏季","time":"全天","wea":"任意天氣","desc":"金翅指的是魚翅，不是指能飛上天的那種翅。"},"宅泥魚":{"q":"紫色品質","size":"6.00 - 10.00 公分","grp":"春水魚遊","reg":"全地區","loc":"近海","sea":"春季、夏季","time":"白天","wea":"任意天氣","desc":"在花枝招展的珊瑚魚中，走黑白復古風的另類。"},"松毬魚":{"q":"紫色品質","size":"3.00 - 5.00 公分","grp":"春水魚遊","reg":"禾夏","loc":"近海","sea":"春季、夏季","time":"全天","wea":"任意天氣","desc":"“海中菠蘿”和陸地菠蘿一樣硬。"},"燭光魚":{"q":"紫色品質","size":"3.00 - 5.00 公分","grp":"春水魚遊","reg":"全地區","loc":"近海","sea":"春季、夏季","time":"夜晚","wea":"任意天氣","desc":"深海里會有人把燭光魚當燭臺用嗎？"},"黃身海豬魚":{"q":"紫色品質","size":"1.50 - 2.50 公分","grp":"春水魚遊","reg":"全地區","loc":"近海","sea":"春季、夏季","time":"全天","wea":"任意天氣","desc":"要掰開它的嘴巴，才能看到它像“豬”的部分。"},"革鰺":{"q":"紫色品質","size":"36.00 - 72.00 公分","grp":"春水魚遊","reg":"塔法","loc":"近海","sea":"春季、夏季","time":"全天","wea":"任意天氣","desc":"看上去很美味，實際上不太美味。"},"三色錦鯉":{"q":"紫色品質","size":"36.00 - 72.00 公分","grp":"星嶼之澹（禾夏）","reg":"禾夏H83區星嶼特產","loc":"平原湖泊","sea":"全年","time":"全天","wea":"任意天氣","desc":"會不會帶來好運，取決於好運的定義是什麼。"},"彩虹鯛":{"q":"白色品質","size":"8.00 - 16.00 公分","grp":"星嶼之澹（禾夏）","reg":"禾夏H83區星嶼特產","loc":"河流","sea":"全年","time":"全天","wea":"任意天氣","desc":"只有紅色，也能叫彩虹。"},"黃金鱂":{"q":"紫色品質","size":"1.50 - 2.50 公分","grp":"星嶼之澹（禾夏）","reg":"禾夏H83區星嶼特產","loc":"平原湖泊","sea":"全年","time":"全天","wea":"任意天氣","desc":"像黃金一樣金燦燦，但賣不出黃金的價。"},"青竹魚":{"q":"紫色品質","size":"36.00 - 72.00 公分","grp":"星嶼之澹（禾夏）","reg":"禾夏H83區星嶼特產","loc":"河流","sea":"全年","time":"全天","wea":"任意天氣","desc":"臉紅，是因爲成熟，不是因爲害羞。"},"小盾鱧":{"q":"金色品質","size":"100.00 - 190.00 公分","grp":"星嶼之澹（禾夏）","reg":"禾夏H83區星嶼特產","loc":"平原湖泊","sea":"全年","time":"全天","wea":"任意天氣","desc":"長得再“大”，也要叫“小”盾鱧。"},"彩虹雷龍":{"q":"金色品質","size":"30.00 - 60.00 公分","grp":"星嶼之澹（禾夏）","reg":"禾夏H83區星嶼特產","loc":"河流","sea":"全年","time":"全天","wea":"任意天氣","desc":"不愛動，也可以觀賞。"},"帝王三間魚":{"q":"紫色品質","size":"36.00 - 72.00 公分","grp":"星嶼之澹（塔法）","reg":"塔法T31區星嶼特產","loc":"山地湖泊","sea":"全年","time":"全天","wea":"任意天氣","desc":"幼魚時期，就可一口吞下其他小魚。"},"藍翼藍珍珠":{"q":"金色品質","size":"3.00 - 5.00 公分","grp":"星嶼之澹（塔法）","reg":"塔法T31區星嶼特產","loc":"山地湖泊","sea":"全年","time":"全天","wea":"任意天氣","desc":"膽子不大，領地意識很強。"},"淡黑鑷麗魚":{"q":"白色品質","size":"1.50 - 2.50 公分","grp":"星嶼之澹（塔法）","reg":"塔法T31區星嶼特產","loc":"河流","sea":"全年","time":"白天","wea":"任意天氣","desc":"對它的第一印象，一般是金色，而非淡黑色。"},"七彩水晶旗":{"q":"紫色品質","size":"1.50 - 2.50 公分","grp":"星嶼之澹（塔法）","reg":"塔法T31區星嶼特產","loc":"河流","sea":"全年","time":"白天","wea":"任意天氣","desc":"有多閃耀，取決於它的身體有多健康。"},"電光毒藥燈":{"q":"金色品質","size":"1.50 - 2.50 公分","grp":"星嶼之澹（塔法）","reg":"塔法T31區星嶼特產","loc":"河流","sea":"全年","time":"全天","wea":"任意天氣","desc":"起個怪名字是提高市場吸引力的捷徑。"},"大牙斑鮃":{"q":"白色品質","size":"16.00 - 32.00 公分","grp":"星嶼之滄（塔法）","reg":"星嶼特產","loc":"近海","sea":"全年","time":"全天","wea":"任意天氣","desc":"僞裝成海牀是爲了偷襲獵物。"},"血紅環瓢蟲":{"q":"紫色品質","size":"2.70 - 3.60 公分","grp":"蟲鳴山林·沐雪","reg":"沐雪季星嶼特產","loc":"灌木叢附近","sea":"全年","time":"全天","wea":"任意天氣","desc":"血紅環瓢蟲的生物習性，尚在研究中……"},"青山蝸牛":{"q":"紫色品質","size":"2.00 - 3.00 公分","grp":"蟲鳴山林·沐雪","reg":"沐雪季星嶼特產","loc":"花朵附近","sea":"全年","time":"全天","wea":"任意天氣","desc":"青山蝸牛的生物習性，尚在研究中……"},"虎頭蜂":{"q":"白色品質","size":"4.00 - 6.00 公分","grp":"蟲鳴山林·沐雪","reg":"沐雪季星嶼特產","loc":"樹木枝幹上","sea":"全年","time":"全天","wea":"任意天氣","desc":"虎頭蜂的生物習性，尚在研究中……"},"酢漿灰蝶":{"q":"白色品質","size":"4.60 - 7.60 公分","grp":"蟲鳴山林·沐雪","reg":"沐雪季星嶼特產","loc":"空中","sea":"全年","time":"全天","wea":"任意天氣","desc":"酢漿灰蝶的生物習性，尚在研究中……"},"白玉蝸牛":{"q":"白色品質","size":"11.00 - 17.00 公分","grp":"蟲鳴山林·沐雪","reg":"沐雪季星嶼特產","loc":"礦石","sea":"全年","time":"全天","wea":"任意天氣","desc":"白玉蝸牛的生物習性，尚在研究中……"},"藍額疏脈蜻":{"q":"紫色品質","size":"5.25 - 10.50 公分","grp":"蟲鳴山林·沐雪","reg":"沐雪季星嶼特產","loc":"河流","sea":"全年","time":"全天","wea":"任意天氣","desc":"藍額疏脈蜻的生物習性，尚在研究中……"},"金斑黑花金龜":{"q":"紫色品質","size":"6.30 - 10.50 公分","grp":"蟲鳴山林·沐雪","reg":"沐雪季星嶼特產","loc":"樹木枝幹上","sea":"全年","time":"全天","wea":"任意天氣","desc":"金斑黑花金龜的生物習性，尚在研究中……"},"行軍蟻":{"q":"紫色品質","size":"1.80 - 3.00 公分","grp":"蟲鳴山林·沐雪","reg":"沐雪季星嶼特產","loc":"草地","sea":"全年","time":"全天","wea":"任意天氣","desc":"行軍蟻的生物習性，尚在研究中……"},"步甲蟲":{"q":"白色品質","size":"2.00 - 3.40 公分","grp":"四季蟲歌·地面","reg":"全地區","loc":"草地","sea":"全年","time":"全天","wea":"任意天氣","desc":"它擁有能夠反殺青蛙的力量。"},"疆星步甲":{"q":"金色品質","size":"2.00 - 3.40 公分","grp":"四季蟲歌·地面","reg":"全地區","loc":"草地","sea":"全年","time":"全天","wea":"任意天氣","desc":"它是個冷酷無情的殺手，對它的獵物來說。"},"大黑鰓金龜":{"q":"白色品質","size":"2.00 - 3.40 公分","grp":"四季蟲歌·地面","reg":"全地區","loc":"作物附近","sea":"全年","time":"全天","wea":"任意天氣","desc":"哪裏有好喫的作物，它都知道。"},"熊蜂":{"q":"紫色品質","size":"1.80 - 2.60 公分","grp":"四季蟲歌·地面","reg":"全地區","loc":"花朵附近","sea":"全年","time":"白天","wea":"任意天氣","desc":"像熊，比熊溫柔。"},"蜜罐蟻":{"q":"白色品質","size":"1.80 - 3.00 公分","grp":"四季蟲歌·地面","reg":"全地區","loc":"草地","sea":"全年","time":"全天","wea":"任意天氣","desc":"它能證明蜜蜂和螞蟻之間存在親緣關係。"},"收穫蟻":{"q":"白色品質","size":"1.80 - 3.00 公分","grp":"四季蟲歌·地面","reg":"全地區","loc":"草地","sea":"全年","time":"全天","wea":"任意天氣","desc":"它們會建糧倉來儲存收穫回來的糧食。"},"花園蔥蝸牛":{"q":"白色品質","size":"2.00 - 3.00 公分","grp":"四季蟲歌·地面","reg":"全地區","loc":"草地","sea":"全年","time":"全天","wea":"下雨","desc":"不在花園，也會遇見花園蔥蝸牛。"},"氣步甲":{"q":"紫色品質","size":"2.00 - 3.40 公分","grp":"四季蟲歌·地面","reg":"全地區","loc":"草地","sea":"全年","time":"全天","wea":"任意天氣","desc":"它噴出來的怪味氣體，的確是……"},"茴香鳳蝶":{"q":"白色品質","size":"5.40 - 9.00 公分","grp":"四季蟲歌·地面","reg":"全地區","loc":"花朵附近","sea":"全年","time":"全天","wea":"任意天氣","desc":"喜歡喫茴香，所以叫茴香鳳蝶。"},"獨角仙":{"q":"紫色品質","size":"6.30 - 10.50 公分","grp":"四季蟲歌·視平","reg":"全地區","loc":"樹木枝幹上","sea":"全年","time":"全天","wea":"任意天氣","desc":"威武的大角只用來和同類爭鬥。"},"蠶蛾":{"q":"白色品質","size":"10.20 - 18.00 公分","grp":"四季蟲歌·視平","reg":"全地區","loc":"樹木枝幹上","sea":"全年","time":"夜晚","wea":"任意天氣","desc":"破繭而出的它，失去了進食的能力。"},"弧麗金龜":{"q":"白色品質","size":"2.70 - 3.60 公分","grp":"四季蟲歌·視平","reg":"全地區","loc":"樹木枝幹上","sea":"全年","time":"全天","wea":"任意天氣","desc":"打不過，那就“裝死”。這是弧麗金龜的策略。"},"紅天蛾":{"q":"紫色品質","size":"6.00 - 9.60 公分","grp":"四季蟲歌·視平","reg":"全地區","loc":"樹木枝幹上","sea":"全年","time":"夜晚","wea":"任意天氣","desc":"它鮮豔的紅色，專爲黑夜而設。"},"甘薯龜花金蟲":{"q":"紫色品質","size":"2.70 - 3.60 公分","grp":"四季蟲歌·視平","reg":"全地區","loc":"樹木枝幹上","sea":"全年","time":"全天","wea":"任意天氣","desc":"它可以比金幣還值錢。"},"豹紋守宮":{"q":"金色品質","size":"15.00 - 25.00 公分","grp":"四季蟲歌·視平","reg":"全地區","loc":"草地","sea":"全年","time":"全天","wea":"任意天氣","desc":"它的“豹紋”，存在多種顏色的可能性。"},"姬藍星天牛":{"q":"金色品質","size":"2.70 - 3.60 公分","grp":"四季蟲歌·視平","reg":"全地區","loc":"樹木枝幹上","sea":"冬季","time":"全天","wea":"雪天","desc":"姬藍星天牛的生物習性，尚在研究中……"},"虎斑蝶":{"q":"白色品質","size":"4.60 - 7.60 公分","grp":"四季蟲歌·高空","reg":"全地區","loc":"空中","sea":"全年","time":"全天","wea":"任意天氣","desc":"有毒，毒性來自喫的食物。"},"螢火蟲":{"q":"白色品質","size":"2.70 - 3.60 公分","grp":"四季蟲歌·高空","reg":"全地區","loc":"空中","sea":"全年","time":"夜晚","wea":"任意天氣","desc":"發不發光，全看它的心情。"},"琉璃小灰蝶":{"q":"紫色品質","size":"4.60 - 7.60 公分","grp":"四季蟲歌·高空","reg":"全地區","loc":"空中","sea":"全年","time":"全天","wea":"任意天氣","desc":"正面是“琉璃”，反面是“灰”。"},"青帶鳳蝶":{"q":"紫色品質","size":"5.40 - 9.00 公分","grp":"四季蟲歌·高空","reg":"全地區","loc":"空中","sea":"全年","time":"全天","wea":"任意天氣","desc":"破繭而出之後，就沒法再僞裝樹葉了。"},"黃蜻":{"q":"白色品質","size":"5.25 - 10.50 公分","grp":"四季蟲歌·高空","reg":"全地區","loc":"河流","sea":"全年","time":"全天","wea":"任意天氣","desc":"黃蜻，不一定都是黃色的。"},"雪蟲":{"q":"白色品質","size":"1.80 - 2.60 公分","grp":"四季蟲歌·高空","reg":"全地區","loc":"空中","sea":"冬季","time":"全天","wea":"雪天","desc":"雪蟲的生物習性，尚在研究中……"},"鋸角雪螢":{"q":"紫色品質","size":"2.70 - 3.60 公分","grp":"四季蟲歌·高空","reg":"全地區","loc":"空中","sea":"冬季","time":"全天","wea":"雪天","desc":"鋸角雪螢的生物習性，尚在研究中……"},"螳螂":{"q":"白色品質","size":"5.40 - 7.80 公分","grp":"四季蟲歌·特產","reg":"禾夏","loc":"灌木叢附近","sea":"全年","time":"全天","wea":"任意天氣","desc":"不管對手有多巨型，螳螂都會挑釁。"},"六星步甲":{"q":"白色品質","size":"2.00 - 3.40 公分","grp":"四季蟲歌·特產","reg":"塔法","loc":"草地","sea":"全年","time":"全天","wea":"任意天氣","desc":"超強鬥志，造就超強戰績。"},"太陽蛾":{"q":"紫色品質","size":"10.20 - 18.00 公分","grp":"四季蟲歌·特產","reg":"塔法","loc":"花朵附近","sea":"全年","time":"白天","wea":"任意天氣","desc":"名字裏有“太陽”，也的確喜歡在太陽下活動。"},"薩維奇鋸鍬":{"q":"金色品質","size":"6.30 - 10.50 公分","grp":"四季蟲歌·特產","reg":"塔法","loc":"空中","sea":"全年","time":"全天","wea":"任意天氣","desc":"它的鋸子，鋸不動樹。"},"蜣螂":{"q":"白色品質","size":"2.00 - 3.40 公分","grp":"四季蟲歌·特產","reg":"塔法","loc":"草地","sea":"全年","time":"白天","wea":"任意天氣","desc":"它能把很多東西搓成球。"},"黑麗翅蜻":{"q":"紫色品質","size":"5.25 - 10.50 公分","grp":"冬沐蟲歌","reg":"禾夏","loc":"河流","sea":"冬季、春季","time":"全天","wea":"任意天氣","desc":"完美地詮釋了什麼叫五彩斑斕的黑。"},"銀目天蠶蛾":{"q":"紫色品質","size":"6.00 - 9.60 公分","grp":"冬沐蟲歌","reg":"禾夏","loc":"空中","sea":"冬季","time":"全天","wea":"任意天氣","desc":"翅膀上的眼斑不是眼睛。"},"長喙天蛾":{"q":"白色品質","size":"6.00 - 9.60 公分","grp":"冬沐蟲歌","reg":"塔法","loc":"空中","sea":"冬季、春季","time":"全天","wea":"任意天氣","desc":"長喙是爲了吸蜜而演化出來的。"},"木星鼠婦":{"q":"紫色品質","size":"0.18 - 0.30 公分","grp":"冬沐蟲歌","reg":"全地區","loc":"礦石","sea":"冬季、春季","time":"全天","wea":"任意天氣","desc":"木星鼠婦的生物習性，尚在研究中……"},"小丑鼠婦":{"q":"紫色品質","size":"0.18 - 0.30 公分","grp":"冬沐蟲歌","reg":"全地區","loc":"礦石","sea":"冬季","time":"全天","wea":"任意天氣","desc":"小丑鼠婦的生物習性，尚在研究中……"},"猩紅蜻蜓":{"q":"白色品質","size":"5.25 - 10.50 公分","grp":"冬沐蟲歌","reg":"全地區","loc":"河流","sea":"冬季、春季","time":"全天","wea":"任意天氣","desc":"猩紅蜻蜓的生物習性，尚在研究中……"},"黑蜂":{"q":"白色品質","size":"1.80 - 2.60 公分","grp":"冬沐蟲歌","reg":"全地區","loc":"花朵附近","sea":"冬季、春季","time":"全天","wea":"任意天氣","desc":"黑蜂的生物習性，尚在研究中……"},"蛛蜂":{"q":"紫色品質","size":"1.80 - 2.60 公分","grp":"冬沐蟲歌","reg":"全地區","loc":"空中","sea":"冬季","time":"全天","wea":"任意天氣","desc":"蛛蜂的生物習性，尚在研究中……"},"雪人鼠婦":{"q":"紫色品質","size":"0.18 - 0.30 公分","grp":"冬沐蟲歌","reg":"全地區","loc":"礦石","sea":"冬季","time":"全天","wea":"雪天","desc":"雪人鼠婦的生物習性，尚在研究中……"},"矮酸臭蟻":{"q":"紫色品質","size":"1.80 - 3.00 公分","grp":"冬沐蟲歌","reg":"全地區","loc":"草地","sea":"冬季","time":"全天","wea":"任意天氣","desc":"矮酸臭蟻的生物習性，尚在研究中……"},"紅翡翠球馬陸":{"q":"金色品質","size":"4.00 - 6.80 公分","grp":"冬沐蟲歌","reg":"全地區","loc":"礦石","sea":"冬季、春季","time":"全天","wea":"任意天氣","desc":"紅翡翠球馬陸的生物習性，尚在研究中……"},"亮朽木甲":{"q":"金色品質","size":"2.00 - 3.40 公分","grp":"冬沐蟲歌","reg":"全地區","loc":"草地","sea":"冬季","time":"全天","wea":"任意天氣","desc":"亮朽木甲的生物習性，尚在研究中……"},"染雪毒蛾":{"q":"紫色品質","size":"6.00 - 9.60 公分","grp":"冬沐蟲歌","reg":"全地區","loc":"樹木枝幹上","sea":"冬季","time":"全天","wea":"任意天氣","desc":"染雪毒蛾的生物習性，尚在研究中……"},"細黃胡蜂":{"q":"紫色品質","size":"1.80 - 2.60 公分","grp":"冬沐蟲歌","reg":"全地區","loc":"花朵附近","sea":"冬季","time":"全天","wea":"任意天氣","desc":"細黃胡蜂的生物習性，尚在研究中……"},"波紋扁角葉甲":{"q":"紫色品質","size":"2.70 - 3.60 公分","grp":"冬沐蟲歌","reg":"全地區","loc":"灌木叢附近","sea":"冬季、春季","time":"全天","wea":"任意天氣","desc":"波紋扁角葉甲的生物習性，尚在研究中……"},"蜜蜂":{"q":"紫色品質","size":"1.80 - 2.60 公分","grp":"蟲鳴春曉","reg":"全地區","loc":"花朵附近","sea":"春季、夏季","time":"白天","wea":"任意天氣","desc":"所產的蜂蜜會是什麼口味，取決於它採了什麼花。"},"虎紋劍尾鳳蝶":{"q":"紫色品質","size":"5.40 - 9.00 公分","grp":"蟲鳴春曉","reg":"全地區","loc":"空中","sea":"春季、夏季","time":"全天","wea":"任意天氣","desc":"有“虎”有“劍”，但其實脾氣溫和。"},"鶴頂粉蝶":{"q":"白色品質","size":"4.60 - 7.60 公分","grp":"蟲鳴春曉","reg":"全地區","loc":"空中","sea":"春季、夏季","time":"全天","wea":"任意天氣","desc":"鶴頂粉蝶沒有毒性，但不代表可以喫進肚子裏。"},"麋鹿鬼豔鍬":{"q":"紫色品質","size":"6.30 - 10.50 公分","grp":"蟲鳴春曉","reg":"全地區","loc":"樹木枝幹上","sea":"春季、夏季","time":"全天","wea":"任意天氣","desc":"長麋鹿角的不一定是麋鹿，也可以是麋鹿鬼豔鍬。"},"彩豔吉丁蟲":{"q":"紫色品質","size":"2.70 - 3.60 公分","grp":"蟲鳴春曉","reg":"全地區","loc":"樹木枝幹上","sea":"春季、夏季","time":"全天","wea":"任意天氣","desc":"以食爲天的彩豔吉丁蟲，大難臨頭也不一定會逃。"},"光明女神閃蝶":{"q":"金色品質","size":"5.40 - 9.00 公分","grp":"蟲鳴春曉","reg":"塔法","loc":"空中","sea":"春季、夏季","time":"全天","wea":"任意天氣","desc":"一面華麗，一面低調。"},"月亮蛾":{"q":"紫色品質","size":"10.20 - 18.00 公分","grp":"蟲鳴春曉","reg":"塔法","loc":"花朵附近","sea":"春季、夏季","time":"白天","wea":"任意天氣","desc":"名字裏有“月亮”，但比較喜歡在太陽下活動。"},"報喜斑粉蝶":{"q":"白色品質","size":"4.60 - 7.60 公分","grp":"蟲舞星嶼（禾夏）","reg":"禾夏H83區星嶼特產","loc":"空中","sea":"全年","time":"全天","wea":"任意天氣","desc":"遇上它，不一定代表有喜事，但至少心情會不錯。"},"兩點赤鋸鍬":{"q":"紫色品質","size":"6.30 - 10.50 公分","grp":"蟲舞星嶼（禾夏）","reg":"禾夏H83區星嶼特產","loc":"空中","sea":"全年","time":"全天","wea":"任意天氣","desc":"它的鋸子，鋸不動樹。"},"帝王彩吉丁":{"q":"紫色品質","size":"6.30 - 10.50 公分","grp":"蟲舞星嶼（塔法）","reg":"塔法T31區星嶼特產","loc":"樹木枝幹上","sea":"全年","time":"全天","wea":"任意天氣","desc":"其之大，僅僅相對昆蟲而言。"},"海角蜜蜂":{"q":"白色品質","size":"1.80 - 2.60 公分","grp":"蟲舞星嶼（塔法）","reg":"塔法T31區星嶼特產","loc":"花朵附近","sea":"全年","time":"全天","wea":"任意天氣","desc":"毒性超強，小心被蟄。"},"直升機豆娘":{"q":"白色品質","size":"5.25 - 10.50 公分","grp":"蟲舞星嶼（塔法）","reg":"塔法T31區星嶼特產","loc":"空中","sea":"全年","time":"全天","wea":"下雨","desc":"它能直接把蜘蛛從蛛網上薅下來喫。"},"藍大角花金龜":{"q":"紫色品質","size":"6.30 - 10.50 公分","grp":"蟲舞星嶼（塔法）","reg":"塔法T31區星嶼特產","loc":"空中","sea":"全年","time":"全天","wea":"任意天氣","desc":"漂亮，所以價值高。"},"水晶蟹":{"q":"紫色品質","size":"9.00 - 18.00 公分","grp":"浪潮湧岸·冰雪","reg":"沐雪季星嶼特產","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":"水晶蟹的生物習性，尚在研究中……"},"秀麗硬殼寄居蟹":{"q":"紫色品質","size":"5.40 - 9.00 公分","grp":"浪潮湧岸·冰雪","reg":"沐雪季星嶼特產","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":"秀麗硬殼寄居蟹的生物習性，尚在研究中……"},"白對蝦":{"q":"白色品質","size":"6.80 - 12.00 公分","grp":"浪潮湧岸·冰雪","reg":"沐雪季星嶼特產","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":"白對蝦的生物習性，尚在研究中……"},"醜招潮蟹":{"q":"白色品質","size":"5.20 - 9.20 公分","grp":"浪潮湧岸·冰雪","reg":"沐雪季星嶼特產","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":"醜招潮蟹的生物習性，尚在研究中……"},"斑蘑海膽":{"q":"白色品質","size":"10.00 - 17.00 公分","grp":"浪潮湧岸·冰雪","reg":"沐雪季星嶼特產","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":"斑蘑海膽的生物習性，尚在研究中……"},"皇金鮑":{"q":"紫色品質","size":"4.00 - 8.00 公分","grp":"浪潮湧岸·冰雪","reg":"沐雪季星嶼特產","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":"皇金鮑的生物習性，尚在研究中……"},"擁劍梭子蟹":{"q":"紫色品質","size":"9.00 - 18.00 公分","grp":"浪潮湧岸·冰雪","reg":"沐雪季星嶼特產","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":"擁劍梭子蟹的生物習性，尚在研究中……"},"花斑箱蟹":{"q":"紫色品質","size":"9.00 - 18.00 公分","grp":"浪潮湧岸·冰雪","reg":"沐雪季星嶼特產","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":"花斑箱蟹的生物習性，尚在研究中……"},"擬海螯蝦":{"q":"紫色品質","size":"6.80 - 12.00 公分","grp":"浪潮湧岸·冰雪","reg":"沐雪季星嶼特產","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":"擬海螯蝦的生物習性，尚在研究中……"},"猩猩海菊蛤":{"q":"紫色品質","size":"12.00 - 24.00 公分","grp":"浪潮湧岸·冰雪","reg":"沐雪季星嶼特產","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":"猩猩海菊蛤的生物習性，尚在研究中……"},"大王具足蟲":{"q":"金色品質","size":"28.80 - 45.60 公分","grp":"浪潮湧岸·冰雪","reg":"沐雪季星嶼特產","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":"大王具足蟲的生物習性，尚在研究中……"},"肥胖禿頭蟹":{"q":"金色品質","size":"5.20 - 9.20 公分","grp":"浪潮湧岸·冰雪","reg":"沐雪季星嶼特產","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":"肥胖禿頭蟹的生物習性，尚在研究中……"},"螯龍蝦":{"q":"紫色品質","size":"46.00 - 66.00 公分","grp":"潮湧四季","reg":"全地區","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":"不同的螯龍蝦，會有不同的慣用“手”。"},"寄居蟹":{"q":"白色品質","size":"5.40 - 9.00 公分","grp":"潮湧四季","reg":"全地區","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":"爲了最完美的“房子”，它會不惜殺死海螺。"},"虎紋對蝦":{"q":"白色品質","size":"6.80 - 12.00 公分","grp":"潮湧四季","reg":"全地區","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":"加熱前和加熱後，它都是紅色的。"},"海膽":{"q":"白色品質","size":"10.00 - 17.00 公分","grp":"潮湧四季","reg":"全地區","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":"它會喫捲心菜。"},"正直愛潔蟹":{"q":"白色品質","size":"9.00 - 18.00 公分","grp":"潮湧四季","reg":"全地區","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":"光看名字，很難察覺到它有毒。"},"心鳥蛤":{"q":"紫色品質","size":"4.00 - 8.00 公分","grp":"潮湧四季","reg":"全地區","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":"心形之中，是一個藻類溫室。"},"裸掌盾牌蟹":{"q":"紫色品質","size":"5.20 - 9.20 公分","grp":"潮湧四季","reg":"全地區","loc":"潮汐帶","sea":"全年","time":"白天","wea":"任意天氣","desc":"“赤手空拳”，也算是一種武器。"},"藍禮服海膽":{"q":"紫色品質","size":"10.00 - 17.00 公分","grp":"潮湧四季","reg":"全地區","loc":"潮汐帶","sea":"全年","time":"夜晚","wea":"任意天氣","desc":"沒有很扎手的刺，給人感覺很有禮貌。"},"珠貝":{"q":"白色品質","size":"12.00 - 24.00 公分","grp":"潮湧四季","reg":"全地區","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":"撬開珠貝尋找珍珠，也可以看作是在開盲盒。"},"海神後海螯蝦":{"q":"金色品質","size":"14.40 - 21.60 公分","grp":"潮湧四季","reg":"全地區","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":"這個拗口的名字能被熟知，全因它太過好喫了。"},"密刺盲龍蝦":{"q":"金色品質","size":"14.40 - 21.60 公分","grp":"潮湧四季","reg":"全地區","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":"深海沒有光，於是它退化了視力。"},"火焰海膽":{"q":"金色品質","size":"","grp":"潮湧四季","reg":"全地區","loc":"潮汐帶","sea":"全年","time":"白天","wea":"任意天氣","desc":""},"勝利黎明蟹":{"q":"白色品質","size":"5.20 - 9.20 公分","grp":"潮湧四季","reg":"全地區","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":"勝利黎明蟹的“勝率”，其實並不高。"},"美人蝦":{"q":"紫色品質","size":"2.80 - 5.00 公分","grp":"潮湧四季","reg":"全地區","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":"身爲美人，當然是比較喜歡“風平浪靜”。"},"漢堡貝":{"q":"金色品質","size":"4.00 - 8.00 公分","grp":"潮湧四季","reg":"全地區","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":"像漢堡，比漢堡還要美味。"},"波紋龍蝦":{"q":"白色品質","size":"31.00 - 62.00 公分","grp":"潮湧四季","reg":"全地區","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":"沒有大鉗子的龍蝦，纔是真正的龍蝦。"},"深海珊瑚蟹":{"q":"金色品質","size":"","grp":"潮湧四季","reg":"全地區","loc":"潮汐帶","sea":"全年","time":"夜晚","wea":"任意天氣","desc":""},"海仙人掌":{"q":"白色品質","size":"","grp":"潮湧四季","reg":"全地區","loc":"潮汐帶","sea":"全年","time":"全天","wea":"下雨","desc":""},"掌頭海葵":{"q":"白色品質","size":"9.00 - 18.00 公分","grp":"潮湧四季","reg":"全地區","loc":"潮汐帶","sea":"冬季","time":"白天","wea":"雪天","desc":"掌頭海葵的生物習性，尚在研究中……"},"脊尾齒指蝦蛄":{"q":"紫色品質","size":"13.00 - 21.00 公分","grp":"潮湧四季","reg":"全地區","loc":"潮汐帶","sea":"冬季","time":"夜晚","wea":"雪天","desc":"脊尾齒指蝦蛄的生物習性，尚在研究中……"},"疙瘩拳蟹":{"q":"白色品質","size":"","grp":"潮湧四季","reg":"全地區","loc":"潮汐帶","sea":"全年","time":"全天","wea":"下雨","desc":""},"錦繡龍蝦":{"q":"紫色品質","size":"","grp":"潮湧四季·特產","reg":"禾夏","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":""},"紅紋新巖瓷蟹":{"q":"紫色品質","size":"","grp":"潮湧四季·特產","reg":"禾夏","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":""},"紅石蟹":{"q":"紫色品質","size":"5.20 - 9.20 公分","grp":"潮湧四季·特產","reg":"塔法","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":"和潮水賽跑，是爲了喫到喜歡的海藻。"},"玫瑰龍蝦":{"q":"紫色品質","size":"31.00 - 62.00 公分","grp":"潮湧四季·特產","reg":"塔法","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":"美麗，也美味。"},"油畫海扇蛤":{"q":"紫色品質","size":"12.00 - 24.00 公分","grp":"冬湧潮起","reg":"塔法","loc":"潮汐帶","sea":"冬季、春季","time":"全天","wea":"任意天氣","desc":"油畫海扇蛤的生物習性，尚在研究中……"},"椰子螺":{"q":"金色品質","size":"14.00 - 28.00 公分","grp":"冬湧潮起","reg":"全地區","loc":"潮汐帶","sea":"冬季","time":"全天","wea":"任意天氣","desc":"椰子螺的生物習性，尚在研究中……"},"紫礁螯蝦":{"q":"金色品質","size":"14.40 - 21.60 公分","grp":"冬湧潮起","reg":"全地區","loc":"潮汐帶","sea":"冬季","time":"全天","wea":"任意天氣","desc":"紫礁螯蝦的生物習性，尚在研究中……"},"草莓蟹":{"q":"紫色品質","size":"5.20 - 9.20 公分","grp":"冬湧潮起","reg":"全地區","loc":"潮汐帶","sea":"冬季","time":"夜晚","wea":"任意天氣","desc":"草莓蟹的生物習性，尚在研究中……"},"美味優遊蟹":{"q":"白色品質","size":"9.00 - 18.00 公分","grp":"冬湧潮起","reg":"全地區","loc":"潮汐帶","sea":"冬季","time":"夜晚","wea":"任意天氣","desc":"美味優遊蟹的生物習性，尚在研究中……"},"海螯蝦":{"q":"紫色品質","size":"14.40 - 21.60 公分","grp":"冬湧潮起","reg":"全地區","loc":"潮汐帶","sea":"冬季","time":"全天","wea":"任意天氣","desc":"海螯蝦的生物習性，尚在研究中……"},"海菠蘿":{"q":"白色品質","size":"9.00 - 18.00 公分","grp":"冬湧潮起","reg":"全地區","loc":"潮汐帶","sea":"冬季、春季","time":"白天","wea":"任意天氣","desc":"海菠蘿的生物習性，尚在研究中……"},"紅星梭子蟹":{"q":"紫色品質","size":"9.00 - 18.00 公分","grp":"冬湧潮起","reg":"全地區","loc":"潮汐帶","sea":"冬季、春季","time":"白天","wea":"任意天氣","desc":"紅星梭子蟹的生物習性，尚在研究中……"},"普通黃道蟹":{"q":"紫色品質","size":"9.00 - 18.00 公分","grp":"冬湧潮起","reg":"全地區","loc":"潮汐帶","sea":"冬季","time":"全天","wea":"任意天氣","desc":"普通黃道蟹的生物習性，尚在研究中……"},"清白招潮蟹":{"q":"紫色品質","size":"5.20 - 9.20 公分","grp":"冬湧潮起","reg":"禾夏","loc":"潮汐帶","sea":"冬季、春季","time":"全天","wea":"任意天氣","desc":"清白招潮蟹的生物習性，尚在研究中……"},"長矛龍蝦":{"q":"紫色品質","size":"31.00 - 62.00 公分","grp":"冬湧潮起","reg":"全地區","loc":"潮汐帶","sea":"冬季","time":"全天","wea":"任意天氣","desc":"長矛龍蝦的生物習性，尚在研究中……"},"雜色龍蝦":{"q":"金色品質","size":"","grp":"灘岸鋪春","reg":"全地區","loc":"潮汐帶","sea":"春季","time":"全天","wea":"任意天氣","desc":""},"醫生蝦":{"q":"紫色品質","size":"2.80 - 5.00 公分","grp":"灘岸鋪春","reg":"全地區","loc":"潮汐帶","sea":"春季、夏季","time":"全天","wea":"任意天氣","desc":"它會給魚“看病”，但不是所有魚都樂意。"},"皮皮蝦":{"q":"白色品質","size":"13.00 - 21.00 公分","grp":"灘岸鋪春","reg":"全地區","loc":"潮汐帶","sea":"春季","time":"夜晚","wea":"任意天氣","desc":"它的一拳能媲美子彈。"},"綠海膽":{"q":"紫色品質","size":"10.00 - 17.00 公分","grp":"灘岸鋪春","reg":"全地區","loc":"潮汐帶","sea":"春季","time":"夜晚","wea":"任意天氣","desc":"綠海膽不一定是綠色的。"},"女神鳥尾蛤":{"q":"金色品質","size":"","grp":"灘岸鋪春","reg":"塔法","loc":"潮汐帶","sea":"春季、夏季","time":"夜晚","wea":"任意天氣","desc":""},"蜜蜂蝦":{"q":"紫色品質","size":"2.80 - 5.00 公分","grp":"灘岸鋪春","reg":"全地區","loc":"潮汐帶","sea":"春季、夏季","time":"白天","wea":"任意天氣","desc":"它喜歡騎在海蔘背上，原因至今不明。"},"骷髏熊貓海鞘":{"q":"白色品質","size":"","grp":"灘岸鋪春","reg":"全地區","loc":"潮汐帶","sea":"春季、夏季","time":"全天","wea":"任意天氣","desc":""},"海葵巖蝦":{"q":"紫色品質","size":"2.80 - 5.00 公分","grp":"灘岸鋪春","reg":"塔法","loc":"潮汐帶","sea":"春季、夏季","time":"白天","wea":"任意天氣","desc":"不怕海葵有毒的刺細胞，只要不在蛻殼期。"},"豆形拳蟹":{"q":"白色品質","size":"","grp":"灘岸鋪春","reg":"禾夏","loc":"潮汐帶","sea":"春季、夏季","time":"全天","wea":"任意天氣","desc":""},"藍龍蝦":{"q":"紫色品質","size":"46.00 - 66.00 公分","grp":"灘岸鋪春","reg":"全地區","loc":"潮汐帶","sea":"春季、夏季","time":"夜晚","wea":"任意天氣","desc":"藍龍蝦的生物習性，尚在研究中……"},"竹蟶":{"q":"白色品質","size":"15.00 - 21.00 公分","grp":"灘岸鋪春","reg":"全地區","loc":"潮汐帶","sea":"春季、夏季","time":"全天","wea":"任意天氣","desc":"竹蟶的生物習性，尚在研究中……"},"博比特蟲":{"q":"金色品質","size":"60.00 - 80.00 公分","grp":"灘岸鋪春","reg":"全地區","loc":"潮汐帶","sea":"春季、夏季","time":"夜晚","wea":"任意天氣","desc":"博比特蟲的生物習性，尚在研究中……"},"十三齒琴蝦蛄":{"q":"紫色品質","size":"13.00 - 21.00 公分","grp":"灘岸鋪春","reg":"全地區","loc":"潮汐帶","sea":"春季、夏季","time":"白天","wea":"任意天氣","desc":"十三齒琴蝦蛄的生物習性，尚在研究中……"},"藍巨海菊蛤":{"q":"紫色品質","size":"","grp":"灘岸鋪春","reg":"禾夏","loc":"潮汐帶","sea":"春季、夏季","time":"全天","wea":"任意天氣","desc":""},"紅紋寄居蟹":{"q":"紫色品質","size":"","grp":"星嶼之灘（禾夏）","reg":"禾夏H83區星嶼特產","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":""},"六腕輻射海星":{"q":"紫色品質","size":"","grp":"星嶼之灘（禾夏）","reg":"禾夏H83區星嶼特產","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":""},"青蟹":{"q":"白色品質","size":"","grp":"星嶼之灘（禾夏）","reg":"禾夏H83區星嶼特產","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":""},"海燕海星":{"q":"白色品質","size":"","grp":"星嶼之灘（禾夏）","reg":"禾夏H83區星嶼特產","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":""},"太陽海星":{"q":"紫色品質","size":"","grp":"星嶼之灘（禾夏）","reg":"禾夏H83區星嶼特產","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":""},"糖果條紋蝦":{"q":"紫色品質","size":"","grp":"星嶼之灘（禾夏）","reg":"禾夏H83區星嶼特產","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":""},"彩虹蝴蝶蝦":{"q":"金色品質","size":"","grp":"星嶼之灘（禾夏）","reg":"禾夏H83區星嶼特產","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":""},"天使紅蝦":{"q":"紫色品質","size":"","grp":"星嶼之灘（塔法）","reg":"塔法T31區星嶼特產","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":""},"扁趾寄居蟹":{"q":"紫色品質","size":"","grp":"星嶼之灘（塔法）","reg":"塔法T31區星嶼特產","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":""},"梭子蟹":{"q":"白色品質","size":"","grp":"星嶼之灘（塔法）","reg":"塔法T31區星嶼特產","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":""},"盤鯧":{"q":"白色品質","size":"","grp":"星嶼之灘（塔法）","reg":"塔法T31區星嶼特產","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":""},"紫海扇蛤":{"q":"紫色品質","size":"","grp":"星嶼之灘（塔法）","reg":"塔法T31區星嶼特產","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":""},"機械蝦":{"q":"紫色品質","size":"","grp":"星嶼之灘（塔法）","reg":"塔法T31區星嶼特產","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":""},"斑馬螳螂蝦":{"q":"白色品質","size":"","grp":"星嶼之灘（塔法）","reg":"塔法T31區星嶼特產","loc":"潮汐帶","sea":"全年","time":"全天","wea":"任意天氣","desc":""}};
 function applyExtraData(){
   const s2=(x=>String(x).replace(/麵/g,'面').replace(/馬鈴薯/g,'土豆'));
@@ -8216,6 +8578,11 @@ function switchTab(tab, scroll = true, doRender = true){
     window.__creatureFilterGuard = false;
   }
   state.activeTab = tab;
+  try {
+    const sticky = document.getElementById('guideStickyNav');
+    if (sticky) sticky.hidden = (tab !== 'guide');
+  } catch(_){}
+
   saveState();
   if (doRender) renderTab(tab);
   if (tab === 'plants' && typeof plantScrollSpy === 'function') setTimeout(plantScrollSpy, 0);
@@ -8924,6 +9291,15 @@ function bindEvents(){
       }
     }
     
+    // NPC skill filter chips
+    const skillChip = e.target.closest('[data-npc-skill]');
+    if (skillChip){
+      e.preventDefault();
+      if (!VIEW.gifts) VIEW.gifts = { npc:'全部', skill:'', q:'' };
+      VIEW.gifts.skill = skillChip.getAttribute('data-npc-skill') || '';
+      if (typeof renderGifts === 'function') renderGifts();
+      return;
+    }
     // Achievement kind / cat / tag filters
     const ak = e.target.closest('[data-achieve-kind]');
     if (ak){
@@ -9284,18 +9660,105 @@ function bindEvents(){
       if (typeof openTimeGuidePanel === 'function') openTimeGuidePanel(jumpTime.dataset.jumpTime || 'tide');
       return;
     }
+    const gotoSnow = e.target.closest('[data-action="goto-snow-guide"]');
+    if (gotoSnow){
+      e.preventDefault();
+      if (!VIEW.events) VIEW.events = { sub: 'snow' };
+      VIEW.events.sub = 'snow';
+      if (typeof switchTab === 'function') switchTab('events', true, true);
+      setTimeout(function(){
+        if (typeof renderEvents === 'function') renderEvents();
+        const el = document.getElementById('snowGuideTop') || document.getElementById('snowGuideRoot') || document.getElementById('snowEventGrid');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+      return;
+    }
+    const gotoSnowDaily = e.target.closest('[data-action="goto-snow-daily"]');
+    if (gotoSnowDaily){
+      e.preventDefault();
+      if (typeof switchTab === 'function') switchTab('daily', true, true);
+      setTimeout(function(){
+        const el = document.getElementById('snowDailyGroup');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 160);
+      return;
+    }
+    const gotoNpcBtn = e.target.closest('[data-action="goto-npc"]');
+    if (gotoNpcBtn){
+      e.preventDefault();
+      const name = gotoNpcBtn.getAttribute('data-npc-name') || '';
+      if (typeof switchTab === 'function') switchTab('gifts', true, true);
+      setTimeout(function(){
+        if (!VIEW.gifts) VIEW.gifts = { npc: '全部', skill: '', q: '' };
+        VIEW.gifts.npc = '全部';
+        VIEW.gifts.q = name;
+        const inp = document.getElementById('giftSearch');
+        if (inp){ inp.value = name; }
+        if (typeof renderGifts === 'function') renderGifts();
+        setTimeout(function(){
+          const cards = document.querySelectorAll('#giftGrid .npc-card');
+          let target = null;
+          cards.forEach(function(c){
+            const h = c.querySelector('h3');
+            if (h && h.textContent.indexOf(name) >= 0) target = c;
+          });
+          if (target){
+            target.classList.add('flash');
+            target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(function(){ target.classList.remove('flash'); }, 1400);
+          }
+        }, 80);
+      }, 160);
+      return;
+    }
+    const gotoFlower = e.target.closest('[data-action="goto-flower-breed"]');
+    if (gotoFlower){
+      e.preventDefault();
+      if (typeof switchTab === 'function') switchTab('plants', true, true);
+      setTimeout(function(){
+        const panel = document.getElementById('flowerBreedPanel') || document.getElementById('plantFlowerPanel') || document.querySelector('[data-plant-target="flowers"]');
+        if (panel){
+          if (panel.tagName === 'DETAILS') panel.open = true;
+          panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 200);
+      return;
+    }
+    const guideScrollBtn = e.target.closest('[data-guide-scroll]');
+    if (guideScrollBtn){
+      e.preventDefault();
+      const id = guideScrollBtn.getAttribute('data-guide-scroll');
+      let target = document.getElementById(id);
+      if (!target && id === 'lukaGrowthPanel') target = document.getElementById('lukaGrowthPanelWrap') || document.getElementById('lukaGrowthPanel');
+      if (target){
+        const details = target.closest('details') || (target.tagName === 'DETAILS' ? target : null);
+        if (details) details.open = true;
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      return;
+    }
     const guideBtn = e.target.closest('[data-guide-topic]');
     if (guideBtn){
-      if (guideBtn.dataset.guideTopic === 'crop'){
+      const topic = guideBtn.dataset.guideTopic;
+      if (topic === 'crop'){
         switchTab('plants', false);
-        const panel = document.querySelector('#cropGuidePanel');
-        if (panel){
-          panel.open = true;
-          setTimeout(function(){
+        setTimeout(function(){
+          const panel = document.querySelector('#cropGuidePanel');
+          if (panel){
+            panel.open = true;
             const y = panel.getBoundingClientRect().top + window.pageYOffset - 128;
             window.scrollTo(0, Math.max(0, y));
-          }, 260);
-        }
+          }
+        }, 260);
+      } else if (topic === 'flower-breed'){
+        switchTab('plants', false);
+        setTimeout(function(){
+          const panel = document.getElementById('flowerBreedPanel') || document.getElementById('plantFlowerPanel') || document.querySelector('[data-plant-target="flowers"]');
+          if (panel){
+            if (panel.tagName === 'DETAILS') panel.open = true;
+            panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 260);
       }
       return;
     }
@@ -9366,6 +9829,10 @@ function bindEvents(){
           if (typeof renderCreatures === 'function') renderCreatures();
         } else if (inp.id === 'recipeSearch' || inp.getAttribute('data-view') === 'recipes') {
           if (typeof renderRecipes === 'function') renderRecipes();
+        } else if (inp.id === 'giftSearch' || inp.getAttribute('data-view') === 'gifts') {
+          if (!VIEW.gifts) VIEW.gifts = { npc:'全部', skill:'', q:'' };
+          VIEW.gifts.q = inp.value || '';
+          if (typeof renderGifts === 'function') renderGifts();
         } else if (typeof renderTab === 'function' && typeof state !== 'undefined' && state.activeTab) {
           renderTab(state.activeTab);
         }
