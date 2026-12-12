@@ -3200,8 +3200,8 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
 
 
 <script src="codes.js?v=1"></script>
-<script src="islands.js?v=2"></script>
-<script src="plants.js?v=2"></script>
+<script src="islands.js?v=3"></script>
+<script src="plants.js?v=3"></script>
 <script src="tips.js?v=1"></script>
 <script src="guide_data.js?v=1"></script>
 
@@ -4784,7 +4784,9 @@ const REAL_FLOWERS = [
 DB.flowers = [];
 DB.hybrids = [];
 let fid = 1;
-REAL_FLOWERS.forEach((f) => {
+(function(){
+const _FLOWERS = (window.REAL_FLOWERS && window.REAL_FLOWERS.length) ? window.REAL_FLOWERS : REAL_FLOWERS;
+_FLOWERS.forEach((f) => {
   const name = (f.color === '紫' && f.species === '紫羅蘭') ? '紫紫羅蘭' : (f.color + f.species);
   const hybrid = f.hybrid ? { mother: f.hybrid.mother, father: f.hybrid.father, rate: null } : { mother:'', father:'', rate:null };
   const item = {
@@ -4817,6 +4819,7 @@ REAL_FLOWERS.forEach((f) => {
     });
   }
 });
+})();
 const REAL_TREES = [
   {name:'蘋果樹', size:'果樹 · 2×2', seedSource:'星嶼探索／採集', growTime:'待補充', desc:'會結果的果樹，成熟後可採蘋果。', note:'星嶼常見果樹。'},
   {name:'李樹', size:'果樹 · 2×2', seedSource:'禾夏／星嶼', growTime:'待補充', desc:'禾夏常見果樹，可採李子。', note:''},
@@ -4838,20 +4841,24 @@ const REAL_TREES = [
   {name:'仙人掌', size:'多肉 · 1×1', seedSource:'塔法星嶼', growTime:'待補充', desc:'塔法沙漠生態，邊界挖掘時勿先鏟除。', note:''}
 ];
 DB.trees = [];
-REAL_TREES.forEach((tr, i) => {
-  DB.trees.push({
-    id: 'tr-' + (i + 1),
-    name: tr.name,
-    type: '樹木·灌木',
-    seedSource: tr.seedSource,
-    level: 1 + (i % 7),
-    growTime: tr.growTime,
-    price: 160 + i * 20,
-    size: tr.size,
-    desc: tr.desc,
-    note: tr.note || ''
+DB.trees = [];
+(function(){
+  var src = (window.REAL_TREES && window.REAL_TREES.length) ? window.REAL_TREES : REAL_TREES;
+  src.forEach(function(tr, i) {
+    DB.trees.push({
+      id: 'tr-' + (i + 1),
+      name: tr.name,
+      type: '樹木·灌木',
+      seedSource: tr.seedSource,
+      level: 1 + (i % 7),
+      growTime: tr.growTime || '成長 3 天',
+      price: tr.price != null ? tr.price : (160 + i * 20),
+      size: tr.size,
+      desc: tr.desc,
+      note: tr.note || ''
+    });
   });
-});
+})();
 
 // ---------- 作物 17 ----------
 const CROP_DEFS = [

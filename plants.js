@@ -117,24 +117,19 @@ window.MU_CROP = {"大蒜":{"grow":"1 天成熟","harvest":"可以收 1 次","se
 
 /* ---------- 樹木／灌木原始定義 ---------- */
 window.REAL_TREES = [
-  {name:'蘋果樹', size:'果樹 · 2×2', seedSource:'星嶼探索／採集', growTime:'待補充', desc:'會結果的果樹，成熟後可採蘋果。', note:'星嶼常見果樹。'},
-  {name:'李樹', size:'果樹 · 2×2', seedSource:'禾夏／星嶼', growTime:'待補充', desc:'禾夏常見果樹，可採李子。', note:''},
-  {name:'銀杏樹', size:'景觀樹 · 3×3', seedSource:'星嶼特產', growTime:'待補充', desc:'金秋銀杏樹，常用於佈置與採集樹葉種子。', note:'星嶼特產。'},
-  {name:'竹子', size:'竹叢 · 2×2', seedSource:'星嶼探索', growTime:'待補充', desc:'可採集竹子與竹筍相關素材。', note:'勿先砍光再挖隱藏寶箱。'},
-  {name:'杉樹', size:'景觀樹 · 3×3', seedSource:'禾夏', growTime:'待補充', desc:'禾夏原生景觀樹。', note:''},
-  {name:'灌木叢', size:'灌木 · 1×1', seedSource:'禾夏', growTime:'待補充', desc:'環境灌木，可採集與佈置。', note:''},
-  {name:'梔子花叢', size:'灌木 · 1×1', seedSource:'星嶼特產', growTime:'待補充', desc:'星嶼常見花叢。', note:''},
-  {name:'杜鵑花叢', size:'灌木 · 1×1', seedSource:'星嶼特產', growTime:'待補充', desc:'星嶼常見花叢。', note:''},
-  {name:'禾夏花樹', size:'景觀樹 · 3×3', seedSource:'禾夏', growTime:'待補充', desc:'禾夏原生花樹。', note:''},
-  {name:'桂花樹', size:'果樹／景觀 · 2×2', seedSource:'星嶼／禾夏', growTime:'待補充', desc:'可採桂花相關素材。', note:''},
-  {name:'芒果樹', size:'果樹 · 2×2', seedSource:'塔法星嶼', growTime:'待補充', desc:'塔法熱帶果樹，可採芒果。', note:''},
-  {name:'酪梨樹', size:'果樹 · 2×2', seedSource:'塔法星嶼', growTime:'待補充', desc:'塔法果樹，可採酪梨。', note:''},
-  {name:'龍血樹', size:'景觀樹 · 3×3', seedSource:'塔法星嶼', growTime:'待補充', desc:'塔法原生龍血木，可採種子與素材。', note:''},
-  {name:'火龍果樹', size:'果樹 · 2×2', seedSource:'塔法星嶼', growTime:'待補充', desc:'塔法果樹，可採火龍果。', note:''},
-  {name:'迎客松', size:'景觀樹 · 3×3', seedSource:'沐雪季／星海', growTime:'待補充', desc:'沐雪季相關松樹，種子可送禮。', note:''},
-  {name:'南天竹', size:'灌木 · 1×1', seedSource:'沐雪季／星海', growTime:'待補充', desc:'沐雪季常見灌木。', note:''},
-  {name:'鵝蛋竹', size:'竹叢 · 2×2', seedSource:'塔法星嶼', growTime:'待補充', desc:'塔法竹類景觀。', note:''},
-  {name:'仙人掌', size:'多肉 · 1×1', seedSource:'塔法星嶼', growTime:'待補充', desc:'塔法沙漠生態，邊界挖掘時勿先鏟除。', note:''}
+  {name:'李樹', size:'果樹 · 2×2', seedSource:'禾夏星系', growTime:'成長 3 天', price:200, desc:'果樹。掉落李子、原木、樹膠，機率掉家具創想卡。', note:'禾夏星系常見果樹。'},
+  {name:'芒果樹', size:'果樹 · 2×2', seedSource:'塔法星系', growTime:'成長 3 天', price:220, desc:'果樹。掉落芒果、熱木、樹膠，機率掉家具創想卡。', note:'塔法星系常見果樹。'},
+  {name:'蘋果樹', size:'果樹 · 2×2', seedSource:'禾夏星系／沐雪季星嶼', growTime:'成長 3 天', price:200, desc:'果樹。掉落蘋果、原木、樹膠，機率掉家具創想卡。', note:'禾夏與沐雪季星嶼常見。'},
+  {name:'酪梨樹', size:'果樹 · 2×2', seedSource:'塔法星系星嶼', growTime:'成長 3 天', price:220, desc:'果樹。掉落酪梨、熱木、樹膠，機率掉家具創想卡。', note:'塔法星嶼果樹。'},
+  {name:'椰子樹', size:'果樹 · 2×2', seedSource:'塔法星系（夜岸嶼）', growTime:'成長 3 天', price:240, desc:'果樹。掉落椰子、原木、樹膠。', note:'夜岸嶼（椰風海濱之嶼）主要來源。'},
+  {name:'銀杏樹', size:'景觀樹 · 3×3', seedSource:'禾夏星系（秋風嶼／高山區／無人販賣車）', growTime:'成長 3 天', price:260, desc:'觀賞與木材樹。掉落銀杏木、樹膠。', note:'建議用鏟子挖取；秋風嶼唯一穩定產出。'},
+  {name:'杉樹', size:'景觀樹 · 3×3', seedSource:'沐雪季（雪礦嶼）／高山區', growTime:'成長 3 天', price:280, desc:'觀賞與木材樹。掉落杉木、樹膠。', note:'雪礦嶼專屬特產；全星海唯一產出杉樹。'},
+  {name:'迎客松', size:'景觀樹 · 3×3', seedSource:'沐雪季（松泉嶼、雪泉嶼）', growTime:'成長 3 天', price:300, desc:'季節限定樹。掉落木材、樹膠。', note:'寶箱可得迎客松種子×10。'},
+  {name:'竹子', size:'竹叢 · 2×2', seedSource:'禾夏星系（竹夜之嶼）／無人販賣車', growTime:'成長 3 天', price:180, desc:'特殊植被。掉落竹木；周邊地面可採集竹筍。', note:'竹夜之嶼唯一產出竹子與竹筍。'},
+  {name:'猴麵包樹', size:'巨木 · 3×3', seedSource:'塔法山區／星嶼探索／第四天解鎖', growTime:'成長 3 天', price:320, desc:'特殊巨木。掉落猴麵包木、樹膠。', note:'亦稱猢猻木；第四天後解鎖相關取得。'},
+  {name:'龍血樹', size:'景觀樹 · 3×3', seedSource:'塔法星系星嶼／無人販賣車', growTime:'成長 3 天', price:340, desc:'特殊樹木。掉落龍血木、樹膠。', note:'塔法原生；切口可滲樹脂。'},
+  {name:'仙人掌', size:'多肉 · 1×1', seedSource:'塔法星系（掌刺嶼）', growTime:'成長 3 天', price:160, desc:'沙漠特產。採收掉落仙人掌果；可用鏟子挖回種植。', note:'掌刺嶼專屬；全星海唯一產出仙人掌果。'},
+  {name:'禾夏花樹＆塔法花樹', size:'景觀花樹 · 3×3', seedSource:'禾夏／塔法第四天解鎖及格連商店', growTime:'成長 3 天', price:240, desc:'星系原生花樹。掉落木材（塔法花樹掉熱木）與樹膠。', note:'禾夏花樹與塔法花樹；第四天解鎖或格連商店取得。'}
 ];
 
 /* ---------- 採集素材（木材／礦石／黏著劑／海灘／特殊等） ---------- */
