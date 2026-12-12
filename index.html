@@ -3199,11 +3199,11 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 
-<script src="codes.js?v=1"></script>
+<script src="codes.js?v=3"></script>
 <script src="islands.js?v=3"></script>
 <script src="plants.js?v=3"></script>
-<script src="tips.js?v=1"></script>
-<script src="guide_data.js?v=1"></script>
+<script src="tips.js?v=3"></script>
+<script src="guide_data.js?v=3"></script>
 
 <script>
 
@@ -4306,8 +4306,19 @@ const DB = {
   recipes: [], npcs: [], creatures: [], flowers: [], trees: [], crops: [],
   furniture: [], outfits:   []  /* do not wipe quality/source/color/set/style */, ingredients: [], codes: [], events: [],
   wiki: [], gacha: [], reverse: [],
-  materials: []
+  materials: [], islets: []
 };
+// 與外部 .js 共享同一個 DB，避免 window.DB 與本檔 const DB 脫節
+window.DB = DB;
+try {
+  if (window.ISLET_DATA && window.ISLET_DATA.length) {
+    DB.islets = window.ISLET_DATA.map(function(d){ return Object.assign({ type:'islet' }, d); });
+  }
+} catch (_e) {}
+try {
+  if (typeof window.initPlantData === 'function') window.initPlantData(DB);
+} catch (_e) {}
+
 
 // ---------- 食材 ----------
 // Single source of truth: [name, type, icon, obtain]. No price / unlock level / codex text.
@@ -7827,7 +7838,7 @@ function rebuildSearchIndex(){
   DB.crops.forEach(c => ALL_SEARCH_ROWS.push({ id:c.id, tab:'plants', sub:'crops', icon:'🌾', name:c.name, subtitle:c.category + ' · ' + c.seedSource, type:'作物', keywords:kw(c.category, c.seedSource, c.growTime, c.price, c.forms.map(f => f.name), c.rainbow.map(f => f.name), c.hybrid, c.desc) }));
   DB.furniture.forEach(f => ALL_SEARCH_ROWS.push({ id:f.id, tab:'furniture', sub:'', icon:'🪑', name:f.name, subtitle:f.category + ' · ' + f.colors.join('、'), type:'家具', keywords:kw(f.category, f.quality, f.colors, f.materials, f.size, f.source, f.level, f.diyMats.map(m => m.name), f.price, f.desc, f.note) }));
   DB.outfits.forEach(o => ALL_SEARCH_ROWS.push({ id:o.id, tab:'outfits', sub:'', icon:'👗', name:o.name, subtitle:o.part + ' · ' + o.color, type:'穿搭', keywords:kw(o.part, o.quality, o.color, o.source, o.level, o.set, o.materials.map(m => m.name), o.price, o.desc, o.note) }));
-   (DB.islets||[]).forEach(it => ALL_SEARCH_ROWS.push({ id:it.id, tab:'islets', sub:'', icon:'🪐', name:it.name, subtitle:it.biome||'', type:'星嶼', keywords:kw(it.biome, it.resources, it.npcs, it.chests, it.stars, it.notes) }));
+   (DB.islets||[]).forEach(it => ALL_SEARCH_ROWS.push({ id:it.id, tab:'islets', sub:'', icon:'🪐', name:it.name, subtitle:(it.galaxy||'') + ' · ' + (it.reward||''), type:'星嶼', keywords:kw(it.galaxy, it.no, it.reward, it.puzzle, it.guide, it.eco, it.produce, it.note, it.open, it.season) }));
   DB.npcs.forEach(n => ALL_SEARCH_ROWS.push({ id:n.id, tab:'gifts', sub:'', icon:'💌', name:n.name, subtitle:'生日 ' + n.birthday + ' · 喜愛 ' + n.loves.length + ' 項', type:'友鄰', keywords:kw(n.birthday, n.loves, n.likes, n.hates, n.normal, n.desc) }));
   DB.codes.forEach(c => ALL_SEARCH_ROWS.push({ id:c.id, tab:'codes', sub:'', icon:'🎁', name:c.code, subtitle:c.source + ' · ' + c.expiry, type:'兌換碼', keywords:kw(c.source, c.expiry, c.note, c.rewards.map(r => r.name), c.custom ? '自訂' : '') }));
   (DB.codesCN || []).forEach(c => ALL_SEARCH_ROWS.push({ id:c.id, tab:'codes', sub:'', icon:'🇨🇳', name:c.code, subtitle:c.source + ' · 國服', type:'兌換碼', keywords:kw(c.source, c.note, '國服 中國大陸 平台 頭像') }));
@@ -9102,8 +9113,16 @@ function isletCardHTML(it){
     if (v == null || v === '' || String(v) === 'null' || String(v) === 'undefined') return fallback || '—';
     return v;
   };
-  return '<article class="card islet-card' + (collected ? ' collected' : '') + '" data-id="' + esc(it.id) + '">' +
-    '<h3>【星嶼｜' + esc(val(it.no, '??')) + ' ' + esc(val(it.name, '未命名星嶼')) + '】</h3>' +
+  const isSnow = (it.galaxy === 'snow');
+  const snowBanner = isSnow
+    ? '<div style="margin:-4px 0 10px;padding:8px 12px;border-radius:12px;background:linear-gradient(90deg,#e0f2fe,#dbeafe,#ede9fe);border:1px solid #93c5fd;font-size:12px;font-weight:800;color:#1e3a8a;">❄️ 沐雪季 · 禾夏 H84 區' + (it.open ? '　｜　開放：' + esc(it.open) : '') + '</div>'
+    : '';
+  const openBadge = (isSnow && it.open)
+    ? '<span class="tag blue" style="margin-left:6px">開放：' + esc(it.open) + '</span>'
+    : '';
+  return '<article class="card islet-card' + (collected ? ' collected' : '') + (isSnow ? ' snow-islet' : '') + '" data-id="' + esc(it.id) + '">' +
+    snowBanner +
+    '<h3>【星嶼｜' + esc(val(it.no, '??')) + ' ' + esc(val(it.name, '未命名星嶼')) + '】' + openBadge + '</h3>' +
     '<div class="kv"><span>類型與獎勵</span><b>' + esc(val(it.reward, '—')) + '</b></div>' +
     '<div class="kv"><span>是否有解謎機關</span><b>' + esc(val(it.puzzle, '無')) + '</b></div>' +
     '<div class="desc"><b>攻略（機關位置 / NPC 任務）：</b><br>' + esc(val(it.guide, '—')) + '</div>' +
@@ -9119,8 +9138,10 @@ function isletCardHTML(it){
 function renderIslets(){
   try {
     // 確保外部 islands.js 資料已同步
-    if ((!DB.islets || !DB.islets.length) && window.ISLET_DATA && window.ISLET_DATA.length) {
+    if (window.ISLET_DATA && window.ISLET_DATA.length) {
       DB.islets = window.ISLET_DATA.map(function(d){ return Object.assign({ type:'islet' }, d); });
+    } else if (!DB.islets) {
+      DB.islets = [];
     }
     const v = VIEW.islets || { q:'', galaxy:'taffa' };
     const galaxy = v.galaxy || 'taffa';
@@ -9953,6 +9974,45 @@ function updateHeroModifiedTime(){
   } catch (e) {}
 }
 
+
+/* ===== 外部資料最終對齊與強制重繪 ===== */
+function __syncExternalDataIntoDB(){
+  try {
+    if (typeof window.DB === 'undefined') window.DB = DB;
+    else {
+      // keep same object identity
+      window.DB = DB;
+    }
+    if (window.ISLET_DATA && window.ISLET_DATA.length) {
+      DB.islets = window.ISLET_DATA.map(function(d){ return Object.assign({ type:'islet' }, d); });
+    }
+    if (typeof window.initPlantData === 'function') {
+      window.initPlantData(DB);
+    }
+    if (typeof applyMuCrop === 'function' && (!DB.crops || !DB.crops.length)) {
+      applyMuCrop();
+    }
+    if (typeof initGather === 'function') {
+      try { initGather.done = false; initGather(); } catch(_g) {}
+    }
+  } catch (e) { console.warn('__syncExternalDataIntoDB', e); }
+}
+function __forceRenderAllCatalogs(){
+  try {
+    if (typeof rebuildSearchIndex === 'function') rebuildSearchIndex();
+    const tabs = ['guide','recipes','creatures','plants','islets','furniture','outfits','gifts','ingredients','achievements','progress','wiki','codes','events','daily'];
+    tabs.forEach(function(t){
+      try {
+        if (typeof renderTab === 'function') renderTab(t);
+      } catch(_t) {}
+    });
+    if (typeof renderIslets === 'function') renderIslets();
+    if (typeof renderPlants === 'function') renderPlants();
+    if (typeof renderCreatureFilters === 'function') renderCreatureFilters();
+    if (typeof renderProgress === 'function') renderProgress();
+  } catch (e) { console.warn('__forceRenderAllCatalogs', e); }
+}
+
 document.addEventListener('DOMContentLoaded', function(){
     if (typeof updateHeroModifiedTime === 'function') updateHeroModifiedTime();
     if (typeof renderHeroRandTip === 'function') renderHeroRandTip(false);
@@ -10072,14 +10132,26 @@ document.addEventListener('DOMContentLoaded', function(){
       if (typeof rebuildSearchIndex === 'function') rebuildSearchIndex();
     } catch (e) {}
 
+    try { __syncExternalDataIntoDB(); } catch(_s) {}
+
     const active = (typeof state !== 'undefined' && state.activeTab) ? state.activeTab : 'guide';
     if (typeof switchTab === 'function') switchTab(active, false, true);
     // Fill the creature counters (已收集 X / 304) even before the tab is opened.
     if (typeof renderCreatureFilters === 'function') renderCreatureFilters();
     if (typeof ensureClearFilterButtons === 'function') ensureClearFilterButtons();
+    try { __forceRenderAllCatalogs(); if (typeof switchTab === 'function') switchTab(active, false, true); } catch(_f) {}
   } catch (e) {
     console.error('DOMContentLoaded error', e);
   }
+});
+
+window.addEventListener('load', function(){
+  try {
+    __syncExternalDataIntoDB();
+    __forceRenderAllCatalogs();
+    var active2 = (typeof state !== 'undefined' && state.activeTab) ? state.activeTab : 'guide';
+    if (typeof switchTab === 'function') switchTab(active2, false, true);
+  } catch (e) { console.warn('window.load resync', e); }
 });
 </script>
 </body>
