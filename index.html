@@ -61,7 +61,29 @@
   --topbar:rgba(18,8,33,.9);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;font-size:16px}
+html{scroll-behavior:smooth;font-size:100%}
+
+/* ============ 全域字體縮放：一律使用 rem，跟隨 html font-size 百分比 ============ */
+html{font-size:100%}
+body{font-size:1rem}
+.guide-collapse-block,
+.guide-collapse-block .collapse-body,
+.guide-tips-list,
+.guide-tips-list li,
+.guide-sum,
+.snow-guide,
+.snow-guide .panel,
+.snow-guide-list,
+.snow-guide-list li,
+.panel, .card, .note, .desc, .kv, p, li, td, th, label, input, button, select, textarea{
+  /* 不鎖死 px；繼承或使用 rem 定義的樣式 */
+}
+.guide-tips-list{ font-size:0.8125rem; line-height:1.75; }
+.guide-tips-list li{ font-size:inherit; }
+.guide-collapse-block > summary.guide-sum{ font-size:1rem; }
+.snow-guide-list{ font-size:0.8125rem; line-height:1.7; }
+.snow-guide-list li{ font-size:inherit; }
+
 body{
   margin:0;
   font-size:1rem;
@@ -99,21 +121,21 @@ h1,h2,h3,h4{margin:0;line-height:1.3}
 .brand .logo img{width:100%;height:100%;object-fit:cover;display:block;border-radius:10px}
 .brand .logo-fallback{
   width:40px;height:40px;border-radius:13px;flex:none;display:grid;place-items:center;
-  font-size:21px;background:linear-gradient(135deg,var(--btn-a),var(--btn-b));
+  font-size:1.3125rem;background:linear-gradient(135deg,var(--btn-a),var(--btn-b));
   box-shadow:0 7px 18px rgba(124,58,237,.34);
 }
-.brand .name{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:31vw}
+.brand .name{font-size:0.9688rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:31vw}
 .global-search{position:relative;flex:1 1 260px;min-width:170px;max-width:520px}
 .global-search input{
   width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);
-  border-radius:999px;padding:10px 38px 10px 36px;font-size:13.5px;outline:none;
+  border-radius:999px;padding:10px 38px 10px 36px;font-size:0.8438rem;outline:none;
   transition:border-color .15s,box-shadow .15s;
 }
 .global-search input:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(124,58,237,.15)}
-.global-search .s-ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:14px;pointer-events:none}
+.global-search .s-ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:0.875rem;pointer-events:none}
 .global-search .clear{
   position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;
-  color:var(--muted);font-size:16px;font-weight:900;border-radius:50%;width:24px;height:24px;display:none;
+  color:var(--muted);font-size:1rem;font-weight:900;border-radius:50%;width:24px;height:24px;display:none;
 }
 .global-search .clear.show{display:grid;place-items:center}
 .search-dropdown{
@@ -127,16 +149,16 @@ h1,h2,h3,h4{margin:0;line-height:1.3}
   border:0;color:var(--ink);border-radius:10px;padding:8px 10px;
 }
 .search-hit:hover{background:var(--soft)}
-.search-hit .ico{font-size:19px;flex:none}
+.search-hit .ico{font-size:1.1875rem;flex:none}
 .search-hit .txt{min-width:0;flex:1}
-.search-hit .txt b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.search-hit .txt small{display:block;color:var(--muted);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.search-hit .kind{flex:none;font-size:11px;font-weight:800;color:var(--purple);background:var(--purple-bg);border-radius:999px;padding:2px 8px}
-.search-empty{padding:14px;color:var(--muted);font-size:13px;text-align:center}
+.search-hit .txt b{display:block;font-size:0.8438rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.search-hit .txt small{display:block;color:var(--muted);font-size:0.7188rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.search-hit .kind{flex:none;font-size:0.6875rem;font-weight:800;color:var(--purple);background:var(--purple-bg);border-radius:999px;padding:2px 8px}
+.search-empty{padding:14px;color:var(--muted);font-size:0.8125rem;text-align:center}
 
 .top-actions{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
 .btn{
-  border:0;border-radius:999px;padding:9px 16px;font-weight:800;font-size:13.5px;
+  border:0;border-radius:999px;padding:9px 16px;font-weight:800;font-size:0.8438rem;
   background:linear-gradient(135deg,var(--btn-a),var(--btn-b));color:#fff;
   box-shadow:0 6px 16px rgba(124,58,237,.28);
   display:inline-flex;align-items:center;gap:6px;transition:transform .15s,filter .2s;
@@ -145,8 +167,8 @@ h1,h2,h3,h4{margin:0;line-height:1.3}
 .btn:active{transform:scale(.98)}
 .btn.ghost{background:transparent;color:var(--purple);border:1.5px solid var(--line);box-shadow:none}
 .btn.ghost:hover{background:var(--soft)}
-.btn.small{padding:6px 12px;font-size:12.5px;box-shadow:none}
-.btn.tiny{padding:4px 9px;font-size:11.5px;box-shadow:none}
+.btn.small{padding:6px 12px;font-size:0.7812rem;box-shadow:none}
+.btn.tiny{padding:4px 9px;font-size:0.7188rem;box-shadow:none}
 
 /* ============ 主要容器 ============ */
 main{max-width:1240px;margin:0 auto;padding:0 clamp(12px,2.5vw,26px) 64px}
@@ -156,7 +178,7 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(12px,2.5vw,26px) 64px}
 .hero-credit{
   position:absolute; right:clamp(12px,3vw,28px); bottom:clamp(10px,2vw,18px);
   text-align:right; z-index:2; pointer-events:auto;
-  font-size:clamp(11px,2.4vw,13px); line-height:1.45;
+  font-size:clamp(0.6875rem,2.4vw,0.8125rem); line-height:1.45;
   color:rgba(255,255,255,.88); font-weight:600;
   text-shadow:0 1px 2px rgba(0,0,0,.25);
 }
@@ -174,7 +196,7 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(12px,2.5vw,26px) 64px}
 .btn-clear-filters{
   appearance:none; border:1px solid rgba(167,139,250,.45);
   background:linear-gradient(180deg,rgba(237,233,254,.95),rgba(221,214,254,.9));
-  color:#5b21b6; font-weight:800; font-size:12px;
+  color:#5b21b6; font-weight:800; font-size:0.75rem;
   padding:6px 12px; border-radius:999px; cursor:pointer;
   box-shadow:0 1px 2px rgba(91,33,182,.08);
 }
@@ -220,7 +242,7 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(12px,2.5vw,26px) 64px}
   border: 1px solid rgba(196,181,253,.55);
   background: rgba(255,255,255,.55);
   color: #5b21b6;
-  font-size: 11px; /* 保持原字級 */
+  font-size: 0.6875rem; /* 保持原字級 */
   font-weight: 700;
   line-height: 1.2;
   padding: 4px 10px;
@@ -255,11 +277,11 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(12px,2.5vw,26px) 64px}
   border:1px solid rgba(196,181,253,.3); padding:12px 14px; margin-bottom:12px;
 }
 .privacy-page .privacy-block h3{ margin:0 0 6px; font-size:1rem; color:#6d28d9; }
-.privacy-page .privacy-block p{ margin:0; line-height:1.6; font-size:14px; opacity:.92; }
+.privacy-page .privacy-block p{ margin:0; line-height:1.6; font-size:0.875rem; opacity:.92; }
 .privacy-back{
   display:inline-flex; align-items:center; gap:6px;
   border:1px solid rgba(167,139,250,.45); background:rgba(255,255,255,.7);
-  color:#5b21b6; font-weight:800; font-size:13px;
+  color:#5b21b6; font-weight:800; font-size:0.8125rem;
   padding:8px 14px; border-radius:999px; cursor:pointer; margin-bottom:12px;
 }
 .privacy-back:hover{ filter:brightness(1.04); }
@@ -290,20 +312,20 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(12px,2.5vw,26px) 64px}
 }
 .hero-content{position:relative;z-index:2;max-width:820px}
 .eyebrow{
-  display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.11em;
+  display:inline-flex;align-items:center;gap:6px;font-size:0.7188rem;font-weight:800;letter-spacing:.11em;
   background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);
   border-radius:999px;padding:5px 12px;margin-bottom:12px;
 }
-.hero h1{font-size:clamp(28px,4.2vw,44px);font-weight:900;letter-spacing:.04em;text-shadow:0 4px 18px rgba(0,0,0,.22)}
-.hero h1 span{display:block;font-size:clamp(32px,5vw,52px);margin-top:4px}
-.hero .lead{margin:14px 0 20px;font-size:clamp(13px,1.3vw,15px);color:rgba(255,255,255,.9);max-width:680px}
+.hero h1{font-size:clamp(1.75rem,4.2vw,2.75rem);font-weight:900;letter-spacing:.04em;text-shadow:0 4px 18px rgba(0,0,0,.22)}
+.hero h1 span{display:block;font-size:clamp(2rem,5vw,3.25rem);margin-top:4px}
+.hero .lead{margin:14px 0 20px;font-size:clamp(0.8125rem,1.3vw,0.9375rem);color:rgba(255,255,255,.9);max-width:680px}
 .stats{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:2}
 .stat{
   display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.32);
   background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:6px 12px;
-  font-size:12.5px;font-weight:700;backdrop-filter:blur(5px);transition:background .2s,transform .15s;
+  font-size:0.7812rem;font-weight:700;backdrop-filter:blur(5px);transition:background .2s,transform .15s;
 }
-.stat b{font-size:14px;font-weight:900}
+.stat b{font-size:0.875rem;font-weight:900}
 .stat:hover{background:rgba(255,255,255,.27);transform:translateY(-2px)}
 
 /* ============ 分頁導覽 ============ */
@@ -333,7 +355,7 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(12px,2.5vw,26px) 64px}
   gap:3px;
   border-radius:12px;
   padding:8px 6px 9px !important;
-  font-size:12.5px !important;
+  font-size:0.7812rem !important;
   font-weight:800;
   line-height:1.25 !important;
   white-space:normal !important;
@@ -355,7 +377,7 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(12px,2.5vw,26px) 64px}
   color:#4C1D95 !important;
   border:1.5px solid #DDD6FE !important;
 }
-.ticon{font-size:18px;line-height:1.05;display:block}
+.ticon{font-size:1.125rem;line-height:1.05;display:block}
 .tab:hover{transform:translateY(-1px);filter:brightness(1.06)}
 /* 選中：琥珀外框＋陰影，一眼可辨 */
 .tab.active{
@@ -383,8 +405,8 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(12px,2.5vw,26px) 64px}
 }
 @media (max-width:639px){
   .tab-nav{ grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap:0.45rem !important; }
-  .tab{ font-size:12px !important; padding:7px 4px 8px !important; }
-  .ticon{ font-size:16px; }
+  .tab{ font-size:0.75rem !important; padding:7px 4px 8px !important; }
+  .ticon{ font-size:1rem; }
 }
 @media (max-width:880px){
   /* topbar click fix */
@@ -402,24 +424,24 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(12px,2.5vw,26px) 64px}
 @keyframes fadeUp{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 
 .section-head{margin:16px 0 14px}
-.section-head h2{font-size:clamp(20px,2.5vw,27px);font-weight:900}
+.section-head h2{font-size:clamp(1.25rem,2.5vw,1.6875rem);font-weight:900}
 .section-head h2 em{font-style:normal;color:var(--purple)}
-.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.section-head p{margin:5px 0 0;color:var(--muted);font-size:0.8125rem}
 /* Ingredient header: title on the left, reminder + jump buttons on the right */
 .head-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .head-reminder{display:flex;flex-direction:column;align-items:flex-end;gap:7px;max-width:400px}
-.reminder-note{font-size:12px;color:var(--muted);text-align:right;line-height:1.5}
+.reminder-note{font-size:0.75rem;color:var(--muted);text-align:right;line-height:1.5}
 .reminder-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.reminder-btn{font-size:12.5px;font-weight:700;color:var(--purple);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:6px 12px;cursor:pointer;transition:background .15s ease,color .15s ease}
+.reminder-btn{font-size:0.7812rem;font-weight:700;color:var(--purple);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:6px 12px;cursor:pointer;transition:background .15s ease,color .15s ease}
 .reminder-btn:hover{background:var(--purple);color:#fff}
 @media (max-width:760px){.head-reminder{align-items:flex-start}.reminder-note{text-align:left}}
 .note{
-  font-size:12.5px;color:var(--muted);background:var(--soft);border-left:3px solid var(--purple);
+  font-size:0.7812rem;color:var(--muted);background:var(--soft);border-left:3px solid var(--purple);
   border-radius:9px;padding:9px 13px;margin:0 0 14px;
 }
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 17px;box-shadow:var(--shadow)}
 .panel + .panel{margin-top:12px}
-.panel-title{display:flex;align-items:center;gap:8px;font-weight:900;font-size:14.5px;flex-wrap:wrap}
+.panel-title{display:flex;align-items:center;gap:8px;font-weight:900;font-size:0.9062rem;flex-wrap:wrap}
 .panel-title .spacer{margin-left:auto}
 
 /* ============ 篩選器 ============ */
@@ -427,31 +449,31 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(12px,2.5vw,26px) 64px}
 .toolbar:last-child{margin-bottom:0}
 .search-input{
   flex:1 1 260px;min-width:180px;border:1.5px solid var(--line);border-radius:11px;
-  background:var(--bg);color:var(--ink);padding:9px 13px;font-size:13.5px;outline:none;
+  background:var(--bg);color:var(--ink);padding:9px 13px;font-size:0.8438rem;outline:none;
   transition:border-color .15s,box-shadow .15s;
 }
 .search-input:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(124,58,237,.14)}
 .select{
   border:1.5px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);
-  padding:9px 11px;font-size:13px;outline:none;
+  padding:9px 11px;font-size:0.8125rem;outline:none;
 }
 .filter-line{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;margin-top:9px}
-.filter-label{flex:none;font-size:12px;font-weight:900;color:var(--purple);padding:5px 0;min-width:44px}
+.filter-label{flex:none;font-size:0.75rem;font-weight:900;color:var(--purple);padding:5px 0;min-width:44px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{
   border:1.4px solid var(--line);background:var(--card);color:var(--ink);
-  border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;
+  border-radius:999px;padding:4px 10px;font-size:0.75rem;font-weight:700;
   display:inline-flex;align-items:center;gap:5px;transition:all .14s;white-space:nowrap;
 }
-.chip b{font-size:11px;font-weight:900;color:var(--muted)}
+.chip b{font-size:0.6875rem;font-weight:900;color:var(--muted)}
 .chip:hover{border-color:var(--purple);color:var(--purple)}
 .chip.active{background:var(--purple);border-color:var(--purple);color:#fff}
 .chip.active b{color:rgba(255,255,255,.9)}
 .chip .dot{width:7px;height:7px;border-radius:50%;display:inline-block}
 .chip.status{background:var(--soft);border-style:dashed}
-.count{font-size:12.5px;color:var(--muted);font-weight:700}
-.count b{color:var(--purple);font-size:15px}
-.result-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 10px;font-size:13px;color:var(--muted)}
+.count{font-size:0.7812rem;color:var(--muted);font-weight:700}
+.count b{color:var(--purple);font-size:0.9375rem}
+.result-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 10px;font-size:0.8125rem;color:var(--muted)}
 .quick{display:flex;gap:6px;flex-wrap:wrap}
 
 /* ============ 卡片 ============ */
@@ -466,27 +488,27 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(12px,2.5vw,26px) 64px}
 .card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--purple)}
 .card.flash{animation:cardFlash 1.25s ease}
 @keyframes cardFlash{0%,100%{box-shadow:var(--shadow)}35%{box-shadow:0 0 0 4px rgba(124,58,237,.32),0 16px 34px rgba(124,58,237,.22);border-color:var(--purple)}}
-.card h3{font-size:14.5px;font-weight:900;display:flex;align-items:center;gap:6px;padding-right:70px;word-break:keep-all;overflow-wrap:normal;white-space:normal;line-height:1.35}
-.card .sub{font-size:11.5px;color:var(--muted);margin:2px 0 8px}
-.card .desc{font-size:12px;color:var(--muted);line-height:1.55;margin:8px 0 0}
-.kv{display:flex;gap:8px;justify-content:space-between;font-size:12px;padding:2.5px 0;border-bottom:1px dashed var(--line)}
+.card h3{font-size:0.9062rem;font-weight:900;display:flex;align-items:center;gap:6px;padding-right:70px;word-break:keep-all;overflow-wrap:normal;white-space:normal;line-height:1.35}
+.card .sub{font-size:0.7188rem;color:var(--muted);margin:2px 0 8px}
+.card .desc{font-size:0.75rem;color:var(--muted);line-height:1.55;margin:8px 0 0}
+.kv{display:flex;gap:8px;justify-content:space-between;font-size:0.75rem;padding:2.5px 0;border-bottom:1px dashed var(--line)}
 .kv:last-child{border-bottom:0}
 .kv span{color:var(--muted);flex:none}
 .kv b{font-weight:800;text-align:right}
 /* Ingredient cards: long obtain / recipe values read better stacked and left aligned */
 .card .kv.kv-stack{flex-direction:column;align-items:flex-start;gap:2px}
 .card .kv.kv-stack b{text-align:left;font-weight:700;line-height:1.55;white-space:normal}
-.ing-icon{font-size:15px;line-height:1}
+.ing-icon{font-size:0.9375rem;line-height:1}
 .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
-.tag{font-size:10.5px;border-radius:999px;padding:1px 7px;background:var(--soft);border:1px solid var(--line);color:var(--purple);font-weight:700}
+.tag{font-size:0.6562rem;border-radius:999px;padding:1px 7px;background:var(--soft);border:1px solid var(--line);color:var(--purple);font-weight:700}
 .card.wiki-card h3{padding-right:58px}
 .mat-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .mat-head h3{padding-right:0;flex:1;min-width:0;margin:0}
-.mat-en{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.2px;white-space:nowrap}
-.pending{color:var(--muted);font-weight:700;font-size:11.5px}
-.card-kind{position:absolute;right:11px;top:11px;font-size:10.5px;border-radius:999px;padding:1px 8px;background:var(--soft);border:1px solid var(--line);color:var(--purple);font-weight:800;letter-spacing:.4px;max-width:46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mat-en{font-size:0.6875rem;font-weight:700;color:var(--muted);letter-spacing:.2px;white-space:nowrap}
+.pending{color:var(--muted);font-weight:700;font-size:0.7188rem}
+.card-kind{position:absolute;right:11px;top:11px;font-size:0.6562rem;border-radius:999px;padding:1px 8px;background:var(--soft);border:1px solid var(--line);color:var(--purple);font-weight:800;letter-spacing:.4px;max-width:46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .kv:empty{display:none}
-.wiki-kind{position:absolute;right:11px;top:11px;font-size:10.5px;border-radius:999px;padding:1px 8px;background:var(--soft);border:1px solid var(--line);color:var(--purple);font-weight:800;letter-spacing:.5px}
+.wiki-kind{position:absolute;right:11px;top:11px;font-size:0.6562rem;border-radius:999px;padding:1px 8px;background:var(--soft);border:1px solid var(--line);color:var(--purple);font-weight:800;letter-spacing:.5px}
 .tag.gold{background:var(--gold-bg);color:var(--gold);border-color:transparent}
 .tag.blue{background:var(--blue-bg);color:var(--blue);border-color:transparent}
 .tag.red{background:var(--red-bg);color:var(--red);border-color:transparent}
@@ -496,7 +518,7 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(12px,2.5vw,26px) 64px}
   border:1.8px solid var(--line);background:var(--card);appearance:none;cursor:pointer;display:grid;place-items:center;
 }
 .collect:checked{background:var(--purple);border-color:var(--purple)}
-.collect:checked::after{content:"✓";color:#fff;font-size:11px;font-weight:900;line-height:1}
+.collect:checked::after{content:"✓";color:#fff;font-size:0.6875rem;font-weight:900;line-height:1}
 .card.collected{border-color:rgba(124,58,237,.55)}
 .card.collected h3{color:var(--purple)}
 /* Outfit card header: part badge and round toggle sit side by side in flex, no absolute positioning */
@@ -508,19 +530,19 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(12px,2.5vw,26px) 64px}
   display:grid;place-items:center;padding:0;margin:0;
 }
 .outfit-check:checked{background:var(--purple);border-color:var(--purple)}
-.outfit-check:checked::after{content:"✓";color:#fff;font-size:12px;font-weight:900;line-height:1}
+.outfit-check:checked::after{content:"✓";color:#fff;font-size:0.75rem;font-weight:900;line-height:1}
 .card-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
 .mini-btn{
   border:1px solid var(--line);background:var(--soft);color:var(--purple);border-radius:9px;
-  padding:4px 9px;font-size:11.5px;font-weight:800;
+  padding:4px 9px;font-size:0.7188rem;font-weight:800;
 }
 .mini-btn:hover{background:var(--purple);color:#fff;border-color:var(--purple)}
 .mini-btn.danger:hover{background:#e11d48;border-color:#e11d48}
 .empty{
   grid-column:1/-1;text-align:center;padding:38px 16px;color:var(--muted);
-  border:1.5px dashed var(--line);border-radius:16px;background:var(--card);font-size:13px;
+  border:1.5px dashed var(--line);border-radius:16px;background:var(--card);font-size:0.8125rem;
 }
-.empty .big{font-size:30px;display:block;margin-bottom:6px}
+.empty .big{font-size:1.875rem;display:block;margin-bottom:6px}
 .load-row{display:flex;justify-content:center;gap:8px;margin:18px 0 4px;flex-wrap:wrap}
 
 /* 品質色 */
@@ -533,28 +555,28 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(12px,2.5vw,26px) 64px}
 
 /* ============ 食譜 ============ */
 .recipe-card .recipe-meta{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}
-.recipe-card .mat-line{font-size:11.5px;color:var(--muted);margin-top:6px}
-.recipe-card .statsline{display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;font-weight:800;color:var(--purple);margin-top:7px}
-.prep-item{display:inline-flex;align-items:center;gap:5px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 10px;font-size:11.5px;margin:3px 3px 0 0}
-.prep-item button{border:0;background:transparent;color:var(--purple);width:19px;height:19px;border-radius:50%;font-weight:900;font-size:12px}
+.recipe-card .mat-line{font-size:0.7188rem;color:var(--muted);margin-top:6px}
+.recipe-card .statsline{display:flex;gap:10px;flex-wrap:wrap;font-size:0.7188rem;font-weight:800;color:var(--purple);margin-top:7px}
+.prep-item{display:inline-flex;align-items:center;gap:5px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 6px 4px 10px;font-size:0.7188rem;margin:3px 3px 0 0}
+.prep-item button{border:0;background:transparent;color:var(--purple);width:19px;height:19px;border-radius:50%;font-weight:900;font-size:0.75rem}
 .prep-item button:hover{background:var(--purple);color:#fff}
-.total-chip{display:inline-block;border:1.5px dashed var(--purple);color:var(--purple);border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:800;margin:3px 3px 0 0}
+.total-chip{display:inline-block;border:1.5px dashed var(--purple);color:var(--purple);border-radius:999px;padding:2px 9px;font-size:0.7188rem;font-weight:800;margin:3px 3px 0 0}
 
 /* ============ 友鄰 ============ */
 .legend{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:12px}
-.legend-card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:9px 12px;font-size:11.5px;color:var(--muted)}
-.legend-card b{display:block;color:var(--ink);font-size:13px;margin-bottom:1px}
-.gift-line{font-size:11.5px;margin-top:5px;display:flex;gap:5px;flex-wrap:wrap;align-items:baseline}
+.legend-card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:9px 12px;font-size:0.7188rem;color:var(--muted)}
+.legend-card b{display:block;color:var(--ink);font-size:0.8125rem;margin-bottom:1px}
+.gift-line{font-size:0.7188rem;margin-top:5px;display:flex;gap:5px;flex-wrap:wrap;align-items:baseline}
 .gift-line .lab{font-weight:900;color:var(--purple);flex:none}
 .npc-chip{display:inline-flex;align-items:center;gap:4px}
-.npc-avatar{font-size:15px}
+.npc-avatar{font-size:0.9375rem}
 .npc-card .npc-head{display:flex;gap:8px;align-items:center}
-.npc-card .npc-avatar-big{font-size:28px}
-.npc-card .birthday{font-size:11px;color:var(--muted)}
-.npc-note{background:var(--soft2);border:1px dashed var(--line);border-radius:9px;padding:7px 9px;font-size:11px;color:var(--muted);margin-top:8px}
+.npc-card .npc-avatar-big{font-size:1.75rem}
+.npc-card .birthday{font-size:0.6875rem;color:var(--muted)}
+.npc-note{background:var(--soft2);border:1px dashed var(--line);border-radius:9px;padding:7px 9px;font-size:0.6875rem;color:var(--muted);margin-top:8px}
 .host-guide{margin-top:10px;padding:10px 11px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(160deg,var(--soft),var(--soft2))}
-.host-guide .hg-title{font-size:12px;font-weight:900;color:var(--deep);margin:0 0 6px;display:flex;align-items:center;gap:5px}
-.host-guide .hg-row{font-size:11.5px;line-height:1.55;margin:4px 0;color:var(--ink)}
+.host-guide .hg-title{font-size:0.75rem;font-weight:900;color:var(--deep);margin:0 0 6px;display:flex;align-items:center;gap:5px}
+.host-guide .hg-row{font-size:0.7188rem;line-height:1.55;margin:4px 0;color:var(--ink)}
 .host-guide .hg-row b{color:var(--purple)}
 .host-guide .hg-ok{color:var(--green)}
 .host-guide .hg-no{color:var(--red);font-weight:800}
@@ -574,9 +596,9 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(12px,2.5vw,26px) 64px}
   background:linear-gradient(135deg,rgba(60,20,50,.88),rgba(40,22,70,.9),rgba(30,18,55,.92));
   border-color:rgba(183,156,255,.3);
 }
-.gift-tips-card h3{margin:0 0 10px;font-size:16px;font-weight:900;color:var(--deep)}
-.gift-tips-card h4{margin:14px 0 8px;font-size:13.5px;font-weight:900;color:var(--purple)}
-.gift-tips-card ul{margin:0;padding-left:1.15em;font-size:12.5px;line-height:1.7;color:var(--ink)}
+.gift-tips-card h3{margin:0 0 10px;font-size:1rem;font-weight:900;color:var(--deep)}
+.gift-tips-card h4{margin:14px 0 8px;font-size:0.8438rem;font-weight:900;color:var(--purple)}
+.gift-tips-card ul{margin:0;padding-left:1.15em;font-size:0.7812rem;line-height:1.7;color:var(--ink)}
 .gift-tips-card li{margin:4px 0}
 .gift-tips-card .warn{color:var(--red);font-weight:800;background:var(--red-bg);border-radius:6px;padding:1px 6px}
 .gift-tips-card .ok{color:var(--green);font-weight:800}
@@ -584,12 +606,12 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(12px,2.5vw,26px) 64px}
 
 /* ============ 表格 ============ */
 .table-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
-table{width:100%;border-collapse:collapse;min-width:640px;font-size:12.5px}
-thead th{text-align:left;padding:10px 12px;background:var(--purple);color:#fff;font-size:11.5px;letter-spacing:.03em;white-space:nowrap}
+table{width:100%;border-collapse:collapse;min-width:640px;font-size:0.7812rem}
+thead th{text-align:left;padding:10px 12px;background:var(--purple);color:#fff;font-size:0.7188rem;letter-spacing:.03em;white-space:nowrap}
 tbody td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
 tbody tr:last-child td{border-bottom:0}
 tbody tr:hover td{background:var(--soft)}
-.mini-person{display:inline-flex;align-items:center;gap:3px;background:var(--soft);border-radius:999px;padding:1px 7px;font-size:11px;margin:1px 2px}
+.mini-person{display:inline-flex;align-items:center;gap:3px;background:var(--soft);border-radius:999px;padding:1px 7px;font-size:0.6875rem;margin:1px 2px}
 .mini-person.hate{background:var(--red-bg);color:var(--red)}
 .mini-person.love{background:var(--gold-bg);color:var(--gold)}
 
@@ -597,7 +619,7 @@ tbody tr:hover td{background:var(--soft)}
 .subtabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
 /* Plant anchor targets: keep them clear of the sticky topbar when smooth-scrolling */
 [data-plant-target]{scroll-margin-top:100px}
-.subtab{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:11px;padding:7px 13px;font-size:12.5px;font-weight:800}
+.subtab{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:11px;padding:7px 13px;font-size:0.7812rem;font-weight:800}
 .subtab.active{background:var(--purple);color:#fff;border-color:var(--purple)}
 /* Plant page: sticky left sidebar on desktop/tablet, sticky horizontal row on mobile */
 .plant-layout{display:grid;grid-template-columns:178px 1fr;gap:16px;align-items:start;margin-top:12px}
@@ -609,15 +631,15 @@ tbody tr:hover td{background:var(--soft)}
   .plant-sidebar .subtab{flex:none;width:auto;white-space:nowrap}
 }
 .form-legend{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin:10px 0}
-.form-item{display:flex;gap:7px;align-items:flex-start;background:var(--soft);border-radius:9px;padding:6px 9px;font-size:11.5px;color:var(--muted)}
+.form-item{display:flex;gap:7px;align-items:flex-start;background:var(--soft);border-radius:9px;padding:6px 9px;font-size:0.7188rem;color:var(--muted)}
 .form-item b{color:var(--ink);flex:none}
-.mkt{font-size:10px;color:var(--muted);font-weight:600}
+.mkt{font-size:0.625rem;color:var(--muted);font-weight:600}
 .form-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:8px;background:var(--soft);border-radius:9px;padding:6px}
-.form-cell{text-align:center;font-size:10.5px;font-weight:700}
-.form-cell .emoji{font-size:18px;display:block;line-height:1.2}
+.form-cell{text-align:center;font-size:0.6562rem;font-weight:700}
+.form-cell .emoji{font-size:1.125rem;display:block;line-height:1.2}
 .form-cell .price{color:var(--purple);font-weight:900}
 .crop-rainbow{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
-.rainbow-pill{font-size:10.5px;border:1px solid var(--line);border-radius:999px;padding:1px 7px;background:var(--card)}
+.rainbow-pill{font-size:0.6562rem;border:1px solid var(--line);border-radius:999px;padding:1px 7px;background:var(--card)}
 .rainbow-pill b{color:var(--purple);margin-left:3px}
 .plant-card .plant-top{display:flex;gap:10px;align-items:center}
 
@@ -633,18 +655,18 @@ tbody tr:hover td{background:var(--soft)}
   background:linear-gradient(120deg,#5b21b6,#7c3aed 45%,#c026d3 100%);
   box-shadow:var(--shadow-lg);margin-bottom:14px;
 }
-.gacha-banner h2{font-size:24px;margin-bottom:5px}
-.gacha-banner p{color:rgba(255,255,255,.9);font-size:13px;margin:0}
-.gacha-banner .pity{display:inline-flex;gap:7px;align-items:center;margin-top:12px;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800}
+.gacha-banner h2{font-size:1.5rem;margin-bottom:5px}
+.gacha-banner p{color:rgba(255,255,255,.9);font-size:0.8125rem;margin:0}
+.gacha-banner .pity{display:inline-flex;gap:7px;align-items:center;margin-top:12px;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 12px;font-size:0.75rem;font-weight:800}
 .gacha-controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .pull-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:9px;margin-bottom:14px}
 .pull{
   text-align:center;border:1.5px solid var(--line);background:var(--card);border-radius:13px;
-  padding:11px 7px;font-size:11.5px;font-weight:800;animation:pop .32s ease both;
+  padding:11px 7px;font-size:0.7188rem;font-weight:800;animation:pop .32s ease both;
 }
 @keyframes pop{from{opacity:0;transform:scale(.84)}to{opacity:1;transform:scale(1)}}
-.pull .emoji{font-size:28px;display:block}
-.pull .rar{font-size:10px;letter-spacing:.08em;font-weight:900}
+.pull .emoji{font-size:1.75rem;display:block}
+.pull .rar{font-size:0.625rem;letter-spacing:.08em;font-weight:900}
 .pull.SSR{border-color:#f59e0b;background:linear-gradient(160deg,#fff8e7,#ffe5ab);box-shadow:0 8px 20px rgba(245,158,11,.25)}
 .pull.SR{border-color:#a855f7;background:linear-gradient(160deg,#fbf7ff,#eadcff)}
 [data-theme="dark"] .pull.SSR{background:linear-gradient(160deg,#3b2a08,#5c420c)}
@@ -653,63 +675,63 @@ tbody tr:hover td{background:var(--soft)}
 .pull.SR .rar{color:#7c3aed}
 [data-theme="dark"] .pull.SSR .rar{color:#fbbf24}
 .history{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
-.history span{font-size:11px;background:var(--soft);border-radius:7px;padding:2px 7px}
+.history span{font-size:0.6875rem;background:var(--soft);border-radius:7px;padding:2px 7px}
 
 /* ============ 每日清單 ============ */
 .daily-summary{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
-.daily-timer{font-size:12px;color:var(--muted)}
+.daily-timer{font-size:0.75rem;color:var(--muted)}
 .daily-timer b{color:var(--purple)}
 .daily-group{border:1px solid var(--line);border-radius:16px;background:var(--card);margin-bottom:12px;overflow:hidden;box-shadow:var(--shadow)}
 .daily-group-head{display:flex;align-items:center;gap:8px;padding:11px 14px;background:var(--soft);border-bottom:1px solid var(--line)}
-.daily-group-head h3{font-size:14px}
+.daily-group-head h3{font-size:0.875rem}
 .daily-group-head .count{margin-left:auto}
 .daily-tasks{padding:6px 12px 10px}
-.daily-task{display:flex;align-items:flex-start;gap:9px;padding:8px 2px;border-bottom:1px dashed var(--line);font-size:12.5px}
+.daily-task{display:flex;align-items:flex-start;gap:9px;padding:8px 2px;border-bottom:1px dashed var(--line);font-size:0.7812rem}
 .daily-task:last-child{border-bottom:0}
 .daily-task input{width:17px;height:17px;accent-color:var(--purple);flex:none;margin-top:1px}
 .daily-task .task-text{flex:1}
-.daily-task .task-desc{display:block;font-size:11px;color:var(--muted);margin-top:1px}
-.daily-task .mode{font-size:10px;font-weight:800;border-radius:999px;padding:1px 7px;background:var(--soft);border:1px solid var(--line);color:var(--purple);white-space:nowrap}
+.daily-task .task-desc{display:block;font-size:0.6875rem;color:var(--muted);margin-top:1px}
+.daily-task .mode{font-size:0.625rem;font-weight:800;border-radius:999px;padding:1px 7px;background:var(--soft);border:1px solid var(--line);color:var(--purple);white-space:nowrap}
 .daily-task.done .task-text{text-decoration:line-through;color:var(--muted)}
 .bar{height:8px;border-radius:999px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--deep));transition:width .3s}
 
 /* ============ 收集進度 ============ */
 .progress-total{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.progress-total b{font-size:18px;color:var(--purple)}
+.progress-total b{font-size:1.125rem;color:var(--purple)}
 .prog-row{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .prog-row:last-child{border-bottom:0}
-.prog-row .ico{font-size:22px;flex:none}
-.prog-row .name{font-weight:900;min-width:84px;font-size:13px}
-.prog-row .nums{font-size:12px;color:var(--muted);min-width:88px}
+.prog-row .ico{font-size:1.375rem;flex:none}
+.prog-row .name{font-weight:900;min-width:84px;font-size:0.8125rem}
+.prog-row .nums{font-size:0.75rem;color:var(--muted);min-width:88px}
 .prog-row .bar{flex:1;min-width:120px}
-.prog-row .arrow{border:0;background:transparent;color:var(--purple);font-weight:900;font-size:16px}
-.prog-note{font-size:11.5px;color:var(--muted);background:var(--soft);border-radius:9px;padding:8px 12px;margin-top:12px}
+.prog-row .arrow{border:0;background:transparent;color:var(--purple);font-weight:900;font-size:1rem}
+.prog-note{font-size:0.7188rem;color:var(--muted);background:var(--soft);border-radius:9px;padding:8px 12px;margin-top:12px}
 .backup-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 
 /* ============ Modal / Toast ============ */
 .modal{position:fixed;inset:0;z-index:9999;display:flex;justify-content:center;align-items:flex-start;padding:clamp(12px,4vh,50px) 14px;overflow-y:auto;background:rgba(28,9,55,.55);backdrop-filter:blur(7px)}
 .modal[hidden]{display:none}
 .modal-card{width:min(760px,100%);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;position:relative;box-shadow:var(--shadow-lg);animation:pop .25s ease both}
-.modal-close{position:absolute;right:13px;top:13px;border:0;background:var(--soft);color:var(--purple);width:31px;height:31px;border-radius:50%;font-size:15px;font-weight:900}
+.modal-close{position:absolute;right:13px;top:13px;border:0;background:var(--soft);color:var(--purple);width:31px;height:31px;border-radius:50%;font-size:0.9375rem;font-weight:900}
 .modal-close:hover{background:var(--purple);color:#fff}
-.modal-card h2{font-size:20px;margin-bottom:12px}
+.modal-card h2{font-size:1.25rem;margin-bottom:12px}
 .form-cols{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
-label.field{display:flex;flex-direction:column;gap:4px;font-size:11.5px;font-weight:800;color:var(--muted)}
+label.field{display:flex;flex-direction:column;gap:4px;font-size:0.7188rem;font-weight:800;color:var(--muted)}
 label.field input,label.field select,label.field textarea{
-  border:1.5px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--bg);color:var(--ink);font-size:12.5px;outline:none;
+  border:1.5px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--bg);color:var(--ink);font-size:0.7812rem;outline:none;
 }
 label.field textarea{min-height:60px;resize:vertical}
 .form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:12px;flex-wrap:wrap}
 .toast{
   position:fixed;left:50%;bottom:22px;transform:translate(-50%,18px);z-index:10000;opacity:0;pointer-events:none;
-  background:var(--dark);color:#fff;border-radius:999px;padding:9px 18px;font-size:12.5px;font-weight:800;
+  background:var(--dark);color:#fff;border-radius:999px;padding:9px 18px;font-size:0.7812rem;font-weight:800;
   box-shadow:0 12px 30px rgba(0,0,0,.3);max-width:92vw;transition:all .22s;text-align:center;
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* ============ Footer ============ */
-.footer{border-top:1px solid var(--line);margin-top:26px;padding:28px 0 16px;text-align:center;color:var(--muted);font-size:12px;line-height:1.8}
+.footer{border-top:1px solid var(--line);margin-top:26px;padding:28px 0 16px;text-align:center;color:var(--muted);font-size:0.75rem;line-height:1.8}
 .footer b{color:var(--purple)}
 .footer-block{max-width:720px;margin:0 auto 22px;text-align:left;padding:0 4px}
 .footer-block h3{
@@ -718,7 +740,7 @@ label.field textarea{min-height:60px;resize:vertical}
 }
 .footer-block h3::before{content:"";width:4px;height:1.1em;border-radius:4px;background:linear-gradient(180deg,var(--btn-a),var(--btn-b))}
 .footer-disclaimer{
-  font-size:12.5px;line-height:1.85;color:var(--muted);
+  font-size:0.7812rem;line-height:1.85;color:var(--muted);
   background:var(--soft);border:1px solid var(--line);border-radius:14px;
   padding:12px 14px;
 }
@@ -731,20 +753,20 @@ label.field textarea{min-height:60px;resize:vertical}
 .footer-feedback textarea{
   width:100%;min-height:96px;resize:vertical;border:1.5px solid var(--line);
   border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--ink);
-  font-size:13.5px;outline:none;line-height:1.55;font-family:inherit;
+  font-size:0.8438rem;outline:none;line-height:1.55;font-family:inherit;
 }
 .footer-feedback textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(124,58,237,.14)}
 .footer-feedback .fb-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
-.footer-feedback .fb-hint{font-size:11.5px;color:var(--muted);margin:0}
-.footer-brand{text-align:center;font-size:12px;color:var(--muted);margin-top:8px;line-height:1.8}
+.footer-feedback .fb-hint{font-size:0.7188rem;color:var(--muted);margin:0}
+.footer-brand{text-align:center;font-size:0.75rem;color:var(--muted);margin-top:8px;line-height:1.8}
 
 /* ============ 響應式 ============ */
 @media (max-width:760px){
   .hero{padding:24px 18px;border-radius:22px}
   .hero-art{opacity:.24;right:8px;width:136px;top:43%}
   .hero-content{max-width:none}
-  .brand .name{max-width:55vw;font-size:13.5px}
-  .top-actions .btn{padding:8px 11px;font-size:12px}
+  .brand .name{max-width:55vw;font-size:0.8438rem}
+  .top-actions .btn{padding:8px 11px;font-size:0.75rem}
   .global-search{order:3;flex-basis:100%;max-width:none}
   .grid{grid-template-columns:1fr}
   .form-grid{grid-template-columns:repeat(3,1fr)}
@@ -763,37 +785,37 @@ label.field textarea{min-height:60px;resize:vertical}
 /* ============ 綜合攻略新增樣式 ============ */
 .guide-route-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 4px}
 .guide-route-head h3{margin:0}
-.route-badge{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--soft);color:var(--deep);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800}
+.route-badge{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--soft);color:var(--deep);border-radius:999px;padding:4px 10px;font-size:0.6875rem;font-weight:800}
 .day-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:12px}
 .day-card{position:relative;background:linear-gradient(180deg,var(--card),var(--soft2));border:1px solid var(--line);border-radius:16px;padding:13px 13px 12px;box-shadow:var(--shadow)}
 .day-card::before{content:"";position:absolute;left:0;top:13px;bottom:13px;width:3px;border-radius:3px;background:linear-gradient(var(--btn-a),var(--btn-b))}
-.day-card .dnum{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:900;letter-spacing:.06em;color:var(--deep);background:var(--purple-bg);border-radius:999px;padding:3px 9px}
-.day-card h4{margin:8px 0 5px;font-size:14px;line-height:1.45}
-.day-card p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.65}
-.day-card .must{display:block;margin-top:7px;color:var(--ink);font-size:12px;font-weight:800}
+.day-card .dnum{display:inline-flex;align-items:center;gap:6px;font-size:0.6875rem;font-weight:900;letter-spacing:.06em;color:var(--deep);background:var(--purple-bg);border-radius:999px;padding:3px 9px}
+.day-card h4{margin:8px 0 5px;font-size:0.875rem;line-height:1.45}
+.day-card p{margin:0;color:var(--muted);font-size:0.7812rem;line-height:1.65}
+.day-card .must{display:block;margin-top:7px;color:var(--ink);font-size:0.75rem;font-weight:800}
 .day-card .must b{color:var(--purple)}
-.route-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12.5px}
+.route-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:0.7812rem}
 .route-table th,.route-table td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
-.route-table th{background:var(--soft);color:var(--deep);font-size:11px}
+.route-table th{background:var(--soft);color:var(--deep);font-size:0.6875rem}
 .crab-layout{display:grid;grid-template-columns:1.18fr .82fr;gap:14px;align-items:start}
 .crab-art{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#efe4ff,#ffffff);min-height:220px;display:flex;align-items:center;justify-content:center}
 .crab-art svg{display:block;width:100%;height:auto}
-.crab-note{background:var(--soft);border:1px dashed var(--deep);border-radius:14px;padding:11px 13px;margin-top:12px;font-size:12.5px;color:var(--muted)}
+.crab-note{background:var(--soft);border:1px dashed var(--deep);border-radius:14px;padding:11px 13px;margin-top:12px;font-size:0.7812rem;color:var(--muted)}
 .crab-note b{color:var(--deep)}
 .crab-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:9px;margin:12px 0 0}
 .crab-step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:0 4px 14px rgba(91,33,182,.06)}
-.crab-step .n{display:inline-flex;width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--btn-a),var(--btn-b));color:#fff;font-size:11px;font-weight:900;margin-right:6px}
-.crab-step b{font-size:12.5px}
-.crab-step p{margin:4px 0 0;color:var(--muted);font-size:12px;line-height:1.6}
+.crab-step .n{display:inline-flex;width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--btn-a),var(--btn-b));color:#fff;font-size:0.6875rem;font-weight:900;margin-right:6px}
+.crab-step b{font-size:0.7812rem}
+.crab-step p{margin:4px 0 0;color:var(--muted);font-size:0.75rem;line-height:1.6}
 .sea-cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:10px}
 .sea-cat{border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:var(--soft2)}
-.sea-cat b{font-size:12px;color:var(--deep)}
-.sea-cat span{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
-.sea-tip{font-size:12px;line-height:1.65;color:var(--muted);margin:0 0 8px}
+.sea-cat b{font-size:0.75rem;color:var(--deep)}
+.sea-cat span{display:block;color:var(--muted);font-size:0.7188rem;margin-top:2px}
+.sea-tip{font-size:0.75rem;line-height:1.65;color:var(--muted);margin:0 0 8px}
 .sea-tip b{color:var(--ink)}
 .photo-zone{border:1px solid var(--line);border-radius:18px;padding:13px;background:linear-gradient(160deg,var(--soft),var(--card));margin-top:12px}
-.photo-zone h4{margin:0 0 4px;font-size:14px}
-.photo-zone .paste-tip{font-size:12px;color:var(--muted);margin:0 0 10px}
+.photo-zone h4{margin:0 0 4px;font-size:0.875rem}
+.photo-zone .paste-tip{font-size:0.75rem;color:var(--muted);margin:0 0 10px}
 .photo-zone .paste-tip b{color:var(--deep)}
 .photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
 .photo-slot-wrap{min-width:0}
@@ -802,27 +824,27 @@ label.field textarea{min-height:60px;resize:vertical}
 .photo-slot.active{outline:3px solid var(--purple);outline-offset:2px}
 .photo-slot img{display:block;width:100%;height:100%;object-fit:cover}
 .photo-slot .ph-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--muted);padding:10px;text-align:center}
-.photo-slot .ph-empty .cam{font-size:30px;line-height:1}
-.photo-slot .ph-empty b{font-size:12px;color:var(--deep)}
-.photo-slot .ph-empty small{font-size:11px;line-height:1.5}
-.photo-slot .ph-label{position:absolute;left:8px;bottom:8px;background:rgba(36,21,54,.78);color:#fff;border-radius:8px;padding:3px 7px;font-size:10.5px;font-weight:800}
-.photo-tools{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:6px;font-size:10.5px;color:var(--muted)}
-.photo-tools button{border:1px solid var(--line);background:var(--card);color:var(--deep);border-radius:8px;padding:4px 7px;font-size:10.5px;font-weight:800}
+.photo-slot .ph-empty .cam{font-size:1.875rem;line-height:1}
+.photo-slot .ph-empty b{font-size:0.75rem;color:var(--deep)}
+.photo-slot .ph-empty small{font-size:0.6875rem;line-height:1.5}
+.photo-slot .ph-label{position:absolute;left:8px;bottom:8px;background:rgba(36,21,54,.78);color:#fff;border-radius:8px;padding:3px 7px;font-size:0.6562rem;font-weight:800}
+.photo-tools{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:6px;font-size:0.6562rem;color:var(--muted)}
+.photo-tools button{border:1px solid var(--line);background:var(--card);color:var(--deep);border-radius:8px;padding:4px 7px;font-size:0.6562rem;font-weight:800}
 .photo-tools button:hover{background:var(--soft)}
 .photo-tools .danger{color:var(--red)}
-.guide-callout{display:flex;gap:9px;align-items:flex-start;background:var(--gold-bg);border:1px solid rgba(180,83,9,.25);border-radius:14px;padding:10px 12px;margin-top:10px;font-size:12px;color:var(--ink)}
-.guide-callout .ico{font-size:20px;line-height:1.2}
+.guide-callout{display:flex;gap:9px;align-items:flex-start;background:var(--gold-bg);border:1px solid rgba(180,83,9,.25);border-radius:14px;padding:10px 12px;margin-top:10px;font-size:0.75rem;color:var(--ink)}
+.guide-callout .ico{font-size:1.25rem;line-height:1.2}
 .guide-callout b{color:var(--gold)}
 .catalog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0 4px}
 .catalog-stat{border:1px solid var(--line);background:var(--soft2);border-radius:12px;padding:9px 11px}
-.catalog-stat b{font-size:18px;color:var(--deep);display:block;line-height:1.2}
-.catalog-stat span{font-size:11px;color:var(--muted)}
+.catalog-stat b{font-size:1.125rem;color:var(--deep);display:block;line-height:1.2}
+.catalog-stat span{font-size:0.6875rem;color:var(--muted)}
 .wiki-list{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:9px;background:var(--card)}
-.wiki-list summary{cursor:pointer;font-weight:900;color:var(--deep);font-size:13px;padding:2px 0}
-.wiki-list summary span{color:var(--muted);font-weight:600;font-size:11px}
+.wiki-list summary{cursor:pointer;font-weight:900;color:var(--deep);font-size:0.8125rem;padding:2px 0}
+.wiki-list summary span{color:var(--muted);font-weight:600;font-size:0.6875rem}
 .namecloud{display:flex;flex-wrap:wrap;gap:5px;max-height:300px;overflow:auto;margin-top:9px;padding-right:3px}
-.namecloud span{border:1px solid var(--line);background:var(--soft2);color:var(--ink);border-radius:7px;padding:3px 7px;font-size:11px;line-height:1.4}
-.source-line{font-size:11.5px;color:var(--muted);line-height:1.65;margin-top:9px;word-break:break-all}
+.namecloud span{border:1px solid var(--line);background:var(--soft2);color:var(--ink);border-radius:7px;padding:3px 7px;font-size:0.6875rem;line-height:1.4}
+.source-line{font-size:0.7188rem;color:var(--muted);line-height:1.65;margin-top:9px;word-break:break-all}
 .source-line a{color:var(--purple);text-decoration:underline}
 @media(max-width:760px){
  .crab-layout{grid-template-columns:1fr}
@@ -1018,7 +1040,7 @@ main, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast{
 .lang-wrap{ position: relative; }
 .lang-btn{
   border:1.5px solid var(--line); background:var(--card); color:var(--purple);
-  border-radius:999px; padding:8px 14px; font-weight:800; font-size:13px;
+  border-radius:999px; padding:8px 14px; font-weight:800; font-size:0.8125rem;
   display:inline-flex; align-items:center; gap:6px;
   box-shadow:0 4px 14px rgba(124,58,237,.12);
 }
@@ -1031,13 +1053,13 @@ main, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast{
 .lang-menu[hidden]{ display:none; }
 .lang-menu button{
   display:block; width:100%; text-align:right; border:0; background:transparent;
-  color:var(--ink); border-radius:10px; padding:9px 12px; font-weight:700; font-size:13px;
+  color:var(--ink); border-radius:10px; padding:9px 12px; font-weight:700; font-size:0.8125rem;
 }
 .lang-menu button:hover, .lang-menu button.active{ background:var(--soft); color:var(--purple); }
 .font-size-bar{ display:flex; gap:4px; align-items:center; }
 .font-size-bar button{
   width:28px; height:28px; border-radius:8px; border:1.4px solid var(--line);
-  background:var(--card); color:var(--purple); font-weight:900; font-size:11px;
+  background:var(--card); color:var(--purple); font-weight:900; font-size:0.6875rem;
   display:grid; place-items:center;
 }
 .font-size-bar button.active{ background:var(--purple); color:#fff; border-color:var(--purple); }
@@ -1065,7 +1087,7 @@ main, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast{
 .stat b{font-size:0.9rem}
 
 .breed-table th{background:linear-gradient(135deg,var(--btn-a),var(--btn-b));color:#fff;font-weight:800;white-space:nowrap}
-.breed-table td{vertical-align:top;font-size:12.5px;line-height:1.55}
+.breed-table td{vertical-align:top;font-size:0.7812rem;line-height:1.55}
 .breed-layouts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:720px){.breed-layouts{grid-template-columns:1fr}}
 .breed-grid{
@@ -1074,7 +1096,7 @@ main, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast{
 }
 .breed-grid span{
   aspect-ratio:1;display:grid;place-items:center;border-radius:8px;
-  font-weight:900;font-size:13px;border:1px solid var(--line);
+  font-weight:900;font-size:0.8125rem;border:1px solid var(--line);
 }
 .breed-grid .bg0{background:#f3f4f6;color:#6b7280}
 .breed-grid .bg1{background:#ddd6fe;color:#5b21b6}
@@ -1087,7 +1109,7 @@ main, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast{
 .islet-global .global-block{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
 .islet-global .global-block:first-of-type{border-top:none;padding-top:0}
 .dew-link{color:var(--purple);font-weight:900;text-decoration:underline;text-underline-offset:2px}
-.map-ascii{white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;line-height:1.45;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px;overflow-x:auto}
+.map-ascii{white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:0.6875rem;line-height:1.45;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px;overflow-x:auto}
 .tip-list{margin:8px 0 0;padding-left:1.2em;line-height:1.55}
 .tip-list li{margin:4px 0}
 .islet-warn{background:rgba(220,38,38,.12);border:1.5px solid #dc2626;color:#b91c1c;border-radius:12px;padding:12px 14px;font-weight:800;line-height:1.5;margin-bottom:12px}
@@ -1101,13 +1123,13 @@ main, .tab-nav, .view, .hero, .panel, .card, .modal-card, .toast{
 .collapse-sum::-webkit-details-marker{display:none}
 .collapse-sum::before{content:'▸'; color:var(--purple); transition:transform .15s}
 details[open] > .collapse-sum::before{transform:rotate(90deg)}
-.collapse-hint{margin-left:auto;font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap;flex:0 0 auto}
+.collapse-hint{margin-left:auto;font-size:0.6875rem;font-weight:700;color:var(--muted);white-space:nowrap;flex:0 0 auto}
 .panel > summary.panel-title{list-style:none;cursor:pointer}
 .panel > summary.panel-title::-webkit-details-marker{display:none}
 .collapse-body{margin-top:10px}
 .wiki-jump,.wiki-tag{cursor:pointer;color:var(--purple);font-weight:800;text-decoration:underline;text-underline-offset:2px}
 .tag.wiki-tag{text-decoration:none;border-bottom:1px dashed var(--purple)}
-.npc-encounter-tip{font-size:11px;color:var(--muted);font-weight:700;margin-top:2px;line-height:1.35}
+.npc-encounter-tip{font-size:0.6875rem;color:var(--muted);font-weight:700;margin-top:2px;line-height:1.35}
 
 
 
@@ -1120,7 +1142,7 @@ details[open] > .collapse-sum::before{transform:rotate(90deg)}
   pointer-events:auto !important; position:relative; z-index:5;
   appearance:none; border:1.5px solid rgba(255,255,255,.55);
   background:linear-gradient(135deg,#fb7185,#e11d48);
-  color:#fff; font-weight:900; font-size:12px; letter-spacing:.02em;
+  color:#fff; font-weight:900; font-size:0.75rem; letter-spacing:.02em;
   padding:6px 14px; border-radius:999px; cursor:pointer;
   box-shadow:0 6px 18px rgba(225,29,72,.35);
   display:inline-flex; align-items:center; gap:4px;
@@ -1134,9 +1156,9 @@ details[open] > .collapse-sum::before{transform:rotate(90deg)}
 .snow-guide .warn-line{ color:var(--red); font-weight:800; background:var(--red-bg); border-radius:8px; padding:2px 8px; display:inline; }
 .snow-npc-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin-top:10px; }
 .snow-npc-card{ background:var(--soft2); border:1px solid var(--line); border-radius:14px; padding:12px 14px; }
-.snow-npc-card h4{ margin:0 0 6px; font-size:14px; }
-.snow-npc-card p{ margin:0 0 10px; font-size:12.5px; color:var(--muted); line-height:1.6; }
-.snow-guide-list{ margin:8px 0 0; padding-left:1.2em; font-size:13px; line-height:1.75; }
+.snow-npc-card h4{ margin:0 0 6px; font-size:0.875rem; }
+.snow-npc-card p{ margin:0 0 10px; font-size:0.7812rem; color:var(--muted); line-height:1.6; }
+.snow-guide-list{ margin:8px 0 0; padding-left:1.2em; font-size:0.8125rem; line-height:1.75; }
 .snow-guide-list li{ margin:6px 0; }
 .snow-guide-actions{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
 .daily-group.snow-daily{
@@ -1150,59 +1172,99 @@ details[open] > .collapse-sum::before{transform:rotate(90deg)}
   background:linear-gradient(135deg,rgba(30,58,138,.35),rgba(76,29,149,.3));
 }
 .daily-group-head .snow-guide-link{
-  margin-left:8px; font-size:11.5px; font-weight:800; color:var(--blue);
+  margin-left:8px; font-size:0.7188rem; font-weight:800; color:var(--blue);
   text-decoration:underline; text-underline-offset:2px; cursor:pointer;
 }
 
-/* ============ 攻略頁左側懸浮膠囊導覽 ============ */
+/* ============ 攻略頁左側懸浮膠囊導覽（fixed 於視窗，不依附 view 滾動） ============ */
 .guide-sticky-nav{
-  position:fixed; left:14px; top:50%; transform:translateY(-50%);
-  z-index:850; display:flex; flex-direction:column; gap:8px;
-  width:148px; max-width:148px;
-  pointer-events:auto;
+  position: fixed !important;
+  left: 1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 920;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 9.25rem;
+  max-width: 9.25rem;
+  pointer-events: auto;
+  margin: 0;
+  padding: 0;
 }
-.guide-sticky-nav[hidden]{display:none!important}
+.guide-sticky-nav[hidden]{ display: none !important; }
 .guide-sticky-btn{
-  appearance:none; border:1.5px solid rgba(167,139,250,.55);
-  background:rgba(255,255,255,.92); color:#5b21b6; font-weight:800; font-size:11.5px;
-  padding:8px 10px; border-radius:999px; cursor:pointer; text-align:center;
-  box-shadow:0 6px 18px rgba(91,33,182,.14); backdrop-filter:blur(8px);
-  line-height:1.35; transition:transform .15s, filter .15s, background .15s;
-  width:100%; box-sizing:border-box;
+  appearance: none;
+  border: 1.5px solid rgba(167,139,250,.55);
+  background: rgba(255,255,255,.94);
+  color: #5b21b6;
+  font-weight: 800;
+  font-size: 0.7188rem;
+  padding: 0.5rem 0.625rem;
+  border-radius: 999px;
+  cursor: pointer;
+  text-align: center;
+  box-shadow: 0 0.375rem 1.125rem rgba(91,33,182,.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  line-height: 1.35;
+  transition: transform .15s, filter .15s, background .15s;
+  width: 100%;
+  box-sizing: border-box;
 }
-.guide-sticky-btn:hover{ transform:translateY(-2px); filter:brightness(1.05); background:#ede9fe; }
+.guide-sticky-btn:hover{ transform: translateY(-2px); filter: brightness(1.05); background: #ede9fe; }
 [data-theme="dark"] .guide-sticky-btn{
-  background:rgba(30,17,54,.92); color:#ede9fe; border-color:rgba(183,156,255,.35);
+  background: rgba(30,17,54,.94);
+  color: #ede9fe;
+  border-color: rgba(183,156,255,.35);
 }
-/* Desktop: leave space so sticky pills never cover main guide content */
-@media (min-width:1024px){
+@media (min-width: 1024px){
   #view-guide.active{
-    padding-left:170px;
-    box-sizing:border-box;
+    padding-left: 11rem;
+    box-sizing: border-box;
   }
   #view-guide.active .section-head,
   #view-guide.active #guideTopics,
   #view-guide.active #guideContent,
   #view-guide.active #personalNotePanel,
   #view-guide.active .bottom-add{
-    max-width:100%;
+    max-width: 100%;
   }
 }
-/* Narrow screens: horizontal sticky bar under topbar, no overlap */
-@media (max-width:1023px){
-  .guide-sticky-nav{
-    position:sticky; top:56px; left:auto; right:auto; transform:none;
-    flex-direction:row; flex-wrap:nowrap; width:auto; max-width:none;
-    margin:0 0 12px; z-index:40;
-    overflow-x:auto; -webkit-overflow-scrolling:touch;
-    gap:8px; padding:6px 2px 8px;
+/* 手機／平板：底部固定橫列，不遮擋主內文閱讀 */
+@media (max-width: 1023px){
+  .guide-sticky-nav:not([hidden]){
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: auto !important;
+    bottom: 0.65rem !important;
+    transform: none !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap;
+    width: auto !important;
+    max-width: none !important;
+    justify-content: center;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0.4rem 0.6rem;
+    z-index: 950;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    pointer-events: none;
   }
-  .guide-sticky-btn{
-    flex:0 0 auto; width:auto; white-space:nowrap;
-    font-size:11px; padding:6px 12px;
+  .guide-sticky-nav:not([hidden]) .guide-sticky-btn{
+    pointer-events: auto;
+    flex: 0 0 auto;
+    width: auto;
+    white-space: nowrap;
+    font-size: 0.6875rem;
+    padding: 0.4rem 0.7rem;
+    box-shadow: 0 0.25rem 0.9rem rgba(91,33,182,.28);
   }
-  #view-guide.active{ padding-left:0; }
+  #view-guide.active{ padding-left: 0; padding-bottom: 3.75rem; }
 }
+
 .guide-collapse-block{ margin-bottom:14px; }
 .guide-collapse-block > summary.guide-sum{
   list-style:none; cursor:pointer; display:flex; align-items:center; gap:10px; flex-wrap:wrap;
@@ -1211,9 +1273,84 @@ details[open] > .collapse-sum::before{transform:rotate(90deg)}
 .guide-collapse-block > summary.guide-sum::-webkit-details-marker{display:none}
 .guide-collapse-block > summary.guide-sum::before{content:'▸'; color:var(--purple); transition:transform .15s}
 .guide-collapse-block[open] > summary.guide-sum::before{transform:rotate(90deg)}
-.guide-collapse-block .collapse-hint{ margin-left:auto; font-size:11px; font-weight:700; color:var(--muted); white-space:nowrap; }
-.guide-tips-list{ margin:8px 0 0; padding-left:1.2em; font-size:13px; line-height:1.75; }
+.guide-collapse-block .collapse-hint{ margin-left:auto; font-size:0.6875rem; font-weight:700; color:var(--muted); white-space:nowrap; }
+.guide-tips-list{ margin:8px 0 0; padding-left:1.2em; font-size:0.8125rem; line-height:1.75; }
 .guide-tips-list li{ margin:8px 0; }
+
+/* 冷／溫／熱知識卡片 */
+.knowledge-grid{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.875rem;
+  margin-top: 0.75rem;
+}
+@media (min-width: 900px){
+  .knowledge-grid{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.knowledge-card{
+  border-radius: 1rem;
+  border: 1.5px solid var(--line);
+  padding: 0.875rem 1rem;
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.knowledge-card h4{
+  margin: 0 0 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+.knowledge-card ul{
+  margin: 0;
+  padding-left: 1.1em;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+.knowledge-card li{ margin: 0.4rem 0; }
+.knowledge-card.cold{
+  background: linear-gradient(160deg, rgba(224,242,254,.95), rgba(237,233,254,.75));
+  border-color: rgba(56,189,248,.45);
+}
+.knowledge-card.cold h4{ color: #0369a1; }
+.knowledge-card.warm{
+  background: linear-gradient(160deg, rgba(255,247,237,.98), rgba(254,243,199,.85));
+  border-color: rgba(251,146,60,.4);
+}
+.knowledge-card.warm h4{ color: #c2410c; }
+.knowledge-card.hot{
+  background: linear-gradient(160deg, rgba(254,226,226,.95), rgba(252,231,243,.88));
+  border-color: rgba(244,63,94,.4);
+}
+.knowledge-card.hot h4{ color: #be123c; }
+
+.hero-rand-tip{
+  color: rgba(255,255,255,.92);
+  text-shadow: 0 1px 2px rgba(0,0,0,.2);
+  border-left: 3px solid rgba(255,255,255,.55);
+  padding-left: 0.55rem;
+  transition: opacity .2s;
+}
+.hero-rand-tip:hover{ opacity: 1; }
+
+[data-theme="dark"] .knowledge-card.cold{
+  background: linear-gradient(160deg, rgba(12,40,70,.9), rgba(30,20,60,.88));
+  border-color: rgba(56,189,248,.3);
+}
+[data-theme="dark"] .knowledge-card.cold h4{ color: #7dd3fc; }
+[data-theme="dark"] .knowledge-card.warm{
+  background: linear-gradient(160deg, rgba(60,35,15,.9), rgba(50,30,20,.88));
+  border-color: rgba(251,146,60,.3);
+}
+[data-theme="dark"] .knowledge-card.warm h4{ color: #fdba74; }
+[data-theme="dark"] .knowledge-card.hot{
+  background: linear-gradient(160deg, rgba(60,15,25,.92), rgba(50,15,40,.9));
+  border-color: rgba(244,63,94,.3);
+}
+[data-theme="dark"] .knowledge-card.hot h4{ color: #fda4af; }
+
 
 /* 兌換碼「新」角標：浮在卡片外緣 */
 #codeGrid .card,
@@ -1229,7 +1366,7 @@ details[open] > .collapse-sum::before{transform:rotate(90deg)}
   display:inline-flex !important;
   align-items:center;
   gap:3px;
-  font-size:11px !important;
+  font-size:0.6875rem !important;
   font-weight:900 !important;
   color:#7c3aed !important;
   background:#fff !important;
@@ -1247,33 +1384,33 @@ details[open] > .collapse-sum::before{transform:rotate(90deg)}
 }
 .npc-skill-tags{ display:inline-flex; flex-wrap:wrap; gap:6px; margin-left:8px; vertical-align:middle; }
 .npc-skill-tag{
-  display:inline-flex; align-items:center; gap:3px; font-size:10.5px; font-weight:800;
+  display:inline-flex; align-items:center; gap:3px; font-size:0.6562rem; font-weight:800;
   border-radius:999px; padding:2px 8px; border:1px solid var(--line);
 }
 .npc-skill-tag.ok{ background:var(--green-bg); color:var(--green); }
 .npc-skill-tag.no{ background:var(--red-bg); color:var(--red); }
-.npc-role-block{ font-size:12px; line-height:1.65; margin-top:8px; color:var(--ink); }
+.npc-role-block{ font-size:0.75rem; line-height:1.65; margin-top:8px; color:var(--ink); }
 .npc-role-block b{ color:var(--purple); }
 
 /* ============ 純農作物種植／異變培育攻略 ============ */
 .crop-guide.panel{padding:0;overflow:hidden;scroll-margin-top:124px}
 .crop-guide > summary{
   list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
-  padding:13px 17px;font-weight:900;font-size:14.5px;
+  padding:13px 17px;font-weight:900;font-size:0.9062rem;
   background:linear-gradient(180deg,var(--soft2),var(--card));border-bottom:1px solid var(--line);
 }
 .crop-guide > summary::-webkit-details-marker{display:none}
 .crop-guide > summary .cg-arrow{color:var(--purple);font-weight:900;transition:transform .16s;display:inline-block}
 .crop-guide[open] > summary .cg-arrow{transform:rotate(90deg)}
-.crop-guide > summary .hint{margin-left:auto;font-size:11px;font-weight:700;color:var(--muted)}
+.crop-guide > summary .hint{margin-left:auto;font-size:0.6875rem;font-weight:700;color:var(--muted)}
 .crop-guide-body{padding:14px 17px 16px}
-.crop-guide-body h3{margin:18px 0 8px;font-size:14.5px;font-weight:900;color:var(--deep);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.crop-guide-body h3{margin:18px 0 8px;font-size:0.9062rem;font-weight:900;color:var(--deep);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 [data-theme="dark"] .crop-guide-body h3{color:var(--purple)}
 .crop-guide-body h3:first-of-type{margin-top:6px}
-.crop-guide-body h4{margin:14px 0 6px;font-size:13px;font-weight:900;color:var(--ink)}
-.crop-guide-body p{font-size:13px;line-height:1.75;margin:7px 0}
+.crop-guide-body h4{margin:14px 0 6px;font-size:0.8125rem;font-weight:900;color:var(--ink)}
+.crop-guide-body p{font-size:0.8125rem;line-height:1.75;margin:7px 0}
 .crop-guide-body .crop-lead{color:var(--muted)}
-.crop-guide-body ul,.crop-guide-body ol{margin:8px 0;padding-left:1.4rem;font-size:13px;line-height:1.78}
+.crop-guide-body ul,.crop-guide-body ol{margin:8px 0;padding-left:1.4rem;font-size:0.8125rem;line-height:1.78}
 .crop-guide-body li{margin:5px 0}
 .crop-guide-body li > ul{list-style:circle;padding-left:1.2rem}
 .crop-guide-body strong{color:var(--deep);font-weight:900}
@@ -1281,12 +1418,12 @@ details[open] > .collapse-sum::before{transform:rotate(90deg)}
 .crop-guide-body code{
   font-family:ui-monospace,SFMono-Regular,Consolas,"Courier New",monospace;
   background:var(--soft);border:1px solid var(--line);border-radius:6px;
-  padding:1px 5px;font-size:11.5px;color:var(--deep);white-space:nowrap;
+  padding:1px 5px;font-size:0.7188rem;color:var(--deep);white-space:nowrap;
 }
 [data-theme="dark"] .crop-guide-body code{color:var(--ink)}
 .crop-guide-body .crop-tip{
   background:var(--gold-bg);border:1px solid rgba(180,83,9,.3);border-left:4px solid #f59e0b;
-  border-radius:0 12px 12px 0;padding:11px 14px;margin:12px 0;font-size:12.5px;line-height:1.7;color:var(--ink);
+  border-radius:0 12px 12px 0;padding:11px 14px;margin:12px 0;font-size:0.7812rem;line-height:1.7;color:var(--ink);
 }
 .crop-guide-body .crop-tip strong{color:var(--gold)}
 .plot-row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;margin:10px 0 2px}
@@ -1297,10 +1434,10 @@ details[open] > .collapse-sum::before{transform:rotate(90deg)}
 .plot-pair{display:grid;grid-template-columns:repeat(2,minmax(132px,1fr));gap:10px;width:min(356px,100%)}
 .plot-pair .plot{width:100%}
 .plot-cell{
-  aspect-ratio:1/1;display:grid;place-items:center;font-size:16px;line-height:1;text-align:center;
+  aspect-ratio:1/1;display:grid;place-items:center;font-size:1rem;line-height:1;text-align:center;
   padding:3px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);
 }
-.plot-cell b{display:block;margin-top:2px;font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.plot-cell b{display:block;margin-top:2px;font-size:0.625rem;font-weight:800;color:var(--muted);letter-spacing:.02em}
 .plot-cell.fruit{background:var(--green-bg);border-color:rgba(21,128,61,.35)}
 .plot-cell.fruit b{color:var(--green)}
 .plot-cell.mut{background:var(--purple-bg);border-color:var(--purple);box-shadow:inset 0 0 0 2px rgba(124,58,237,.16)}
@@ -1313,17 +1450,17 @@ details[open] > .collapse-sum::before{transform:rotate(90deg)}
 .plot-cell.gold b{color:var(--gold)}
 .plot-cell.void{background:transparent;border-style:dashed;color:var(--muted)}
 .plot-note{flex:1 1 260px;min-width:220px;max-width:560px;background:var(--soft);border-left:3px solid var(--purple);border-radius:0 12px 12px 0;padding:10px 13px}
-.plot-note b{display:block;font-size:12px;font-weight:900;color:var(--purple);margin-bottom:4px}
-.plot-note p{margin:0;font-size:12.5px;line-height:1.7;color:var(--muted)}
-.plot-note code{font-size:11px}
-.plot-legend{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:11.5px;color:var(--muted);font-weight:700;align-items:center}
+.plot-note b{display:block;font-size:0.75rem;font-weight:900;color:var(--purple);margin-bottom:4px}
+.plot-note p{margin:0;font-size:0.7812rem;line-height:1.7;color:var(--muted)}
+.plot-note code{font-size:0.6875rem}
+.plot-legend{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:0.7188rem;color:var(--muted);font-weight:700;align-items:center}
 .grid-diagram{
   white-space:pre;overflow-x:auto;margin:8px 0;padding:10px 13px;
   border:1px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);
-  font-family:ui-monospace,SFMono-Regular,Consolas,"Courier New",monospace;font-size:12px;line-height:1.55;
+  font-family:ui-monospace,SFMono-Regular,Consolas,"Courier New",monospace;font-size:0.75rem;line-height:1.55;
 }
 .crop-guide-body .table-wrap table{min-width:520px}
-.crop-guide-body .cg-sec .collapse-sum{font-size:14px;align-items:flex-start;padding:6px 0}
+.crop-guide-body .cg-sec .collapse-sum{font-size:0.875rem;align-items:flex-start;padding:6px 0}
 .crop-guide-body .cg-sec + .cg-sec{margin-top:2px}
 .crop-guide-body .cg-sec .collapse-body{margin-top:8px}
 #view-plants .panel, #view-plants .crop-guide{max-width:100%;overflow-x:auto}
@@ -1342,7 +1479,7 @@ details[open] > .collapse-sum::before{transform:rotate(90deg)}
 .time-guide-panel > summary{
   list-style:none; cursor:pointer;
   display:flex; align-items:center; gap:8px; flex-wrap:wrap;
-  padding:13px 16px; font-weight:900; font-size:14px; color:var(--ink);
+  padding:13px 16px; font-weight:900; font-size:0.875rem; color:var(--ink);
   background:linear-gradient(135deg,rgba(252,231,243,.75),rgba(237,233,254,.9),rgba(221,214,254,.7));
   border-bottom:1px solid transparent;
 }
@@ -1356,7 +1493,7 @@ details[open] > .collapse-sum::before{transform:rotate(90deg)}
 }
 .time-guide-panel[open] > summary .tg-arrow{ transform:rotate(90deg); }
 .time-guide-panel > summary .tg-hint{
-  margin-left:auto; font-size:11px; font-weight:700; color:var(--muted); white-space:nowrap;
+  margin-left:auto; font-size:0.6875rem; font-weight:700; color:var(--muted); white-space:nowrap;
 }
 .time-guide-body{ padding:14px 16px 16px; }
 .tide-grid{
@@ -1369,22 +1506,22 @@ details[open] > .collapse-sum::before{transform:rotate(90deg)}
 }
 .tide-card .tide-time{
   display:inline-flex; align-items:center; gap:5px;
-  font-size:11px; font-weight:900; letter-spacing:.04em; color:var(--deep);
+  font-size:0.6875rem; font-weight:900; letter-spacing:.04em; color:var(--deep);
   background:var(--purple-bg); border-radius:999px; padding:3px 9px; margin-bottom:6px;
 }
-.tide-card h4{ margin:0 0 6px; font-size:13.5px; font-weight:900; color:var(--ink); }
-.tide-card p{ margin:0; font-size:12.5px; line-height:1.65; color:var(--muted); }
+.tide-card h4{ margin:0 0 6px; font-size:0.8438rem; font-weight:900; color:var(--ink); }
+.tide-card p{ margin:0; font-size:0.7812rem; line-height:1.65; color:var(--muted); }
 .tide-tip{
   background:var(--gold-bg); border:1px solid rgba(180,83,9,.28); border-left:4px solid #f59e0b;
-  border-radius:0 12px 12px 0; padding:11px 13px; font-size:12.5px; line-height:1.7; color:var(--ink);
+  border-radius:0 12px 12px 0; padding:11px 13px; font-size:0.7812rem; line-height:1.7; color:var(--ink);
 }
 .tide-tip b{ color:var(--gold); }
-.time-table{ width:100%; border-collapse:collapse; font-size:12.5px; }
+.time-table{ width:100%; border-collapse:collapse; font-size:0.7812rem; }
 .time-table th,.time-table td{
   border-bottom:1px solid var(--line); padding:9px 8px; text-align:left; vertical-align:top;
 }
 .time-table th{
-  background:var(--soft); color:var(--deep); font-size:11.5px; font-weight:900; white-space:nowrap;
+  background:var(--soft); color:var(--deep); font-size:0.7188rem; font-weight:900; white-space:nowrap;
 }
 .time-table tr:last-child td{ border-bottom:0; }
 .time-table .tt-name{ font-weight:900; color:var(--ink); white-space:nowrap; }
@@ -1392,7 +1529,7 @@ details[open] > .collapse-sum::before{transform:rotate(90deg)}
 .time-table .tt-tip{ color:var(--muted); line-height:1.6; }
 @media (max-width:640px){
   .time-table .tt-name,.time-table .tt-when{ white-space:normal; }
-  .time-guide-panel > summary{ font-size:13px; padding:11px 12px; }
+  .time-guide-panel > summary{ font-size:0.8125rem; padding:11px 12px; }
 }
 
 .jump-banner{
@@ -1400,7 +1537,7 @@ details[open] > .collapse-sum::before{transform:rotate(90deg)}
   margin:0 0 12px; padding:12px 14px; border-radius:16px;
   border:1.5px solid rgba(167,139,250,.4);
   background:linear-gradient(135deg,rgba(252,231,243,.88),rgba(237,233,254,.95),rgba(219,234,254,.85));
-  box-shadow:var(--shadow); font-size:13px; font-weight:700; color:var(--ink); line-height:1.5;
+  box-shadow:var(--shadow); font-size:0.8125rem; font-weight:700; color:var(--ink); line-height:1.5;
 }
 [data-theme="dark"] .jump-banner{
   background:linear-gradient(135deg,rgba(60,20,50,.75),rgba(40,22,70,.85),rgba(20,40,70,.7));
@@ -1408,7 +1545,7 @@ details[open] > .collapse-sum::before{transform:rotate(90deg)}
 }
 .jump-banner .jb-text{ flex:1 1 220px; min-width:0; }
 .jump-banner .jb-btn{
-  flex:none; border:0; border-radius:999px; padding:8px 14px; font-weight:900; font-size:12.5px;
+  flex:none; border:0; border-radius:999px; padding:8px 14px; font-weight:900; font-size:0.7812rem;
   background:linear-gradient(135deg,var(--btn-a),var(--btn-b)); color:#fff;
   box-shadow:0 6px 16px rgba(124,58,237,.28); cursor:pointer;
   display:inline-flex; align-items:center; gap:4px;
@@ -1417,10 +1554,10 @@ details[open] > .collapse-sum::before{transform:rotate(90deg)}
 
 
 .pack-block{ margin:0 0 12px; padding:12px 14px; border-radius:14px; border:1px solid var(--line); background:var(--soft2); }
-.pack-block h4{ margin:0 0 8px; font-size:13.5px; font-weight:900; color:var(--ink); }
+.pack-block h4{ margin:0 0 8px; font-size:0.8438rem; font-weight:900; color:var(--ink); }
 .pack-ok{ background:linear-gradient(160deg,rgba(209,250,229,.55),var(--card)); border-color:rgba(16,185,129,.28); }
 .pack-warn{ background:linear-gradient(160deg,rgba(254,243,199,.55),var(--card)); border-color:rgba(245,158,11,.3); }
-.pack-list{ margin:0; padding-left:1.15em; font-size:12.5px; line-height:1.7; color:var(--muted); }
+.pack-list{ margin:0; padding-left:1.15em; font-size:0.7812rem; line-height:1.7; color:var(--muted); }
 .pack-list li{ margin:0 0 6px; }
 .pack-list b{ color:var(--ink); }
 .pack-kit{ margin-top:4px; }
@@ -1483,7 +1620,7 @@ main, .hero, .view, .tab-nav{ pointer-events: auto; }
   color: var(--purple, #7c3aed);
 }
 #privacyConsentModal .privacy-consent-lead{
-  font-size: 13.5px;
+  font-size: 0.8438rem;
   line-height: 1.55;
   font-weight: 700;
   margin-bottom: 12px;
@@ -1494,13 +1631,13 @@ main, .hero, .view, .tab-nav{ pointer-events: auto; }
 }
 #privacyConsentModal .privacy-consent-card h3{
   margin: 12px 0 4px;
-  font-size: 13.5px;
+  font-size: 0.8438rem;
   font-weight: 800;
   color: var(--purple, #7c3aed);
 }
 #privacyConsentModal .privacy-consent-card p{
   margin: 0 0 6px;
-  font-size: 12.5px;
+  font-size: 0.7812rem;
   line-height: 1.55;
   color: var(--ink, #1f1630);
   opacity: .92;
@@ -1519,7 +1656,7 @@ main, .hero, .view, .tab-nav{ pointer-events: auto; }
   padding: 12px 18px;
   border-radius: 999px;
   font-weight: 900;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: #fff;
   background: linear-gradient(135deg, #a855f7, #7c3aed);
   box-shadow: 0 10px 24px rgba(124,58,237,.35);
@@ -1548,7 +1685,7 @@ html[data-theme="dark"] #privacyConsentModal .privacy-consent-card p{
 #privacyConsentModal .privacy-lang-btn{
   appearance:none; border:1px solid rgba(167,139,250,.45);
   background: rgba(167,139,250,.10); color: var(--purple,#7c3aed);
-  border-radius:999px; padding:4px 10px; font-size:11px; font-weight:800;
+  border-radius:999px; padding:4px 10px; font-size:0.6875rem; font-weight:800;
   cursor:pointer; line-height:1.2;
 }
 #privacyConsentModal .privacy-lang-btn.active,
@@ -1558,7 +1695,7 @@ html[data-theme="dark"] #privacyConsentModal .privacy-consent-card p{
 #privacyConsentModal .privacy-consent-close{
   appearance:none; border:0; width:30px; height:30px; border-radius:50%;
   background: rgba(167,139,250,.15); color: var(--purple,#7c3aed);
-  font-weight:900; font-size:14px; cursor:pointer; flex:none;
+  font-weight:900; font-size:0.875rem; cursor:pointer; flex:none;
 }
 #privacyConsentModal .privacy-consent-close:hover{ background:#7c3aed; color:#fff; }
 #privacyConsentModal .privacy-consent-close[hidden]{ display:none !important; }
@@ -1600,7 +1737,7 @@ html[data-theme="dark"] #privacyConsentModal .privacy-consent-card p{
   line-height: 1.35;
 }
 #dailyCompleteModal .daily-complete-lead{
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.55;
   margin: 0 0 18px;
   opacity: .92;
@@ -1618,7 +1755,7 @@ html[data-theme="dark"] #privacyConsentModal .privacy-consent-card p{
   padding: 12px 18px;
   border-radius: 999px;
   font-weight: 900;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: #fff;
   background: linear-gradient(135deg, #a855f7, #7c3aed);
   box-shadow: 0 10px 24px rgba(124,58,237,.35);
@@ -1639,7 +1776,7 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
 .daily-select-all{
   appearance:none;border:1px solid rgba(167,139,250,.45);
   background:rgba(167,139,250,.12);color:var(--purple,#7c3aed);
-  border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800;
+  border-radius:999px;padding:3px 10px;font-size:0.6875rem;font-weight:800;
   cursor:pointer;line-height:1.3;flex:none;
 }
 .daily-select-all:hover{background:rgba(167,139,250,.22)}
@@ -1662,7 +1799,7 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
 }
 .code-module-title{
   font-weight: 900;
-  font-size: 15px;
+  font-size: 0.9375rem;
   margin: 0 0 10px;
   color: var(--purple, #7c3aed);
 }
@@ -1682,14 +1819,14 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
 
 /* Achievements page: compact tags & body text, match site scale */
 #view-achievements .achieve-card h3{
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 800;
   margin: 0 0 6px;
   font-family: inherit;
 }
 #view-achievements .achieve-tag,
 #view-achievements .tag.achieve-tag{
-  font-size: 11px !important;
+  font-size: 0.6875rem !important;
   font-weight: 500 !important;
   padding: 2px 8px !important;
   border-radius: 999px !important;
@@ -1698,23 +1835,23 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
   cursor: pointer;
 }
 #view-achievements .achieve-kv{
-  font-size: 13px;
+  font-size: 0.8125rem;
   line-height: 1.5;
   font-family: inherit;
 }
 #view-achievements .achieve-kv span{
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 600;
   opacity: .75;
 }
 #view-achievements .achieve-kv b{
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1.5;
   font-family: inherit;
 }
 #view-achievements .achieve-desc{
-  font-size: 13px !important;
+  font-size: 0.8125rem !important;
   line-height: 1.5 !important;
   font-weight: 400 !important;
   font-family: inherit !important;
@@ -1730,7 +1867,7 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
 <!-- ============ 頂部工具列 ============ -->
 <header class="topbar">
   <div class="brand">
-    <div class="logo" style="display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1">🍑</div>
+    <div class="logo" style="display:flex;align-items:center;justify-content:center;font-size:1.375rem;line-height:1">🍑</div>
     <div class="name" data-i18n="brand.name">有毒多汁水蜜桃的星布谷地攻略</div>
   </div>
 
@@ -1743,10 +1880,10 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
 
   <div class="top-actions">
     <div class="font-size-bar" title="文字大小">
-      <button type="button" data-fontsize="14" aria-label="小">A-</button>
-      <button type="button" data-fontsize="16" class="active" aria-label="中">A</button>
-      <button type="button" data-fontsize="18.5" aria-label="大">A+</button>
-      <button type="button" data-fontsize="21" aria-label="特大">A++</button>
+      <button type="button" data-fontsize="87.5" aria-label="小">A-</button>
+      <button type="button" data-fontsize="100" class="active" aria-label="中">A</button>
+      <button type="button" data-fontsize="112.5" aria-label="大">A+</button>
+      <button type="button" data-fontsize="125" aria-label="特大">A++</button>
     </div>
     <button class="btn" type="button" data-action="open-add" data-i18n="btn.add">➕ 新增圖鑑</button>
     <button class="btn ghost" type="button" id="themeBtn" data-action="theme" data-i18n="btn.theme">🌙 黑夜紫模式</button>
@@ -1813,11 +1950,12 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
       <h1><span data-i18n="hero.title1">星布谷地</span></h1>
       <p class="lead" data-i18n="hero.lead">把食譜、友鄰、生物、花卉、樹木、家具、穿搭、兌換碼與每日清單通通收進同一個抽屜：可搜尋、可篩選、可備料計算，也能隨手新增自己的圖鑑筆記。以遊戲內正式資料與公開測試整理為準；所有進度只存在你的瀏覽器。</p>
       <div class="stats" id="statPills"></div>
-      <p class="stat-note" style="margin:8px 0 0;font-size:12px;opacity:.92;font-weight:700"><span id="heroWikiNote">非生物／食材／食譜才會進百科</span></p>
+      <p class="stat-note" style="margin:8px 0 0;font-size:0.75rem;opacity:.92;font-weight:700"><span id="heroWikiNote">非生物／食材／食譜才會進百科</span></p>
+      <p class="hero-rand-tip" id="heroRandTip" role="button" tabindex="0" title="點擊換下一則" style="margin:0.4rem 0 0;font-size:0.75rem;line-height:1.55;opacity:.95;font-weight:700;cursor:pointer;max-width:42rem">你知道嗎? …</p>
     </div>
     <div class="hero-credit" id="heroCredit">
       <div id="heroCreditLine">由 Twitch <a href="https://www.twitch.tv/peachtea0413" target="_blank" rel="noopener noreferrer">有毒多汁水蜜桃(peachtea0413)</a> 製作</div>
-      <div id="heroUpdatedLine">最後更新時間（香港時間）：<span id="heroUpdatedTime">—</span></div>
+      <div id="heroUpdatedLine">最後更新時間（香港時間）：<span id="heroUpdatedTime">2026-12-12 07:31</span></div>
     </div>
   </section>
 
@@ -1841,18 +1979,20 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
     <button class="tab" type="button" data-tab="progress" onclick="window.__goTab && window.__goTab('progress')"><span class="ticon">🏆</span><span data-i18n="tab.progress">桃逃圖鑑</span></button>
   </nav>
 
+  <!-- 攻略左側固定導覽：放在 view 外層，避免父層 overflow / display 影響 fixed -->
+  <nav class="guide-sticky-nav" id="guideStickyNav" aria-label="攻略快速導覽" hidden>
+      <button type="button" class="guide-sticky-btn" data-guide-scroll="guideNewbieAnchor">新手開荒地</button>
+      <button type="button" class="guide-sticky-btn" data-guide-scroll="guideTipsAnchor">冷溫熱知識</button>
+      <button type="button" class="guide-sticky-btn" data-guide-scroll="guideEscapeAnchor">逃課攻略</button>
+      <button type="button" class="guide-sticky-btn" data-guide-scroll="lukaGrowthPanel">露卡樹等級獎勵</button>
+  </nav>
+
   <!-- ============ 綜合攻略 ============ -->
   <section class="view active" id="view-guide" data-view="guide">
     <div class="section-head">
       <h2><span data-i18n="guide.h2">🍑 本該桃過的坑</span> <em data-i18n="guide.sub">· 前七天、抓蟹與避坑</em></h2>
       <p>先看「新手攻略前七天路線」，再看抓蟹／趕海生物、避坑與進階。內容整理自遊戲內實測與官方公開資訊；版本不同以遊戲內顯示為準。</p>
     </div>
-    <nav class="guide-sticky-nav" id="guideStickyNav" aria-label="攻略快速導覽">
-      <button type="button" class="guide-sticky-btn" data-guide-scroll="guideNewbieAnchor">新手開荒地</button>
-      <button type="button" class="guide-sticky-btn" data-guide-scroll="guideTipsAnchor">桃告訴你：小知識</button>
-      <button type="button" class="guide-sticky-btn" data-guide-scroll="guideEscapeAnchor">逃課攻略</button>
-      <button type="button" class="guide-sticky-btn" data-guide-scroll="lukaGrowthPanel">露卡樹等級獎勵</button>
-    </nav>
     <div class="chips" id="guideTopics" style="margin-bottom:14px"></div>
     <div id="guideContent"></div>
     <div class="panel" id="personalNotePanel" style="margin-top:12px">
@@ -2075,8 +2215,9 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
     </div>
     <div class="legend" id="giftLegend"></div>
     <div class="panel">
-      <div class="toolbar" style="margin-bottom:10px">
-        <input class="search-input" id="giftSearch" data-view="gifts" type="search" placeholder="搜尋友鄰、擅長／不擅長、自家星球／星海旅行…">
+      <div class="toolbar" style="margin-bottom:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <input class="search-input" id="giftSearch" data-view="gifts" type="search" placeholder="搜尋友鄰、擅長／不擅長、自家星球／星海旅行…" style="flex:1 1 220px;min-width:160px">
+        <button type="button" class="btn ghost small" id="giftClearFilters" data-action="clear-gift-filters" title="清空搜尋與所有已選標籤">↺ 清空所有已選標籤</button>
       </div>
       <div class="chips" id="npcChips"></div>
       <div class="filter-line" style="margin-top:10px">
@@ -2088,10 +2229,9 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
           <button class="chip" type="button" data-npc-skill="捕蟲">擅長：捕蟲</button>
           <button class="chip" type="button" data-npc-skill="採礦">擅長：採礦</button>
           <button class="chip" type="button" data-npc-skill="趕海">擅長：趕海</button>
-          <button class="chip" type="button" data-npc-skill="採集">擅長：採集</button>
-          <button class="chip" type="button" data-npc-skill="探索">擅長：探索</button>
-          <button class="chip" type="button" data-npc-skill="手作">擅長：手作兌換</button>
-          <button class="chip" type="button" data-npc-skill="生態">擅長：生態鑑定</button>
+          <button class="chip" type="button" data-npc-skill="伐木敲擊">擅長：伐木敲擊</button>
+          <button class="chip" type="button" data-npc-skill="草木採集">擅長：草木採集</button>
+          <button class="chip" type="button" data-npc-skill="星海探索">擅長：星海探索</button>
         </div>
       </div>
     </div>
@@ -2574,7 +2714,7 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
     </details>
 
     <details class="panel" id="flowerBreedPanel" data-plant-target="flowers-hybrids" style="margin-bottom:12px">
-      <summary class="panel-title collapse-sum" style="font-size:14.5px;padding:0"><span>🌸 花卉育種與雜交指南</span><span class="tag gold">完整配方總表</span><span class="collapse-hint">點擊展開／收合</span></summary>
+      <summary class="panel-title collapse-sum" style="font-size:0.9062rem;padding:0"><span>🌸 花卉育種與雜交指南</span><span class="tag gold">完整配方總表</span><span class="collapse-hint">點擊展開／收合</span></summary>
       <p class="note" style="margin-top:8px">異色：不同色相鄰並留空格給新芽；同色自交：同色相鄰／棋盤格。每日澆水（雨天更佳）。稀有色請立刻隔離繁殖。</p>
       <div class="table-wrap" style="margin-top:10px; overflow-x:auto">
         <table class="breed-table">
@@ -2873,7 +3013,7 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
     </div>
     <div class="panel">
       <div class="daily-summary">
-        <div><b id="dailyDone" style="font-size:18px;color:var(--purple)">0 / 22</b> 今天完成</div>
+        <div><b id="dailyDone" style="font-size:1.125rem;color:var(--purple)">0 / 22</b> 今天完成</div>
         <div class="daily-timer">清單每天 <b>06:00</b> 清空，還有 <b id="dailyReset">--</b></div>
         <div class="daily-timer">下次作物收購價更新 <b>12:00</b>（還有 <b id="priceReset">--</b>）</div>
         <button class="btn ghost small" type="button" data-action="daily-reset" style="margin-left:auto">全部取消勾選</button>
@@ -3056,7 +3196,23 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+
+<script src="codes.js?v=1"></script>
+<script src="islands.js?v=1"></script>
+<script src="plants.js?v=1"></script>
+<script src="tips.js?v=1"></script>
+<script src="guide_data.js?v=1"></script>
+
 <script>
+
+/* external data aliases */
+window.CODE_DATA = window.CODE_DATA || [];
+window.CODE_CN_DATA = window.CODE_CN_DATA || [];
+window.ISLET_DATA = window.ISLET_DATA || [];
+window.KNOWLEDGE_TIPS = window.KNOWLEDGE_TIPS || [];
+window.EVENTS = window.EVENTS || window.EVENTS;
+window.NPC_EXTRA = window.NPC_EXTRA || {};
+
 'use strict';
 
 
@@ -3966,16 +4122,44 @@ function setLang(lang){
   toast(LANG_LABELS[lang] + (lang==='en'?' selected':' 已切換'));
 }
 
-function setFontSize(px){
-  const allowed = { '14':14, '16':16, '18.5':18.5, '21':21, 14:14, 16:16, 18.5:18.5, 21:21, 87.5:14, 100:16, 115:18.5, 130:21 };
-  const size = allowed[px] != null ? allowed[px] : (allowed[String(px)] != null ? allowed[String(px)] : 16);
-  state.fontSize = size;
-  document.documentElement.style.fontSize = size + 'px';
-  $$('.font-size-bar button').forEach(b => {
-    const v = parseFloat(b.dataset.fontsize);
-    b.classList.toggle('active', Math.abs(v - size) < 0.01);
+function setFontSize(val){
+  // 以 html 根元素百分比控制全站 rem 縮放：87.5%=小、100%=中、112.5%=大、125%=特大
+  const map = {
+    '14': 87.5, '16': 100, '18.5': 112.5, '21': 125,
+    14: 87.5, 16: 100, 18.5: 112.5, 21: 125,
+    '87.5': 87.5, '100': 100, '112.5': 112.5, '125': 125,
+    87.5: 87.5, 100: 100, 112.5: 112.5, 125: 125,
+    '115': 112.5, 115: 112.5, '130': 125, 130: 125
+  };
+  let pct = map[val];
+  if (pct == null) pct = map[String(val)];
+  if (pct == null) {
+    const n = parseFloat(val);
+    if (!isNaN(n) && n > 0 && n <= 40) {
+      // 舊版 px 數值 → 百分比
+      pct = (n / 16) * 100;
+    } else if (!isNaN(n) && n >= 50 && n <= 200) {
+      pct = n;
+    } else {
+      pct = 100;
+    }
+  }
+  // 四檔吸附
+  const steps = [87.5, 100, 112.5, 125];
+  let best = 100, bestDiff = Infinity;
+  steps.forEach(function(s){
+    const d = Math.abs(s - pct);
+    if (d < bestDiff) { bestDiff = d; best = s; }
   });
-  saveState();
+  pct = best;
+  state.fontSize = pct;
+  document.documentElement.style.fontSize = pct + '%';
+  try { localStorage.setItem('pp_font_size', String(pct)); } catch (_) {}
+  document.querySelectorAll('.font-size-bar button').forEach(function(b){
+    const v = parseFloat(b.getAttribute('data-fontsize'));
+    b.classList.toggle('active', Math.abs(v - pct) < 0.05);
+  });
+  if (typeof saveState === 'function') saveState();
 }
 
 
@@ -3983,7 +4167,7 @@ const DEFAULT_STATE = {
   v: 2,
   theme: 'light',
   lang: 'zh-TW',
-  fontSize: 16,
+  fontSize: 100,
   collected: {},
   custom: [],
   daily: {},
@@ -4859,24 +5043,8 @@ DB.outfitSets = OUTFIT_SETS.slice();
 
 
 // ---------- 兌換碼 13 ----------
-const CODE_DATA = [
-  ['PTPL1204LIFE3','期限未公布','創作者開服推廣',[{icon:'💎',name:'石英',qty:3}], true],
-  ['8BPTGJZNWM8Z','2026/12/17 23:59 前','官方（流星雨贈禮）',[{icon:'🪙',name:'碎錢',qty:50}], true],
-  ['PTPLCOZYGIFT','2027/1/5 23:59 前','官方（冬日贈禮）',[{icon:'🔷',name:'奇物海哨 ',qty:5}], true],
-  ['PTPL1204','2027/1/3 10:00 前','公測前瞻直播',[{icon:'🔷',name:'奇物海哨',qty:10}]],
-  ['CUPTPL1204','2027/2/24 23:59 前','上線倒數活動',[{icon:'💎',name:'石英',qty:1},{icon:'🪨',name:'碎石',qty:10},{icon:'🪙',name:'碎錢',qty:100}]],
-  ['EB6BZW2FK4YV','2027/2/24 23:59 前','官方 X 帳號',[{icon:'🐚',name:'小海哨',qty:1},{icon:'🌱',name:'露芽',qty:60}]],
-  ['PTPL1204MUFFIN','2027/2/24 23:59 前','聯名合作：マフィンマル',[{icon:'🪵',name:'碎木',qty:10},{icon:'🪙',name:'碎錢',qty:100}]],
-  ['PTPL1204WINX','2027/2/24 23:59 前','聯名合作（魔法俏佳人）',[{icon:'🪵',name:'原木',qty:10},{icon:'🪙',name:'碎錢',qty:100}]],
-  ['PTPL1204MIRALA','2027/2/24 23:59 前','聯名合作（魔法俏佳人）',[{icon:'🪵',name:'碎木',qty:10},{icon:'🪙',name:'碎錢',qty:100}]],
-  ['PTPL1204SMURFS','2027/2/24 前','聯名合作（藍色小精靈）',[{icon:'🔥',name:'熱木',qty:10},{icon:'🪙',name:'碎錢',qty:100}]],
-  ['PTPL1204CHIITAN','期限未公布','聯名合作（ちぃたん☆／Chiitan）',[{icon:'💎',name:'石英',qty:2},{icon:'🪙',name:'碎錢',qty:100}]],
-  ['PTPL1204LOOPY','期限未公布','聯名合作（贊露比／Loopy）',[{icon:'🟠',name:'爐礦石',qty:2},{icon:'🪙',name:'碎錢',qty:100}]],
-  ['PTPL1204COZY','2027/2/24 23:59 前','合作創作者（療癒系遊戲主題推廣）',[{icon:'🌱',name:'露芽',qty:60}]],
-  ['PTPL1204LIFESIM','期限未公布','合作創作者（生活模擬主題推廣）',[{icon:'🪵',name:'碎木',qty:10},{icon:'🪨',name:'碎石',qty:8},{icon:'🪙',name:'碎錢',qty:100}]],
-  ['PTPL1204GA','期限未公布','合作創作者（海外社群平台推廣）',[{icon:'🪵',name:'碎木',qty:10},{icon:'🪨',name:'碎石',qty:8},{icon:'🪙',name:'碎錢',qty:100}]],
-  ['PTPL1204PLANET','期限未公布','官方（開服慶祝推廣）',[{icon:'🐚',name:'碎貝殼',qty:10},{icon:'🪙',name:'碎錢',qty:100}]]
-];
+/* CODE_DATA moved to external js */
+
 CODE_DATA.forEach((c, i) => {
   DB.codes.push({
     id: 'cd-' + (i + 1),
@@ -4891,18 +5059,8 @@ CODE_DATA.forEach((c, i) => {
 });
 
 // 國服平台碼：不混入國際服統計，只作跨服玩家備用
-const CODE_CN_DATA = [
-  ['XBGD1204','國服開服紀念頭像「星布谷地」','官方開服活動'],
-  ['XBGD1204CC','國服頭像「燦爛」','官方社群活動'],
-  ['XBGD666','國服新手禮包（獎勵以郵件為準）','國服社群'],
-  ['XBGDYYDS','國服平台禮包（獎勵以郵件為準）','玩家整理'],
-  ['XBGDmysGZ','國服頭像碼 A','國服活動'],
-  ['XBGDbzYY','國服頭像碼 B','國服活動'],
-  ['XBGDtapHP','國服頭像碼 C','國服活動'],
-  ['XBGDhykbFX','國服頭像碼 D','國服活動'],
-  ['XBGDwbTT','國服頭像碼 E','國服活動'],
-  ['XBGD4399ICON','國服頭像碼 F','國服活動']
-];
+/* CODE_CN_DATA moved to external js */
+
 DB.codesCN = CODE_CN_DATA.map((c, i) => ({
   id: 'cn-' + (i + 1),
   code: c[0],
@@ -4913,80 +5071,8 @@ DB.codesCN = CODE_CN_DATA.map((c, i) => ({
 }));
 
 // ---------- Events (official + Season of Snowfall) ----------
-const EVENTS = [
-  {
-    name: '致種星人的一封信',
-    date: '2026/12/04 公測開服後 ～ 2027/01/03 05:59（伺服器時間）',
-    status: '進行中',
-    cat: 'official',
-    how: '完成故事備忘「奇蹟花車廣播」後解鎖「活動中心」，於活動中心領取。過期未領可改至飛件箱領取。',
-    reward: '小星苗玩偶套裝、街樂果凍 ×100、星空貼貼手燈、星紅煙火 ×2、甜蜜特調 ×2、和煦花果茶 ×2',
-    desc: '開服預約與里程碑獎勵信。需先推進劇情解鎖活動中心，再於時限內領取預約服飾與消耗品。'
-  },
-  {
-    name: '種星成長禮',
-    date: '2026/12/04 公測開服後 ～ 永久',
-    status: '常駐',
-    cat: 'official',
-    how: '完成「奇蹟花車廣播」解鎖活動中心後，隨露卡樹等級到達指定里程碑免費領獎；領完全部後次日自動結束顯示。',
-    reward: '小海哨 ×10（露卡樹升至 30 級累計）',
-    desc: '露卡樹成長里程碑活動。小海哨可用於星海喚舟取得小星線，再奇兌當季服飾。'
-  },
-  {
-    name: '樹下七日七盞茶',
-    date: '2026/12/04 公測開服後 ～ 永久',
-    status: '常駐',
-    cat: 'official',
-    how: '活動中心七日登入簽到；每日 06:00（伺服器時間）重置進度判定。累積登入 7 天領完。',
-    reward: '奇物海哨 ×10（7 天合計）',
-    desc: '七日登入常駐活動。奇物海哨用於限時「星海喚舟」抽取當季奇物服飾／家具。'
-  },
-  {
-    name: '❄️ 沐雪季・奇季開啟',
-    date: '2026/12/11 06:00 (UTC+8) 起',
-    status: '奇季限定',
-    cat: 'snow',
-    how: '奇季開始後於活動介面進入沐雪季內容；完成首次星海旅行等前置後可解鎖旅行通行證相關進度。',
-    reward: '奇季內容、旅行通行證軌道獎勵、季節限定素材與紀念禮',
-    desc: '第一季「沐雪季」正式開始。可體驗冰雪主題玩法、季節星嶼與季節友鄰故事線。'
-  },
-  {
-    name: '❄️ 沐雪季・禾夏星嶼 (H84)',
-    date: '沐雪季期間開放 (2026/12/11 起)',
-    status: '奇季限定',
-    cat: 'snow',
-    how: '於星海旅行／活動選單前往「沐雪季・禾夏星嶼 (H84)」探索；使用星錨出航。',
-    reward: '季節星嶼探索、季節生物與素材、友鄰偶遇機率',
-    desc: '沐雪專屬星嶼區域（禾夏星系 H84）。可在島上偶遇季節友鄰、採集雪季素材並推進奇季委託。'
-  },
-  {
-    name: '❄️ 沐雪季友鄰・綿朵莉／鶴玉',
-    date: '沐雪季期間（星海偶遇）',
-    status: '奇季限定',
-    cat: 'snow',
-    how: '於沐雪季・禾夏星嶼 (H84) 偶遇；完成見面備忘與贈禮提升好感，可邀請定居並兌換友鄰紀念禮。',
-    reward: '友鄰定居、印象／紀念禮兌換（含季節主題獎勵）',
-    desc: '沐雪季可於 H84 星嶼結識綿朵莉、鶴玉等友鄰。完成奇季每日足跡有助取得雪泉阿奇寶等贈禮素材。'
-  },
-  {
-    name: '❄️ 沐雪季旅行通行證與紀念禮',
-    date: '2026/12/11 起（通行證購買期限以遊戲內為準）',
-    status: '奇季限定',
-    cat: 'snow',
-    how: '完成沐雪季每日足跡累積進度；可選購旅行通行證／奇遇旅行通行證解鎖額外紀念禮軌道。',
-    reward: '露芽、碎錢、季節家具／服飾、小海吶／奇物海吶、露卡果實等（軌道分級）',
-    desc: '奇季通行證分為免費紀念禮軌道。完成每日足跡推進等級，免費軌道與付費軌道獎勵不同。'
-  },
-  {
-    name: '❄️ 雪花／雪晶與冰雪主題兌換',
-    date: '沐雪季期間',
-    status: '奇季限定',
-    cat: 'snow',
-    how: '於沐雪季星嶼與雪季天氣採集純淨雪花、雪晶等季節素材，於活動／商店頁兌換冰雪主題家具或相關道具。',
-    reward: '冰雪主題家具與季節限定素材兌換',
-    desc: '雪季限定採集物多用於季節佈置與委託。實際兌換品項與限購次數以遊戲內活動商店為準。'
-  }
-];
+/* EVENTS moved to external js */
+
 DB.events = [];
 EVENTS.forEach(function(e, i){
   DB.events.push({
@@ -5302,9 +5388,12 @@ function isColorName(n){ return colorNameSet().has(normName(n)); }
 
 /* 作物／花卉／樹木／花卉雜交 的定位資訊 */
 function findPlantTarget(n){
-  const CROPS = { sub:'crops',   input:'#plantSearch',  grid:'#cropGrid' };
-  const FLOWERS = { sub:'flowers', input:'#flowerSearch', grid:'#flowerGrid' };
-  const TREES = { sub:'trees',   input:'#treeSearch',   grid:'#treeGrid' };
+  /* CROPS moved to external js */
+
+  /* FLOWERS moved to external js */
+
+  /* TREES moved to external js */
+
   const HYBRIDS = { sub:'hybrids', input:'',             grid:'#hybridGrid' };
   const same = (a, b) => normName(a) === normName(b);
   const has = (arr, f) => (arr || []).some(x => same(f(x), n));
@@ -5537,11 +5626,8 @@ function renderStats(){
 
 // ---------- 綜合攻略 ----------
 // 攻略頁以「前七天路線」為預設，下面才是抓蟹、名錄與避坑。
-const GUIDE_TOPICS = [
-  ['newbie','🧭 新手開荒攻略'],
-  ['escape','🙈 桃避可恥但有用'],
-  ['crop','🧬 純農作物異變全攻略']
-];
+/* GUIDE_TOPICS moved to external js */
+
 
 // 「條目索引」2026-12-04 的完整名錄，已轉繁體；只作查漏補缺，數值與配方仍以遊戲內圖鑑為準。
 const WIKI_FULL_FISH = ["暗雷龍","暗紋東方魨","白斑狗魚","白雲金絲魚","半光密光鰓魚","斑腰單孔魨","豹鰈","薄荷炫彩燈魚","暴君銀板","豹鰨","豹紋魟","鞭尾魟","伯氏妊麗魚","彩虹鯛","彩虹鱥","彩虹雷龍","彩虹鰍","彩虹仙女龍魚","彩石鰟鮍","草繩恐龍魚","草魚","赤紅","赤魟","池沼公魚","大黃魚","大馬哈魚","大頭蚓鰻","大牙斑鮃","帶紋狗魚","淡黑鑷麗魚","淡紅墨頭魚","地圖魚","帝王鮭","帝王三間魚","電光毒藥燈","東星斑","多寶魚","多鱗沙粒魟","鱷雀鱔","翻車魨","翡翠斑馬魚","費氏舌鰨","革鰺","弓紋刺蓋魚","鮭魚","海草龍魚","黑斑狗魚","黑斑條尾魟","黑帶軟棘魚","黑鮪","黑魚","黑珍珠鱂","黑珍珠鱂","橫帶唇魚","紅薄荷神仙魚","虹彩鸚嘴魚","紅點石斑魚","紅鮭","紅綠燈魚","紅衫魚","紅紋刺鰍","紅紋鱖","紅月雷龍","紅鑽吸鰍","虹鱒","虎河魨","花鰍","花尾燕魟","花鮨","花鯔","皇帝星斑","黃腳立","黃金蝶魚","黃金鰈魚","黃金鱂","黃金突額隆頭魚","黃鰭金槍魚","黃身海豬魚","鰉魚","鰶魚","鯽魚","甲尻魚","角扳機魨","角鰨","金翅雀鯛","金黃突額隆頭魚","金球魨","金鱒","巨骨舌魚","孔雀鮃","藍斑條尾魟","藍刺尾魚","藍帶荷包魚","藍刀魚","藍鰭金槍魚","藍唐王魚","藍翼藍珍珠","老虎斑","鹿斑淺黃錦鯉","羅非魚","馬口魚","玫瑰鿕","玫瑰鮍","美麗月蝶魚","七彩水晶旗","青點鸚嘴魚","青鱂","青鱔","青衣魚","青魚","青竹魚","三色錦鯉","沙丁魚","閃光銀板","蛇仔魚","獅鮃","食蚊魚","雙帶狐狸魚","水虎魚","四線拉隆魚","松毬魚","太陽魚","糖果斑點鰍","鯷魚","香擬花鮨","箱魨","香魚","小丑魚","小盾鱧","小黃魚","小鱗犬牙魚","寫鯉","雪麗旗鱂","鱈魚","亞東鮭","一眉道人魚","銀鯧","銀龍魚","陰影鈍鱸","銀魚","櫻鱒","月亮魚","雲紋蛇鱔","宅泥魚","哲羅鮭","遮目魚","真多棘鱗魨","主刺蓋魚","燭光魚"];
@@ -5659,6 +5745,17 @@ function guideNewbieHTML(){
   );
 }
 
+
+// ---------- 冷溫熱知識題庫（首頁隨機＋攻略模塊共用） ----------
+/* KNOWLEDGE_TIPS moved to external js */
+
+/* formatKnowledgeTip in tips.js */
+
+/* pickRandomKnowledgeTip in tips.js */
+
+/* renderHeroRandTip in tips.js */
+
+
 function guideEscapeHTML(){
   const personal = (state.personalGuides || []).map((g, i) =>
     '<article class="card" data-pg="' + i + '">' +
@@ -5674,7 +5771,7 @@ function guideEscapeHTML(){
       '<article class="day-card" style="margin-top:12px">' +
         '<span class="dnum">📸 必看</span>' +
         '<h4>用拍照自拍功能抓蟹與海洋生物不會逃跑</h4>' +
-        '<p>趕海／抓蟹時若直接衝過去，生物常會逃走。改用<strong>相機自拍視角</strong>靠近，再鎖定捕捉，成功率明顯較高。</p>' +
+        '<p>趕海／抓蟹時若直接衝過去，生物常會逃走。改用<strong>相機自拍視角</strong>靠近；解除拍照後不移動不會嚇到動物，可能適應解除方向將會事半功倍。</p>' +
         '<div class="crab-steps">' +
           '<div class="crab-step"><span class="n">1</span><b>打開相機</b><p>進入拍照模式，切到<strong>自拍／前置視角</strong>。</p></div>' +
           '<div class="crab-step"><span class="n">2</span><b>慢慢靠近</b><p>用自拍畫面對準螃蟹或海洋生物，避免角色正面衝刺。</p></div>' +
@@ -5707,13 +5804,35 @@ function renderGuide(){
   try { escape = guideEscapeHTML(); } catch(e){ escape = '<p class="note">逃課攻略載入失敗</p>'; }
   if (expanded) newbie = newbie.replace(' hidden', '');
   else if (newbie.indexOf('hidden') === -1) newbie = newbie.replace('id="newbiePanel"', 'id="newbiePanel" hidden');
-  const tipsHTML = '<div class="panel" id="guideTipsPanel" style="margin-top:12px">' +
-    '<ul class="guide-tips-list">' +
-    '<li><b>小知識 1（送禮回饋與創想卡機制）</b>：友鄰回贈物品或家具創想卡時，若選擇「已經擁有」或「拒絕收下」，有機會改為回收該卡片並改送碎錢或其他資源。</li>' +
-    '<li><b>小知識 2（多餘創想卡用途）</b>：重複獲得或閒置多餘的家具創想卡不要浪費，可以留著找 <a href="#" class="wiki-jump" data-wiki-name="綿朵莉">羊羊NPC</a> 兌換獎勵。</li>' +
-    '<li><b>小知識 3（重複送禮好感遞減）</b>：連續兩天贈送同一位友鄰完全相同的禮物，會降低好感度加成，建議每天輪替不同喜好的物品贈送。</li>' +
-    '<li><b>小知識 4（異變花與果王培育關鍵）</b>：想要培育稀有 <a href="#" class="wiki-jump" data-guide-topic="flower-breed">異變花</a> 或農作物 <a href="#" class="wiki-jump" data-guide-topic="crop">果王</a>，必須依規定相鄰擺放且<strong>每日持續澆水</strong>維持濕潤（缺水會導致無法觸發變異），邀請好友或友鄰幫忙澆水還能大幅提升變異機率。</li>' +
-    '</ul></div>';
+  const tipsHTML = '<div class="panel" id="guideTipsPanel" style="margin-top:0.75rem">' +
+    '<div class="knowledge-grid">' +
+      '<div class="knowledge-card cold">' +
+        '<h4>❄️ 冷知識</h4>' +
+        '<ul class="guide-tips-list">' +
+          '<li><b>送禮回饋與創想卡機制</b>：友鄰回贈物品或家具創想卡時，若選擇「已經擁有」或「拒絕收下」，有機會改為回收該卡片並改送碎錢或其他資源。</li>' +
+          '<li><b>3 星稀有生物免費展示櫃</b>：抓到 3 星昆蟲或魚類想炫耀又怕佔背包？按 E 打開背包直接「丟在地上」，只要不開放訪客採集權限，好友拿不走也不會刷新消失。</li>' +
+        '</ul>' +
+      '</div>' +
+      '<div class="knowledge-card warm">' +
+        '<h4>♨️ 溫知識</h4>' +
+        '<ul class="guide-tips-list">' +
+          '<li><b>多餘創想卡用途</b>：重複獲得或閒置多餘的家具創想卡不要浪費，可以留著找 <a href="#" class="npc-jump" data-action="goto-npc" data-npc-name="綿朵莉" style="color:var(--purple);text-decoration:underline;text-underline-offset:2px;font-weight:800">羊羊NPC（綿朵莉）</a> 兌換獎勵。</li>' +
+          '<li><b>重複送禮好感遞減</b>：連續兩天贈送同一位友鄰完全相同的禮物，會降低好感度加成，建議每天輪替不同喜好的物品贈送。</li>' +
+          '<li><b>閱讀友鄰背景故事領碎錢</b>：打開友鄰檔案把每個角色的「背景故事（Backstory）」完整滑到底讀完，系統會直接獎勵碎錢。</li>' +
+          '<li><b>對 NPC 做動作有專屬彩蛋</b>：在友鄰旁邊使用「躺下」動作或揮舞「捕蟲網」，每個 NPC 都會觸發截然不同的驚訝或吐槽台詞；深夜任務欄出現休息提醒後跟 NPC 對話，還會有深夜限定台詞。</li>' +
+          '<li><b>堆雪人隱藏互動（冬天限定）</b>：地上滾出的小雪球按 R 可以輕輕放下，把 2 個大雪球推在一起就能組合成雪人。</li>' +
+          '<li><b>區域植物負載上限與蘑菇機制</b>：地圖同一個區塊擺太多植物會有負載上限；種樹時要注意保留周圍空地，否則樹下無法自然生成蘑菇。</li>' +
+        '</ul>' +
+      '</div>' +
+      '<div class="knowledge-card hot">' +
+        '<h4>🔥 熱知識</h4>' +
+        '<ul class="guide-tips-list">' +
+          '<li><b>異變花與果王培育關鍵</b>：想要培育稀有 <a href="#" class="wiki-jump" data-guide-topic="flower-breed">異變花</a> 或農作物 <a href="#" class="wiki-jump" data-guide-topic="crop">果王</a>，必須依規定相鄰擺放且<strong>每日持續澆水</strong>維持濕潤（缺水會導致無法觸發變異），邀請好友或友鄰幫忙澆水還能大幅提升變異機率。<strong>培育成功後千萬不能採摘，因為一旦採摘就會降低稀有度。</strong></li>' +
+          '<li><b>無限體力「時魚湯」公式</b>：釣 2 條魚（僅消耗 4 點體力）拿去煮湯變成「時魚湯」，喝下可直接恢復 40 點體力，淨賺 36 點體力實現永動機！</li>' +
+          '<li><b>雜草與花朵可做肥料</b>：拔下的雜草與花朵別丟，能製作肥料。此外可以用灌木叢圍著樹木的其中一邊來限制蘑菇生長方向，並利用星球編輯功能批量撿起收穫。</li>' +
+        '</ul>' +
+      '</div>' +
+    '</div></div>';
 
   const lukaHTML = '<div class="panel" id="lukaGrowthPanel" style="margin-top:16px;scroll-margin-top:100px">' +
     '<div class="panel-title">🌳 星球成長・露卡樹等級獎勵</div>' +
@@ -5733,7 +5852,7 @@ function renderGuide(){
         '<div class="collapse-body">' + newbie + '</div>' +
       '</details>' +
       '<details class="guide-collapse-block panel" id="guideTipsAnchor" open style="scroll-margin-top:100px;margin-top:12px">' +
-        '<summary class="guide-sum">💡 桃告訴你：小知識<span class="collapse-hint">點擊展開／收合</span></summary>' +
+        '<summary class="guide-sum">💡 桃告訴你：冷・溫・熱知識<span class="collapse-hint">點擊展開／收合</span></summary>' +
         '<div class="collapse-body">' + tipsHTML + '</div>' +
       '</details>' +
       '<details class="guide-collapse-block panel" id="guideEscapeAnchor" open style="scroll-margin-top:100px;margin-top:12px">' +
@@ -5745,9 +5864,14 @@ function renderGuide(){
         '<div class="collapse-body">' + lukaHTML + '</div>' +
       '</details>';
   }
-  // sticky nav visibility
+  // sticky nav visibility（nav 已移出 view，需在攻略分頁顯示）
   const sticky = document.getElementById('guideStickyNav');
-  if (sticky) sticky.hidden = !(state && state.activeTab === 'guide');
+  if (sticky) {
+    const on = !!(state && state.activeTab === 'guide');
+    sticky.hidden = !on;
+    if (on) sticky.removeAttribute('hidden');
+    else sticky.setAttribute('hidden', '');
+  }
 }
 
 
@@ -5857,7 +5981,6 @@ function renderCodes(){
       const codeLink = '<a href="' + redeemUrl + '" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:2px">' + esc(c.code) + '</a>';
       return '<article class="card" data-id="' + esc(c.id) + '"' + (isClaimed ? ' style="opacity:.72"' : '') + '>' +
         '<h3>🇨🇳 ' + codeLink + '</h3>' +
-        '<div class="sub">' + esc(src) + '</div>' +
         '<div class="desc">' + esc(note) + '</div>' +
         '<div class="kv"><span>期限</span><b>' + esc(c.expiry || '以公告為準') + '</b></div>' +
         '<div class="card-actions">' +
@@ -5877,9 +6000,8 @@ function renderCodes(){
       return '<article class="card" data-id="' + esc(c.id) + '" style="position:relative;overflow:visible' + (isClaimed ? ';opacity:.72' : '') + '">' +
         newBadge +
         '<h3>🎟️ ' + codeLink + '</h3>' +
-        '<div class="sub">' + esc(c.source || '玩家整理') + '</div>' +
         (c.rewards && c.rewards.length
-          ? '<div class="tags">' + c.rewards.map(r => tag((r.icon || '🎁') + ' ' + r.name + ' ×' + r.qty, 'gold')).join('') + '</div>'
+          ? '<div class="tags" style="margin-top:6px">' + c.rewards.map(r => tag((r.icon || '🎁') + ' ' + r.name + ' ×' + r.qty, 'gold')).join('') + '</div>'
           : '<div class="desc">' + esc(c.note || '兌換後在遊戲內郵件箱領取獎勵。') + '</div>') +
         '<div class="kv" style="margin-top:7px"><span>期限</span><b>' + esc(expiryLabel(c.expiry)) + '</b></div>' +
         '<div class="kv"><span>來源</span><b>' + esc(c.source || '玩家整理') + '</b></div>' +
@@ -5897,8 +6019,8 @@ function renderSnowGuideHTML(){
   return '<div class="snow-guide" id="snowGuideRoot">' +
     '<div class="panel" id="snowGuideTop">' +
       '<div class="panel-title">❄️ 沐雪季・冬日得閒時 · 活動時間與季末提醒</div>' +
-      '<p style="margin:8px 0 6px;font-size:13px;line-height:1.7"><b>開放時間：</b>2026/12/11 06:00 ～ 2027/02/22 05:59（UTC+8，共約 73 天）。</p>' +
-      '<p style="margin:0 0 8px;font-size:13px;line-height:1.7"><b>參與條件：</b>完成前置「初見星海旅行」任務（最快遊玩第 2 天可達成）後自動解鎖。</p>' +
+      '<p style="margin:8px 0 6px;font-size:0.8125rem;line-height:1.7"><b>開放時間：</b>2026/12/11 06:00 ～ 2027/02/22 05:59（UTC+8，共約 73 天）。</p>' +
+      '<p style="margin:0 0 8px;font-size:0.8125rem;line-height:1.7"><b>參與條件：</b>完成前置「初見星海旅行」任務（最快遊玩第 2 天可達成）後自動解鎖。</p>' +
       '<ul class="snow-guide-list">' +
         '<li><span class="warn-line">限定友鄰入住期限</span>：必須在活動結束前於星海與鶴玉、綿朵莉、熱貝爾分別<strong>相遇兩次</strong>並將<strong>親密度提升至 2 級以上</strong>，才能邀請回自家星球定居；一旦季末奇季星球離開，未達標便無法再受邀入住。</li>' +
         '<li><span class="warn-line">紀念禮兌換截止</span>：季末結束後「紀念禮」與「奇遇紀念禮」將關閉兌換，未用完的「雪泉阿奇寶」會自動轉化為一般「足跡」；未送出的雙人副卡則會退還「星果」（普通副卡 400、奇遇副卡 700）。</li>' +
@@ -6049,7 +6171,7 @@ function renderRecipeFilters(){
   $('#recipeIngredients').innerHTML = visibleTags.map(t => {
     const on = VIEW.recipes.tags.has(t);
     return '<button class="chip' + (on ? ' active' : '') + '" type="button" data-k="recipes.tag" data-v="' + esc(t) + '">' + esc(L(t)) + ' <b>' + (tagCounts[t] || 0) + '</b></button>';
-  }).join('') || '<span style="color:var(--muted);font-size:12px">目前尚無已核對的材料分類。</span>';
+  }).join('') || '<span style="color:var(--muted);font-size:0.75rem">目前尚無已核對的材料分類。</span>';
   const moreTags = RECIPE_TAG_POOL.filter(t => !visibleTags.includes(t) && (tagCounts[t] || 0) > 0).slice(0, 48);
   $('#recipeMoreIngredients').innerHTML = moreTags.map(t => {
     const on = VIEW.recipes.tags.has(t);
@@ -6114,7 +6236,7 @@ function renderPrep(){
   }).filter(Boolean);
   $('#prepCount').textContent = items.reduce((n, x) => n + x.qty, 0) + ' 道';
   if (!items.length){
-    $('#prepList').innerHTML = '<span style="color:var(--muted);font-size:12px">還沒加入任何料理。點食譜卡片上的「＋ 備料」開始計算。</span>';
+    $('#prepList').innerHTML = '<span style="color:var(--muted);font-size:0.75rem">還沒加入任何料理。點食譜卡片上的「＋ 備料」開始計算。</span>';
     $('#prepTotal').innerHTML = '';
     return;
   }
@@ -6123,7 +6245,7 @@ function renderPrep(){
   ).join('');
   const totals = {};
   items.forEach(x => x.r.mats.forEach(m => { totals[m.name] = (totals[m.name] || 0) + m.qty * x.qty; }));
-  $('#prepTotal').innerHTML = '<b style="font-size:12px;color:var(--purple)">總食材：</b> ' +
+  $('#prepTotal').innerHTML = '<b style="font-size:0.75rem;color:var(--purple)">總食材：</b> ' +
     Object.keys(totals).map(k => '<span class="total-chip">' + esc(k) + ' ×' + totals[k] + '</span>').join('');
 }
 function renderRecipes(){
@@ -6226,24 +6348,8 @@ function applyNpcRotation(){
 
 if (typeof applyNpcRotation === "function") applyNpcRotation();
 
-const NPC_EXTRA = {
-  '雲果': { skillOk: '種植、作物照料', skillNo: '採礦、釣魚', special: '解鎖「作物澆水」與「蔬果作物園」，定居並培養阿奇寶至 6 級可啟動全星球種植增益。', home: '可協助農田澆水、採摘花朵並擴展專屬種植區。', travel: '觸發「苗情巡視」，自動標示缺水、缺肥或生蟲作物並協助採集農產。' },
-  '緹卡': { skillOk: '除草、變異作物培育', skillNo: '捕蟲、趕海', special: '解鎖「除草實踐課」，專精於培育大型變異「八達達」與果王作物。', home: '協助清理田間雜草，提升變異作物與果王培育效率。', travel: '協助辨識與採集星嶼上的稀有植物及水果種子。' },
-  '幻雪': { skillOk: '深海釣魚、遠古遺物探索', skillNo: '趕海採集', special: '擁有「時空秘鑰」（每日 0 點與 12 點刷新遠古遺物點，開啟夜間限定活動）。', home: '推演星軌定時刷新遠古遺物點與夜間事件，提升採礦效率與種植經驗。', travel: '發動「星芒釣魚」，大幅提升釣起深海珍稀魚類的機率。' },
-  '納蕾娜': { skillOk: '趕海採集、吸引水產', skillNo: '採礦、伐木', special: '親密度 4 級解鎖「海邊獨唱會」，定居且羈絆 6 級後黃昏演奏可吸引海洋生物上岸，穩定獲得水產與聲紋材料。', home: '黃昏海邊演奏吸引海洋生物上岸，免跑遠即可收集海產。', travel: '啟動「潮音導引」，免消耗餌料即可精準感知螢光水母與聲紋貝位置。' },
-  '伊佐奇': { skillOk: '捕蟲、稀有昆蟲吸引', skillNo: '釣魚', special: '解鎖「傳奇鬥蟲對戰」，定居且羈絆 6 級開啟每週鬥蟲賽，累計 10 勝解鎖移速 +20% 加速載具。', home: '舉辦鬥蟲比賽提供獎勵，協助甲蟲與昆蟲生態互動。', travel: '大幅提高稀有昆蟲出現率，擴大野外捕蟲吸引範圍。' },
-  '熱貝爾': { skillOk: '採礦、礦脈感知', skillNo: '種植、趕海', special: '解鎖「好運猜石」小遊戲（猜對得流金石），定居且羈絆 6 級加快家園礦點刷新並提升高級礦石產出。', home: '提升家園礦脈刷新速度與高級礦石掉落，每日可玩猜石頭賺寶石。', travel: '自動感知並標示附近礦脈與稀有礦石點位，提升挖礦收益。' },
-  '綿朵莉': { skillOk: '花卉採集、手作玩偶兌換', skillNo: '採礦、捕蟲', special: '羈絆 2 級可解鎖玩偶兌換（可用多餘家具創想卡兌換手工玩偶，每日限換 1 個），定居 6 級玩偶製作耗時減少 20%。', home: '可用多餘創想卡兌換記憶玩偶擺件，解鎖回憶劇情。', travel: '發動「絮風導引」，高效定位植物分佈點、提升野花稀有產出並加快清雜草速度。' },
-  '多傑朗': { skillOk: '手工製帽、灘塗採集', skillNo: '捕蟲', special: '解鎖「製帽師的好運帽」，可量身製作漁夫帽、螃蟹帽等多款專屬頭飾。', home: '提供多款專屬手工頭飾製作與兌換。', travel: '陪同探索海島灘塗並協助收集編織素材與基礎海產。' },
-  '薩飛里': { skillOk: '星海探險、資源搜尋', skillNo: '種植照料', special: '解鎖「特別合作探險」，協助規劃探索路線並提高稀有物資搜尋效率。', home: '提供合作探險委託與額外物資獎勵。', travel: '精準搜尋隱藏資源點位、化解地形障礙，大幅提升登島資源收集效率。' },
-  '哈佩諾': { skillOk: '航路領航、探索減阻', skillNo: '農田種植', special: '解鎖「趣味交通問答」，提升星海旅行隨機事件觸發率。', home: '星空街市旁建立巡查小屋，提供交規問答獎勵與隨機事件增益。', travel: '降低迷航回退機率，遇航路擁堵時開啟臨時躍迁通道節省探索消耗。' },
-  '蠻蠻': { skillOk: '伐木敲擊、全能物資採集', skillNo: '釣魚、精細手作', special: '解鎖「詠春切磋」互動，體力充沛適合隨行開荒敲樹挖石。', home: '可進行體能切磋互動獲得好感回饋。', travel: '隨行護衛並協助快速敲擊樹木、石塊與各類星嶼物資。' },
-  '鶴玉': { skillOk: '草木採集、溫泉體力恢復', skillNo: '釣魚、捕蟲', special: '經營「有名溫泉館」，泡溫泉與茶道互動可放鬆身心並獲得養生增益。', home: '提供溫泉設施與茶道養生互動。', travel: '悠閒陪同漫步星嶼並協助採集草木與花果資源。' },
-  '莫白': { skillOk: '星球建設引導、基礎採集', skillNo: '高強度採礦', special: '負責星球生活協理與露卡樹建設引導（無額外兌換商店）。', home: '協助處理星球日常建設事務與居民引導。', travel: '提供新手星海調查指引並協助基礎物資收集。' },
-  '艾莎莎尼': { skillOk: '星海接駁、快速探索', skillNo: '農田種植', special: '負責星海航行接駁與星嶼探索導航。', home: '提供星海航行情報與載具互動。', travel: '協助快速穿梭星嶼並標示探索資源點位。' },
-  '格連': { skillOk: '種子販售、物資收購變現', skillNo: '野外探險', special: '經營格連商店，每日販售各星系基礎花種與作物種子，並收購魚蟲作物換取碎錢。', home: '提供每日種子、工具與物資買賣服務。', travel: '協助辨識高價值可出售物資。' },
-  '墨爾斯': { skillOk: '萬象館捐贈、稀有生態辨識', skillNo: '採礦、伐木', special: '負責萬象館生物捐贈（二、三星魚蟲賣出前優先找他捐贈，可解鎖圖鑑獎勵與票券）。', home: '接收魚類、昆蟲與趕海生物捐贈並發放圖鑑獎勵。', travel: '協助辨識星嶼上的稀有魚蟲棲息點與未收錄物種。' }
-};
+/* NPC_EXTRA moved to external js */
+
 
 try {
   (DB.npcs || []).forEach(function(n){
@@ -6526,7 +6632,15 @@ function renderGifts(){
   const skill = VIEW.gifts.skill || '';
   if (skill) {
     list = list.filter(function(n){
-      return ((n.skillOk || '') + (n.skillNo || '') + (n.homeRole || '') + (n.travelRole || '') + (n.special || '')).indexOf(skill) >= 0;
+      const ok = String(n.skillOk || '');
+      if (!ok) return false;
+      // 精準只比對「擅長」欄位，不誤抓不擅長／特殊功能／介紹文字
+      if (skill === '伐木敲擊') return /伐木|敲擊/.test(ok);
+      if (skill === '草木採集') return /草木|花卉|除草|野花/.test(ok) || (ok.indexOf('採集') >= 0 && ok.indexOf('物資採集') < 0 && ok.indexOf('灘塗') < 0);
+      if (skill === '星海探索') return /探索|星海|航路|探險/.test(ok);
+      if (skill === '趕海') return ok.indexOf('趕海') >= 0 || ok.indexOf('灘塗') >= 0 || ok.indexOf('吸引水產') >= 0;
+      if (skill === '採集') return ok.indexOf('採集') >= 0;
+      return ok.indexOf(skill) >= 0;
     });
   }
   const qEl = document.getElementById('giftSearch');
@@ -6876,7 +6990,7 @@ function renderCrops(){
       collectBox(c) +
       '<div class="plant-top"><div><h3>' + esc(c.name) + '</h3><div class="sub">' + esc(c.category) + ' · 5 種形態 · ' + (c.rainbowCount || c.rainbow.length || 4) + ' 種煥彩果王</div></div></div>' +
       '<div class="form-grid">' + forms + '</div>' +
-      '<div class="crop-rainbow"><span style="font-size:10.5px;color:var(--muted);font-weight:800">煥彩果王：</span>' + rainbow + '</div>' +
+      '<div class="crop-rainbow"><span style="font-size:0.6562rem;color:var(--muted);font-weight:800">煥彩果王：</span>' + rainbow + '</div>' +
       '<div class="kv" style="margin-top:8px"><span>種子來源</span><b>' + esc(c.seedSource) + '</b></div>' +
             '<div class="kv"><span>成熟時間</span><b>' + esc(c.growTime || '待補充') + (c.harvest ? ' · ' + esc(c.harvest) : '') + '</b></div>' +
       '' +
@@ -7160,7 +7274,7 @@ function renderCart(){
   const entries = state.cart.map(id => DB.furniture.find(f => f.id === id)).filter(Boolean);
   $('#cartCount').textContent = entries.length + ' 件';
   if (!entries.length){
-    $('#cartList').innerHTML = '<span style="font-size:12px;color:var(--muted)">尚未加入家具。點 DIY 家具卡片上的「＋ 加入計算」。</span>';
+    $('#cartList').innerHTML = '<span style="font-size:0.75rem;color:var(--muted)">尚未加入家具。點 DIY 家具卡片上的「＋ 加入計算」。</span>';
     return;
   }
   const totals = {};
@@ -7322,8 +7436,8 @@ function renderBoat(){
       '<span class="emoji">' + r.emoji + '</span>' +
       '<span class="rar">' + r.rarity + '</span><br>' + esc(r.name) +
     '</div>'
-  ).join('') || '<span style="color:var(--muted);font-size:12px">按上方按鈕開始抽卡。</span>';
-  $('#gachaHistory').innerHTML = g.history.length ? g.history.map(h => '<span>' + esc(h) + '</span>').join('') : '<span style="color:var(--muted);font-size:12px">還沒有紀錄。</span>';
+  ).join('') || '<span style="color:var(--muted);font-size:0.75rem">按上方按鈕開始抽卡。</span>';
+  $('#gachaHistory').innerHTML = g.history.length ? g.history.map(h => '<span>' + esc(h) + '</span>').join('') : '<span style="color:var(--muted);font-size:0.75rem">還沒有紀錄。</span>';
   $('#gachaPool').innerHTML = DB.gacha.map(x => tag(x.emoji + ' ' + x.name + '・' + x.rarity, x.rarity === 'SSR' ? 'gold' : x.rarity === 'SR' ? '' : 'blue')).join('');
 }
 
@@ -7866,7 +7980,7 @@ function renderGlobalSearch(query){
   const rows = searchAll(q).slice(0, 30);
   gsd.hidden = false;
   if (!rows.length){
-    gsd.innerHTML = '<div class="search-empty" style="padding:12px 14px;color:var(--muted);font-size:13px">沒有符合「' + String(q).replace(/[<>&]/g,'') + '」的結果</div>';
+    gsd.innerHTML = '<div class="search-empty" style="padding:12px 14px;color:var(--muted);font-size:0.8125rem">沒有符合「' + String(q).replace(/[<>&]/g,'') + '」的結果</div>';
     return;
   }
   gsd.innerHTML = rows.map(function(r){
@@ -8580,7 +8694,10 @@ function switchTab(tab, scroll = true, doRender = true){
   state.activeTab = tab;
   try {
     const sticky = document.getElementById('guideStickyNav');
-    if (sticky) sticky.hidden = (tab !== 'guide');
+    if (sticky) {
+      if (tab === 'guide') { sticky.hidden = false; sticky.removeAttribute('hidden'); }
+      else { sticky.hidden = true; sticky.setAttribute('hidden', ''); }
+    }
   } catch(_){}
 
   saveState();
@@ -8953,120 +9070,9 @@ function renderShops(){
 
 // ---------- 桃逛星嶼（星海小島出發對照） ----------
 
-const ISLET_DATA = [
-  {id:'is-hexia-01',galaxy:'hexia',no:'01',name:'湖心嶼（H83右上）',reward:'露珠 ×1 ＋ 限定魚',puzzle:'有',guide:'尋找中央湖畔心形花叢，在缺口種下同色鮮花補齊心形彈出露珠；湖中可釣「三色錦鯉」（供伊佐奇任務用）。',eco:'河魚蟲類',produce:'三色紫羅蘭、蘋果樹',note:'二階相關／伊佐奇三色錦鯉'},
-  {id:'is-hexia-02',galaxy:'hexia',no:'02',name:'橋棧迷蹤露嶼',reward:'木寶箱 ×1、露珠 ×2',puzzle:'有',guide:'沿木棧道走到底清理雜草開啟盡頭木寶箱；踩亮木橋轉角旁壓力板觸發露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-hexia-03',galaxy:'hexia',no:'03',name:'轉角湖心露嶼',reward:'露珠 ×2',puzzle:'有',guide:'1. 湖水轉角處花叢陣列對稱缺口補種花朵。 2. 對岸水潭邊緣深色泥土點用鏟子挖掘 2 次。',eco:'—',produce:'—',note:'—'},
-  {id:'is-hexia-04',galaxy:'hexia',no:'04',name:'柵欄小圈露嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'1. 補齊木柵欄圍成的小圓圈缺口。 2. 站在柵欄圓圈正中央深色泥土用鏟子挖掘出隱藏木寶箱。',eco:'—',produce:'—',note:'—'},
-  {id:'is-hexia-05',galaxy:'hexia',no:'05',name:'陶罐花池露嶼',reward:'露珠 ×2',puzzle:'有',guide:'1. 將旁邊多餘陶罐搬運補齊成排陶罐陣列缺口。 2. 在花池對稱空花位種下對應鮮花。',eco:'—',produce:'—',note:'—'},
-  {id:'is-hexia-06',galaxy:'hexia',no:'06',name:'立柱之嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'1. 踩亮中央窄橋所有壓力板開啟道路與木寶箱。 2. 後方三塊壓力板依遠處石柱高低按「中 → 右 → 左」踩下觸發露珠。',eco:'—',produce:'—',note:'同模組島（塔法亦有）'},
-  {id:'is-hexia-07',galaxy:'hexia',no:'07',name:'奇遇迷蹤露嶼',reward:'木寶箱 ×1、露珠 ×2',puzzle:'有',guide:'1. 沿地面石塊箭頭陣列交匯處用鏟子挖出木寶箱。 2. 清理迷宮死胡同最內側轉角雜草取得露珠。',eco:'—',produce:'—',note:'同模組島'},
-  {id:'is-hexia-08',galaxy:'hexia',no:'08',name:'尋潭問路露嶼',reward:'露珠 ×2',puzzle:'有',guide:'1. 查看水潭邊木牌背面提示圖案並種下對應植物。 2. 水潭對岸灌木叢外側邊界處用鏟子挖掘。',eco:'—',produce:'—',note:'—'},
-  {id:'is-hexia-09',galaxy:'hexia',no:'09',name:'流心箭布露嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'1. 順溪流尋找岸邊三組石塊箭頭共同指向的河岸沙地挖掘出木寶箱。 2. 溪流源頭旁空花位補種鮮花。',eco:'—',produce:'—',note:'—'},
-  {id:'is-hexia-10',galaxy:'hexia',no:'10',name:'高崖露嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'1. 沿階梯登頂直接開啟山頂木寶箱。 2. 高崖邊緣孤立石塊外側一格的泥土處挖掘取得露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-hexia-11',galaxy:'hexia',no:'11',name:'茶歇之嶼',reward:'三合一露珠 ×1',puzzle:'有',guide:'與蘿蔔留聲機對話獲線索，挖走上島點旁的甜瓜苗，上樓梯放入九宮格花圃左下角空缺處彈出露珠。',eco:'—',produce:'—',note:'同模組島'},
-  {id:'is-hexia-12',galaxy:'hexia',no:'12',name:'稻香之嶼',reward:'三合一露珠 ×1',puzzle:'有',guide:'觀察稻田與石桌陣列，依木牌提示在稻田缺角空格處種下指定作物觸發露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-hexia-13',galaxy:'hexia',no:'13',name:'夜市之嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'1. 靠近海灘的圓桌下方地面拾取「瘦小甜瓜」即出現三合一露珠。 2. 攤位帳篷後方窄巷木箱堆旁開啟木寶箱。',eco:'—',produce:'—',note:'—'},
-  {id:'is-hexia-14',galaxy:'hexia',no:'14',name:'海岸小憩之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'檢查沙灘遮陽椅營地旁，在沙地上貝殼／石塊箭頭指向處用鏟子挖掘 2～3 次挖出木寶箱。',eco:'—',produce:'—',note:'—'},
-  {id:'is-hexia-15',galaxy:'hexia',no:'15',name:'海濱之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'沿開闊沙灘尋找顏色較深的沙地或石塊陣列交匯點，挖掘獲得木寶箱。',eco:'—',produce:'—',note:'—'},
-  {id:'is-hexia-16',galaxy:'hexia',no:'16',name:'屏水小聚落嶼',reward:'露珠 ×1',puzzle:'有',guide:'檢查水潭邊聚落石桌或木箱旁，在植物陣列的缺角空位補種花朵觸發露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-hexia-17',galaxy:'hexia',no:'17',name:'金秋麥浪之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'走入大片銀杏樹與小麥田中央，尋找麥田中唯一空缺的泥土地塊，用鏟子挖掘挖出隱藏木寶箱。',eco:'—',produce:'—',note:'—'},
-  {id:'is-hexia-18',galaxy:'hexia',no:'18',name:'迷途小屋之嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'1. 調查森林小屋屋後角落開啟木寶箱。 2. 補齊小屋門前對稱花壇／石燈籠缺少的一側觸發露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-hexia-19',galaxy:'hexia',no:'19',name:'篝話之嶼（營話）',reward:'露珠 ×1',puzzle:'有',guide:'與中央熄滅的篝火互動點燃（或補齊圍繞篝火的木椅擺設缺口）彈出露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-hexia-20',galaxy:'hexia',no:'20',name:'識蒜之嶼',reward:'露珠 ×1',puzzle:'有',guide:'在成排大蒜田的缺口空格處補種大蒜（或挖掘田埂盡頭深色泥土）觸發露珠。',eco:'農作',produce:'大蒜及葉子種子',note:'—'},
-  {id:'is-hexia-21',galaxy:'hexia',no:'21',name:'竹葉之嶼（竹夜）',reward:'木寶箱 ×1',puzzle:'有',guide:'切勿先砍竹子，繞行竹林外圍，在竹林最外側轉角根部的深色泥土挖掘出隱藏木寶箱。',eco:'竹林',produce:'竹子及葉子種子',note:'—'},
-  {id:'is-hexia-22',galaxy:'hexia',no:'22',name:'竹音流水之嶼',reward:'露珠 ×1',puzzle:'有',guide:'沿竹林溪流尋找石塊排列異常處，在溪邊竹叢外側邊界使用鏟子挖掘觸發露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-hexia-23',galaxy:'hexia',no:'23',name:'灰礦之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'清理中央礦石堆後，檢查礦坑最內側岩壁邊緣的深色土壤，挖掘找到木寶箱。',eco:'—',produce:'—',note:'—'},
-  {id:'is-hexia-24',galaxy:'hexia',no:'24',name:'礦谷之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'沿山谷礦區走到底，在多塊岩石圍成的中心空地用鏟子挖掘 2 次挖出寶箱。',eco:'—',produce:'—',note:'—'},
-  {id:'is-hexia-25',galaxy:'hexia',no:'25',name:'礦山之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'沿坡道登上礦山高處平台，敲開擋路岩石後開啟高台角落的木寶箱。',eco:'—',produce:'—',note:'—'},
-  {id:'is-hexia-26',galaxy:'hexia',no:'26',name:'灰崖藍洞之嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'1. 洞穴水域右側岩壁縫隙旁的深色沙地挖掘出木寶箱。 2. 洞口外側植物叢邊界挖掘取得露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-hexia-27',galaxy:'hexia',no:'27',name:'花園灌木之嶼',reward:'露珠 ×1',puzzle:'有',guide:'觀察修剪整齊的灌木花圃，找出左右不對稱的空花位種下同色鮮花，落地瞬間彈出露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-hexia-28',galaxy:'hexia',no:'28',name:'心海之嶼',reward:'露珠 ×1',puzzle:'有',guide:'找到島上的心形花叢陣列，在心形尖端或缺口處補種鮮花觸發露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-hexia-29',galaxy:'hexia',no:'29',name:'望洋之嶼',reward:'露珠 ×1',puzzle:'有',guide:'登上臨海觀景高台，檢查高台邊緣石柱旁或木牌後方的隱藏深色泥土挖掘點。',eco:'—',produce:'—',note:'—'},
-  {id:'is-hexia-30',galaxy:'hexia',no:'30',name:'港岸之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'檢查木棧碼頭盡頭的木箱堆後方，清理雜物後開啟隱藏木寶箱。',eco:'—',produce:'—',note:'—'},
-  {id:'is-hexia-31',galaxy:'hexia',no:'31',name:'流瀑之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'繞到瀑布下方水潭的左側或右側岩壁後方，清理灌木看見隱藏木寶箱。',eco:'—',produce:'—',note:'—'},
-  {id:'is-hexia-32',galaxy:'hexia',no:'32',name:'岸灘小憩之嶼',reward:'露珠 ×1',puzzle:'有',guide:'在沙灘休息區周圍尋找成排貝殼／石頭，在陣列指向處用鏟子挖掘取得露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-hexia-33',galaxy:'hexia',no:'33',name:'風車小港之嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'1. 繞到風車建築正後方底座處直接開啟木寶箱。 2. 檢查風車前花壇缺角並補種花朵觸發露珠。',eco:'海魚類',produce:'三色小麗花、蘋果樹',note:'首遇友鄰（沐雪／禾夏地圖亦有變體）'},
-  {id:'is-hexia-34',galaxy:'hexia',no:'34',name:'鏡泊之嶼',reward:'露珠 ×1',puzzle:'有',guide:'沿大型湖泊岸邊繞行，尋找湖邊孤立銀杏／果樹下的深色泥土點挖掘。',eco:'—',produce:'—',note:'—'},
-  {id:'is-hexia-35',galaxy:'hexia',no:'35',name:'流水湖心之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'過橋進入環形水道中央的小島，清理中心草叢後開啟木寶箱。',eco:'—',produce:'—',note:'—'},
-  {id:'is-hexia-36',galaxy:'hexia',no:'36',name:'峽灣之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'沿狹長海灣走到最深處盡頭，在岩壁角落的深色沙地挖掘出木寶箱。',eco:'—',produce:'—',note:'—'},
-  {id:'is-hexia-37',galaxy:'hexia',no:'37',name:'仙人忘星之嶼',reward:'露珠 ×1',puzzle:'有',guide:'切勿先鏟仙人掌，繞到整片仙人掌／龍舌蘭叢的最右側邊界根部挖掘彈出露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-hexia-38',galaxy:'hexia',no:'38',name:'火龍果鄉之嶼',reward:'露珠 ×1',puzzle:'有',guide:'觀察果樹林中的圓形石桌或樹陣缺口，在空缺位置補種植物觸發露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-hexia-39',galaxy:'hexia',no:'39',name:'步梯向陽之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'沿多層向陽階梯一路向上登頂，在最頂層平台角落開啟木寶箱。',eco:'—',produce:'—',note:'—'},
-  {id:'is-hexia-40',galaxy:'hexia',no:'40',name:'游園之嶼',reward:'露珠 ×1',puzzle:'有',guide:'依照庭園小橋與花壇的左右對稱原則，在缺花或少擺設的一側補齊即可彈出露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-hexia-41',galaxy:'hexia',no:'41',name:'莓果之嶼（含沐雪季變體）',reward:'露珠 ×1',puzzle:'有',guide:'繞行野生莓果灌木叢外圍，在轉角突兀處的灌木根部使用鏟子挖掘取得露珠（沐雪季需先清雪堆）。',eco:'灌木採集',produce:'藍莓／莓果',note:'沐雪季變體需清雪'},
-  {id:'is-hexia-42',galaxy:'hexia',no:'42',name:'夜梔之嶼',reward:'純夜間採集島',puzzle:'無',guide:'無固定寶箱解謎機關；主打夜間梔子花採集與夜間限定昆蟲捕捉。',eco:'夜間採集',produce:'梔子花、夜間昆蟲',note:'純採集島'},
-  {id:'is-hexia-43',galaxy:'hexia',no:'43',name:'邂逅－黃昏海濱之嶼',reward:'NPC 偶遇島',puzzle:'無',guide:'在黃昏海灘場景尋找隨機刷新的友鄰 NPC，對話並完成海灘尋物（遺失物件／貝殼）或陪聊互動，即可領取偶遇禮盒並解鎖圖鑑。',eco:'邂逅',produce:'—',note:'NPC 偶遇島'},
-  {id:'is-hexia-44',galaxy:'hexia',no:'44',name:'邂逅－即興戲影之嶼',reward:'NPC 偶遇島',puzzle:'無',guide:'前往舞台與布景區與訪客 NPC 對話，依照角色台詞提示配合演出互動或提交指定花朵／手作小物，完成後獲得好感度與獎勵。',eco:'邂逅',produce:'—',note:'NPC 偶遇島'},
-  {id:'is-hexia-45',galaxy:'hexia',no:'45',name:'邂逅－巡航路口之嶼',reward:'NPC 偶遇島',puzzle:'無',guide:'在交通路口地標附近與旅人 NPC 對話，協助完成物資補給小委託（提交指定作物、魚類或昆蟲），即時結算好感度與禮盒。',eco:'邂逅',produce:'—',note:'NPC 偶遇島'},
-  {id:'is-taffa-01',galaxy:'taffa',no:'01',name:'立柱之嶼（塔法版）',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'踩亮中央窄橋所有壓力板開啟道路與木寶箱；後方三塊壓力板依遠處石柱高低按「中 → 右 → 左」踩下觸發露珠。',eco:'—',produce:'—',note:'同模組（禾夏亦有）'},
-  {id:'is-taffa-02',galaxy:'taffa',no:'02',name:'灘野灰礦之嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'清理沙灘礦石堆後，在灰色岩壁內側深色沙地挖掘出木寶箱；海岸邊緣石塊箭頭交匯處挖出露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-03',galaxy:'taffa',no:'03',name:'灰岸藍洞之嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'洞穴水域右側岩壁縫隙旁的深色沙地挖掘出木寶箱；洞口外側植物叢邊界挖掘取得露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-04',galaxy:'taffa',no:'04',name:'風車河道之嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'繞到風車正後方底座開啟木寶箱；檢查河道旁花圃對稱缺角，補種向日葵／雛菊觸發露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-05',galaxy:'taffa',no:'05',name:'熱果之嶼',reward:'露珠 ×1',puzzle:'有',guide:'觀察芒果樹與火龍果樹陣列，在圓形石桌或樹陣缺角空位補種果苗／花卉彈出露珠。',eco:'熱帶果林',produce:'芒果、火龍果',note:'—'},
-  {id:'is-taffa-06',galaxy:'taffa',no:'06',name:'聽麥之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'走入金黃麥田中央，尋找麥田中唯一空缺的深色泥土地塊，用鏟子挖掘 2～3 次挖出隱藏木寶箱。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-07',galaxy:'taffa',no:'07',name:'向陽田地之嶼',reward:'露珠 ×1',puzzle:'有',guide:'查看農田旁木牌背面提示，在成排農作物缺口空格處補種指定作物觸發露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-08',galaxy:'taffa',no:'08',name:'熱椒之嶼',reward:'露珠 ×1',puzzle:'有',guide:'檢查辣椒田排列規律，在田埂盡頭深色泥土挖掘或補齊缺角農作物彈出露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-09',galaxy:'taffa',no:'09',name:'杏鮑菇夜之嶼',reward:'露珠 ×1',puzzle:'有',guide:'繞行夜間菌菇群外圍，在最外側大型菌菇根部邊界用鏟子挖掘取得隱藏露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-10',galaxy:'taffa',no:'10',name:'仙人掌路之嶼',reward:'露珠 ×1',puzzle:'有',guide:'切勿先鏟仙人掌，沿仙人掌小路走到轉角，在整片仙人掌叢最右側邊界根部挖掘彈出露珠。',eco:'仙人掌',produce:'仙人掌',note:'—'},
-  {id:'is-taffa-11',galaxy:'taffa',no:'11',name:'夜影蜓風之嶼',reward:'露珠 ×1',puzzle:'有',guide:'觀察風車或石柱周邊的夜間花叢，在左右不對稱的空花位種下紫羅蘭／美人蕉觸發露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-12',galaxy:'taffa',no:'12',name:'蟲蟲高升之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'沿多層階梯高台向上攀爬，清理頂層草叢後直接開啟角落的木寶箱。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-13',galaxy:'taffa',no:'13',name:'旅灣之嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'檢查海灣木棧道盡頭木箱堆後方開啟木寶箱；沙灘貝殼箭頭指向處挖掘取得露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-14',galaxy:'taffa',no:'14',name:'灘岸篝火之嶼',reward:'露珠 ×1',puzzle:'有',guide:'來到沙灘篝火營地，與熄滅篝火互動點燃（或補齊圍繞篝火的木椅擺設缺口）彈出露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-15',galaxy:'taffa',no:'15',name:'旅人夜宿之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'調查露營帳篷後方角落的深色泥土，用鏟子挖掘 2 次挖出隱藏木寶箱。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-16',galaxy:'taffa',no:'16',name:'奇遇迷蹤露嶼',reward:'木寶箱 ×1、露珠 ×2',puzzle:'有',guide:'沿地面石塊箭頭陣列交匯處挖出木寶箱；清理迷宮死胡同最內側轉角雜草取得露珠。',eco:'—',produce:'—',note:'同模組'},
-  {id:'is-taffa-17',galaxy:'taffa',no:'17',name:'流心箭布露嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'順溪流尋找岸邊三組石塊箭頭共同指向的河岸沙地挖掘出木寶箱；源頭空花位補種鮮花。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-18',galaxy:'taffa',no:'18',name:'尋潭問路露嶼',reward:'露珠 ×2',puzzle:'有',guide:'查看水潭邊木牌背面提示並種下對應植物；對岸灌木叢外側邊界處用鏟子挖掘。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-19',galaxy:'taffa',no:'19',name:'橋棧迷蹤露嶼',reward:'木寶箱 ×1、露珠 ×2',puzzle:'有',guide:'沿木棧道走到底開啟盡頭木寶箱；踩亮木橋轉角旁壓力板觸發露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-20',galaxy:'taffa',no:'20',name:'轉角湖心露嶼',reward:'露珠 ×2',puzzle:'有',guide:'湖水轉角處花叢陣列對稱缺口補種花朵；對岸水潭邊緣深色泥土點挖掘 2 次。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-21',galaxy:'taffa',no:'21',name:'柵欄小圈露嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'補齊木柵欄小圓圈缺口；站在柵欄圓圈正中央深色泥土挖掘出隱藏木寶箱。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-22',galaxy:'taffa',no:'22',name:'陶罐花池露嶼',reward:'露珠 ×2',puzzle:'有',guide:'將多餘陶罐搬運補齊陶罐陣列缺口；在花池對稱空花位種下對應鮮花。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-23',galaxy:'taffa',no:'23',name:'高崖露嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'沿階梯登頂開啟山頂木寶箱；高崖邊緣孤立石塊外側一格泥土處挖掘取得露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-24',galaxy:'taffa',no:'24',name:'龍血樹林露嶼',reward:'露珠 ×1',puzzle:'有',guide:'觀察高大龍血樹圍成的圓形空地，在缺一棵樹或少一株灌木的缺角處補種植物觸發露珠。',eco:'龍血樹',produce:'龍血木及其種子',note:'—'},
-  {id:'is-taffa-25',galaxy:'taffa',no:'25',name:'金黃草原露嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'尋找草原中顏色明顯較深的圓形土塊，或石塊箭頭指向處連續挖掘 2 次挖出木寶箱。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-26',galaxy:'taffa',no:'26',name:'港岸之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'檢查木棧碼頭盡頭木箱堆後方，清理雜物開啟隱藏木寶箱（產酪梨樹、紫羅蘭）。',eco:'海魚類',produce:'酪梨樹、紫羅蘭',note:'—'},
-  {id:'is-taffa-27',galaxy:'taffa',no:'27',name:'火龍果鄉之嶼',reward:'露珠 ×1',puzzle:'有',guide:'觀察果樹林圓形石桌或樹陣缺口，在空缺位置補種植物觸發露珠（產火龍果、芒果）。',eco:'熱帶果林',produce:'火龍果、芒果',note:'—'},
-  {id:'is-taffa-28',galaxy:'taffa',no:'28',name:'望洋之嶼',reward:'露珠 ×1',puzzle:'有',guide:'登上臨海觀景高台，檢查高台邊緣石柱旁或木牌後方的隱藏深色泥土挖掘點。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-29',galaxy:'taffa',no:'29',name:'礦谷之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'沿山谷礦區走到底，在多塊岩石圍成的中心空地用鏟子挖掘 2 次挖出寶箱。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-30',galaxy:'taffa',no:'30',name:'步梯向陽之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'沿多層向陽階梯一路向上登頂，在最頂層平台角落開啟木寶箱。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-31',galaxy:'taffa',no:'31',name:'夜市之嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'靠近海灘圓桌下方拾取「瘦小甜瓜」出露珠；攤位帳篷後方窄巷木箱堆旁開啟木寶箱。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-32',galaxy:'taffa',no:'32',name:'陶罐之嶼',reward:'露珠 ×1',puzzle:'有',guide:'檢查成排工藝陶罐，打破多餘雜罐或將散落陶罐搬回缺口補齊陣列觸發露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-33',galaxy:'taffa',no:'33',name:'流瀑之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'繞到瀑布下方水潭的左側或右側岩壁後方，清理灌木看見隱藏木寶箱。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-34',galaxy:'taffa',no:'34',name:'海濱之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'沿開闊沙灘尋找顏色較深的沙地或石塊陣列交匯點，挖掘獲得木寶箱。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-35',galaxy:'taffa',no:'35',name:'海岸小憩之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'沙灘遮陽椅營地旁，在沙地上貝殼／石塊箭頭指向處用鏟子挖掘 2～3 次挖出木寶箱。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-36',galaxy:'taffa',no:'36',name:'淺灘之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'退潮淺灘處尋找石塊拼成的箭頭陣，在指向交匯點挖掘沙地挖出木寶箱（可釣大型蝦）。',eco:'淺灘',produce:'可釣大型蝦',note:'—'},
-  {id:'is-taffa-37',galaxy:'taffa',no:'37',name:'河口之嶼',reward:'露珠 ×1',puzzle:'有',guide:'河流匯入大海的河口三角洲處，檢查岸邊花叢對稱缺角並補種花朵觸發露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-38',galaxy:'taffa',no:'38',name:'鏡泊之嶼',reward:'露珠 ×1',puzzle:'有',guide:'沿大型湖泊岸邊繞行，尋找湖邊孤立果樹下的深色泥土點挖掘（可釣巨骨舌魚）。',eco:'湖泊',produce:'可釣巨骨舌魚',note:'塔法稀有金魚'},
-  {id:'is-taffa-39',galaxy:'taffa',no:'39',name:'流水湖心之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'過橋進入環形水道中央小島，清理中心草叢後開啟木寶箱。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-40',galaxy:'taffa',no:'40',name:'峽灣之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'沿狹長海灣走到最深處盡頭，在岩壁角落的深色沙地挖掘出木寶箱。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-41',galaxy:'taffa',no:'41',name:'屏水小聚落嶼',reward:'露珠 ×1',puzzle:'有',guide:'檢查水潭邊聚落石桌或木箱旁，在植物陣列的缺角空位補種花朵觸發露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-42',galaxy:'taffa',no:'42',name:'灰礦之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'清理中央礦石堆後，檢查礦坑最內側岩壁邊緣的深色土壤，挖掘找到木寶箱。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-43',galaxy:'taffa',no:'43',name:'礦山之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'沿坡道登上礦山高處平台，敲開擋路岩石後開啟高台角落的木寶箱。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-44',galaxy:'taffa',no:'44',name:'礦層之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'階梯式岩層礦區，在第二層岩壁轉角凹陷處的深色泥土用鏟子挖掘出木寶箱。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-45',galaxy:'taffa',no:'45',name:'花園灌木之嶼',reward:'露珠 ×1',puzzle:'有',guide:'觀察修剪整齊的灌木花圃，找出左右不對稱的空花位種下同色鮮花彈出露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-46',galaxy:'taffa',no:'46',name:'心海之嶼',reward:'露珠 ×1',puzzle:'有',guide:'找到島上的心形花叢陣列，在心形尖端或缺口處補種鮮花觸發露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-47',galaxy:'taffa',no:'47',name:'迷途小屋之嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'調查森林小屋屋後角落開啟木寶箱；補齊小屋門前對稱花壇／石燈籠缺少的一側觸發露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-48',galaxy:'taffa',no:'48',name:'篝話之嶼',reward:'露珠 ×1',puzzle:'有',guide:'與中央熄滅的篝火互動點燃（或補齊圍繞篝火的木椅擺設缺口）彈出露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-49',galaxy:'taffa',no:'49',name:'游園之嶼',reward:'露珠 ×1',puzzle:'有',guide:'依照庭園小橋與花壇的左右對稱原則，在缺花或少擺設的一側補齊彈出露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-50',galaxy:'taffa',no:'50',name:'星海之嶼',reward:'木寶箱 ×1、露珠 ×1',puzzle:'有',guide:'檢查星象地標陣列中心點與四個方位角，補全缺角並挖掘中心深色泥土。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-51',galaxy:'taffa',no:'51',name:'芒果林之嶼',reward:'露珠 ×1',puzzle:'有',guide:'繞行密集芒果樹林外圍，在最外側轉角芒果樹根部的深色泥土挖掘彈出露珠。',eco:'果林',produce:'芒果',note:'—'},
-  {id:'is-taffa-52',galaxy:'taffa',no:'52',name:'酪梨坡之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'沿酪梨樹山坡走到高處平地，在石塊圍成的中心空位挖掘出隱藏木寶箱。',eco:'果林',produce:'酪梨／牛油果',note:'—'},
-  {id:'is-taffa-53',galaxy:'taffa',no:'53',name:'玉米田之嶼',reward:'露珠 ×1',puzzle:'有',guide:'檢查金黃玉米田排列，在成排玉米的缺口空格處補種玉米觸發露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-54',galaxy:'taffa',no:'54',name:'仙人忘星之嶼',reward:'露珠 ×1',puzzle:'有',guide:'繞到整片仙人掌／龍舌蘭叢的最右側邊界根部挖掘彈出露珠。',eco:'仙人掌',produce:'仙人掌',note:'—'},
-  {id:'is-taffa-55',galaxy:'taffa',no:'55',name:'莓果之嶼',reward:'露珠 ×1',puzzle:'有',guide:'繞行野生莓果灌木叢外圍，在轉角突兀處的灌木根部使用鏟子挖掘取得露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-56',galaxy:'taffa',no:'56',name:'茶歇之嶼',reward:'三合一露珠 ×1',puzzle:'有',guide:'與蘿蔔留聲機對話獲線索，挖走上島點旁甜瓜苗，上樓梯放入九宮格花圃左下角空缺處彈出露珠。',eco:'—',produce:'—',note:'同模組'},
-  {id:'is-taffa-57',galaxy:'taffa',no:'57',name:'稻香之嶼',reward:'三合一露珠 ×1',puzzle:'有',guide:'觀察稻田與石桌陣列，依木牌提示在稻田缺角空格處種下指定作物觸發露珠。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-58',galaxy:'taffa',no:'58',name:'金秋麥浪之嶼',reward:'木寶箱 ×1',puzzle:'有',guide:'走入銀杏樹與小麥田中央，尋找麥田中唯一空缺的泥土地塊，用鏟子挖掘挖出木寶箱。',eco:'—',produce:'—',note:'—'},
-  {id:'is-taffa-59',galaxy:'taffa',no:'59',name:'夜梔之嶼',reward:'純夜間採集島',puzzle:'無',guide:'無固定寶箱解謎機關；主打夜間花卉採集與夜間限定昆蟲捕捉。',eco:'夜間採集',produce:'夜間花卉／昆蟲',note:'純採集島'},
-  {id:'is-taffa-60',galaxy:'taffa',no:'60',name:'螢火草原之嶼',reward:'純夜間採集島',puzzle:'無',guide:'無固定寶箱解謎機關；主打塔法夜間草原螢火蟲、蛾類與夜光植物收集。',eco:'夜間採集',produce:'螢火蟲、蛾類',note:'純採集島'},
-  {id:'is-taffa-61',galaxy:'taffa',no:'61',name:'山地湖泊之嶼',reward:'純水域釣魚島',puzzle:'無',guide:'無固定寶箱解謎機關；塔法限定金魚「鱷雀鱔」主要出沒點，建議優先在此垂釣。',eco:'釣魚',produce:'鱷雀鱔',note:'塔法稀有金魚'},
-  {id:'is-taffa-62',galaxy:'taffa',no:'62',name:'邂逅－黃昏海濱之嶼',reward:'NPC 偶遇島',puzzle:'無',guide:'在黃昏海灘場景尋找隨機刷新的友鄰 NPC（如薩飛里等），對話並完成海灘尋物（遺失物件／貝殼）或陪聊互動，領取偶遇禮盒。',eco:'邂逅',produce:'—',note:'NPC 偶遇島'},
-  {id:'is-taffa-63',galaxy:'taffa',no:'63',name:'邂逅－即興戲影之嶼',reward:'NPC 偶遇島',puzzle:'無',guide:'前往舞台與布景區與訪客 NPC 對話，依照台詞提示配合演出互動或提交指定花朵／手作小物，獲得好感度與獎勵。',eco:'邂逅',produce:'—',note:'NPC 偶遇島'},
-  {id:'is-taffa-64',galaxy:'taffa',no:'64',name:'邂逅－巡航路口之嶼',reward:'NPC 偶遇島',puzzle:'無',guide:'在交通路口地標附近與旅人 NPC 對話，協助完成物資補給小委託（提交指定作物、魚類或昆蟲），即時結算禮盒。',eco:'邂逅',produce:'—',note:'NPC 偶遇島'},
-  {id:'is-taffa-65',galaxy:'taffa',no:'65',name:'邂逅－金黃牧野之嶼',reward:'NPC 偶遇島',puzzle:'無',guide:'塔法草原專屬偶遇島，在草垛與木柵欄旁尋找友鄰 NPC，協助尋回走失小動物或採集周邊野花／果實，完成即獲好感度與家具藍圖。',eco:'邂逅',produce:'—',note:'NPC 偶遇島；薩飛里等'},
-  {id:'is-taffa-66',galaxy:'taffa',no:'66',name:'邂逅－星風營地之嶼',reward:'NPC 偶遇島',puzzle:'無',guide:'在草原營地帳篷區與探險 NPC 對話，完成星象觀測對話互動或提交草原特產（芒果／酪梨），領取偶遇紀念禮盒。',eco:'邂逅',produce:'芒果／酪梨',note:'NPC 偶遇島'}
-];
-DB.islets = ISLET_DATA.map(d => Object.assign({ type:'islet' }, d));
+/* ISLET_DATA moved to external js */
+
+DB.islets = (window.ISLET_DATA||[]).map(d => Object.assign({ type:'islet' }, d));
 VIEW.islets = VIEW.islets || { q:'', galaxy:'taffa' };
 
 function isletCardHTML(it){
@@ -9298,6 +9304,20 @@ function bindEvents(){
       if (!VIEW.gifts) VIEW.gifts = { npc:'全部', skill:'', q:'' };
       VIEW.gifts.skill = skillChip.getAttribute('data-npc-skill') || '';
       if (typeof renderGifts === 'function') renderGifts();
+      return;
+    }
+    // Clear all gift filters / tags
+    const clearGift = e.target.closest('[data-action="clear-gift-filters"]');
+    if (clearGift){
+      e.preventDefault();
+      if (!VIEW.gifts) VIEW.gifts = { npc:'全部', skill:'', q:'' };
+      VIEW.gifts.npc = '全部';
+      VIEW.gifts.skill = '';
+      VIEW.gifts.q = '';
+      const ginp = document.getElementById('giftSearch');
+      if (ginp) ginp.value = '';
+      if (typeof renderGifts === 'function') renderGifts();
+      if (typeof toast === 'function') toast('已清空所有已選標籤');
       return;
     }
     // Achievement kind / cat / tag filters
@@ -9537,6 +9557,13 @@ function bindEvents(){
     }
 
     
+    const randTip = e.target.closest('#heroRandTip, .hero-rand-tip');
+    if (randTip){
+      e.preventDefault();
+      if (typeof renderHeroRandTip === 'function') renderHeroRandTip(true);
+      return;
+    }
+
     const privacyOpen = e.target.closest('[data-action="open-privacy"]');
     if (privacyOpen){ e.preventDefault(); e.stopPropagation(); openPrivacyPage(); return; }
     const privacyClose = e.target.closest('[data-action="close-privacy"]');
@@ -9886,6 +9913,7 @@ function updateHeroModifiedTime(){
 
 document.addEventListener('DOMContentLoaded', function(){
     if (typeof updateHeroModifiedTime === 'function') updateHeroModifiedTime();
+    if (typeof renderHeroRandTip === 'function') renderHeroRandTip(false);
 
   try {
     if (typeof sanitizeSite === 'function') sanitizeSite();
@@ -9992,7 +10020,12 @@ document.addEventListener('DOMContentLoaded', function(){
     // Initial theme / font / lang
     try {
       if (typeof applyTheme === 'function') applyTheme(state.theme || 'light');
-      if (typeof setFontSize === 'function') setFontSize(state.fontSize || 16);
+      try {
+        var savedFs = null;
+        try { savedFs = localStorage.getItem('pp_font_size'); } catch(_e) {}
+        var fsVal = (savedFs != null && savedFs !== '') ? savedFs : (state.fontSize || 100);
+        if (typeof setFontSize === 'function') setFontSize(fsVal);
+      } catch(_fs) { if (typeof setFontSize === 'function') setFontSize(100); }
       if (typeof applyI18n === 'function') applyI18n();
       if (typeof rebuildSearchIndex === 'function') rebuildSearchIndex();
     } catch (e) {}
