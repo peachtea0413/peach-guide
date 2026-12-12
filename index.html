@@ -4315,6 +4315,7 @@ try {
     DB.islets = window.ISLET_DATA.map(function(d){ return Object.assign({ type:'islet' }, d); });
   }
 } catch (_e) {}
+// 植物資料：plants.js 可能已就緒；稍後在 applyMuCrop 後會再強制灌一次
 try {
   if (typeof window.initPlantData === 'function') window.initPlantData(DB);
 } catch (_e) {}
@@ -4870,6 +4871,7 @@ DB.trees = [];
     });
   });
 })();
+try { window.DB = DB; if (typeof window.initPlantData === 'function') window.initPlantData(DB); } catch(_t0) {}
 
 // ---------- 作物 17 ----------
 const CROP_DEFS = [
@@ -8263,13 +8265,11 @@ function sanitizeSite(){
   applyWikiNature();
   applyExtraData();
   applyMuCrop();
-  // 若外部 plants.js 已提供完整資料且目前為空或較少，優先採用
+  // 強制：無論目前是否已有資料，一律以 plants.js 的 initPlantData 覆寫／補齊
   try {
+    window.DB = DB;
     if (typeof window.initPlantData === 'function') {
-      const need = !(DB.flowers && DB.flowers.length) || !(DB.crops && DB.crops.length) || !(DB.trees && DB.trees.length);
-      if (need || (window.REAL_FLOWERS && window.REAL_FLOWERS.length >= (DB.flowers||[]).length)) {
-        window.initPlantData(DB);
-      }
+      window.initPlantData(DB);
     }
   } catch (_pe) { console.warn('plants external merge', _pe); }
 
@@ -9978,19 +9978,16 @@ function updateHeroModifiedTime(){
 /* ===== 外部資料最終對齊與強制重繪 ===== */
 function __syncExternalDataIntoDB(){
   try {
-    if (typeof window.DB === 'undefined') window.DB = DB;
-    else {
-      // keep same object identity
-      window.DB = DB;
-    }
+    window.DB = DB;
     if (window.ISLET_DATA && window.ISLET_DATA.length) {
       DB.islets = window.ISLET_DATA.map(function(d){ return Object.assign({ type:'islet' }, d); });
     }
+    // 植物資料：一定灌入（花朵／樹木／作物／素材／雜交）
     if (typeof window.initPlantData === 'function') {
       window.initPlantData(DB);
-    }
-    if (typeof applyMuCrop === 'function' && (!DB.crops || !DB.crops.length)) {
-      applyMuCrop();
+    } else if (typeof applyMuCrop === 'function') {
+      // 後備：至少確保作物
+      try { applyMuCrop(); } catch(_c) {}
     }
     if (typeof initGather === 'function') {
       try { initGather.done = false; initGather(); } catch(_g) {}
@@ -10000,16 +9997,24 @@ function __syncExternalDataIntoDB(){
 function __forceRenderAllCatalogs(){
   try {
     if (typeof rebuildSearchIndex === 'function') rebuildSearchIndex();
+    // 種植分頁：明確逐一渲染，避免只跑 renderTab 時子面板仍為 0
+    try {
+      if (typeof renderCrops === 'function') renderCrops();
+      if (typeof renderFlowers === 'function') renderFlowers();
+      if (typeof renderTrees === 'function') renderTrees();
+      if (typeof renderMaterials === 'function') renderMaterials();
+      if (typeof renderHybrids === 'function') renderHybrids();
+      if (typeof renderPlants === 'function') renderPlants();
+    } catch(_p) { console.warn('plant renders', _p); }
+    if (typeof renderIslets === 'function') renderIslets();
+    if (typeof renderCreatureFilters === 'function') renderCreatureFilters();
+    if (typeof renderProgress === 'function') renderProgress();
     const tabs = ['guide','recipes','creatures','plants','islets','furniture','outfits','gifts','ingredients','achievements','progress','wiki','codes','events','daily'];
     tabs.forEach(function(t){
       try {
         if (typeof renderTab === 'function') renderTab(t);
       } catch(_t) {}
     });
-    if (typeof renderIslets === 'function') renderIslets();
-    if (typeof renderPlants === 'function') renderPlants();
-    if (typeof renderCreatureFilters === 'function') renderCreatureFilters();
-    if (typeof renderProgress === 'function') renderProgress();
   } catch (e) { console.warn('__forceRenderAllCatalogs', e); }
 }
 
