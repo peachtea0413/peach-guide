@@ -2496,6 +2496,7 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
     <div class="subtabs" id="isletGalaxyTabs" style="margin-top:14px">
       <button class="subtab active" type="button" data-islet-galaxy="taffa">🏜️ 塔法星系</button>
       <button class="subtab" type="button" data-islet-galaxy="hexia">🌿 禾夏星系</button>
+      <button class="subtab" type="button" data-islet-galaxy="snow">❄️ 沐雪季（禾夏H84區）</button>
     </div>
     <div class="panel" style="margin-top:8px">
       <div class="toolbar">
@@ -2506,6 +2507,7 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
     <div id="isletGalaxyPanels" style="margin-top:12px">
       <div id="isletPanelTaffa" class="islet-galaxy-panel active"></div>
       <div id="isletPanelHexia" class="islet-galaxy-panel" hidden></div>
+      <div id="isletPanelSnow" class="islet-galaxy-panel" hidden></div>
     </div>
   </section>
 
@@ -3198,8 +3200,8 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
 
 
 <script src="codes.js?v=1"></script>
-<script src="islands.js?v=1"></script>
-<script src="plants.js?v=1"></script>
+<script src="islands.js?v=2"></script>
+<script src="plants.js?v=2"></script>
 <script src="tips.js?v=1"></script>
 <script src="guide_data.js?v=1"></script>
 
@@ -8243,6 +8245,16 @@ function sanitizeSite(){
   applyWikiNature();
   applyExtraData();
   applyMuCrop();
+  // 若外部 plants.js 已提供完整資料且目前為空或較少，優先採用
+  try {
+    if (typeof window.initPlantData === 'function') {
+      const need = !(DB.flowers && DB.flowers.length) || !(DB.crops && DB.crops.length) || !(DB.trees && DB.trees.length);
+      if (need || (window.REAL_FLOWERS && window.REAL_FLOWERS.length >= (DB.flowers||[]).length)) {
+        window.initPlantData(DB);
+      }
+    }
+  } catch (_pe) { console.warn('plants external merge', _pe); }
+
 
   // 生物分類／品質／體長單位最終正規化（國際服繁中）
   (DB.creatures || []).forEach(c => {
@@ -9079,14 +9091,18 @@ function isletCardHTML(it){
   const collected = !!(state.collected && state.collected[it.id]);
   const isEncounter = /邂逅|NPC 偶遇|偶遇島/.test((it.reward||'') + (it.eco||'') + (it.note||'') + (it.name||''));
   const npcBtn = isEncounter ? '<button class="mini-btn" type="button" data-tab="gifts">💌 跳轉 NPC</button>' : '';
+  const val = function(v, fallback){
+    if (v == null || v === '' || String(v) === 'null' || String(v) === 'undefined') return fallback || '—';
+    return v;
+  };
   return '<article class="card islet-card' + (collected ? ' collected' : '') + '" data-id="' + esc(it.id) + '">' +
-    '<h3>【星嶼｜' + esc(it.no) + ' ' + esc(it.name) + '】</h3>' +
-    '<div class="kv"><span>類型與獎勵</span><b>' + esc(it.reward) + '</b></div>' +
-    '<div class="kv"><span>是否有解謎機關</span><b>' + esc(it.puzzle) + '</b></div>' +
-    '<div class="desc"><b>攻略（機關位置 / NPC 任務）：</b><br>' + esc(it.guide) + '</div>' +
-    '<div class="kv"><span>生態分類</span><b>' + esc(it.eco || '—') + '</b></div>' +
-    '<div class="kv"><span>特產</span><b>' + esc(it.produce || '—') + '</b></div>' +
-    '<div class="kv"><span>備註</span><b>' + esc(it.note || '—') + '</b></div>' +
+    '<h3>【星嶼｜' + esc(val(it.no, '??')) + ' ' + esc(val(it.name, '未命名星嶼')) + '】</h3>' +
+    '<div class="kv"><span>類型與獎勵</span><b>' + esc(val(it.reward, '—')) + '</b></div>' +
+    '<div class="kv"><span>是否有解謎機關</span><b>' + esc(val(it.puzzle, '無')) + '</b></div>' +
+    '<div class="desc"><b>攻略（機關位置 / NPC 任務）：</b><br>' + esc(val(it.guide, '—')) + '</div>' +
+    '<div class="kv"><span>生態分類</span><b>' + esc(val(it.eco, '—')) + '</b></div>' +
+    '<div class="kv"><span>特產</span><b>' + esc(val(it.produce, '—')) + '</b></div>' +
+    '<div class="kv"><span>備註</span><b>' + esc(val(it.note, '—')) + '</b></div>' +
     '<div class="card-actions">' +
       '<button class="mini-btn" type="button" data-collect="' + esc(it.id) + '">' + (collected ? '✓ 已探索' : '✓ 標記已探索') + '</button>' +
       npcBtn +
@@ -9095,24 +9111,31 @@ function isletCardHTML(it){
 
 function renderIslets(){
   try {
+    // 確保外部 islands.js 資料已同步
+    if ((!DB.islets || !DB.islets.length) && window.ISLET_DATA && window.ISLET_DATA.length) {
+      DB.islets = window.ISLET_DATA.map(function(d){ return Object.assign({ type:'islet' }, d); });
+    }
     const v = VIEW.islets || { q:'', galaxy:'taffa' };
     const galaxy = v.galaxy || 'taffa';
     $$('#isletGalaxyTabs .subtab').forEach(b => b.classList.toggle('active', b.dataset.isletGalaxy === galaxy));
     const panelT = $('#isletPanelTaffa');
     const panelH = $('#isletPanelHexia');
+    const panelS = $('#isletPanelSnow');
     if (panelT) panelT.hidden = galaxy !== 'taffa';
     if (panelH) panelH.hidden = galaxy !== 'hexia';
+    if (panelS) panelS.hidden = galaxy !== 'snow';
 
     const q = (v.q || (($('#isletSearch')||{}).value) || '').trim().toLowerCase();
     v.q = q;
     let list = (DB.islets || []).filter(it => it.galaxy === galaxy);
     if (q) {
-      list = list.filter(it => (it.name + it.reward + it.guide + it.eco + it.produce + it.note + it.no).toLowerCase().includes(q));
+      list = list.filter(it => ((it.name||'') + (it.reward||'') + (it.guide||'') + (it.eco||'') + (it.produce||'') + (it.note||'') + (it.no||'') + (it.puzzle||'')).toLowerCase().includes(q));
     }
     if ($('#isletCount')) $('#isletCount').textContent = list.length;
 
     const warnTaffa = '<div class="islet-warn">塔法必留稀有魚：在塔法河流與山地湖泊釣到的金色魚類「<a href="#" class="wiki-jump" data-wiki-name="巨骨舌魚">巨骨舌魚</a>」與「<a href="#" class="wiki-jump" data-wiki-name="鱷雀鱔">鱷雀鱔</a>」務必各保留至少 1 隻在倉庫，避免後續友鄰好感任務卡關。</div>';
     const warnHexia = '<div class="islet-warn">禾夏必留稀有魚：禾夏（如湖心嶼）時釣到的限定魚類「<a href="#" class="wiki-jump" data-wiki-name="三色錦鯉">三色錦鯉</a>」務必要留下來，因為「伊佐奇」的好感任務需要提交一隻才能完成。</div>';
+    const warnSnow = '<div class="islet-warn">❄️ 沐雪季（禾夏 H84 區）限定星嶼：請攜帶趕海／釣魚／敲礦擅長友鄰，並優先採集三色冰凌花、迎客松種子與杉樹等季節特產。</div>';
     const grid = '<div class="grid">' + (list.map(isletCardHTML).join('') || emptyBox('沒有符合的星嶼。')) + '</div>';
 
     if (galaxy === 'taffa' && panelT) {
@@ -9122,6 +9145,10 @@ function renderIslets(){
     if (galaxy === 'hexia' && panelH) {
       panelH.innerHTML = warnHexia + grid;
       staggerCards(panelH.querySelector('.grid'));
+    }
+    if (galaxy === 'snow' && panelS) {
+      panelS.innerHTML = warnSnow + grid;
+      staggerCards(panelS.querySelector('.grid'));
     }
   } catch (e) { console.error(e); }
 }
@@ -9449,6 +9476,14 @@ function bindEvents(){
       return;
     }
     // Shop buy / sell subtabs
+    const isletGal = e.target.closest('[data-islet-galaxy]');
+    if (isletGal){
+      e.preventDefault();
+      if (!VIEW.islets) VIEW.islets = { q:'', galaxy:'taffa' };
+      VIEW.islets.galaxy = isletGal.getAttribute('data-islet-galaxy') || 'taffa';
+      if (typeof renderIslets === 'function') renderIslets();
+      return;
+    }
     const shopSub = e.target.closest('[data-shop-sub]');
     if (shopSub){
       e.preventDefault();

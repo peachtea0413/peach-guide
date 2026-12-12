@@ -39,4 +39,18 @@ window.ISLET_DATA = [
 ];
 
 if (typeof window.DB === 'undefined') window.DB = {};
-window.DB.islets = (window.ISLET_DATA || []).map(function(d){ return Object.assign({ type:'islet' }, d); });
+window.DB.islets = (window.ISLET_DATA || []).map(function(d){
+  return Object.assign({
+    type: 'islet',
+    id: d.id,
+    galaxy: d.galaxy,
+    no: d.no,
+    name: d.name,
+    reward: d.reward || '',
+    puzzle: d.puzzle || '無',
+    guide: d.guide || '',
+    eco: d.eco || '',
+    produce: d.produce || '',
+    note: d.note || ''
+  }, d);
+});

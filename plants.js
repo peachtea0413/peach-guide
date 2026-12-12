@@ -324,3 +324,11 @@ window.initPlantData = function initPlantData(DB) {
 if (typeof window.DB !== 'undefined' && window.DB) {
   try { window.initPlantData(window.DB); } catch (e) { console.warn('initPlantData', e); }
 }
+
+
+document.addEventListener('DOMContentLoaded', function(){
+  try {
+    if (typeof window.DB === 'undefined') window.DB = {};
+    if (typeof window.initPlantData === 'function') window.initPlantData(window.DB);
+  } catch (e) { console.warn('plants DOM init', e); }
+});
