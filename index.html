@@ -2547,7 +2547,7 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
         <div class="panel" id="plantCropPanel" style="margin-bottom:12px">
       <div class="toolbar">
         <input class="search-input" id="plantSearch" data-view="plants" type="search" placeholder="綜合搜尋：作物、花朵、樹木、素材、花色、季節、品質、雜交…">
-        <span class="count">顯示 <b id="plantUnifiedCount">0</b> 項</span>
+        <span class="count">共 <b id="cropCount">0</b> 種作物 · 顯示 <b id="plantUnifiedCount">0</b> 項</span>
       </div>
       <div class="filter-line"><span class="filter-label">分類</span><div class="chips" id="plantUnifiedCats"></div></div>
       <div class="filter-line" id="cropTypesRow"><span class="filter-label">作物種類</span><div class="chips" id="cropTypes"></div></div>
@@ -6972,24 +6972,28 @@ window.addEventListener('scroll', function(){ plantScrollSpy(); }, { passive: tr
 const MARKET_NOTE = '※ 以上為基礎參考售價，實際賣出價格會受到「農市」每日價格波動影響（每日 12:00、20:00 刷新）。';
 function P(v){ return (v==null||v===''||String(v)==='null'||String(v)==='undefined')?'待補充':v; }
 function renderCrops(){
-  const q = ($('#plantSearch').value || '').trim().toLowerCase();
-  const typeCounts = countBy(DB.crops, c => c.category);
-  let cropTypeHtml = chip('全部', VIEW.plants.cropType === '全部', 'plants.cropType', '全部', DB.crops.length);
+  const _ps = $('#plantSearch');
+  const q = ((_ps && _ps.value) || '').trim().toLowerCase();
+  const typeCounts = countBy(DB.crops || [], c => c.category);
+  let cropTypeHtml = chip('全部', VIEW.plants.cropType === '全部', 'plants.cropType', '全部', (DB.crops||[]).length);
   ['蔬菜作物','水果作物','穀類作物'].forEach(function(t0){
     const n0 = (typeCounts && typeCounts[t0]) || 0;
     if (n0 > 0) cropTypeHtml += chip(t0, VIEW.plants.cropType === t0, 'plants.cropType', t0, n0);
   });
-  $('#cropTypes').innerHTML = cropTypeHtml;
-  $('#cropFormLegend').innerHTML = CROP_FORM_DEFS.map(f =>
+  const _ct = $('#cropTypes'); if (_ct) _ct.innerHTML = cropTypeHtml;
+  const _cfl = $('#cropFormLegend');
+  if (_cfl) _cfl.innerHTML = (CROP_FORM_DEFS || []).map(f =>
     '<div class="form-item"><b>' + esc(f[0]) + '</b><span>' + esc(f[1]) + '</span></div>'
   ).join('');
-  let list = DB.crops.filter(c => {
+  let list = (DB.crops || []).filter(c => {
     if (VIEW.plants.cropType !== '全部' && c.category !== VIEW.plants.cropType) return false;
     if (q && !(c.name + ' ' + c.category + ' ' + c.seedSource + ' ' + c.hybrid + ' ' + c.note).toLowerCase().includes(q)) return false;
     return true;
   });
-  $('#cropCount').textContent = list.length;
-  $('#cropGrid').innerHTML = list.map(c => {
+  const _cc = $('#cropCount'); if (_cc) _cc.textContent = list.length;
+  const _cg = $('#cropGrid');
+  if (!_cg) return;
+  _cg.innerHTML = list.map(c => {
     const FORM_NAMES = CROP_FORM_DEFS.map(f => f[0]);
     const srcForms = (c.forms || []);
     const forms = FORM_NAMES.map((n, k) => {
@@ -7033,13 +7037,13 @@ function renderFlowers(){
     const n = seasonCounts[s] || 0;
     if (n > 0) seasonChips += chip(s, VIEW.plants.flowerSeason === s, 'plants.flowerSeason', s, n);
   });
-  $('#flowerSeasons').innerHTML = seasonChips;
+  const _fs = $('#flowerSeasons'); if (_fs) _fs.innerHTML = seasonChips;
   let qChips = chip('全部', VIEW.plants.flowerQuality === '全部', 'plants.flowerQuality', '全部', DB.flowers.length);
   ['普通','優質','珍稀','特等'].forEach(q2 => {
     const n = qc[q2] || 0;
     if (n > 0) qChips += chip(q2, VIEW.plants.flowerQuality === q2, 'plants.flowerQuality', q2, n);
   });
-  $('#flowerQuality').innerHTML = qChips;
+  const _fq = $('#flowerQuality'); if (_fq) _fq.innerHTML = qChips;
   let list = DB.flowers.filter(f => {
     if (VIEW.plants.flowerSeason && VIEW.plants.flowerSeason !== '不限') {
       if (f.season !== VIEW.plants.flowerSeason) return false;
@@ -7056,8 +7060,9 @@ function renderFlowers(){
     }
     return true;
   });
-  $('#flowerCount').textContent = list.length;
-  $('#flowerGrid').innerHTML = list.map(f => {
+  const _fc = $('#flowerCount'); if (_fc) _fc.textContent = list.length;
+  const _fg = $('#flowerGrid'); if (!_fg) return;
+  _fg.innerHTML = list.map(f => {
     const qLabel = f.qualityLabel || ((f.quality||'') + (f.color ? '（' + f.color + '）' : ''));
     let hybridTxt = '基礎色（商店／探索）';
     if (f.hybrid && (f.hybrid.mother || f.hybrid.father)) {
@@ -7082,8 +7087,9 @@ function renderFlowers(){
 function renderTrees(){
   const q = (($('#plantSearch') && $('#plantSearch').value) || ($('#treeSearch') && $('#treeSearch').value) || '').trim().toLowerCase();
   let list = DB.trees.filter(t => !q || (t.name + ' ' + t.seedSource + ' ' + t.desc + ' ' + t.note + ' ' + (t.size||'') + ' ' + (t.growTime||'')).toLowerCase().includes(q));
-  $('#treeCount').textContent = list.length;
-  $('#treeGrid').innerHTML = list.map(t =>
+  const _tc = $('#treeCount'); if (_tc) _tc.textContent = list.length;
+  const _tg = $('#treeGrid'); if (!_tg) return;
+  _tg.innerHTML = list.map(t =>
     '<article class="card plant-card' + (isCollected(t) ? ' collected' : '') + '" data-id="' + esc(t.id) + '">' +
       collectBox(t) +
       '<h3>🌳 ' + esc(t.name) + '</h3>' +
@@ -7097,16 +7103,19 @@ function renderTrees(){
   ).join('') || emptyBox('找不到這種樹木。');
 }
 function renderHybrids(){
-  $('#hybridCount').textContent = DB.hybrids.length;
-  $('#hybridGrid').innerHTML = DB.hybrids.map(h =>
-    '<article class="card" data-id="' + esc(h.id) + '">' +
-      '<h3>🌿 ' + esc(h.child) + '</h3>' +
-      '<div class="sub">' + esc(P(h.season)) + ' · 成功率 ' + (h.rate!=null?h.rate+'%':'待補充') + '</div>' +
-      '<div class="kv"><span>母本</span><b>' + esc(h.mother) + '</b></div>' +
-      '<div class="kv"><span>父本</span><b>' + esc(h.father) + '</b></div>' +
-      (h.note ? '<div class=\"desc\">⚠ ' + esc(h.note) + '</div>' : '') +
+  const _hc = $('#hybridCount'); if (_hc) _hc.textContent = (DB.hybrids||[]).length;
+  const list = DB.hybrids || [];
+  const el = $('#hybridGrid');
+  if (!el) return;
+  el.innerHTML = list.map(h =>
+    '<article class="card plant-card" data-id="' + esc(h.id) + '">' +
+      '<h3>🌸 ' + esc(h.child || h.name || '雜交') + '</h3>' +
+      '<div class="sub">' + esc((h.season!=null&&h.season!=='')?h.season:'待補充') + ' · 成功率 ' + (h.rate!=null?h.rate+'%':'待補充') + '</div>' +
+      '<div class="kv"><span>母本</span><b>' + esc(h.mother || '—') + '</b></div>' +
+      '<div class="kv"><span>父本</span><b>' + esc(h.father || '—') + '</b></div>' +
+      (h.note ? '<div class="desc">⚠ ' + esc(h.note) + '</div>' : '') +
     '</article>'
-  ).join('');
+  ).join('') || emptyBox('尚無雜交配方資料。');
 }
 function renderMaterials(){
   const q = ((($('#plantSearch')&&$('#plantSearch').value)||($('#materialSearch')&&$('#materialSearch').value)||'')).trim().toLowerCase();
@@ -7117,14 +7126,15 @@ function renderMaterials(){
     const n = typeCounts[tp] || 0;
     if (n > 0) matChips += chip(tp, VIEW.plants.materialType === tp, 'plants.materialType', tp, n);
   });
-  $('#materialTypes').innerHTML = matChips;
+  const _mt = $('#materialTypes'); if (_mt) _mt.innerHTML = matChips;
   let list = DB.materials.filter(m => {
     if (VIEW.plants.materialType !== '全部' && m.type !== VIEW.plants.materialType) return false;
     if (q && !(m.name + ' ' + m.en + ' ' + m.type + ' ' + m.desc + ' ' + m.source + ' ' + m.use).toLowerCase().includes(q)) return false;
     return true;
   });
-  $('#materialCount').textContent = list.length;
-  $('#materialGrid').innerHTML = list.map(m =>
+  const _mc = $('#materialCount'); if (_mc) _mc.textContent = list.length;
+  const _mg = $('#materialGrid'); if (!_mg) return;
+  _mg.innerHTML = list.map(m =>
     '<article class="card plant-card" data-id="' + esc(m.id) + '">' +
       '<span class="card-kind">' + esc(m.type) + '</span>' +
       '<h3>🪵 ' + esc(m.name) + (m.en ? ' <span class="mat-en">' + esc(m.en) + '</span>' : '') + '</h3>' +
@@ -7188,11 +7198,10 @@ function updatePlantUnifiedCount(){
   el.textContent = n;
 }
 function renderPlants(){
-  renderPlantSubtabs();
-  renderPlantUnifiedChips();
-  $('#plantCropPanel').hidden = false;
-  const fz = $('#fertilizerPanel');
-  if (fz) fz.hidden = false;
+  try { renderPlantSubtabs(); } catch(_e) { console.warn('renderPlantSubtabs', _e); }
+  try { renderPlantUnifiedChips(); } catch(_e) { console.warn('renderPlantUnifiedChips', _e); }
+  const pcp = $('#plantCropPanel'); if (pcp) pcp.hidden = false;
+  const fz = $('#fertilizerPanel'); if (fz) fz.hidden = false;
   if ($('#cropGrid')) $('#cropGrid').hidden = false;
   if ($('#plantFlowerPanel')) $('#plantFlowerPanel').hidden = false;
   if ($('#plantTreePanel')) $('#plantTreePanel').hidden = false;
@@ -7204,13 +7213,14 @@ function renderPlants(){
     const m = $('#materialSearch');
     if (u && m) m.value = u.value;
   } catch(_){}
-  renderCrops();
-  renderFlowers();
-  renderTrees();
-  renderHybrids();
-  renderMaterials();
-  applyPlantUnifiedVisibility();
-  updatePlantUnifiedCount();
+  // 各自 try，避免單一子渲染失敗讓整頁花草停留在 0
+  try { renderCrops(); } catch(_e) { console.warn('renderCrops', _e); }
+  try { renderFlowers(); } catch(_e) { console.warn('renderFlowers', _e); }
+  try { renderTrees(); } catch(_e) { console.warn('renderTrees', _e); }
+  try { renderHybrids(); } catch(_e) { console.warn('renderHybrids', _e); }
+  try { renderMaterials(); } catch(_e) { console.warn('renderMaterials', _e); }
+  try { applyPlantUnifiedVisibility(); } catch(_e) {}
+  try { updatePlantUnifiedCount(); } catch(_e) {}
 }
 window.renderPlants = renderPlants;
 window.renderCrops = renderCrops;
@@ -9985,10 +9995,45 @@ function __syncExternalDataIntoDB(){
     // 植物資料：一定灌入（花朵／樹木／作物／素材／雜交）
     if (typeof window.initPlantData === 'function') {
       window.initPlantData(DB);
-    } else if (typeof applyMuCrop === 'function') {
-      // 後備：至少確保作物
-      try { applyMuCrop(); } catch(_c) {}
     }
+    // 後備：若外部 init 後仍空，用本檔內建資料補一次
+    try {
+      if ((!DB.crops || !DB.crops.length) && typeof applyMuCrop === 'function') applyMuCrop();
+      if ((!DB.flowers || !DB.flowers.length) && window.REAL_FLOWERS && window.REAL_FLOWERS.length && typeof window.initPlantData === 'function') {
+        window.initPlantData(DB);
+      }
+    } catch(_c) {}
+    try {
+      if ((!DB.trees || !DB.trees.length) && window.REAL_TREES && window.REAL_TREES.length) {
+        DB.trees = window.REAL_TREES.map(function(tr, i){
+          return {
+            id: tr.id || ('tr-' + (i + 1)),
+            name: tr.name,
+            type: '樹木·灌木',
+            seedSource: tr.seedSource,
+            level: tr.level != null ? tr.level : (1 + (i % 7)),
+            growTime: tr.growTime || '成長 3 天',
+            price: tr.price != null ? tr.price : (160 + i * 20),
+            size: tr.size || '',
+            desc: tr.desc || '',
+            note: tr.note || ''
+          };
+        });
+      }
+    } catch(_t) {}
+    try {
+      if ((!DB.materials || !DB.materials.length) && window.GATHER_DEFS && window.GATHER_DEFS.length) {
+        DB.materials = window.GATHER_DEFS.map(function(g, i){
+          var name = Array.isArray(g) ? g[0] : (g.name || '');
+          var en = Array.isArray(g) ? (g[1] || '') : (g.en || '');
+          var type = Array.isArray(g) ? (g[2] || '素材') : (g.type || '素材');
+          var source = Array.isArray(g) ? (g[3] || '') : (g.source || '');
+          var use = Array.isArray(g) ? (g[4] || '') : (g.use || '');
+          var desc = Array.isArray(g) ? (g[5] || '') : (g.desc || '');
+          return { id: 'mt-' + (i + 1), name: name, en: en, type: type, source: source, use: use, desc: desc, note: '' };
+        });
+      }
+    } catch(_m) {}
     if (typeof initGather === 'function') {
       try { initGather.done = false; initGather(); } catch(_g) {}
     }
