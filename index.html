@@ -1860,6 +1860,101 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
 }
 #view-achievements .tags{ gap: 4px; flex-wrap: wrap; }
 
+
+/* ============ 手機快速跳頁 FAB ============ */
+.fab-stack{
+  position:fixed; right:16px; bottom:calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index:9999; display:flex; flex-direction:column; align-items:flex-end; gap:10px;
+  pointer-events:none;
+}
+.fab-stack > *{ pointer-events:auto; }
+.fab-top, .fab-jump{
+  border:0; cursor:pointer; font-weight:800;
+  box-shadow:0 8px 24px rgba(91,33,182,.35);
+  display:grid; place-items:center;
+  transition:transform .15s, filter .15s;
+}
+.fab-top:hover, .fab-jump:hover{ transform:translateY(-2px); filter:brightness(1.06); }
+.fab-top:active, .fab-jump:active{ transform:scale(.96); }
+.fab-top{
+  width:44px; height:44px; border-radius:50%;
+  background:rgba(255,255,255,.92); color:var(--deep,#5b21b6);
+  border:1.5px solid rgba(124,58,237,.35); font-size:1.1rem;
+}
+[data-theme="dark"] .fab-top{ background:rgba(30,17,54,.92); color:#e9d5ff; border-color:rgba(167,139,250,.4); }
+.fab-jump{
+  min-width:52px; height:52px; padding:0 14px; border-radius:999px;
+  background:linear-gradient(135deg,var(--btn-a,#7c3aed),var(--btn-b,#5b21b6));
+  color:#fff; font-size:0.8125rem; letter-spacing:.02em;
+  white-space:nowrap;
+}
+.fab-jump .fab-label{ margin-left:4px; }
+@media (min-width:769px){
+  .fab-jump .fab-label{ display:inline; }
+}
+.fab-sheet-mask{
+  position:fixed; inset:0; z-index:10000;
+  background:rgba(15,5,30,.55); backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
+  opacity:0; pointer-events:none; transition:opacity .22s;
+}
+.fab-sheet-mask.open{ opacity:1; pointer-events:auto; }
+.fab-sheet{
+  position:fixed; left:0; right:0; bottom:0; z-index:10001;
+  background:var(--card,#fff); color:var(--ink);
+  border-radius:22px 22px 0 0;
+  box-shadow:0 -12px 40px rgba(59,7,100,.28);
+  padding:14px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+  transform:translateY(110%); transition:transform .28s cubic-bezier(.2,.8,.2,1);
+  max-height:78vh; overflow:auto;
+}
+.fab-sheet.open{ transform:translateY(0); }
+.fab-sheet-head{
+  display:flex; align-items:center; justify-content:space-between;
+  margin-bottom:12px; gap:10px;
+}
+.fab-sheet-head h3{ margin:0; font-size:1rem; font-weight:900; }
+.fab-sheet-close{
+  border:0; background:var(--soft,#f4edff); color:var(--purple);
+  width:36px; height:36px; border-radius:50%; font-size:1.1rem; font-weight:900; cursor:pointer;
+}
+.fab-tab-grid{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:10px;
+}
+.fab-tab-cell{
+  border:1.5px solid var(--line,#e8dbff); background:var(--soft2,#fbf8ff);
+  border-radius:14px; padding:12px 8px; text-align:center; cursor:pointer;
+  font-weight:800; font-size:0.75rem; line-height:1.35; color:var(--ink);
+  transition:border-color .15s, box-shadow .15s, background .15s;
+}
+.fab-tab-cell .ft-ico{ display:block; font-size:1.35rem; margin-bottom:4px; }
+.fab-tab-cell.active{
+  border-color:var(--purple,#7c3aed);
+  background:linear-gradient(180deg,rgba(237,233,254,.95),rgba(221,214,254,.85));
+  box-shadow:0 0 0 2px rgba(124,58,237,.2);
+  color:var(--deep,#5b21b6);
+}
+[data-theme="dark"] .fab-tab-cell{ background:var(--soft); }
+[data-theme="dark"] .fab-tab-cell.active{ background:var(--purple-bg); color:#e9d5ff; }
+
+/* NPC dual board */
+.npc-info-board{
+  display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:0 0 16px;
+}
+@media (max-width:820px){ .npc-info-board{ grid-template-columns:1fr; } }
+.npc-info-board .panel{ margin:0; }
+.npc-bday-list, .npc-game-list{ list-style:none; margin:8px 0 0; padding:0; }
+.npc-bday-list li, .npc-game-list li{
+  padding:8px 0; border-bottom:1px dashed var(--line);
+  font-size:0.8125rem; line-height:1.55;
+}
+.npc-bday-list li:last-child, .npc-game-list li:last-child{ border-bottom:0; }
+.npc-bday-list .mon{ font-weight:900; color:var(--purple); margin-right:6px; }
+
+/* Mors quiz */
+.mors-quiz-panel{ margin-bottom:14px; }
+.mors-quiz-panel .search-input{ width:100%; margin-top:8px; }
+.mors-quiz-count{ font-size:0.75rem; color:var(--muted); margin-top:6px; }
 </style>
 </head>
 <body>
@@ -2105,6 +2200,30 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
     <div class="grid" id="wikiGrid" style="margin-top:12px"></div>
     <div class="load-row" id="wikiMore"></div>
   
+    <div class="panel" id="terrainGuidePanel" style="margin-top:16px">
+      <div class="panel-title">⛰️ 地形編輯秘技與「不破壞生態」快速採集規劃</div>
+      <p class="note" style="margin-top:8px">地形改造能大幅提升日常採集效率，但稀有魚蟲多綁定原生高山、瀑布與河流棲地——請用「保留生態＋集中動線」雙軌思維規劃自家星球。</p>
+
+      <h4 style="margin:14px 0 6px;font-size:0.9375rem">① 生態防絕種紅線：保留高山與河流的「7：3 黃金改造法則」</h4>
+      <ul class="snow-guide-list" style="margin:0">
+        <li><b>核心提醒：</b>許多稀有昆蟲與魚類嚴格綁定「高山瀑布、溪流、湖泊、特定高度階層與原生植被」。<span class="warn-line">切勿為了方便而把全島推平或填平河流</span>，否則會導致對應生物在自家星球停止刷新。</li>
+        <li><b>最佳規劃比例：</b>保留島嶼後方或一側約 <b>30%</b> 的原生高山、瀑布與河流帶作為「自然生態保護區」；將前方約 <b>70%</b> 的平緩區域打造成「高效生活與集中採集區」。</li>
+      </ul>
+
+      <h4 style="margin:14px 0 6px;font-size:0.9375rem">② 打造「一條龍快速採集動線」實戰技巧</h4>
+      <ul class="snow-guide-list" style="margin:0">
+        <li><b>果樹與木材集中林：</b>開啟地形編輯器的「多選／框選模式」，將全島分散的果樹（蘋果、李子等）與砍材樹，一次框選並整齊移植到家門口或傳送點旁的直線步道兩側（樹與樹之間保留 1～2 格空隙方便撿拾掉落物），實現「走一條直線 30 秒收完所有木材與水果」。</li>
+        <li><b>高山河流無阻礙捷徑：</b>在保留的原生高山與河流區，沿著水岸搭建直線石階與過河跳石，並在瀑布下與河口轉角處留出 2×2 平坦釣點，做到從山頂一路順暢採集、釣魚到海邊不繞路。</li>
+        <li><b>採集區地面「高可視化」：</b>集中採集區的地面避免鋪設會遮擋視線的高大裝飾物，保持清爽草地或低矮地磚，讓每天 06:00 刷新的<strong>隕星礦石小土丘</strong>一眼就能看清、快速挖掘。</li>
+      </ul>
+
+      <h4 style="margin:14px 0 6px;font-size:0.9375rem">③ 地形編輯與無損測試秘技</h4>
+      <ul class="snow-guide-list" style="margin:0">
+        <li><b>局部測試再擴建：</b>進行大範圍地形高低差或河道修改時，先在小範圍測試小棲地（Vignette）藍圖與植物擺放判定，確認魚類與昆蟲仍正常生成後再進行全區擴建，避免大改後重新還原浪費時間與體力。</li>
+        <li><b>多選批量搬移：</b>善用編輯器內的框選功能整片移動花圃、樹林與家具群組，省去一格一格拆裝的繁瑣操作。</li>
+      </ul>
+    </div>
+
     <div class="bottom-add">
       <button class="btn" type="button" data-action="open-add" data-add-type="ingredient" data-i18n="btn.bottomAdd">➕ 偷塞新桃桃圖鑑</button>
     </div>
@@ -2215,6 +2334,36 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
     <div class="section-head">
       <h2 data-i18n="gifts.title">💌 桃好全星系NPC <em>· 友鄰／居民／送禮／反查</em></h2>
       <p data-i18n="gifts.desc">喜愛 +300%、好感 +200%、反感會被退回；每天每位友鄰可送一次禮物。連續兩天勿送同款（親密度加成會衰減），建議 2～3 種小物輪替。下方融合「桃色交易反查」。</p>
+    </div>
+    <div class="npc-info-board" id="npcInfoBoard">
+      <div class="panel">
+        <div class="panel-title">🎂 友鄰生日（牽星日）與雙倍好感提醒</div>
+        <p class="note" style="margin-top:8px"><b>核心規則：</b>友鄰生日（牽星日）當天贈送「喜愛 300%」禮物，可獲得<strong>雙倍親密度加成</strong>。建議提前 1～2 天備好對應指定禮物。</p>
+        <ul class="npc-bday-list">
+          <li><span class="mon">2 月</span>🐺 熱貝爾 2/9 · ♨️ 鶴玉 2/15 · 🥋 蠻蠻 2/22</li>
+          <li><span class="mon">5 月</span>🎩 多傑朗 5/2</li>
+          <li><span class="mon">6 月</span>🎻 納蕾娜 6/8</li>
+          <li><span class="mon">7 月</span>🐑 綿朵莉 7/5 · 🦊 伊佐奇 7/22</li>
+          <li><span class="mon">8 月</span>🗺️ 薩飛里 8/8 · 🌾 緹卡 8/16</li>
+          <li><span class="mon">9 月</span>❄️ 幻雪 9/9 · 🍎 雲果 9/19</li>
+          <li><span class="mon">12 月</span>🧭 哈佩諾 12/7</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <div class="panel-title">🎲 友鄰每日專屬互動與小遊戲一覽</div>
+        <p class="note" style="margin-top:8px">提升親密度／定居後解鎖的日常互動，巡島時順手觸發可額外拿資源或好感。</p>
+        <ul class="npc-game-list">
+          <li><b>🐺 熱貝爾</b>：好運猜石小遊戲（猜對得流金石）。定居且羈絆 6 級後加快家園礦點刷新。</li>
+          <li><b>🦊 伊佐奇</b>：傳奇鬥蟲對戰。定居且羈絆 6 級開啟每週鬥蟲賽；累計 10 勝解鎖移速加速載具。</li>
+          <li><b>🎩 多傑朗</b>：製帽師的好運帽——可量身製作漁夫帽、螃蟹帽等專屬頭飾。</li>
+          <li><b>🐑 綿朵莉</b>：羈絆 2 級解鎖玩偶手作兌換（多餘家具創想卡每日限換 1 個）；定居 6 級製作耗時 -20%。</li>
+          <li><b>🎻 納蕾娜</b>：親密度 4 級解鎖海邊獨唱會；定居且羈絆 6 級後黃昏演奏可吸引海洋生物上岸。</li>
+          <li><b>❄️ 幻雪</b>：時空秘鑰——每日 0 點與 12 點刷新遠古遺物點，開啟夜間限定活動。</li>
+          <li><b>🍎 雲果</b>：定居並培養阿奇寶至 6 級可啟動全星球種植增益；可協助澆水與蔬果園擴展。</li>
+          <li><b>♨️ 鶴玉</b>：經營有名溫泉館，泡溫泉與茶道互動可獲得養生增益。</li>
+          <li><b>🧭 哈佩諾</b>：趣味交通問答，提升星海旅行隨機事件觸發率。</li>
+        </ul>
+      </div>
     </div>
     <div class="legend" id="giftLegend"></div>
     <div class="panel">
@@ -3074,6 +3223,22 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
       <h2 data-i18n="progress.h2">🏆 桃逃圖鑑 <em>· 全站完成度 · 匯出／還原</em></h2>
       <p>在生物圖鑑、種植頁的花卉、家具、穿搭卡片右上角打勾，就會算進這裡。標記只存在這台裝置的瀏覽器。</p>
     </div>
+    <details class="panel mors-quiz-panel" id="morsQuizPanel" open>
+      <summary style="cursor:pointer;font-weight:900;font-size:0.9688rem;list-style:none;display:flex;align-items:center;gap:8px">
+        <span>🦉 墨爾斯知識問答題庫速查</span>
+        <span class="tg-hint" style="font-weight:600;font-size:0.75rem;color:var(--muted)">點擊展開／收合 · 萬象館口試急救</span>
+      </summary>
+      <p class="note" style="margin-top:8px">被墨爾斯考到生物冷知識時，輸入題目中的關鍵字（動物／植物／棲地）即可即時過濾答案。資料整理自公開圖鑑與玩家實測，若與遊戲最新版本不同請以遊戲內為準。</p>
+      <input class="search-input" id="morsQuizSearch" type="search" placeholder="輸入關鍵字，例如：螯龍蝦、瀑布、夜間、冬季…">
+      <div class="mors-quiz-count">共 <b id="morsQuizCount">0</b> 筆</div>
+      <div class="table-wrap" style="margin-top:10px">
+        <table>
+          <thead><tr><th>題目關鍵字／生物</th><th>正確答案／重點</th><th>補充解析</th></tr></thead>
+          <tbody id="morsQuizBody"></tbody>
+        </table>
+      </div>
+    </details>
+
     <div class="panel">
       <div class="progress-total">
         <h3>收集進度</h3>
@@ -10384,7 +10549,167 @@ window.addEventListener('load', function(){
     if (typeof switchTab === 'function') switchTab(active2, false, true);
   } catch (e) { console.warn('window.load resync', e); }
 });
+
+
+/* ===== 墨爾斯萬象館知識問答速查 ===== */
+window.MORS_QUIZ = [
+  {q:'螯龍蝦', a:'全年・全天・任意天氣', note:'全地區趕海常見高價目標；退潮礁石間較好找。'},
+  {q:'虎紋對蝦', a:'全年・全天・任意天氣', note:'全地區潮間帶；適合當日常趕海保底。'},
+  {q:'清潔蝦', a:'春、夏季・全天', note:'季節限定蝦類，春夏優先補圖鑑。'},
+  {q:'高腰海膽', a:'全年・夜晚', note:'夜間潮間帶較易發現。'},
+  {q:'蝦蛄', a:'春季・夜晚', note:'春季夜間專屬；別在白天空等。'},
+  {q:'綠海膽', a:'春季・夜晚', note:'春季夜趕海重點之一。'},
+  {q:'蜜蜂蝦', a:'春、夏季・白天', note:'白天出沒的季節蝦。'},
+  {q:'海仙人掌', a:'全年・雨天', note:'需雨天條件；出門前看天氣。'},
+  {q:'奶嘴海葵', a:'冬季・白天・下雪', note:'冬季下雪白天限定。'},
+  {q:'草莓蟹', a:'冬季・夜晚', note:'冬季夜趕海目標。'},
+  {q:'紫礁螯蝦', a:'冬季・全天', note:'冬季螯蝦類；可與日常趕海一起清。'},
+  {q:'脊尾齒指蝦蛄', a:'冬季・夜晚・下雪', note:'條件較嚴（冬夜＋雪），遇到務必抓。'},
+  {q:'藍龍蝦', a:'春、夏季・夜晚', note:'夜間季節龍蝦。'},
+  {q:'竹蟶', a:'春、夏季・全天', note:'春夏潮間帶；沙灘翻挖。'},
+  {q:'錦繡龍蝦', a:'全年・禾夏', note:'禾夏地區特產龍蝦。'},
+  {q:'玫瑰龍蝦', a:'全年・塔法', note:'塔法地區特產龍蝦。'},
+  {q:'糖果條紋蝦', a:'全年・禾夏 H83 星嶼', note:'H83 區星嶼特產，需星海探索。'},
+  {q:'天使紅蝦', a:'全年・塔法 T31 星嶼', note:'T31 區星嶼特產。'},
+  {q:'機械蝦', a:'全年・塔法 T31 星嶼', note:'T31 區星嶼特產。'},
+  {q:'斑馬螳螂蝦', a:'全年・塔法 T31 星嶼', note:'亦稱斑馬蝦蛄；T31 特產。'},
+  {q:'瀑布／高山魚', a:'保留原生高山與瀑布帶', note:'稀有淡水魚多綁定高山瀑布棲地，勿整島推平。'},
+  {q:'溪流／湖泊魚', a:'保留河流與湖泊', note:'填平河流會導致對應魚種停止刷新。'},
+  {q:'隕星礦石', a:'每日 06:00 刷新小土丘', note:'採集區地面保持空曠較容易發現。'},
+  {q:'獨角仙', a:'樹木／夜間甲蟲', note:'伊佐奇 300% 喜愛指定；捕蟲時優先留著送禮。'},
+  {q:'萬象館捐贈', a:'二、三星魚蟲優先捐墨爾斯', note:'賣出前先捐贈可解鎖圖鑑獎勵與票券。'},
+  {q:'流金石', a:'礦脈敲取・熱貝爾喜愛', note:'挖礦直接產；可送熱貝爾拿 300% 好感。'},
+  {q:'雜草', a:'綿朵莉 300% 喜愛', note:'路邊拔草即是指定禮物，零成本衝好感。'},
+  {q:'酪梨', a:'緹卡 300% 喜愛', note:'搖果樹取得；塔法果樹來源。'},
+  {q:'退潮趕海', a:'05:00–07:00、17:00–19:00', note:'晨曦早潮與夕陽晚潮為固定退潮窗口（詳見百科潮汐表）。'}
+];
+function renderMorsQuiz(){
+  try {
+    const body = document.getElementById('morsQuizBody');
+    const cnt = document.getElementById('morsQuizCount');
+    if (!body) return;
+    const q = ((document.getElementById('morsQuizSearch') || {}).value || '').trim().toLowerCase();
+    const list = (window.MORS_QUIZ || []).filter(function(row){
+      if (!q) return true;
+      const hay = (row.q + ' ' + row.a + ' ' + row.note).toLowerCase();
+      return hay.indexOf(q) >= 0;
+    });
+    if (cnt) cnt.textContent = String(list.length);
+    body.innerHTML = list.map(function(row){
+      return '<tr><td><b>' + esc(row.q) + '</b></td><td>' + esc(row.a) + '</td><td>' + esc(row.note) + '</td></tr>';
+    }).join('') || '<tr><td colspan="3" style="text-align:center;padding:18px;color:var(--muted)">沒有符合的題目，換個關鍵字試試。</td></tr>';
+  } catch (e) { console.warn('renderMorsQuiz', e); }
+}
+
+/* ===== 快速跳頁 FAB ===== */
+var FAB_TABS = [
+  {tab:'guide', icon:'🍑', name:'新手攻略'},
+  {tab:'events', icon:'🎊', name:'限時活動'},
+  {tab:'codes', icon:'🎟️', name:'禮包碼'},
+  {tab:'gifts', icon:'💌', name:'友鄰 NPC'},
+  {tab:'shops', icon:'🏪', name:'雜貨鋪'},
+  {tab:'creatures', icon:'🦋', name:'生物圖鑑'},
+  {tab:'plants', icon:'🌱', name:'種植'},
+  {tab:'recipes', icon:'👨‍🍳', name:'食譜'},
+  {tab:'ingredients', icon:'🍑', name:'食材'},
+  {tab:'wiki', icon:'📖', name:'百科'},
+  {tab:'islets', icon:'🪐', name:'星嶼'},
+  {tab:'furniture', icon:'🪑', name:'家具'},
+  {tab:'outfits', icon:'👗', name:'穿搭'},
+  {tab:'achievements', icon:'🎫', name:'成就'},
+  {tab:'daily', icon:'📝', name:'每日'},
+  {tab:'progress', icon:'🏆', name:'桃逃圖鑑'}
+];
+function openFabSheet(){
+  const mask = document.getElementById('fabSheetMask');
+  const sheet = document.getElementById('fabSheet');
+  const grid = document.getElementById('fabTabGrid');
+  if (!sheet || !grid) return;
+  const active = (typeof state !== 'undefined' && state.activeTab) ? state.activeTab : '';
+  grid.innerHTML = FAB_TABS.map(function(t){
+    return '<button type="button" class="fab-tab-cell' + (t.tab === active ? ' active' : '') + '" data-fab-tab="' + t.tab + '">' +
+      '<span class="ft-ico">' + t.icon + '</span>' + t.name + '</button>';
+  }).join('');
+  if (mask){ mask.hidden = false; mask.classList.add('open'); }
+  sheet.hidden = false;
+  requestAnimationFrame(function(){ sheet.classList.add('open'); });
+}
+function closeFabSheet(){
+  const mask = document.getElementById('fabSheetMask');
+  const sheet = document.getElementById('fabSheet');
+  if (sheet) sheet.classList.remove('open');
+  if (mask) mask.classList.remove('open');
+  setTimeout(function(){
+    if (sheet) sheet.hidden = true;
+    if (mask) mask.hidden = true;
+  }, 280);
+}
+function initFabNav(){
+  const topBtn = document.getElementById('fabTopBtn');
+  const jumpBtn = document.getElementById('fabJumpBtn');
+  const mask = document.getElementById('fabSheetMask');
+  const closeBtn = document.getElementById('fabSheetClose');
+  const grid = document.getElementById('fabTabGrid');
+  if (topBtn && !topBtn.dataset.wired){
+    topBtn.dataset.wired = '1';
+    topBtn.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+  if (jumpBtn && !jumpBtn.dataset.wired){
+    jumpBtn.dataset.wired = '1';
+    jumpBtn.addEventListener('click', function(){ openFabSheet(); });
+  }
+  if (closeBtn && !closeBtn.dataset.wired){
+    closeBtn.dataset.wired = '1';
+    closeBtn.addEventListener('click', function(){ closeFabSheet(); });
+  }
+  if (mask && !mask.dataset.wired){
+    mask.dataset.wired = '1';
+    mask.addEventListener('click', function(){ closeFabSheet(); });
+  }
+  if (grid && !grid.dataset.wired){
+    grid.dataset.wired = '1';
+    grid.addEventListener('click', function(ev){
+      const cell = ev.target.closest('[data-fab-tab]');
+      if (!cell) return;
+      const tab = cell.getAttribute('data-fab-tab');
+      closeFabSheet();
+      try {
+        if (typeof switchTab === 'function') switchTab(tab, true, true);
+        else if (window.__goTab) window.__goTab(tab);
+      } catch (e) {}
+      setTimeout(function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); }, 50);
+    });
+  }
+  // mors search
+  const ms = document.getElementById('morsQuizSearch');
+  if (ms && !ms.dataset.wired){
+    ms.dataset.wired = '1';
+    ms.addEventListener('input', function(){ renderMorsQuiz(); });
+  }
+  renderMorsQuiz();
+}
+document.addEventListener('DOMContentLoaded', function(){
+  try { initFabNav(); } catch (e) { console.warn('initFabNav', e); }
+});
+
 </script>
+
+<!-- 手機／全站快速跳頁 -->
+<div class="fab-stack" id="fabStack" aria-label="快速導覽">
+  <button type="button" class="fab-top" id="fabTopBtn" title="回到頂部" aria-label="回到頂部">↑</button>
+  <button type="button" class="fab-jump" id="fabJumpBtn" title="快速跳頁" aria-label="快速跳頁">☰<span class="fab-label"> 快速跳頁</span></button>
+</div>
+<div class="fab-sheet-mask" id="fabSheetMask" hidden></div>
+<div class="fab-sheet" id="fabSheet" role="dialog" aria-modal="true" aria-labelledby="fabSheetTitle" hidden>
+  <div class="fab-sheet-head">
+    <h3 id="fabSheetTitle">快速跳頁</h3>
+    <button type="button" class="fab-sheet-close" id="fabSheetClose" aria-label="關閉">✕</button>
+  </div>
+  <div class="fab-tab-grid" id="fabTabGrid"></div>
+</div>
+
 </body>
 </html>
 <!-- (註：內容由 AI 生成) -->
