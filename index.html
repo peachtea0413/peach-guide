@@ -6291,7 +6291,18 @@ let list = recipeMatches();
 }
 
 // ---------- NPC core data (restored) ----------
-const WIKI_NPCS = [{"name":"雲果","job":"種植者","system":"Hexia","birthday":"9月19日","loves":["蘋果","竹子","竹香蘋果冰","外婆菜燉肉"],"likes":["農牧裝飾","竹製","肥料","紅／綠"],"hates":["黑","塑膠"]},{"name":"伊佐奇","job":"戰鬥甲蟲訓練師","system":"Hexia","birthday":"7月22日","loves":["獨角仙","獨角仙米麵包","野趣犬屋","黃金大兜丸雕像"],"likes":["甲蟲","木製","戶外裝飾","黃","運動"],"hates":["魚類","古典"]},{"name":"多傑朗","job":"制帽師","system":"Hexia","birthday":"5月2日","loves":["冬蟲夏草煲","牧流雲制帽箱"],"likes":["頭飾","天然纖維","燒烤菜餚","紅","橙","浪漫"],"hates":["甲蟲","金屬"]},{"name":"蠻蠻","job":"動作演員","system":"Hexia","birthday":"2月22日","loves":["桃林俠風木人樁","桃林俠風梅花樁","專業放映機"],"likes":["含水果","黑","白","拖鞋"],"hates":["辣椒類"]},{"name":"薩飛里","job":"冒險嚮導","system":"Taffeh","birthday":"8月8日","loves":["拾穗麥草垛","黃花仙人球盆栽","手作虎斑貓玩偶","落日原風滾草"],"likes":["燒烤菜餚","天然纖維","棕"],"hates":["浴缸","飲品"]},{"name":"哈佩諾","job":"星海巡邏員","system":"Taffeh","birthday":"12月7日","loves":["卡拉紅汁燉肉","泊光充能書櫃","有電充電樁","泊光啟航氛圍燈","觀穹望遠境"],"likes":["燉菜","木材","眼鏡","多色"],"hates":["玻璃","膝上型電腦"]},{"name":"緹卡","job":"農業學生","system":"Taffeh","birthday":"8月16日","loves":["牛油果","百果甜甜圈","果果樂實驗箱","時尚黑貓眼墨鏡"],"likes":["農牧裝飾","樹果","含水果","木材","綠","紗線"],"hates":["野草","學習用品"]},{"name":"熱貝爾","job":"寶石工匠","system":"Norvan","birthday":"2月9日","loves":["流金石","轟炸大菇肉"],"likes":["肉類菜餚","石制","冰箱","綠","青綠"],"hates":["蔬菜菜餚","塑膠","古典"]},{"name":"綿朵莉","job":"毛絨玩具設計師","system":"Norvan","birthday":"7月5日","loves":["雜草","雲朵小餅乾","毛絨天空玩偶","眠月睡袍"],"likes":["毛絨玩具","連衣裙","花","含番茄","白","藍"],"hates":["金屬","海岸生物","含海鮮"]},{"name":"鶴玉","job":"溫泉旅館主人","system":"Hexia","birthday":"2月15日","loves":["得閒茶爐","鶴長生書法組","地三鮮"],"likes":["甜點","浴缸","水景","白","黑"],"hates":["含魚","含海鮮"]}];
+const WIKI_NPCS = [
+  {"name":"雲果","job":"種植家","system":"Hexia","birthday":"9月19日","loves":["外婆菜飯","竹香蘋果冰","蘋果","竹子"],"likes":["農牧裝飾","綠色","紅色","肥料","竹製","神祕料理"],"hates":["黑色","塑膠"]},
+  {"name":"伊佐奇","job":"斗蟲訓練師","system":"Hexia","birthday":"7月22日","loves":["獨角仙","野趣犬屋","黃金大兜丸雕像","獨角仙米麵包"],"likes":["甲蟲","黃色","戶外布置","運動冒險","木製"],"hates":["水生生物（魚類）","優雅復古"]},
+  {"name":"多傑朗","job":"制帽師","system":"Hexia","birthday":"5月2日","loves":["冬蟲夏草煲","牧流雲製帽箱"],"likes":["紅色","橘色","浪漫幻想","藤草","含海鮮","燒烤","帽子"],"hates":["甲蟲","金屬"]},
+  {"name":"蠻蠻","job":"武打演員","system":"Hexia","birthday":"2月22日","loves":["桃林俠風木人樁","桃林俠風梅花樁","專業放映機"],"likes":["黑色","白色","含水果","拖鞋"],"hates":["淺黃資源回收箱","辣椒"]},
+  {"name":"薩飛里","job":"探險向導","system":"Taffeh","birthday":"8月8日","loves":["拾穗麥草堆","黃花仙人球盆栽","手作虎斑貓玩偶","驕陽橙運動鞋","落日原風滾草"],"likes":["燒烤","棕色","藤草"],"hates":["果蔬沙拉","浴缸","飲品"]},
+  {"name":"哈佩諾","job":"星海巡查員","system":"Taffeh","birthday":"12月7日","loves":["泊光啟航氛圍燈","卡拉紅醬燉肉","泊光充能書櫃","有電充電樁"],"likes":["彩色","燉煮料理","木製","眼鏡"],"hates":["筆記型電腦","玻璃"]},
+  {"name":"緹卡","job":"農學生","system":"Taffeh","birthday":"8月16日","loves":["酪梨","時尚黑貓眼墨鏡","百果甜甜圈","果果樂實驗箱"],"likes":["毛線","木製","綠色","水果","農牧裝飾","含水果"],"hates":["雜草","學術用品"]},
+  {"name":"熱貝爾","job":"寶石小匠","system":"Norvan","birthday":"2月9日","loves":["流金石","轟炸大菇肉"],"likes":["綠色","石製","青色","葷菜","冰箱"],"hates":["素菜","優雅復古","塑膠"]},
+  {"name":"綿朵莉","job":"玩偶設計師","system":"Norvan","birthday":"7月5日","loves":["雜草","眠月睡袍","雲朵小餅乾","絨毛天空玩偶"],"likes":["玩偶","藍色","白色","連身裙","含番茄","鮮花"],"hates":["金屬","海岸生物","含海鮮"]},
+  {"name":"鶴玉","job":"温泉館老板","system":"Hexia","birthday":"2月15日","loves":["鶴長生書法組","地三鮮","得閒茶爐","迎客松種子"],"likes":["白色","黑色","甜點","浴缸","水景"],"hates":["葷菜"]}
+];
 
 const NPC_DATA = [
   { name:'蠻蠻', emoji:'🥋', birthday:'2月22日', loves:['桃林俠風木人樁','桃林俠風梅花樁','專業放映機'], likes:['黑色','白色','含水果','拖鞋'], hates:['淺黃資源回收箱','辣椒'], normal:'含水果料理（水果茶／水果點心）、拖鞋、黑白配色服飾或家具。', quote:'平時可送含水果的料理、拖鞋或黑白配色的服飾／家具；切記別送辣椒（她怕上火）。', job:'武打演員' },
@@ -6352,7 +6363,7 @@ const NPC_ROTATION = {
   '多傑朗': { normal: '天然纖維頭飾（帽子類）、燒烤菜餚（皆為 200% 好感，取得容易適合輪替；有材料可做 300% 冬蟲夏草煲）', quote: '星海旅行前往「禾夏星嶼」偶遇，完成制帽材料交付任務即可定居；避開甲蟲與金屬類物品。' },
   '薩飛里': { normal: '拾穗麥草垛／黃花仙人球盆栽（300% 喜愛，DIY 成本極低）、天然纖維（200% 好感，三者輪替）', quote: '星海旅行前往「塔法星嶼」探索偶遇結識；善用野外採集的天然纖維與簡易盆栽輪流送即可快速刷滿好感。' },
   '哈佩諾': { normal: '木製小物、眼鏡、燉菜料理（皆為 200% 好感，取得門檻低；有食材可煮 300% 卡拉紅汁燴肉）', quote: '星海旅行前往「塔法星嶼（T31）」巡查偶遇結識；避開玻璃製品與筆記型電腦。' },
-  '緹卡': { normal: '酪梨（300% 喜愛，搖果樹零成本）、含水果料理、木材（200% 好感，三者輪替）', quote: '星海旅行前往「塔法星嶼」偶遇結識；自家星嶼種植酪梨樹後，每天搖果實搭配木材輪流送最省事。' },
+  '緹卡': { normal: '酪梨（300% 喜愛，搖果樹零成本）、含水果料理、木製小物（200% 好感，三者輪替）', quote: '星海旅行前往「塔法星嶼」偶遇結識；自家星嶼種植酪梨樹後，每天搖果實搭配木製小物輪流送最省事。' },
   '鶴玉': { normal: '地三鮮（300% 喜愛，家常蔬菜即可烹飪）、得閒茶爐（300% 喜愛）、任意甜點（200% 好感，三者輪替）', quote: '星海旅行前往「沐雪季・禾夏星嶼（H84）」偶遇結識；切記不可送任何含魚或含海鮮的料理。' },
   '納蕾娜': { normal: '碎貝殼（海邊撿拾零成本）、任意沙灘／趕海生物、藍色小物（200% 好感，三者輪替最省錢）', quote: '星海旅行前往「帕沙星嶼」或活動星嶼偶遇結識；海邊撿的碎貝殼與趕海小生物輪流送即可輕鬆衝高好感。' },
   '幻雪': { normal: '各種蝴蝶（200% 好感，空中捕蟲零成本，多抓幾種輪替）、紫色小物、羽筆星空書（300% 喜愛）', quote: '主線與星海旅行前往「諾森星嶼」偶遇結識；平時順手抓幾隻不同品種的蝴蝶輪流送，零成本又不會觸發重複衰減。' }
@@ -6369,6 +6380,7 @@ function applyNpcRotation(){
 }
 
 if (typeof applyNpcRotation === "function") applyNpcRotation();
+if (typeof rebuildReverseFromNpcs === 'function') rebuildReverseFromNpcs();
 
 /* NPC_EXTRA moved to external js */
 
@@ -6697,7 +6709,8 @@ function expandReverseQuery(q){
     '甲蟲': ['甲蟲','獨角仙','昆蟲'],
     '昆蟲': ['昆蟲','甲蟲','獨角仙'],
     '木': ['木製','木人樁','木'],
-    '木製': ['木製','木人樁'],
+    '木製': ['木製','木人樁','木材'],
+    '木材': ['木製','木材','木人樁'],
     '布': ['布料','布藝','絲帶','帽子'],
     '布料': ['布料','布藝','絲帶'],
     '石': ['石製','流金石','石'],
@@ -6735,6 +6748,49 @@ function expandReverseQuery(q){
   });
   return Array.from(tokens).filter(Boolean);
 }
+
+/** 由 DB.npcs 的 loves / likes / hates 重建 DB.reverse（指定物品 + 標籤） */
+function rebuildReverseFromNpcs(){
+  try {
+    const map = Object.create(null);
+    const ensure = function(item, type){
+      const key = String(item || '').trim();
+      if (!key) return null;
+      if (!map[key]) map[key] = { item: key, type: type || '標籤', love: [], like: [], hate: [], conflict: false };
+      if (type === '指定物品') map[key].type = '指定物品';
+      return map[key];
+    };
+    const addUnique = function(arr, name){
+      if (!name) return;
+      if (arr.indexOf(name) < 0) arr.push(name);
+    };
+    (DB.npcs || []).forEach(function(n){
+      if (!n || !n.name || n.type === 'staff') return;
+      (n.loves || []).forEach(function(it){
+        const row = ensure(it, '指定物品');
+        if (row) addUnique(row.love, n.name);
+      });
+      (n.likes || []).forEach(function(it){
+        const row = ensure(it, '標籤');
+        if (row) addUnique(row.like, n.name);
+      });
+      (n.hates || []).forEach(function(it){
+        const row = ensure(it, '標籤');
+        if (row) addUnique(row.hate, n.name);
+      });
+    });
+    Object.keys(map).forEach(function(k){
+      const r = map[k];
+      r.conflict = (r.love.length > 0 || r.like.length > 0) && r.hate.length > 0;
+    });
+    DB.reverse = Object.keys(map).map(function(k){ return map[k]; })
+      .sort(function(a, b){
+        if (a.type !== b.type) return a.type === '指定物品' ? -1 : 1;
+        return a.item.localeCompare(b.item, 'zh-Hant');
+      });
+  } catch (e) { console.warn('rebuildReverseFromNpcs', e); }
+}
+
 function renderReverse(){
   const modes = ['全部','指定物品','標籤','有人愛有人討厭'];
   $('#reverseModes').innerHTML = modes.map(m =>
@@ -8250,6 +8306,8 @@ function sanitizeSite(){
     n.hates = (w.hates || []).slice();
     n.dataSource = '友鄰檔案';
   });
+  if (typeof rebuildReverseFromNpcs === 'function') rebuildReverseFromNpcs();
+
 
   // 卡片右上角類型標籤對照
   const K = {};
@@ -8573,12 +8631,21 @@ function renderTab(tab){
 
 function jumpToReverseNpc(npcName){
   try {
-    // stay on gifts tab; scroll to reverse section
+    if (typeof rebuildReverseFromNpcs === 'function') rebuildReverseFromNpcs();
+    const npc = (DB.npcs || []).find(function(n){ return n && n.name === npcName; });
+    const tags = [];
+    if (npc) {
+      (npc.loves || []).forEach(function(t){ if (t && tags.indexOf(t) < 0) tags.push(t); });
+      (npc.likes || []).forEach(function(t){ if (t && tags.indexOf(t) < 0) tags.push(t); });
+    }
+    const query = tags.length ? tags.join(' ') : (npcName || '');
+    if (!VIEW.reverse) VIEW.reverse = { mode: '全部' };
+    VIEW.reverse.mode = '全部';
     const section = document.getElementById('reverseSearch');
     const panel = section ? section.closest('.panel') || section : document.querySelector('#reverseBody');
     const target = document.querySelector('[data-i18n="reverse.title"]') || section;
     if (section) {
-      section.value = npcName || '';
+      section.value = query;
       section.focus();
       section.classList.add('flash-input');
       setTimeout(function(){ section.classList.remove('flash-input'); }, 1400);
