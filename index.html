@@ -2164,6 +2164,9 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
       <h2 data-i18n="recipes.h2">👨‍🍳 桃醉大廚神 <em>· 🍲 食譜查詢</em></h2>
       <p data-i18n="r2.sub">關鍵字、廚具、分類、廚師等級、效果、我有材料一次篩到底；還能加入備料計算機。</p>
       <p class="note">食譜名錄與材料、體力、效果為站內整理；未公開數值以遊戲內為準。</p>
+      <div style="margin-top:12px">
+        <button type="button" class="btn" data-action="goto-shop-sell-profit">💰 料理熟練度怎麼賣最賺？查看售價性價比攻略 →</button>
+      </div>
     </div>
     <div class="panel">
       <div class="toolbar">
@@ -2956,13 +2959,49 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
     </div>
     <div id="shopSellPanel" hidden>
       <div class="panel">
-        <div class="panel-title">💰 高價收購專區</div>
-        <p class="note" style="margin-top:8px">作物收購價每日約 <b>12:00</b>、<b>20:00</b> 更新（以伺服器時間為準）。蘑菇旁特殊收購、辣椒與小麥等經濟作物請對照當日高價再出手。</p>
-        <div class="grid" style="margin-top:10px">
-          <article class="card"><h3>🍄 蘑菇／菌類</h3><div class="desc">部分時段雜貨或特殊收購點會開高價；採集後先看收購看板再賣。</div><div class="tags"><span class="tag gold">高波動</span></div></article>
-          <article class="card"><h3>🌶️ 辣椒</h3><div class="desc">經濟作物代表；高價時整批賣出效益佳，低價可暫存倉庫。</div><div class="tags"><span class="tag gold">經濟作物</span></div></article>
-          <article class="card"><h3>🌾 小麥</h3><div class="desc">產量大、週轉快；適合作為穩定現金流，高價日可清倉。</div><div class="tags"><span class="tag green">穩產</span></div></article>
-          <article class="card"><h3>🍅 番茄等蔬果</h3><div class="desc">品質（奇異／豐碩／果王）越高售價越高；肥料＋澆水再出手。</div><div class="tags"><span class="tag">品質溢價</span></div></article>
+        <div class="panel-title">📈 農市高價收購時機（每日 12:00 / 20:00 刷新）</div>
+        <p class="note" style="margin-top:8px">每日 12:00 與 20:00 刷新農市收購價（每項每日限售 50 個），建議比對好友星球價格，挑 +90%～+100% 高價時集中出售（當期農市高價作物請直接賣掉，不要做成料理）。</p>
+        <div class="table-wrap" style="margin-top:10px">
+          <table>
+            <thead><tr><th>物品</th><th>高價標準</th><th>備註</th></tr></thead>
+            <tbody>
+              <tr><td>辣椒、小麥、水稻</td><td>100% 滿價收購約 24 碎錢</td><td>前期最穩定的經濟作物，湊滿 50 個找高價好友島一口氣拋售</td></tr>
+              <tr><td>特殊高價作物（蘑菇等）</td><td>異星特產高價約 20 碎錢</td><td>自家特產拿去不同特產的好友島出售，單價翻倍</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:14px">
+        <div class="panel-title">♻️ 基礎素材與多餘水果「最高性價比處理指南」</div>
+        <div class="table-wrap" style="margin-top:10px">
+          <table>
+            <thead><tr><th>物品名稱</th><th>直接單賣</th><th>最高性價比處理方式（不單賣做什麼）</th></tr></thead>
+            <tbody>
+              <tr><td>雜草</td><td>1 碎錢（極虧）</td><td>① 做成雜草家具再賣（10 個雜草賣 12 碎錢，多賺 20%）② 倉庫常備 50～80 個供友鄰建房與支線任務</td></tr>
+              <tr><td>碎木／原木</td><td>極低（不建議單賣）</td><td>① 每天先問格連「當日高價收購家具」，用多餘木材批量製作後賣出 ② 原木（李子／蘋果樹）留作房屋升級與建設</td></tr>
+              <tr><td>多餘水果（蘋果／李子／芒果）</td><td>2～4 碎錢</td><td>① 搭配隨手採的花朵煮成「和煦花果茶」（恢復 30 體力，成本最低的砍樹挖礦體力藥）② 搭配高價魚類烹飪成料理，靠熟練度倍率增值出售</td></tr>
+              <tr><td>魚類／海岸生物</td><td>視星級而定</td><td>① 最高星級／最大尺寸／煥彩先留著捐萬象館 ② 其餘留給高熟練度食譜煮成「時魚湯、蒸海鮮」再賣，或交 StarDash 外送訂單</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:14px" id="cooking-profit-guide">
+        <div class="panel-title">🍳 料理售價性價比與熟練度賺錢指南</div>
+        <p class="note" style="margin-top:8px"><b>核心公式：</b>料理售價 ＝ 食材總基礎價 × 熟練度星級倍率</p>
+        <div class="table-wrap" style="margin-top:10px">
+          <table>
+            <thead><tr><th>熟練度等級</th><th>售價倍率</th><th>性價比與出售建議</th></tr></thead>
+            <tbody>
+              <tr><td>1 星熟練度</td><td>0.9 倍（虧損期）</td><td>⚠️ 賣出比單賣食材還虧 10%！剛解鎖時僅建議用便宜食材衝熟練度，做出來留著自己吃或交任務，不要拿去賣。</td></tr>
+              <tr><td>2 星熟練度</td><td>1.0 倍（回本期）</td><td>與直接單賣食材價格打平，不虧不賺。</td></tr>
+              <tr><td>3 星熟練度</td><td>1.05 倍（小賺期）</td><td>開始穩定多賺 5%，一般日常低價料理練到 3 星即可出售清倉。</td></tr>
+              <tr><td>4 星熟練度</td><td>1.1 倍（高利潤）</td><td>穩定多賺 10%，適合開始投入中高價魚類與作物批量烹飪出售。</td></tr>
+              <tr><td>5 星熟練度</td><td>1.2 倍（最高性價比 ⭐）</td><td><b>最賺錢黃金等級！</b> 售價高達食材總價的 1.2 倍（直接多賺 20% 純利），高價三星大魚與稀有食材務必留到 5 星再煮來賣，同時還能解鎖「極致」食譜成就。</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="margin-top:14px;text-align:center">
+          <button type="button" class="btn" data-action="goto-recipes-from-shop">🍳 前往桃醉大廚神查看食譜 →</button>
         </div>
       </div>
     </div>
@@ -9181,7 +9220,61 @@ const ACHIEVE_DATA = [
   { name:"同好的肯定", kind:"獨立稱號", cond:"在小街角主題活動中被他人點讚", reward:"其他成就・獎勵以遊戲內為準", cat:"其他成就", desc:"活動或特殊條件成就。" }
 ];
 function renderShops(){
-  // panels toggled by sub buttons
+  if (!VIEW.shops) VIEW.shops = { sub: 'buy' };
+  const sub = VIEW.shops.sub || 'buy';
+  document.querySelectorAll('#shopSubtabs .subtab').forEach(function(b){
+    const v = b.getAttribute('data-shop-sub') || '';
+    b.classList.toggle('active', v === sub);
+  });
+  const buy = document.getElementById('shopBuyPanel');
+  const sell = document.getElementById('shopSellPanel');
+  if (buy) {
+    if (sub === 'buy') {
+      buy.hidden = false;
+      buy.removeAttribute('hidden');
+      buy.style.display = '';
+    } else {
+      buy.hidden = true;
+      buy.setAttribute('hidden', '');
+      buy.style.display = 'none';
+    }
+  }
+  if (sell) {
+    if (sub === 'sell') {
+      sell.hidden = false;
+      sell.removeAttribute('hidden');
+      sell.style.display = '';
+    } else {
+      sell.hidden = true;
+      sell.setAttribute('hidden', '');
+      sell.style.display = 'none';
+    }
+  }
+}
+function jumpToShopSellProfit(){
+  try {
+    if (!VIEW.shops) VIEW.shops = { sub: 'sell' };
+    VIEW.shops.sub = 'sell';
+    if (typeof switchTab === 'function') switchTab('shops', true, true);
+    else if (typeof renderTab === 'function') renderTab('shops');
+    if (typeof renderShops === 'function') renderShops();
+    setTimeout(function(){
+      const el = document.getElementById('cooking-profit-guide');
+      if (el) {
+        const y = el.getBoundingClientRect().top + window.pageYOffset - 90;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
+    }, 80);
+  } catch (e) { console.error(e); }
+}
+function jumpToRecipesFromShop(){
+  try {
+    if (typeof switchTab === 'function') switchTab('recipes', true, true);
+    else if (typeof renderTab === 'function') renderTab('recipes');
+    setTimeout(function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 60);
+  } catch (e) { console.error(e); }
 }
 
 // ---------- 桃逛星嶼（星海小島出發對照） ----------
@@ -9604,6 +9697,18 @@ function bindEvents(){
       if (!VIEW.shops) VIEW.shops = { sub: 'buy' };
       VIEW.shops.sub = shopSub.getAttribute('data-shop-sub') || 'buy';
       if (typeof renderShops === 'function') renderShops();
+      return;
+    }
+    const gotoShopProfit = e.target.closest('[data-action="goto-shop-sell-profit"]');
+    if (gotoShopProfit){
+      e.preventDefault();
+      if (typeof jumpToShopSellProfit === 'function') jumpToShopSellProfit();
+      return;
+    }
+    const gotoRecipesShop = e.target.closest('[data-action="goto-recipes-from-shop"]');
+    if (gotoRecipesShop){
+      e.preventDefault();
+      if (typeof jumpToRecipesFromShop === 'function') jumpToRecipesFromShop();
       return;
     }
     // Event subtabs
