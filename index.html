@@ -1861,11 +1861,19 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
 #view-achievements .tags{ gap: 4px; flex-wrap: wrap; }
 
 
-/* ============ 手機快速跳頁 FAB ============ */
+/* ============ 全站右下角懸浮快速跳頁 FAB（手機／電腦皆顯示） ============ */
 .fab-stack{
-  position:fixed; right:16px; bottom:calc(20px + env(safe-area-inset-bottom, 0px));
-  z-index:9999; display:flex; flex-direction:column; align-items:flex-end; gap:10px;
+  position:fixed !important;
+  right:16px !important;
+  bottom:calc(20px + env(safe-area-inset-bottom, 0px)) !important;
+  z-index:9999 !important;
+  display:flex !important;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:10px;
   pointer-events:none;
+  visibility:visible !important;
+  opacity:1 !important;
 }
 .fab-stack > *{ pointer-events:auto; }
 .fab-top, .fab-jump{
@@ -1873,28 +1881,29 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
   box-shadow:0 8px 24px rgba(91,33,182,.35);
   display:grid; place-items:center;
   transition:transform .15s, filter .15s;
+  -webkit-tap-highlight-color:transparent;
 }
 .fab-top:hover, .fab-jump:hover{ transform:translateY(-2px); filter:brightness(1.06); }
 .fab-top:active, .fab-jump:active{ transform:scale(.96); }
 .fab-top{
   width:44px; height:44px; border-radius:50%;
-  background:rgba(255,255,255,.92); color:var(--deep,#5b21b6);
-  border:1.5px solid rgba(124,58,237,.35); font-size:1.1rem;
+  background:rgba(255,255,255,.95); color:var(--deep,#5b21b6);
+  border:1.5px solid rgba(124,58,237,.45); font-size:1.15rem;
+  box-shadow:0 6px 18px rgba(91,33,182,.28);
 }
-[data-theme="dark"] .fab-top{ background:rgba(30,17,54,.92); color:#e9d5ff; border-color:rgba(167,139,250,.4); }
+[data-theme="dark"] .fab-top{ background:rgba(30,17,54,.95); color:#e9d5ff; border-color:rgba(167,139,250,.5); }
 .fab-jump{
-  min-width:52px; height:52px; padding:0 14px; border-radius:999px;
+  min-width:52px; height:48px; padding:0 16px; border-radius:999px;
   background:linear-gradient(135deg,var(--btn-a,#7c3aed),var(--btn-b,#5b21b6));
   color:#fff; font-size:0.8125rem; letter-spacing:.02em;
-  white-space:nowrap;
+  white-space:nowrap; font-weight:900;
+  box-shadow:0 8px 22px rgba(91,33,182,.4);
 }
-.fab-jump .fab-label{ margin-left:4px; }
-@media (min-width:769px){
-  .fab-jump .fab-label{ display:inline; }
-}
+.fab-jump .fab-label{ margin-left:4px; display:inline; }
 .fab-sheet-mask{
   position:fixed; inset:0; z-index:10000;
-  background:rgba(15,5,30,.55); backdrop-filter:blur(4px);
+  background:rgba(0,0,0,.5);
+  backdrop-filter:blur(4px);
   -webkit-backdrop-filter:blur(4px);
   opacity:0; pointer-events:none; transition:opacity .22s;
 }
@@ -1902,9 +1911,9 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
 .fab-sheet{
   position:fixed; left:0; right:0; bottom:0; z-index:10001;
   background:var(--card,#fff); color:var(--ink);
-  border-radius:22px 22px 0 0;
+  border-radius:20px 20px 0 0;
   box-shadow:0 -12px 40px rgba(59,7,100,.28);
-  padding:14px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+  padding:16px 16px calc(24px + env(safe-area-inset-bottom, 0px));
   transform:translateY(110%); transition:transform .28s cubic-bezier(.2,.8,.2,1);
   max-height:78vh; overflow:auto;
 }
@@ -1919,11 +1928,11 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
   width:36px; height:36px; border-radius:50%; font-size:1.1rem; font-weight:900; cursor:pointer;
 }
 .fab-tab-grid{
-  display:grid; grid-template-columns:repeat(3,1fr); gap:10px;
+  display:grid; grid-template-columns:repeat(3,1fr); gap:8px;
 }
 .fab-tab-cell{
   border:1.5px solid var(--line,#e8dbff); background:var(--soft2,#fbf8ff);
-  border-radius:14px; padding:12px 8px; text-align:center; cursor:pointer;
+  border-radius:14px; padding:12px 6px; text-align:center; cursor:pointer;
   font-weight:800; font-size:0.75rem; line-height:1.35; color:var(--ink);
   transition:border-color .15s, box-shadow .15s, background .15s;
 }
@@ -1931,7 +1940,7 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
 .fab-tab-cell.active{
   border-color:var(--purple,#7c3aed);
   background:linear-gradient(180deg,rgba(237,233,254,.95),rgba(221,214,254,.85));
-  box-shadow:0 0 0 2px rgba(124,58,237,.2);
+  box-shadow:0 0 0 2px rgba(124,58,237,.22);
   color:var(--deep,#5b21b6);
 }
 [data-theme="dark"] .fab-tab-cell{ background:var(--soft); }
@@ -2096,6 +2105,50 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
       <div id="personalGuideList" style="margin-top:8px"></div>
     </div>
     <input id="photoInput" type="file" accept="image/*" hidden>
+
+    <details class="guide-collapse-block panel" id="terrainGuidePanel" style="margin-top:14px;scroll-margin-top:100px">
+      <summary class="guide-sum">
+        <span>⛰️ 地形編輯秘技與「不破壞生態」快速採集規劃</span>
+        <span class="collapse-hint">點擊展開／收合</span>
+      </summary>
+      <div class="collapse-body">
+        <p class="note" style="margin-top:8px">地形改造能大幅提升日常採集效率，但稀有魚蟲多綁定原生高山、瀑布與河流棲地——請用「保留生態＋集中動線」雙軌思維規劃自家星球。</p>
+        <h4 style="margin:14px 0 6px;font-size:0.9375rem">① 生態防絕種紅線：保留高山與河流的「7：3 黃金改造法則」</h4>
+        <ul class="snow-guide-list" style="margin:0">
+          <li><b>核心提醒：</b>許多稀有昆蟲與魚類嚴格綁定「高山瀑布、溪流、湖泊、特定高度階層與原生植被」。<span class="warn-line">切勿為了方便而把全島推平或填平河流</span>，否則會導致對應生物在自家星球停止刷新。</li>
+          <li><b>最佳規劃比例：</b>保留島嶼後方或一側約 <b>30%</b> 的原生高山、瀑布與河流帶作為「自然生態保護區」；將前方約 <b>70%</b> 的平緩區域打造成「高效生活與集中採集區」。</li>
+        </ul>
+        <h4 style="margin:14px 0 6px;font-size:0.9375rem">② 打造「一條龍快速採集動線」實戰技巧</h4>
+        <ul class="snow-guide-list" style="margin:0">
+          <li><b>果樹與木材集中林：</b>開啟地形編輯器的「多選／框選模式」，將全島分散的果樹（蘋果、李子等）與砍材樹，一次框選並整齊移植到家門口或傳送點旁的直線步道兩側（樹與樹之間保留 1～2 格空隙方便撿拾掉落物），實現「走一條直線 30 秒收完所有木材與水果」。</li>
+          <li><b>高山河流無阻礙捷徑：</b>在保留的原生高山與河流區，沿著水岸搭建直線石階與過河跳石，並在瀑布下與河口轉角處留出 2×2 平坦釣點，做到從山頂一路順暢採集、釣魚到海邊不繞路。</li>
+          <li><b>採集區地面「高可視化」：</b>集中採集區的地面避免鋪設會遮擋視線的高大裝飾物，保持清爽草地或低矮地磚，讓每天 06:00 刷新的<strong>隕星礦石小土丘</strong>一眼就能看清、快速挖掘。</li>
+        </ul>
+        <h4 style="margin:14px 0 6px;font-size:0.9375rem">③ 地形編輯與無損測試秘技</h4>
+        <ul class="snow-guide-list" style="margin:0">
+          <li><b>局部測試再擴建：</b>進行大範圍地形高低差或河道修改時，先在小範圍測試小棲地（Vignette）藍圖與植物擺放判定，確認魚類與昆蟲仍正常生成後再進行全區擴建，避免大改後重新還原浪費時間與體力。</li>
+          <li><b>多選批量搬移：</b>善用編輯器內的框選功能整片移動花圃、樹林與家具群組，省去一格一格拆裝的繁瑣操作。</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="guide-collapse-block panel mors-quiz-panel" id="morsQuizPanel" style="margin-top:14px;scroll-margin-top:100px">
+      <summary class="guide-sum">
+        <span>🦉 墨爾斯萬象館知識問答題庫速查</span>
+        <span class="collapse-hint">點擊展開／收合 · 萬象館口試急救</span>
+      </summary>
+      <div class="collapse-body">
+        <p class="note" style="margin-top:8px">被墨爾斯考到生物冷知識時，輸入題目中的關鍵字（動物／植物／棲地）即可即時過濾答案。資料整理自公開圖鑑與玩家實測，若與遊戲最新版本不同請以遊戲內為準。</p>
+        <input class="search-input" id="morsQuizSearch" type="search" placeholder="輸入關鍵字，例如：螯龍蝦、瀑布、夜間、冬季…">
+        <div class="mors-quiz-count">共 <b id="morsQuizCount">0</b> 筆</div>
+        <div class="table-wrap" style="margin-top:10px">
+          <table>
+            <thead><tr><th>題目關鍵字／生物</th><th>正確答案／重點</th><th>補充解析</th></tr></thead>
+            <tbody id="morsQuizBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </details>
   
     <div class="bottom-add">
       <button class="btn" type="button" data-action="open-add" data-add-type="recipe" data-i18n="btn.bottomAdd">➕ 偷塞新桃桃圖鑑</button>
@@ -2199,30 +2252,6 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
     </div>
     <div class="grid" id="wikiGrid" style="margin-top:12px"></div>
     <div class="load-row" id="wikiMore"></div>
-  
-    <div class="panel" id="terrainGuidePanel" style="margin-top:16px">
-      <div class="panel-title">⛰️ 地形編輯秘技與「不破壞生態」快速採集規劃</div>
-      <p class="note" style="margin-top:8px">地形改造能大幅提升日常採集效率，但稀有魚蟲多綁定原生高山、瀑布與河流棲地——請用「保留生態＋集中動線」雙軌思維規劃自家星球。</p>
-
-      <h4 style="margin:14px 0 6px;font-size:0.9375rem">① 生態防絕種紅線：保留高山與河流的「7：3 黃金改造法則」</h4>
-      <ul class="snow-guide-list" style="margin:0">
-        <li><b>核心提醒：</b>許多稀有昆蟲與魚類嚴格綁定「高山瀑布、溪流、湖泊、特定高度階層與原生植被」。<span class="warn-line">切勿為了方便而把全島推平或填平河流</span>，否則會導致對應生物在自家星球停止刷新。</li>
-        <li><b>最佳規劃比例：</b>保留島嶼後方或一側約 <b>30%</b> 的原生高山、瀑布與河流帶作為「自然生態保護區」；將前方約 <b>70%</b> 的平緩區域打造成「高效生活與集中採集區」。</li>
-      </ul>
-
-      <h4 style="margin:14px 0 6px;font-size:0.9375rem">② 打造「一條龍快速採集動線」實戰技巧</h4>
-      <ul class="snow-guide-list" style="margin:0">
-        <li><b>果樹與木材集中林：</b>開啟地形編輯器的「多選／框選模式」，將全島分散的果樹（蘋果、李子等）與砍材樹，一次框選並整齊移植到家門口或傳送點旁的直線步道兩側（樹與樹之間保留 1～2 格空隙方便撿拾掉落物），實現「走一條直線 30 秒收完所有木材與水果」。</li>
-        <li><b>高山河流無阻礙捷徑：</b>在保留的原生高山與河流區，沿著水岸搭建直線石階與過河跳石，並在瀑布下與河口轉角處留出 2×2 平坦釣點，做到從山頂一路順暢採集、釣魚到海邊不繞路。</li>
-        <li><b>採集區地面「高可視化」：</b>集中採集區的地面避免鋪設會遮擋視線的高大裝飾物，保持清爽草地或低矮地磚，讓每天 06:00 刷新的<strong>隕星礦石小土丘</strong>一眼就能看清、快速挖掘。</li>
-      </ul>
-
-      <h4 style="margin:14px 0 6px;font-size:0.9375rem">③ 地形編輯與無損測試秘技</h4>
-      <ul class="snow-guide-list" style="margin:0">
-        <li><b>局部測試再擴建：</b>進行大範圍地形高低差或河道修改時，先在小範圍測試小棲地（Vignette）藍圖與植物擺放判定，確認魚類與昆蟲仍正常生成後再進行全區擴建，避免大改後重新還原浪費時間與體力。</li>
-        <li><b>多選批量搬移：</b>善用編輯器內的框選功能整片移動花圃、樹林與家具群組，省去一格一格拆裝的繁瑣操作。</li>
-      </ul>
-    </div>
 
     <div class="bottom-add">
       <button class="btn" type="button" data-action="open-add" data-add-type="ingredient" data-i18n="btn.bottomAdd">➕ 偷塞新桃桃圖鑑</button>
@@ -3223,21 +3252,6 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
       <h2 data-i18n="progress.h2">🏆 桃逃圖鑑 <em>· 全站完成度 · 匯出／還原</em></h2>
       <p>在生物圖鑑、種植頁的花卉、家具、穿搭卡片右上角打勾，就會算進這裡。標記只存在這台裝置的瀏覽器。</p>
     </div>
-    <details class="panel mors-quiz-panel" id="morsQuizPanel" open>
-      <summary style="cursor:pointer;font-weight:900;font-size:0.9688rem;list-style:none;display:flex;align-items:center;gap:8px">
-        <span>🦉 墨爾斯知識問答題庫速查</span>
-        <span class="tg-hint" style="font-weight:600;font-size:0.75rem;color:var(--muted)">點擊展開／收合 · 萬象館口試急救</span>
-      </summary>
-      <p class="note" style="margin-top:8px">被墨爾斯考到生物冷知識時，輸入題目中的關鍵字（動物／植物／棲地）即可即時過濾答案。資料整理自公開圖鑑與玩家實測，若與遊戲最新版本不同請以遊戲內為準。</p>
-      <input class="search-input" id="morsQuizSearch" type="search" placeholder="輸入關鍵字，例如：螯龍蝦、瀑布、夜間、冬季…">
-      <div class="mors-quiz-count">共 <b id="morsQuizCount">0</b> 筆</div>
-      <div class="table-wrap" style="margin-top:10px">
-        <table>
-          <thead><tr><th>題目關鍵字／生物</th><th>正確答案／重點</th><th>補充解析</th></tr></thead>
-          <tbody id="morsQuizBody"></tbody>
-        </table>
-      </div>
-    </details>
 
     <div class="panel">
       <div class="progress-total">
@@ -10601,68 +10615,113 @@ function renderMorsQuiz(){
   } catch (e) { console.warn('renderMorsQuiz', e); }
 }
 
-/* ===== 快速跳頁 FAB ===== */
-var FAB_TABS = [
-  {tab:'guide', icon:'🍑', name:'新手攻略'},
-  {tab:'events', icon:'🎊', name:'限時活動'},
-  {tab:'codes', icon:'🎟️', name:'禮包碼'},
-  {tab:'gifts', icon:'💌', name:'友鄰 NPC'},
-  {tab:'shops', icon:'🏪', name:'雜貨鋪'},
-  {tab:'creatures', icon:'🦋', name:'生物圖鑑'},
-  {tab:'plants', icon:'🌱', name:'種植'},
-  {tab:'recipes', icon:'👨‍🍳', name:'食譜'},
-  {tab:'ingredients', icon:'🍑', name:'食材'},
-  {tab:'wiki', icon:'📖', name:'百科'},
-  {tab:'islets', icon:'🪐', name:'星嶼'},
-  {tab:'furniture', icon:'🪑', name:'家具'},
-  {tab:'outfits', icon:'👗', name:'穿搭'},
-  {tab:'achievements', icon:'🎫', name:'成就'},
-  {tab:'daily', icon:'📝', name:'每日'},
-  {tab:'progress', icon:'🏆', name:'桃逃圖鑑'}
-];
+/* ===== 全站右下角懸浮快速跳頁 FAB（動態讀取導覽列 15 分頁） ===== */
+function getFabTabsFromNav(){
+  var list = [];
+  try {
+    document.querySelectorAll('.tab-nav .tab[data-tab]').forEach(function(btn){
+      var tab = btn.getAttribute('data-tab');
+      if (!tab) return;
+      var icoEl = btn.querySelector('.ticon');
+      var icon = icoEl ? (icoEl.textContent || '').trim() : '📄';
+      var nameEl = btn.querySelector('[data-i18n]') || btn;
+      var name = (nameEl.textContent || '').replace(/\s+/g, ' ').trim();
+      if (name.length > 8) {
+        var shortMap = {
+          guide:'新手攻略', events:'限時活動', codes:'禮包碼', gifts:'友鄰 NPC',
+          shops:'雜貨鋪', creatures:'生物圖鑑', plants:'種植', recipes:'食譜',
+          ingredients:'食材', wiki:'百科', islets:'星嶼', furniture:'家具',
+          outfits:'穿搭', achievements:'成就', daily:'每日', progress:'桃逃圖鑑'
+        };
+        name = shortMap[tab] || name.slice(0, 8);
+      }
+      list.push({ tab: tab, icon: icon || '📄', name: name || tab });
+    });
+  } catch (e) {}
+  if (!list.length) {
+    list = [
+      {tab:'guide', icon:'🍑', name:'新手攻略'},
+      {tab:'events', icon:'🎊', name:'限時活動'},
+      {tab:'codes', icon:'🎟️', name:'禮包碼'},
+      {tab:'gifts', icon:'💌', name:'友鄰 NPC'},
+      {tab:'shops', icon:'🏪', name:'雜貨鋪'},
+      {tab:'creatures', icon:'🦋', name:'生物圖鑑'},
+      {tab:'plants', icon:'🌱', name:'種植'},
+      {tab:'recipes', icon:'👨‍🍳', name:'食譜'},
+      {tab:'ingredients', icon:'🍑', name:'食材'},
+      {tab:'wiki', icon:'📖', name:'百科'},
+      {tab:'islets', icon:'🪐', name:'星嶼'},
+      {tab:'furniture', icon:'🪑', name:'家具'},
+      {tab:'outfits', icon:'👗', name:'穿搭'},
+      {tab:'achievements', icon:'🎫', name:'成就'},
+      {tab:'daily', icon:'📝', name:'每日'},
+      {tab:'progress', icon:'🏆', name:'桃逃圖鑑'}
+    ];
+  }
+  return list;
+}
 function openFabSheet(){
-  const mask = document.getElementById('fabSheetMask');
-  const sheet = document.getElementById('fabSheet');
-  const grid = document.getElementById('fabTabGrid');
+  var mask = document.getElementById('fabSheetMask');
+  var sheet = document.getElementById('fabSheet');
+  var grid = document.getElementById('fabTabGrid');
   if (!sheet || !grid) return;
-  const active = (typeof state !== 'undefined' && state.activeTab) ? state.activeTab : '';
-  grid.innerHTML = FAB_TABS.map(function(t){
+  var active = (typeof state !== 'undefined' && state.activeTab) ? state.activeTab : '';
+  var tabs = getFabTabsFromNav();
+  grid.innerHTML = tabs.map(function(t){
     return '<button type="button" class="fab-tab-cell' + (t.tab === active ? ' active' : '') + '" data-fab-tab="' + t.tab + '">' +
       '<span class="ft-ico">' + t.icon + '</span>' + t.name + '</button>';
   }).join('');
-  if (mask){ mask.hidden = false; mask.classList.add('open'); }
+  if (mask){
+    mask.hidden = false;
+    mask.removeAttribute('hidden');
+    mask.classList.add('open');
+  }
   sheet.hidden = false;
+  sheet.removeAttribute('hidden');
   requestAnimationFrame(function(){ sheet.classList.add('open'); });
 }
 function closeFabSheet(){
-  const mask = document.getElementById('fabSheetMask');
-  const sheet = document.getElementById('fabSheet');
+  var mask = document.getElementById('fabSheetMask');
+  var sheet = document.getElementById('fabSheet');
   if (sheet) sheet.classList.remove('open');
   if (mask) mask.classList.remove('open');
   setTimeout(function(){
-    if (sheet) sheet.hidden = true;
-    if (mask) mask.hidden = true;
+    if (sheet){ sheet.hidden = true; sheet.setAttribute('hidden',''); }
+    if (mask){ mask.hidden = true; mask.setAttribute('hidden',''); }
   }, 280);
 }
 function initFabNav(){
-  const topBtn = document.getElementById('fabTopBtn');
-  const jumpBtn = document.getElementById('fabJumpBtn');
-  const mask = document.getElementById('fabSheetMask');
-  const closeBtn = document.getElementById('fabSheetClose');
-  const grid = document.getElementById('fabTabGrid');
+  var stack = document.getElementById('fabStack');
+  if (stack){
+    stack.style.display = 'flex';
+    stack.style.visibility = 'visible';
+    stack.style.opacity = '1';
+  }
+  var topBtn = document.getElementById('fabTopBtn');
+  var jumpBtn = document.getElementById('fabJumpBtn');
+  var mask = document.getElementById('fabSheetMask');
+  var closeBtn = document.getElementById('fabSheetClose');
+  var grid = document.getElementById('fabTabGrid');
   if (topBtn && !topBtn.dataset.wired){
     topBtn.dataset.wired = '1';
-    topBtn.addEventListener('click', function(){
+    topBtn.addEventListener('click', function(ev){
+      ev.preventDefault();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
   if (jumpBtn && !jumpBtn.dataset.wired){
     jumpBtn.dataset.wired = '1';
-    jumpBtn.addEventListener('click', function(){ openFabSheet(); });
+    jumpBtn.addEventListener('click', function(ev){
+      ev.preventDefault();
+      openFabSheet();
+    });
   }
   if (closeBtn && !closeBtn.dataset.wired){
     closeBtn.dataset.wired = '1';
-    closeBtn.addEventListener('click', function(){ closeFabSheet(); });
+    closeBtn.addEventListener('click', function(ev){
+      ev.preventDefault();
+      closeFabSheet();
+    });
   }
   if (mask && !mask.dataset.wired){
     mask.dataset.wired = '1';
@@ -10671,40 +10730,43 @@ function initFabNav(){
   if (grid && !grid.dataset.wired){
     grid.dataset.wired = '1';
     grid.addEventListener('click', function(ev){
-      const cell = ev.target.closest('[data-fab-tab]');
+      var cell = ev.target.closest('[data-fab-tab]');
       if (!cell) return;
-      const tab = cell.getAttribute('data-fab-tab');
+      var tab = cell.getAttribute('data-fab-tab');
       closeFabSheet();
       try {
         if (typeof switchTab === 'function') switchTab(tab, true, true);
         else if (window.__goTab) window.__goTab(tab);
       } catch (e) {}
-      setTimeout(function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); }, 50);
+      setTimeout(function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); }, 60);
     });
   }
-  // mors search
-  const ms = document.getElementById('morsQuizSearch');
+  // mors search（已搬到本該桃過的坑）
+  var ms = document.getElementById('morsQuizSearch');
   if (ms && !ms.dataset.wired){
     ms.dataset.wired = '1';
     ms.addEventListener('input', function(){ renderMorsQuiz(); });
   }
-  renderMorsQuiz();
+  try { renderMorsQuiz(); } catch (e) {}
 }
 document.addEventListener('DOMContentLoaded', function(){
   try { initFabNav(); } catch (e) { console.warn('initFabNav', e); }
 });
+window.addEventListener('load', function(){
+  try { initFabNav(); } catch (e) {}
+});
 
 </script>
 
-<!-- 手機／全站快速跳頁 -->
-<div class="fab-stack" id="fabStack" aria-label="快速導覽">
+<!-- 全站右下角懸浮：↑ 頂部 ＋ ☰ 快速跳頁 ＋ 底部 3 欄宮格抽屜 -->
+<div class="fab-stack" id="fabStack" aria-label="快速導覽" style="display:flex;visibility:visible;opacity:1">
   <button type="button" class="fab-top" id="fabTopBtn" title="回到頂部" aria-label="回到頂部">↑</button>
   <button type="button" class="fab-jump" id="fabJumpBtn" title="快速跳頁" aria-label="快速跳頁">☰<span class="fab-label"> 快速跳頁</span></button>
 </div>
 <div class="fab-sheet-mask" id="fabSheetMask" hidden></div>
 <div class="fab-sheet" id="fabSheet" role="dialog" aria-modal="true" aria-labelledby="fabSheetTitle" hidden>
   <div class="fab-sheet-head">
-    <h3 id="fabSheetTitle">快速跳頁</h3>
+    <h3 id="fabSheetTitle">🧭 快速切換分頁</h3>
     <button type="button" class="fab-sheet-close" id="fabSheetClose" aria-label="關閉">✕</button>
   </div>
   <div class="fab-tab-grid" id="fabTabGrid"></div>
