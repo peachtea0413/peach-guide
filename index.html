@@ -2380,9 +2380,16 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
       <div class="filter-line"><span class="filter-label" data-i18n="r2.cat">分類</span><div class="chips" id="recipeCats"></div></div>
       <div class="filter-line"><span class="filter-label" data-i18n="r2.lv">廚師等級</span><div class="chips" id="recipeLevels"></div></div>
       <div class="filter-line"><span class="filter-label" data-i18n="r2.effect">效果</span><div class="chips" id="recipeEffects"></div></div>
-      <div class="filter-line"><span class="filter-label" data-i18n="r2.mine">我有材料</span><div class="chips" id="recipeIngredients"></div></div>
-      <div class="filter-line"><span class="filter-label"></span><div class="chips" id="recipeMoreWrap"><button class="chip status" type="button" data-action="toggle-more-ingredients">更多食材 <b>(48)</b></button></div></div>
-      <div class="chips" id="recipeMoreIngredients" hidden style="margin-top:6px"></div>
+      <div class="filter-line filter-mine-line"><span class="filter-label" data-i18n="r2.mine">我有材料</span>
+        <div id="recipeIngredientsByCat" class="ingredient-cats" style="flex:1;display:flex;flex-direction:column;gap:8px;min-width:0"></div>
+      </div>
+      <div class="filter-line"><span class="filter-label"></span>
+        <div class="chips" id="recipeMoreWrap">
+          <button class="chip status" type="button" data-action="toggle-all-ingredients" id="toggleAllIngredientsBtn" style="color:#5b3a82;background:linear-gradient(180deg,#f3e8ff,#ede4ff);border:1px solid rgba(124,58,237,.35);font-weight:800">展開全部食材 <b>(0)</b> ▼</button>
+        </div>
+      </div>
+      <div class="chips" id="recipeMoreIngredients" hidden style="margin-top:6px;display:none"></div>
+      <div id="recipeIngredients" style="display:none" aria-hidden="true"></div>
       <div class="filter-line"><span class="filter-label" data-i18n="r2.more">更多</span><div class="chips" id="recipeQuick" style="margin-top:0"></div></div>
     </div>
 
@@ -6000,11 +6007,14 @@ function jumpToEntity(name){
   if (isColorName(nm)) return;                    // 顏色膠囊不跳轉
   // 精確食譜名 → 桃醉大廚神
   if ((DB.recipes || []).some(function(r){ return normName(r.name) === nm; })){
-    if (VIEW.recipes){ VIEW.recipes.tool='全部'; VIEW.recipes.cat='全部'; VIEW.recipes.effect='全部'; VIEW.recipes.tags=new Set(); }
+    if (VIEW.recipes){ VIEW.recipes.tool='全部'; VIEW.recipes.cat='全部'; VIEW.recipes.effect='全部'; VIEW.recipes.lv='不限'; VIEW.recipes.tags=new Set(); }
     switchTab('recipes', true, true);
     setTimeout(function(){
       const inp = $('#recipeSearch');
-      if (inp) inp.value = name;
+      if (inp){
+        inp.value = name;
+        try { inp.dispatchEvent(new Event('input', { bubbles: true })); } catch(_e) {}
+      }
       if (typeof renderRecipes === 'function') renderRecipes();
       setTimeout(function(){ focusEntityRow(name, '#recipeGrid'); }, 60);
     }, 40);
@@ -6718,32 +6728,72 @@ function renderRecipeFilters(){
   $('#recipeEffects').innerHTML =
     chip('全部', VIEW.recipes.effect === '全部', 'recipes.effect', '全部') +
     ['大力敲伐','大力播灑','快速翻土','輕盈潛行','釣魚之力','快樂傳遞'].filter(e => (effectCounts[e] || 0) > 0).map(e => chip(e, VIEW.recipes.effect === e, 'recipes.effect', e, effectCounts[e] || 0)).join('');
-  const visibleTags = Object.keys(tagCounts).filter(t => (tagCounts[t] || 0) > 0)
-    .sort((a, b) => tagCounts[b] - tagCounts[a]).slice(0, 40);
-  $('#recipeIngredients').innerHTML = visibleTags.map(t => {
-    const on = VIEW.recipes.tags.has(t);
-    return '<button class="chip' + (on ? ' active' : '') + '" type="button" data-k="recipes.tag" data-v="' + esc(t) + '">' + esc(L(t)) + ' <b>' + (tagCounts[t] || 0) + '</b></button>';
-  }).join('') || '<span style="color:var(--muted);font-size:0.75rem">目前尚無已核對的材料分類。</span>';
-  const moreTags = RECIPE_TAG_POOL.filter(t => !visibleTags.includes(t) && (tagCounts[t] || 0) > 0);
-  const moreEl = $('#recipeMoreIngredients');
-  if (moreEl) {
-    moreEl.innerHTML = moreTags.map(t => {
+  // ===== 我有材料：四大分類獨立收合 + 總控連動 =====
+  if (!VIEW.recipes.ingCatOpen) VIEW.recipes.ingCatOpen = { veg:false, fruit:false, sea:false, other:false };
+  const allTagsSorted = Object.keys(tagCounts).filter(t => (tagCounts[t] || 0) > 0)
+    .sort((a, b) => tagCounts[b] - tagCounts[a]);
+  const CAT_DEFS = [
+    { key:'veg',   icon:'🥬', title:'蔬菜與菇類',
+      match: function(t){ return /蔬菜|胡蘿蔔|番茄|高麗菜|小黃瓜|黃瓜|馬鈴薯|茄子|辣椒|竹筍|大蒜|蘑菇|菇類|洋蔥|南瓜|玉米|蒜|薑|青蔬|捲心|時蔬|地瓜|芋頭|萵苣|菠菜|芹菜|綠蔬/.test(t); } },
+    { key:'fruit', icon:'🍎', title:'水果與鮮花',
+      match: function(t){ return /水果|蘋果|芒果|鳳梨|草莓|甜瓜|藍莓|鮮花|花|黃色水果|紅色水果|綠色水果|奇異果|櫻桃|火龍果|葡萄|柑橘|檸檬|百香|藍莓|桃|莓|瓜|果/.test(t) && !/蔬果或|魚|蝦|貝|肉|奶|蛋|麥|米|穀/.test(t); } },
+    { key:'sea',   icon:'🦐', title:'海鮮與魚類',
+      match: function(t){ return /魚類|海鮮|龍蝦|蝦|蟹|貝類|淡水魚|海魚|海膽|章魚|烏賊|蛤|蠔|蠔|寄居|對蝦|蝦蛄|梭子蟹|海帶|水產|魚/.test(t); } },
+    { key:'other', icon:'🌾', title:'穀物、肉蛋奶與其他',
+      match: function(t){ return true; } }
+  ];
+  const used = new Set();
+  const catLists = CAT_DEFS.map(function(def){
+    const list = allTagsSorted.filter(function(t){
+      if (used.has(t)) return false;
+      if (def.key === 'other') return true;
+      if (def.match(t)) { used.add(t); return true; }
+      return false;
+    });
+    if (def.key === 'other') list.forEach(function(t){ used.add(t); });
+    return { def: def, tags: list };
+  });
+  const PREVIEW = 6;
+  let collapsedRemain = 0;
+  let allExpanded = true;
+  const catHtml = catLists.map(function(c){
+    const open = !!(VIEW.recipes.ingCatOpen[c.def.key]);
+    if (!open) allExpanded = false;
+    const preview = c.tags.slice(0, PREVIEW);
+    const rest = c.tags.slice(PREVIEW);
+    if (!open) collapsedRemain += rest.length;
+    const chipBtn = function(t){
       const on = VIEW.recipes.tags.has(t);
       return '<button class="chip' + (on ? ' active' : '') + '" type="button" data-k="recipes.tag" data-v="' + esc(t) + '">' + esc(L(t)) + ' <b>' + (tagCounts[t] || 0) + '</b></button>';
-    }).join('');
-  }
-  const moreWrapBtn = document.querySelector('#recipeMoreWrap [data-action="toggle-more-ingredients"]');
-  if (moreWrapBtn) {
-    const expanded = !!(VIEW.recipes && VIEW.recipes.moreIngredientsOpen);
-    moreWrapBtn.classList.toggle('active', expanded);
-    moreWrapBtn.innerHTML = expanded
-      ? ('收合食材 ▲')
-      : ('更多食材 <b>(' + moreTags.length + ')</b>');
-    if (moreEl) {
-      if (expanded) { moreEl.hidden = false; moreEl.removeAttribute('hidden'); moreEl.style.display = ''; }
-      else { moreEl.hidden = true; moreEl.setAttribute('hidden',''); }
+    };
+    const headChips = preview.map(chipBtn).join('');
+    const restChips = rest.map(chipBtn).join('');
+    const toggleLabel = open ? '收合 ▲' : ('展開 ▼' + (rest.length ? ' <b>(' + rest.length + ')</b>' : ''));
+    return '<div class="ing-cat-row" data-ing-cat="' + c.def.key + '" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px">' +
+      '<span style="font-weight:800;font-size:0.8125rem;color:var(--purple);min-width:7.5rem">' + c.def.icon + ' ' + c.def.title + '</span>' +
+      '<button type="button" class="chip status ing-cat-toggle" data-action="toggle-ing-cat" data-ing-cat="' + c.def.key + '" style="color:#5b3a82;background:linear-gradient(180deg,#f3e8ff,#ede4ff);border:1px solid rgba(124,58,237,.35);font-weight:800;padding:4px 10px;font-size:0.75rem">' + toggleLabel + '</button>' +
+      '<div class="chips" style="display:contents">' + headChips + '</div>' +
+      '<div class="chips ing-cat-rest" data-ing-cat-rest="' + c.def.key + '" style="display:' + (open ? 'contents' : 'none') + '">' + restChips + '</div>' +
+    '</div>';
+  }).join('');
+  const byCat = document.getElementById('recipeIngredientsByCat');
+  if (byCat) byCat.innerHTML = catHtml || '<span style="color:var(--muted);font-size:0.75rem">目前尚無已核對的材料分類。</span>';
+  // legacy hidden container
+  const legacy = document.getElementById('recipeIngredients');
+  if (legacy) legacy.innerHTML = '';
+  const moreEl = document.getElementById('recipeMoreIngredients');
+  if (moreEl) { moreEl.innerHTML = ''; moreEl.hidden = true; moreEl.style.display = 'none'; }
+  const allBtn = document.getElementById('toggleAllIngredientsBtn') || document.querySelector('#recipeMoreWrap [data-action="toggle-all-ingredients"]');
+  if (allBtn) {
+    if (allExpanded) {
+      allBtn.innerHTML = '收合全部食材 ▲';
+      allBtn.classList.add('active');
+    } else {
+      allBtn.innerHTML = '展開全部食材 <b>(' + collapsedRemain + ')</b> ▼';
+      allBtn.classList.remove('active');
     }
   }
+
   $('#recipeQuick').innerHTML =
     '<button class="chip' + (VIEW.recipes.rank === '特優' ? ' active' : '') + '" type="button" data-k="recipes.rank" data-v="特優">' + L('💜 只看特優（紫）') + '</button>' +
     '<button class="chip' + (VIEW.recipes.rank === '頂級' ? ' active' : '') + '" type="button" data-k="recipes.rank" data-v="頂級">' + L('💛 只看頂級（金）') + '</button>' +
@@ -7140,10 +7190,10 @@ function jumpCategoryTerm(term){
       switchTab('recipes', true, true);
       setTimeout(function(){
         const inp = $('#recipeSearch');
-        // 分類跳轉不把「素菜／葷菜」當關鍵字搜尋（改靠 diet／tag）
         if (inp){
           if (cat.diet || cat.tag) inp.value = '';
           else inp.value = cat.q || '';
+          try { inp.dispatchEvent(new Event('input', { bubbles: true })); } catch(_e) {}
         }
         if (typeof renderRecipes === 'function') renderRecipes();
       }, 50);
@@ -10635,11 +10685,25 @@ function bindEvents(){
       switchTab(tabBtn.dataset.tab, true);
       return;
     }
-    const moreIngBtn = e.target.closest('[data-action="toggle-more-ingredients"]');
+    const moreIngBtn = e.target.closest('[data-action="toggle-more-ingredients"], [data-action="toggle-all-ingredients"]');
     if (moreIngBtn){
       e.preventDefault();
       if (!VIEW.recipes) VIEW.recipes = {};
-      VIEW.recipes.moreIngredientsOpen = !VIEW.recipes.moreIngredientsOpen;
+      if (!VIEW.recipes.ingCatOpen) VIEW.recipes.ingCatOpen = { veg:false, fruit:false, sea:false, other:false };
+      const keys = ['veg','fruit','sea','other'];
+      const anyClosed = keys.some(function(k){ return !VIEW.recipes.ingCatOpen[k]; });
+      keys.forEach(function(k){ VIEW.recipes.ingCatOpen[k] = anyClosed; });
+      VIEW.recipes.moreIngredientsOpen = anyClosed;
+      if (typeof renderRecipeFilters === 'function') renderRecipeFilters();
+      return;
+    }
+    const catToggle = e.target.closest('[data-action="toggle-ing-cat"]');
+    if (catToggle){
+      e.preventDefault();
+      if (!VIEW.recipes) VIEW.recipes = {};
+      if (!VIEW.recipes.ingCatOpen) VIEW.recipes.ingCatOpen = { veg:false, fruit:false, sea:false, other:false };
+      const ck = catToggle.getAttribute('data-ing-cat');
+      if (ck) VIEW.recipes.ingCatOpen[ck] = !VIEW.recipes.ingCatOpen[ck];
       if (typeof renderRecipeFilters === 'function') renderRecipeFilters();
       return;
     }
