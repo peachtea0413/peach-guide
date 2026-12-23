@@ -2364,7 +2364,8 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
     </div>
     <div class="panel">
       <div class="toolbar">
-        <input class="search-input" id="recipeSearch" data-view="recipes" type="search" placeholder="搜尋料理名稱或材料，例如：番茄、蛋糕、龍蝦">
+        <input class="search-input" id="recipe-local-search-input" data-view="recipes" type="search" placeholder="搜尋料理名稱或材料，例如：番茄、蛋糕、龍蝦" autocomplete="off">
+        <button type="button" id="recipe-local-search-clear" class="btn ghost tiny" title="清除搜尋" aria-label="清除搜尋" style="padding:6px 10px;min-width:auto;flex:none">×</button>
         <select class="select" id="recipeSort" data-sort="recipes">
           <option value="">預設排序</option>
           <option value="stamina-desc">體力 高 → 低</option>
@@ -4352,7 +4353,7 @@ function applyI18n(){
       b.textContent = (typeof L === 'function') ? L('↺ 清空所有已選標籤') : b.textContent;
     });
     // Recipe search placeholder + sort options
-    const rs = document.getElementById('recipeSearch');
+    const rs = document.getElementById('recipe-local-search-input');
     if (rs && typeof L === 'function') rs.placeholder = L('搜尋料理名稱或材料，例如：番茄、蛋糕、龍蝦');
     const note = document.querySelector('#view-recipes .note');
     if (note && typeof L === 'function') note.textContent = L('食譜名錄與材料、體力、效果為站內整理；未公開數值以遊戲內為準。');
@@ -5918,7 +5919,7 @@ function buildLookupSets(){
 /* 名稱 → 頁籤：食譜 → 食材 → 作物／花卉／樹木／雜交 → 生物 → 其餘一律百科 */
 const ENTITY_ROUTES = {
   wiki:        { input: '#wikiSearch',       render: 'renderWiki',        grid: '#wikiGrid' },
-  recipes:     { input: '#recipeSearch',     render: 'renderRecipes',     grid: '#recipeGrid' },
+  recipes:     { input: '#recipe-local-search-input',     render: 'renderRecipes',     grid: '#recipeGrid' },
   ingredients: { input: '#ingredientSearch', render: 'renderIngredients', grid: '#ingredientGrid' },
   creatures:   { input: '#creatureSearch',   render: 'renderCreatures',   grid: '#creatureGrid' }
 };
@@ -6010,12 +6011,16 @@ function jumpToEntity(name){
     if (VIEW.recipes){ VIEW.recipes.tool='全部'; VIEW.recipes.cat='全部'; VIEW.recipes.effect='全部'; VIEW.recipes.lv='不限'; VIEW.recipes.tags=new Set(); }
     switchTab('recipes', true, true);
     setTimeout(function(){
-      const inp = $('#recipeSearch');
-      if (inp){
-        inp.value = name;
-        try { inp.dispatchEvent(new Event('input', { bubbles: true })); } catch(_e) {}
+      if (typeof window.__setRecipeLocalSearch === 'function') {
+        window.__setRecipeLocalSearch(name);
+      } else {
+        var inp = document.getElementById('recipe-local-search-input');
+        if (inp){
+          inp.value = name;
+          try { inp.dispatchEvent(new Event('input', { bubbles: true })); } catch(_e) {}
+        }
+        if (typeof renderRecipes === 'function') renderRecipes();
       }
-      if (typeof renderRecipes === 'function') renderRecipes();
       setTimeout(function(){ focusEntityRow(name, '#recipeGrid'); }, 60);
     }, 40);
     return;
@@ -6696,53 +6701,50 @@ function renderEvents(){
 function recipeMatches(){
   var rawQ = '';
   try {
-    var el = document.getElementById('recipeSearch');
-    rawQ = el ? (el.value || '') : '';
-  } catch(_e){}
-  var q = String(rawQ || '').trim().toLowerCase();
-  // 簡繁雙向對照（常見烹飪用字）
+    var el = document.getElementById('recipe-local-search-input') || document.getElementById('recipeSearch');
+    rawQ = el ? String(el.value || '') : '';
+  } catch(_e){ rawQ = ''; }
+  var q = rawQ.trim().toLowerCase();
+  // 簡繁雙向
   var pairs = [
     ['魚','鱼'],['壺','壶'],['龍','龙'],['蝦','虾'],['貝','贝'],['鮮','鲜'],['湯','汤'],
     ['飯','饭'],['麵','面'],['餃','饺'],['餅','饼'],['鍋','锅'],['爐','炉'],['醬','酱'],
     ['籠','笼'],['蔥','葱'],['蘿','萝'],['蔔','卜'],['鵝','鹅'],['鴨','鸭'],['雞','鸡'],
-    ['豬','猪'],['鹽','盐'],['醬','酱'],['壽','寿'],['絲','丝'],['麵','麺'],['裡','里'],
-    ['萬','万'],['與','与'],['為','为'],['這','这'],['個','个'],['來','来'],['時','时'],
-    ['過','过'],['還','还'],['會','会'],['說','说'],['對','对'],['從','从'],['開','开']
+    ['豬','猪'],['鹽','盐'],['壽','寿'],['絲','丝'],['裡','里'],['萬','万'],['與','与'],
+    ['為','为'],['這','这'],['個','个'],['來','来'],['時','时'],['過','过'],['還','还'],
+    ['會','会'],['說','说'],['對','对'],['從','从'],['開','开'],['關','关'],['門','门'],
+    ['東','东'],['西','西'],['南','南'],['北','北'],['米','米'],['香','香'],['果','果']
   ];
   function toBoth(s){
     s = String(s == null ? '' : s);
-    var a = s, b = s;
-    for (var i = 0; i < pairs.length; i++){
-      var t = pairs[i][0], simp = pairs[i][1];
-      a = a.split(simp).join(t);
-      b = b.split(t).join(simp);
+    var a = s, b = s, i, t, simp;
+    for (i = 0; i < pairs.length; i++){
+      t = pairs[i][0]; simp = pairs[i][1];
+      if (t !== simp){
+        a = a.split(simp).join(t);
+        b = b.split(t).join(simp);
+      }
     }
     return (a + ' ' + b).toLowerCase();
   }
-  var qBoth = q ? toBoth(q) : '';
   var qParts = q ? q.split(/\s+/).filter(Boolean) : [];
-  return (DB.recipes || []).filter(function(r){
+  var list = DB.recipes || [];
+  return list.filter(function(r){
     try {
       if (!r) return false;
-      var V = VIEW.recipes || {};
+      var V = (typeof VIEW !== 'undefined' && VIEW.recipes) ? VIEW.recipes : {};
       if (V.tool && V.tool !== '全部' && String(r.tool || '') !== String(V.tool)) return false;
       if (V.cat && V.cat !== '全部' && String(r.cat || '') !== String(V.cat)) return false;
       if (V.lv && V.lv !== '不限' && String(r.lv == null ? '' : r.lv) !== String(V.lv)) return false;
       if (V.effect && V.effect !== '全部' && String(r.effect || '') !== String(V.effect)) return false;
       if (V.rank && String(r.rank || '') !== String(V.rank)) return false;
       if (V.tags && V.tags.size){
-        var tags = Array.isArray(r.tags) ? r.tags : [];
-        var it = V.tags.values ? V.tags.values() : null;
-        if (it){
-          var step;
-          while (!(step = it.next()).done){
-            if (tags.indexOf(step.value) < 0) return false;
-          }
-        } else {
-          for (var t of V.tags){ if (tags.indexOf(t) < 0) return false; }
-        }
+        var tagsArr = Array.isArray(r.tags) ? r.tags : [];
+        var miss = false;
+        V.tags.forEach(function(t){ if (tagsArr.indexOf(t) < 0) miss = true; });
+        if (miss) return false;
       }
-      if (q){
+      if (qParts.length){
         var matsStr = '';
         try {
           if (Array.isArray(r.mats)) {
@@ -6768,21 +6770,21 @@ function recipeMatches(){
           if (!part) continue;
           if (hayL.indexOf(part) >= 0) continue;
           var flipped = toBoth(part);
-          var partsF = flipped.split(/\s+/);
           var hit = false;
-          for (var j = 0; j < partsF.length; j++){
-            if (partsF[j] && hayBoth.indexOf(partsF[j]) >= 0){ hit = true; break; }
+          var pf = flipped.split(/\s+/);
+          for (var j = 0; j < pf.length; j++){
+            if (pf[j] && hayBoth.indexOf(pf[j]) >= 0){ hit = true; break; }
           }
-          if (!hit && hayBoth.indexOf(part) < 0) return false;
+          if (!hit) return false;
         }
       }
       return true;
     } catch (err) {
-      try { console.warn('recipeMatches skip', r && r.name, err); } catch(_e){}
       return false;
     }
   });
 }
+
 function renderRecipeFilters(){
   const toolCounts = countBy(DB.recipes, r => r.tool);
   const catCounts = countBy(DB.recipes, r => r.cat);
@@ -7248,7 +7250,7 @@ function resetRecipeFilters(){
     tool: '全部', cat: '全部', lv: '不限', effect: '全部', tags: new Set(),
     rank: '', sort: '', page: 36, moreIngredientsOpen: keepMore
   });
-  const inp = $('#recipeSearch');
+  const inp = $('#recipe-local-search-input');
   if (inp) inp.value = '';
 }
 function jumpCategoryTerm(term){
@@ -7262,13 +7264,17 @@ function jumpCategoryTerm(term){
       else if (cat.tag) VIEW.recipes.tags.add(cat.tag);
       switchTab('recipes', true, true);
       setTimeout(function(){
-        const inp = $('#recipeSearch');
-        if (inp){
-          if (cat.diet || cat.tag) inp.value = '';
-          else inp.value = cat.q || '';
-          try { inp.dispatchEvent(new Event('input', { bubbles: true })); } catch(_e) {}
+        var qval = (cat.diet || cat.tag) ? '' : (cat.q || '');
+        if (typeof window.__setRecipeLocalSearch === 'function') {
+          window.__setRecipeLocalSearch(qval);
+        } else {
+          var inp = document.getElementById('recipe-local-search-input');
+          if (inp){
+            inp.value = qval;
+            try { inp.dispatchEvent(new Event('input', { bubbles: true })); } catch(_e) {}
+          }
+          if (typeof renderRecipes === 'function') renderRecipes();
         }
-        if (typeof renderRecipes === 'function') renderRecipes();
       }, 50);
       return;
     }
@@ -8715,7 +8721,7 @@ function jumpToSearchRow(id){
     if (row.sub && VIEW && VIEW.plants) VIEW.plants.sub = row.sub;
     switchTab(row.tab, true, true);
     const searchMap = {
-      recipes:'#recipeSearch', creatures:'#creatureSearch', furniture:'#furnitureSearch',
+      recipes:'#recipe-local-search-input', creatures:'#creatureSearch', furniture:'#furnitureSearch',
       outfits:'#outfitSearch', ingredients:'#ingredientSearch', wiki:'#wikiSearch',
       islets:'#isletSearch', gifts:'#giftSearch', codes:'#codeSearch'
     };
@@ -9468,7 +9474,7 @@ function resetAllFiltersForView(view){
     if (view === 'recipes' || !view) {
       if (typeof resetRecipeFilters === 'function') resetRecipeFilters();
       else if (VIEW.recipes) Object.assign(VIEW.recipes,{tool:'全部',cat:'全部',lv:'不限',effect:'全部',tags:new Set(),rank:'',sort:''});
-      const inp=$('#recipeSearch'); if(inp) inp.value='';
+      const inp=$('#recipe-local-search-input'); if(inp) inp.value='';
       if (typeof renderRecipes==='function') renderRecipes();
     }
     if (view === 'plants' || !view) {
@@ -10838,7 +10844,7 @@ function bindEvents(){
       if (!inp) return;
       if (inp.id === 'creatureSearch' || inp.getAttribute('data-view') === 'creatures') {
         if (typeof renderCreatures === 'function') renderCreatures();
-      } else if (inp.id === 'recipeSearch' || inp.getAttribute('data-view') === 'recipes') {
+      } else if (inp.id === 'recipe-local-search-input' || inp.id === 'recipeSearch' || inp.getAttribute('data-view') === 'recipes') {
         if (typeof renderRecipes === 'function') renderRecipes();
       } else if (inp.id === 'giftSearch' || inp.getAttribute('data-view') === 'gifts') {
         if (!VIEW.gifts) VIEW.gifts = { npc:'全部', skill:'', q:'' };
@@ -10857,7 +10863,7 @@ function bindEvents(){
     });
   });
   // 食譜搜尋框專用：再綁一次，確保一定觸發
-  var rs = document.getElementById('recipeSearch');
+  var rs = document.getElementById('recipe-local-search-input');
   if (rs && !rs.__recipeBound) {
     rs.__recipeBound = true;
     ['input','keyup','change','search','paste'].forEach(function(ev){
@@ -11323,6 +11329,63 @@ document.addEventListener('DOMContentLoaded', function(){
 window.addEventListener('load', function(){
   try { initFabNav(); } catch (e) {}
 });
+
+/* ===== 食譜本地搜尋框強制接管（獨立 ID + IME 防呆） ===== */
+(function initRecipeLocalSearch(){
+  function getInput(){ return document.getElementById('recipe-local-search-input'); }
+  function doFilter(){
+    try {
+      if (typeof renderRecipes === 'function') renderRecipes();
+    } catch(e){ console.error('recipe local filter', e); }
+  }
+  function bind(){
+    var inp = getInput();
+    if (!inp) return;
+    if (inp.__localBound) return;
+    inp.__localBound = true;
+    var handler = function(){ doFilter(); };
+    ['input','keyup','change','search','paste'].forEach(function(ev){
+      inp.addEventListener(ev, handler);
+    });
+    // 中文輸入法：選字結束後再篩一次
+    inp.addEventListener('compositionend', function(){ setTimeout(doFilter, 0); });
+    // 清除按鈕
+    var clr = document.getElementById('recipe-local-search-clear');
+    if (clr && !clr.__bound){
+      clr.__bound = true;
+      clr.addEventListener('click', function(ev){
+        ev.preventDefault();
+        inp.value = '';
+        doFilter();
+        try { inp.focus(); } catch(_e){}
+      });
+    }
+  }
+  // document 委派備援（抓動態情況）
+  document.addEventListener('input', function(ev){
+    var t = ev.target;
+    if (t && (t.id === 'recipe-local-search-input')) doFilter();
+  }, true);
+  document.addEventListener('compositionend', function(ev){
+    var t = ev.target;
+    if (t && (t.id === 'recipe-local-search-input')) setTimeout(doFilter, 0);
+  }, true);
+  if (document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', bind);
+  } else {
+    bind();
+  }
+  window.addEventListener('load', bind);
+  // 暴露給跳轉使用
+  window.__setRecipeLocalSearch = function(text){
+    var inp = getInput();
+    if (inp){
+      inp.value = text || '';
+      try { inp.dispatchEvent(new Event('input', { bubbles: true })); } catch(_e){}
+      doFilter();
+    }
+  };
+})();
 
 </script>
 
