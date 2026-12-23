@@ -431,6 +431,8 @@ function L(text){
   // strip leading emoji/symbols for lookup
   const m = String(text).match(/^([💜💛🎲↺\s]*)(.+)$/);
   if (m && dict[m[2]] != null) return (m[1] || '') + dict[m[2]];
+  // fall through to GAME_TERMS / simplified
+  if (typeof tTerms === 'function') return tTerms(text);
   return text;
 }
 window.L = L;
@@ -774,6 +776,26 @@ function applyI18n(){
     // Note: setLang already calls renderTab before applyI18n; avoid recursive re-entry here.
     // Chips use L() at render time, so a single renderTab in setLang is enough.
 
+  
+  // placeholders (i18n boost)
+  try {
+    var __phRecipe = document.getElementById('recipe-local-search-input');
+    if (__phRecipe) __phRecipe.placeholder = t('ui.searchRecipe', __phRecipe.placeholder);
+    var __phCreature = document.getElementById('creatureSearch');
+    if (__phCreature) __phCreature.placeholder = t('ui.searchCreature', __phCreature.placeholder);
+    var __phAchieve = document.getElementById('achieveSearch');
+    if (__phAchieve) __phAchieve.placeholder = t('ui.searchAchieve', __phAchieve.placeholder);
+    var __phGlobal = document.getElementById('globalSearch');
+    if (__phGlobal) __phGlobal.placeholder = t('search.ph', __phGlobal.placeholder);
+  } catch(e){}
+  // FAB
+  try {
+    var __fabJump = document.getElementById('fabJumpBtn');
+    if (__fabJump){ var __fabLab = __fabJump.querySelector('.fab-label'); if(__fabLab) __fabLab.textContent = ' ' + t('ui.fabJump','快速跳頁'); __fabJump.title = t('ui.fabJump','快速跳頁'); }
+    var __fabTop = document.getElementById('fabTopBtn');
+    if (__fabTop){ __fabTop.title = t('ui.fabTop','回到頂部'); __fabTop.setAttribute('aria-label', t('ui.fabTop','回到頂部')); }
+  } catch(e){}
+
   } catch (e) { console.error('applyI18n extra', e); }
 }
 
@@ -801,6 +823,391 @@ function setLang(lang){
   toast(LANG_LABELS[lang] + (lang==='en'?' selected':' 已切換'));
 }
 
+
+
+/* ========== 全站遊戲專有名詞對照（官方向） ========== */
+var GAME_TERMS = {
+  "zh-TW": {},
+  "zh-CN": {
+    "碎錢":"碎钱","露卡樹":"露卡树","露卡果實":"露卡果实","趕海":"赶海","烹飪鍋":"烹饪锅","烤箱":"烤箱",
+    "榨汁機":"榨汁机","料理台":"料理台","體力":"体力","廚藝":"厨艺","廚藝等級":"厨艺等级",
+    "恢復體力":"恢复体力","所需材料":"所需材料","特殊效果":"特殊效果","食譜取得":"食谱取得",
+    "調味":"调味","待補充":"待补充","資料待補充":"资料待补充","奇蹟":"奇迹","備料":"备料",
+    "烹飪備料計算機":"烹饪备料计算器","清空備料":"清空备料","道料理":"道料理","共":"共",
+    "取得條件":"取得条件","獎勵":"奖励","說明":"说明","稱號":"称号","成就":"成就",
+    "足跡":"足迹","生活之路":"生活之路","拾光之路":"拾光之路","全部":"全部",
+    "魚類":"鱼类","昆蟲":"昆虫","趕海生物":"赶海生物","河流":"河流","近海":"近海",
+    "潮間帶":"潮间带","全天":"全天","白天":"白天","夜晚":"夜晚","全年":"全年",
+    "春季":"春季","夏季":"夏季","秋季":"秋季","冬季":"冬季","雨天":"雨天","下雪":"下雪",
+    "不限":"不限","任意天氣":"任意天气","普通":"普通","優質":"优质","珍稀":"珍稀","特等":"特等",
+    "金色":"金色","紫色":"紫色","白色":"白色","簡單":"简单","招牌":"招牌","宴客":"宴客",
+    "祕製":"秘制","秘製":"秘制","甜點":"甜点","飲品":"饮品","主食":"主食","羹湯":"羹汤",
+    "燉煮":"炖煮","熱炒":"热炒","燒烤":"烧烤","炸物":"炸物","星海":"星海","星嶼":"星屿",
+    "禾夏":"禾夏","塔法":"塔法","沐雪季":"沐雪季","友鄰":"友邻","萬象館":"万象馆",
+    "露芽":"露芽","小海哨":"小海哨","奇物海哨":"奇物海哨","流金石":"流金石","雜草":"杂草",
+    "桃李滿門榮譽榜":"桃李满门荣誉榜","荒野大桃殺":"荒野大桃杀","桃醉大廚神":"桃醉大厨神",
+    "快速跳頁":"快速跳页","回到頂部":"回到顶部","搜尋":"搜索","篩選":"筛选",
+    "已收集":"已收集","標記已探索":"标记已探索","私隱聲明":"隐私声明",
+    "生活":"生活","拾光":"拾光","冒險":"冒险","收集":"收集","社交":"社交","廚藝之路":"厨艺之路",
+    "運氣好變成":"运气好变成","加入烹飪備料計算機":"加入烹饪备料计算器",
+    "沒有符合的成就／稱號。":"没有符合的成就／称号。","沒有符合的生物":"没有符合的生物",
+    "風味":"风味","級":"级","道":"道","項":"项"
+  },
+  "en": {
+    "碎錢":"Plum Coins","露卡樹":"Luka Tree","露卡果實":"Luka Fruit","趕海":"Tide Foraging",
+    "烹飪鍋":"Cooking Pot","烤箱":"Oven","榨汁機":"Juicer","料理台":"Prep Counter",
+    "體力":"Stamina","廚藝":"Cooking","廚藝等級":"Cooking Lv.","恢復體力":"Stamina Restore",
+    "所需材料":"Ingredients","特殊效果":"Effect","食譜取得":"How to Unlock","調味":"Flavor",
+    "待補充":"TBA","資料待補充":"Data pending","奇蹟":"Miracle","備料":"Prep",
+    "烹飪備料計算機":"Cooking Prep Calculator","清空備料":"Clear Prep","道料理":"recipes",
+    "共":"Total","取得條件":"Condition","獎勵":"Reward","說明":"Notes","稱號":"Title",
+    "成就":"Achievement","足跡":"Footprint","生活之路":"Life Path","拾光之路":"Memory Path",
+    "全部":"All","魚類":"Fish","昆蟲":"Insects","趕海生物":"Shore Creatures",
+    "河流":"River","近海":"Coastal Waters","潮間帶":"Intertidal","全天":"All Day",
+    "白天":"Day","夜晚":"Night","全年":"All Year","春季":"Spring","夏季":"Summer",
+    "秋季":"Autumn","冬季":"Winter","雨天":"Rain","下雪":"Snow","不限":"Any",
+    "任意天氣":"Any Weather","普通":"Common","優質":"Fine","珍稀":"Rare","特等":"Premium",
+    "金色":"Gold","紫色":"Purple","白色":"White","簡單":"Simple","招牌":"Signature",
+    "宴客":"Banquet","祕製":"Secret","秘製":"Secret","甜點":"Dessert","飲品":"Drink",
+    "主食":"Staple","羹湯":"Soup","燉煮":"Stew","熱炒":"Stir-fry","燒烤":"Grill",
+    "炸物":"Fried","星海":"Star Sea","星嶼":"Islet","禾夏":"Hexia","塔法":"Taffa",
+    "沐雪季":"Snow Season","友鄰":"Neighbor","萬象館":"Myriad Hall","露芽":"Dew Sprout",
+    "小海哨":"Sea Whistle","奇物海哨":"Wonder Whistle","流金石":"Flowstone","雜草":"Weed",
+    "桃李滿門榮譽榜":"Achievements & Titles","荒野大桃殺":"Creature Dex",
+    "桃醉大廚神":"Recipes","快速跳頁":"Quick Jump","回到頂部":"Back to Top",
+    "搜尋":"Search","篩選":"Filter","已收集":"Collected","私隱聲明":"Privacy",
+    "生活":"Life","拾光":"Memory","冒險":"Adventure","收集":"Collection","社交":"Social",
+    "廚藝之路":"Cooking Path","運氣好變成":"Lucky upgrade","加入烹飪備料計算機":"Add to prep",
+    "沒有符合的成就／稱號。":"No matching achievements/titles.","風味":"style",
+    "級":"Lv.","道":"","項":"","＋ 備料":"+ Prep","清空所有已選標籤":"Clear filters"
+  },
+  "ja": {
+    "碎錢":"プラムコイン","露卡樹":"ルカの木","露カ果實":"ルカの実","趕海":"潮干狩り",
+    "烹飪鍋":"調理鍋","烤箱":"オーブン","榨汁機":"ジューサー","料理台":"調理台",
+    "體力":"スタミナ","廚藝":"料理","廚藝等級":"料理レベル","恢復體力":"スタミナ回復",
+    "所需材料":"材料","特殊效果":"効果","食譜取得":"入手方法","調味":"味付け",
+    "待補充":"未記載","資料待補充":"データ未記載","奇蹟":"ミラクル","備料":"準備",
+    "烹飪備料計算機":"料理材料計算機","清空備料":"準備をクリア","道料理":"種のレシピ",
+    "共":"全","取得條件":"条件","獎勵":"報酬","說明":"説明","稱號":"称号",
+    "成就":"実績","足跡":"足跡","生活之路":"生活の道","拾光之路":"思い出の道",
+    "全部":"すべて","魚類":"魚類","昆蟲":"昆虫","趕海生物":"潮干狩り生物",
+    "河流":"河川","近海":"近海","潮間帶":"潮間帯","全天":"終日","白天":"昼間",
+    "夜晚":"夜間","全年":"通年","春季":"春","夏季":"夏","秋季":"秋","冬季":"冬",
+    "雨天":"雨","下雪":"雪","不限":"指定なし","任意天氣":"天気不問",
+    "普通":"普通","優質":"優質","珍稀":"珍稀","特等":"特等",
+    "金色":"金色","紫色":"紫色","白色":"白色","簡單":"簡単","招牌":"看板",
+    "宴客":"宴席","祕製":"秘伝","秘製":"秘伝","甜點":"デザート","飲品":"ドリンク",
+    "主食":"主食","羹湯":"スープ","燉煮":"煮込み","熱炒":"炒め","燒烤":"BBQ",
+    "炸物":"揚げ物","星海":"星の海","星嶼":"星島","禾夏":"ヘシア","塔法":"タファ",
+    "沐雪季":"雪解けの季節","友鄰":"隣人","萬象館":"万象館","露芽":"露芽",
+    "小海哨":"小さな海の笛","奇物海哨":"奇物の海の笛","流金石":"流金石","雜草":"雑草",
+    "桃李滿門榮譽榜":"実績＆称号","荒野大桃殺":"生物図鑑","桃醉大廚神":"レシピ",
+    "快速跳頁":"クイック移動","回到頂部":"先頭へ","搜尋":"検索","篩選":"絞り込み",
+    "已收集":"収集済","私隱聲明":"プライバシー","生活":"生活","拾光":"思い出",
+    "冒險":"冒険","收集":"収集","社交":"交流","廚藝之路":"料理の道",
+    "運氣好變成":"幸運時に変化","加入烹飪備料計算機":"材料リストに追加",
+    "沒有符合的成就／稱號。":"該当する実績／称号がありません。","風味":"風味",
+    "級":"レベル","道":"種","項":"件","＋ 備料":"＋ 準備","清空所有已選標籤":"フィルター解除"
+  }
+};
+
+/* 額外 UI 鍵補齊 */
+var UI_EXTRA = {
+  "zh-TW": {
+    "ui.recipesCount": "共 {n} 道料理",
+    "ui.achieveCount": "共 {n} 項",
+    "ui.prepTitle": "🧺 烹飪備料計算機",
+    "ui.prepClear": "清空備料",
+    "ui.prepHint": "點卡片「＋備料」即可加入烹飪備料計算機",
+    "ui.prepAdd": "＋ 備料",
+    "ui.stamRestore": "恢復體力",
+    "ui.cookLv": "廚藝等級",
+    "ui.flavor": "調味",
+    "ui.mats": "所需材料",
+    "ui.effect": "特殊效果",
+    "ui.obtain": "食譜取得",
+    "ui.desc": "描述",
+    "ui.cond": "取得條件",
+    "ui.reward": "獎勵",
+    "ui.pending": "待補充",
+    "ui.fabJump": "快速跳頁",
+    "ui.fabTop": "回到頂部",
+    "ui.searchRecipe": "搜尋料理名稱或材料，例如：番茄、蛋糕、龍蝦",
+    "ui.searchCreature": "搜尋生物名稱或遊戲編號（例如：095、95、翻車魨、Blue Crab）",
+    "ui.searchAchieve": "搜尋成就、稱號、足跡或獎勵…",
+    "ui.all": "全部",
+    "ui.clearFilters": "↺ 清空所有已選標籤",
+    "recipes.h2": "👨‍🍳 桃醉大廚神 · 食譜查詢",
+    "achievements.h2": "🎫 桃李滿門榮譽榜 · 成就與稱號",
+    "achievements.lead": "稱號分前綴／後綴；可依足跡分類與關鍵字篩選。"
+  },
+  "zh-CN": {
+    "ui.recipesCount": "共 {n} 道料理",
+    "ui.achieveCount": "共 {n} 项",
+    "ui.prepTitle": "🧺 烹饪备料计算器",
+    "ui.prepClear": "清空备料",
+    "ui.prepHint": "点卡片「＋备料」即可加入烹饪备料计算器",
+    "ui.prepAdd": "＋ 备料",
+    "ui.stamRestore": "恢复体力",
+    "ui.cookLv": "厨艺等级",
+    "ui.flavor": "调味",
+    "ui.mats": "所需材料",
+    "ui.effect": "特殊效果",
+    "ui.obtain": "食谱取得",
+    "ui.desc": "描述",
+    "ui.cond": "取得条件",
+    "ui.reward": "奖励",
+    "ui.pending": "待补充",
+    "ui.fabJump": "快速跳页",
+    "ui.fabTop": "回到顶部",
+    "ui.searchRecipe": "搜索料理名称或材料，例如：番茄、蛋糕、龙虾",
+    "ui.searchCreature": "搜索生物名称或游戏编号（例如：095、95、翻车鲀、Blue Crab）",
+    "ui.searchAchieve": "搜索成就、称号、足迹或奖励…",
+    "ui.all": "全部",
+    "ui.clearFilters": "↺ 清空所有已选标签",
+    "recipes.h2": "👨‍🍳 桃醉大厨神 · 食谱查询",
+    "achievements.h2": "🎫 桃李满门荣誉榜 · 成就与称号",
+    "achievements.lead": "称号分前缀／后缀；可按足迹分类与关键字筛选。",
+    "tab.recipes": "桃醉大厨神",
+    "tab.achievements": "桃李满门荣誉榜",
+    "tab.creatures": "荒野大桃杀",
+    "tab.gifts": "桃好全星系NPC",
+    "tab.guide": "本该桃过的坑",
+    "tab.events": "过期就烂限时活动",
+    "tab.codes": "多汁礼包码",
+    "tab.shops": "桃价还价杂货铺",
+    "tab.plants": "桃心桃肺种花草",
+    "tab.furniture": "桃冶性情装潢",
+    "tab.outfits": "桃气满分穿搭",
+    "tab.ingredients": "桃之助找食材",
+    "tab.daily": "蜜桃社畜打卡钟",
+    "tab.progress": "桃逃图鉴",
+    "tab.islets": "桃逛星屿",
+    "tab.wiki": "桃空心思百科"
+  },
+  "en": {
+    "ui.recipesCount": "{n} recipes",
+    "ui.achieveCount": "{n} items",
+    "ui.prepTitle": "🧺 Cooking Prep Calculator",
+    "ui.prepClear": "Clear Prep",
+    "ui.prepHint": "Tap “+ Prep” on a card to add ingredients",
+    "ui.prepAdd": "+ Prep",
+    "ui.stamRestore": "Stamina",
+    "ui.cookLv": "Cooking Lv.",
+    "ui.flavor": "Flavor",
+    "ui.mats": "Ingredients",
+    "ui.effect": "Effect",
+    "ui.obtain": "Unlock",
+    "ui.desc": "Description",
+    "ui.cond": "Condition",
+    "ui.reward": "Reward",
+    "ui.pending": "TBA",
+    "ui.fabJump": "Quick Jump",
+    "ui.fabTop": "Top",
+    "ui.searchRecipe": "Search dish or ingredient, e.g. tomato, cake, lobster",
+    "ui.searchCreature": "Search name or dex No. (e.g. 095, Blue Crab)",
+    "ui.searchAchieve": "Search achievement, title, footprint or reward…",
+    "ui.all": "All",
+    "ui.clearFilters": "↺ Clear filters",
+    "recipes.h2": "👨‍🍳 Recipes",
+    "achievements.h2": "🎫 Achievements & Titles",
+    "achievements.lead": "Titles use prefix/suffix; filter by footprint category or keyword.",
+    "tab.recipes": "Recipes",
+    "tab.achievements": "Achievements",
+    "tab.creatures": "Creatures",
+    "tab.gifts": "Neighbors",
+    "tab.guide": "Beginner Tips",
+    "tab.events": "Events",
+    "tab.codes": "Gift Codes",
+    "tab.shops": "Shops",
+    "tab.plants": "Plants",
+    "tab.furniture": "Furniture",
+    "tab.outfits": "Outfits",
+    "tab.ingredients": "Ingredients",
+    "tab.daily": "Daily Checklist",
+    "tab.progress": "Collection",
+    "tab.islets": "Islets",
+    "tab.wiki": "Wiki"
+  },
+  "ja": {
+    "ui.recipesCount": "全 {n} 種のレシピ",
+    "ui.achieveCount": "全 {n} 件",
+    "ui.prepTitle": "🧺 料理材料計算機",
+    "ui.prepClear": "準備をクリア",
+    "ui.prepHint": "カードの「＋準備」で材料リストに追加",
+    "ui.prepAdd": "＋ 準備",
+    "ui.stamRestore": "スタミナ回復",
+    "ui.cookLv": "料理レベル",
+    "ui.flavor": "味付け",
+    "ui.mats": "材料",
+    "ui.effect": "効果",
+    "ui.obtain": "入手方法",
+    "ui.desc": "説明",
+    "ui.cond": "条件",
+    "ui.reward": "報酬",
+    "ui.pending": "未記載",
+    "ui.fabJump": "クイック移動",
+    "ui.fabTop": "先頭へ",
+    "ui.searchRecipe": "料理名や材料で検索（例：トマト、ケーキ、ロブスター）",
+    "ui.searchCreature": "生物名や図鑑番号で検索（例：095、Blue Crab）",
+    "ui.searchAchieve": "実績・称号・足跡・報酬で検索…",
+    "ui.all": "すべて",
+    "ui.clearFilters": "↺ フィルター解除",
+    "recipes.h2": "👨‍🍳 レシピ一覧",
+    "achievements.h2": "🎫 実績＆称号",
+    "achievements.lead": "称号は接頭／接尾に分類。足跡カテゴリやキーワードで絞り込み可能。",
+    "tab.recipes": "レシピ",
+    "tab.achievements": "実績＆称号",
+    "tab.creatures": "生物図鑑",
+    "tab.gifts": "隣人NPC",
+    "tab.guide": "初心者ガイド",
+    "tab.events": "イベント",
+    "tab.codes": "ギフトコード",
+    "tab.shops": "ショップ",
+    "tab.plants": "栽培",
+    "tab.furniture": "家具",
+    "tab.outfits": "ファッション",
+    "tab.ingredients": "食材",
+    "tab.daily": "デイリー",
+    "tab.progress": "コレクション",
+    "tab.islets": "星島",
+    "tab.wiki": "百科"
+  }
+};
+
+function currentLang(){
+  try { return (typeof state !== "undefined" && state.lang) ? state.lang : "zh-TW"; } catch(e){ return "zh-TW"; }
+}
+
+function t(key, fallback){
+  var lang = currentLang();
+  var pack = (typeof I18N !== "undefined" && I18N[lang]) ? I18N[lang] : {};
+  var extra = UI_EXTRA[lang] || {};
+  if (extra[key] != null) return extra[key];
+  if (pack[key] != null) return pack[key];
+  // phrase-as-key fallbacks
+  if (fallback != null && pack[fallback] != null) return pack[fallback];
+  if (fallback != null && extra[fallback] != null) return extra[fallback];
+  return fallback != null ? fallback : key;
+}
+
+function tFmt(key, n, fallback){
+  var s = t(key, fallback || key);
+  return String(s).replace("{n}", String(n));
+}
+
+/** 將字串中的遊戲術語依目前語言替換（保留未知專有名詞） */
+function tTerms(str){
+  if (str == null || str === "") return str;
+  var lang = currentLang();
+  if (lang === "zh-TW") return str;
+  var map = GAME_TERMS[lang] || {};
+  var s = String(str);
+  // longer keys first
+  var keys = Object.keys(map).sort(function(a,b){ return b.length - a.length; });
+  for (var i=0;i<keys.length;i++){
+    var k = keys[i];
+    if (!k) continue;
+    if (s.indexOf(k) >= 0) s = s.split(k).join(map[k]);
+  }
+  if (lang === "zh-CN") s = toSimplified(s);
+  return s;
+}
+
+function tText(s){ return tTerms(s); }
+
+function tNpcName(name){
+  var lang = currentLang();
+  if (lang === "zh-TW") return name;
+  var row = (typeof NPC_NAME_I18N !== "undefined") ? NPC_NAME_I18N[name] : null;
+  if (row && row[lang]) return row[lang];
+  return tTerms(name);
+}
+
+function tRecipeName(name){
+  var lang = currentLang();
+  if (lang === "zh-TW") return name;
+  var row = (typeof RECIPE_NAME_I18N !== "undefined") ? RECIPE_NAME_I18N[name] : null;
+  if (row && row[lang]) return row[lang];
+  return tTerms(name);
+}
+
+function toSimplified(s){
+  if (!s) return s;
+  var table = {
+    "魚":"鱼","蟲":"虫","貝":"贝","龍":"龙","龜":"龟","鳥":"鸟","馬":"马","豬":"猪","雞":"鸡","鴨":"鸭",
+    "國":"国","業":"业","東":"东","來":"来","時":"时","間":"间","這":"这","們":"们","為":"为","與":"与",
+    "並":"并","從":"从","後":"后","開":"开","關":"关","門":"门","問":"问","題":"题","點":"点","號":"号",
+    "長":"长","書":"书","電":"电","話":"话","語":"语","說":"说","讀":"读","寫":"写","學":"学","習":"习",
+    "經":"经","驗":"验","實":"实","現":"现","發":"发","產":"产","質":"质","體":"体","會":"会","員":"员",
+    "進":"进","運":"运","選":"选","擇":"择","優":"优","勢":"势","態":"态","環":"环","資":"资","訊":"讯",
+    "網":"网","頁":"页","瀏":"浏","覽":"览","檔":"档","團":"团","隊":"队","種":"种","類":"类","碼":"码",
+    "錢":"钱","幣":"币","價":"价","賣":"卖","買":"买","豐":"丰","歲":"岁","餘":"余","萬":"万","預":"预",
+    "備":"备","註":"注","釋":"释","據":"据","歷":"历","設":"设","計":"计","劃":"划","熱":"热","鮮":"鲜",
+    "風":"风","氣":"气","愛":"爱","過":"过","還":"还","個":"个","兩":"两","區":"区","島":"岛","嶼":"屿",
+    "採":"采","礦":"矿","藥":"药","莊":"庄","園":"园","場":"场","師":"师","術":"术","藝":"艺","節":"节",
+    "華":"华","麗":"丽","雲":"云","電":"电","樂":"乐","觀":"观","賞":"赏","專":"专","屬":"属","輯":"辑",
+    "錄":"录","證":"证","識":"识","議":"议","記":"记","訪":"访","詢":"询","該":"该","調":"调","試":"试",
+    "請":"请","謝":"谢","邊":"边","達":"达","遠":"远","遊":"游","邏":"逻","務":"务","齊":"齐","擊":"击",
+    "撈":"捞","釣":"钓","獲":"获","養":"养","護":"护","衛":"卫","戰":"战","鬥":"斗","勝":"胜","敗":"败",
+    "負":"负","貴":"贵","賤":"贱","覽":"览","檔":"档","櫃":"柜","櫥":"橱","臺":"台","裡":"里","麼":"么",
+    "別":"别","處":"处","處":"处","處":"处","聲":"声","響":"响","靜":"静","幹":"干","乾":"干","準":"准",
+    "確":"确","認":"认","層":"层","樓":"楼","廣":"广","庫":"库","儲":"储","臟":"脏","臘":"腊","臟":"脏",
+    "麵":"面","糰":"团","餡":"馅","醬":"酱","鹽":"盐","釀":"酿","酵":"酵","鍋":"锅","爐":"炉","壺":"壶",
+    "盤":"盘","蓋":"盖","蓋":"盖","蘭":"兰","蘆":"芦","薑":"姜","蔥":"葱","蒜":"蒜","薯":"薯","蘿":"萝",
+    "蔔":"卜","菇":"菇","筍":"笋","葉":"叶","莖":"茎","根":"根","種":"种","籽":"籽","實":"实","漿":"浆",
+    "燙":"烫","燉":"炖","燜":"焖","燒":"烧","烤":"烤","煎":"煎","炸":"炸","炒":"炒","煮":"煮","蒸":"蒸",
+    "滷":"卤","醃":"腌","撈":"捞","撈":"捞","壓":"压","擊":"击","撿":"捡","拋":"抛","掛":"挂","掃":"扫",
+    "撥":"拨","撓":"挠","擴":"扩","據":"据","擁":"拥","擠":"挤","擰":"拧","擇":"择","擋":"挡","據":"据",
+    "擊":"击","據":"据","櫃":"柜","櫻":"樱","楓":"枫","檜":"桧","樁":"桩","欄":"栏","籬":"篱","牆":"墙",
+    "磚":"砖","礎":"础","礎":"础","礎":"础","礎":"础","礎":"础","礎":"础"
+  };
+  return String(s).replace(/[\u4e00-\u9fff]/g, function(ch){ return table[ch] || ch; });
+}
+
+/** 跨語言搜尋：原文 + 簡中 + 術語英日 */
+function __searchHay(text){
+  try {
+    var raw = String(text || "");
+    var parts = [raw, raw.toLowerCase()];
+    try { parts.push(toSimplified(raw)); } catch(e){}
+    try { parts.push(tTerms(raw)); } catch(e){}
+    var enMap = GAME_TERMS.en || {};
+    Object.keys(enMap).forEach(function(k){
+      if (raw.indexOf(k) >= 0) parts.push(enMap[k]);
+    });
+    var jaMap = GAME_TERMS.ja || {};
+    Object.keys(jaMap).forEach(function(k){
+      if (raw.indexOf(k) >= 0) parts.push(jaMap[k]);
+    });
+    return parts.join(" ").toLowerCase();
+  } catch (e) {
+    return String(text || "").toLowerCase();
+  }
+}
+
+/* merge UI_EXTRA into I18N packs for data-i18n attributes */
+(function mergeUiExtra(){
+  try {
+    ["zh-TW","zh-CN","en","ja"].forEach(function(lang){
+      if (!I18N[lang]) I18N[lang] = {};
+      var extra = UI_EXTRA[lang] || {};
+      Object.keys(extra).forEach(function(k){ I18N[lang][k] = extra[k]; });
+    });
+  } catch(e){}
+})();
+
+global.GAME_TERMS = GAME_TERMS;
+global.UI_EXTRA = UI_EXTRA;
+global.t = t;
+global.tFmt = tFmt;
+global.tTerms = tTerms;
+global.tText = tText;
+global.tNpcName = tNpcName;
+global.tRecipeName = tRecipeName;
+global.toSimplified = toSimplified;
+global.__searchHay = __searchHay;
+global.currentLang = currentLang;
 
 // expose
 global.applyI18n = applyI18n;

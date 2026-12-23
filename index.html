@@ -369,7 +369,7 @@
           <option value="price-asc">售價 低 → 高</option>
           <option value="level-asc">廚師等級 低 → 高</option>
         </select>
-        <span class="count">共 <b id="recipeCountTop">0</b> 道料理</span>
+        <span class="count" data-i18n-prefix="ui.recipesCount"><span data-i18n-ignore>共 </span><b id="recipeCountTop">0</b><span data-i18n-ignore> 道料理</span></span>
       </div>
       <div class="filter-line"><span class="filter-label" data-i18n="r2.tool">廚具</span><div class="chips" id="recipeTools"></div>
       <div class="filter-clear-row"><button type="button" class="btn-clear-filters" data-clear-view="recipes">↺ 清空所有已選標籤</button></div></div>
@@ -390,14 +390,14 @@
     </div>
 
     <div class="panel" style="margin-top:12px">
-      <div class="panel-title">🧺 烹飪備料計算機 <span class="count" id="prepCount">0 道</span><span class="spacer"></span><button class="btn ghost small" type="button" data-action="prep-clear">清空備料</button></div>
+      <div class="panel-title"><span data-i18n="ui.prepTitle">🧺 烹飪備料計算機</span> <span class="count" id="prepCount">0</span><span class="spacer"></span><button class="btn ghost small" type="button" data-action="prep-clear" data-i18n="ui.prepClear">清空備料</button></div>
       <div id="prepList" style="margin-top:8px"></div>
       <div id="prepTotal" style="margin-top:6px"></div>
     </div>
 
     <div class="result-bar">
-      <span>共 <b id="recipeCount">0</b> 道料理</span>
-      <span>點卡片「＋備料」即可加入烹飪備料計算機</span>
+      <span data-i18n-prefix="ui.recipesCount">共 <b id="recipeCount">0</b> 道料理</span>
+      <span data-i18n="ui.prepHint">點卡片「＋備料」即可加入烹飪備料計算機</span>
     </div>
     <div class="grid" id="recipeGrid"></div>
     <div class="load-row" id="recipeMore"></div>
@@ -1268,7 +1268,7 @@
       </div>
       <div class="filter-clear-row"><button type="button" class="btn-clear-filters" data-clear-view="achievements">↺ 清空所有已選標籤</button></div>
       <div class="toolbar">
-        <input class="search-input" id="achieveSearch" type="search" placeholder="搜尋成就或稱號關鍵字…">
+        <input class="search-input" id="achieveSearch" type="search" placeholder="搜尋成就、稱號、足跡或獎勵…">
         <span class="count">共 <b id="achieveCount">0</b> 項</span>
       </div>
     </div>
@@ -4197,72 +4197,56 @@ function renderRecipeFilters(){
     '<button class="chip' + (VIEW.recipes.rank === '頂級' ? ' active' : '') + '" type="button" data-k="recipes.rank" data-v="頂級">' + L('💛 只看頂級（金）') + '</button>' +
     '<button class="chip" type="button" data-action="recipe-random">' + L('🎲 隨機推薦料理') + '</button>';
 }
-function recipeCard(r){ /* i18n-aware */
-  const T = (k, fb) => { const s = t(k); return (s && s !== k) ? s : fb; };
+function recipeCard(r){ /* i18n-aware full */
+  const T = function(k, fb){ return (typeof t === 'function') ? t(k, fb) : (fb || k); };
+  const TT = function(s){ return (typeof tText === 'function') ? tText(s) : s; };
+  const RN = function(s){ return (typeof tRecipeName === 'function') ? tRecipeName(s) : s; };
   const hasMats = (r.mats || []).length > 0;
-  const pending = '<span class="pending">' + T('card.pending', '資料待補充') + '</span>';
+  const pending = '<span class="pending">' + T('ui.pending', '待補充') + '</span>';
   const effTxt = r.effectDetail || r.effect || '';
-  const catTxt = r.cat ? T('cat.' + r.cat, r.cat) : '';
-  const styleTxt = r.style || '';
-  const subParts = [
-    r.tool ? T('kind.' + r.tool, r.tool) : '',
-    catTxt,
-    styleTxt,
-    r.region ? (r.region + '風味') : ''
-  ].filter(Boolean);
+  const catTxt = r.cat ? TT(r.cat) : '';
+  const styleTxt = r.style ? TT(r.style) : '';
+  const toolTxt = r.tool ? TT(r.tool) : '';
+  const regionTxt = r.region ? (TT(r.region) + (typeof tTerms==='function' ? tTerms('風味') : '風味')) : '';
+  const subParts = [toolTxt, catTxt, styleTxt, regionTxt].filter(Boolean);
   const matHtml = hasMats
-    ? r.mats.map(m => '<span class="wiki-tag" data-entity-name="' + esc((typeof tText==='function'?tText(m.name):m.name)) + '" title="查食材">' + esc((typeof tText==='function'?tText(m.name):m.name)) + '</span> ×' + (m.qty > 1 ? m.qty : 1)).join('、')
+    ? r.mats.map(function(m){
+        var nm = TT(m.name);
+        return '<span class="wiki-tag" data-entity-name="' + esc(m.name) + '" title="' + esc(nm) + '">' + esc(nm) + '</span> ×' + (m.qty > 1 ? m.qty : 1);
+      }).join('、')
     : pending;
   const tagsMeta = [
     (r.rank && r.rank !== '普通' ? qualityTag(r.rank) : ''),
-    (r.taste && r.taste !== '待補充' ? tag('調味 ' + r.taste) : ''),
-    (r.isMiracle ? tag('奇蹟', 'gold') : '')
+    (r.taste && r.taste !== '待補充' ? tag(T('ui.flavor','調味') + ' ' + TT(r.taste)) : ''),
+    (r.isMiracle ? tag(TT('奇蹟'), 'gold') : '')
   ].filter(Boolean).join('');
   const luckHtml = (r.luck)
-    ? ('<div class="kv"><span>✨ 運氣好變成</span><b><span class="wiki-tag" data-entity-name="' + esc(r.luck) + '">' + esc(r.luck) + '</span>' + (r.luckStam ? (' · 體力 ' + r.luckStam) : '') + '</b></div>')
+    ? ('<div class="kv"><span>✨ ' + T('ui.lucky','運氣好變成') + '</span><b><span class="wiki-tag" data-entity-name="' + esc(r.luck) + '">' + esc(RN(r.luck)) + '</span>' + (r.luckStam ? (' · ' + T('ui.stamRestore','體力') + ' ' + r.luckStam) : '') + '</b></div>')
     : '';
-  const lvTxt = (r.lv != null && r.lv !== '') ? ('廚藝 ' + r.lv + ' 級') : '待補充';
+  const lvTxt = (r.lv != null && r.lv !== '') ? (T('ui.cookLv','廚藝') + ' ' + r.lv) : T('ui.pending','待補充');
   const _stam = (r.stam != null && r.stam !== '') ? r.stam : r.stamina;
-  const stamTxt = (_stam != null && _stam !== '') ? ('體力 ' + _stam) : '待補充';
-  const obtainTxt = r.obtain || r.source || '';
-  const descTxt = r.desc || '';
-  const prepBtn = '<button class="mini-btn" type="button" data-prep-add="' + esc(r.id) + '" title="加入烹飪備料計算機">＋ 備料</button>';
+  const stamTxt = (_stam != null && _stam !== '') ? String(_stam) : T('ui.pending','待補充');
+  const obtainTxt = TT(r.obtain || r.source || '');
+  const descTxt = TT(r.desc || '');
+  const displayName = RN(r.name);
+  const prepBtn = '<button class="mini-btn" type="button" data-prep-add="' + esc(r.id) + '" title="' + esc(T('ui.prepAdd','＋ 備料')) + '">' + T('ui.prepAdd','＋ 備料') + '</button>';
   return '<article class="card recipe-card' + (isCollected(r) ? ' collected' : '') + '" data-id="' + esc(r.id) + '">' +
     collectBox(r) +
-    '<h3><span class="wiki-tag" data-entity-name="' + esc((typeof tRecipeName==='function'?tRecipeName(r.name):r.name)) + '" title="查食譜">' + esc(r.name) + '</span></h3>' +
+    '<h3><span class="wiki-tag" data-entity-name="' + esc(r.name) + '" title="' + esc(displayName) + '">' + esc(displayName) + '</span></h3>' +
     '<div class="sub">' + (subParts.length ? esc(subParts.join(' · ')) : (hasMats ? '' : pending)) + '</div>' +
     (tagsMeta ? '<div class="recipe-tags">' + tagsMeta + '</div>' : '') +
-    '<div class="kv"><span>恢復體力</span><b>' + esc(String(stamTxt)) + '</b></div>' +
-    '<div class="kv"><span>廚藝等級</span><b>' + esc(String(lvTxt)) + '</b></div>' +
-    '<div class="kv"><span>調味</span><b>' + esc(r.taste || '待補充') + '</b></div>' +
-    '<div class="kv"><span>所需材料</span><b>' + matHtml + '</b></div>' +
-    (effTxt ? '<div class="kv"><span>特殊效果</span><b>' + esc(effTxt) + '</b></div>' : '') +
+    '<div class="kv"><span>' + T('ui.stamRestore','恢復體力') + '</span><b>' + esc(String(stamTxt)) + '</b></div>' +
+    '<div class="kv"><span>' + T('ui.cookLv','廚藝等級') + '</span><b>' + esc(String(lvTxt)) + '</b></div>' +
+    '<div class="kv"><span>' + T('ui.flavor','調味') + '</span><b>' + esc(TT(r.taste || '待補充')) + '</b></div>' +
+    '<div class="kv"><span>' + T('ui.mats','所需材料') + '</span><b>' + matHtml + '</b></div>' +
+    (effTxt ? '<div class="kv"><span>' + T('ui.effect','特殊效果') + '</span><b>' + esc(TT(effTxt)) + '</b></div>' : '') +
     luckHtml +
-    (obtainTxt ? '<div class="kv"><span>食譜取得</span><b>' + esc(obtainTxt) + '</b></div>' : '') +
+    (obtainTxt ? '<div class="kv"><span>' + T('ui.obtain','食譜取得') + '</span><b>' + esc(obtainTxt) + '</b></div>' : '') +
     (descTxt ? '<div class="desc">' + esc(descTxt) + '</div>' : '') +
     '<div class="card-actions">' + prepBtn + '</div>' +
-    '</article>';
+  '</article>';
 }
 
-function renderPrep(){
-  const items = state.prep.map(p => {
-    const r = DB.recipes.find(x => x.id === p.id);
-    return r ? { r, qty: p.qty } : null;
-  }).filter(Boolean);
-  $('#prepCount').textContent = items.reduce((n, x) => n + x.qty, 0) + ' 道';
-  if (!items.length){
-    $('#prepList').innerHTML = '<span style="color:var(--muted);font-size:0.75rem">還沒加入任何料理。點食譜卡片上的「＋ 備料」開始計算。</span>';
-    $('#prepTotal').innerHTML = '';
-    return;
-  }
-  $('#prepList').innerHTML = items.map(x =>
-    '<span class="prep-item">' + esc(x.r.name) + ' ×' + x.qty + '<button type="button" data-prep-remove="' + esc(x.r.id) + '" aria-label="移除">✕</button></span>'
-  ).join('');
-  const totals = {};
-  items.forEach(x => x.r.mats.forEach(m => { totals[m.name] = (totals[m.name] || 0) + m.qty * x.qty; }));
-  $('#prepTotal').innerHTML = '<b style="font-size:0.75rem;color:var(--purple)">總食材：</b> ' +
-    Object.keys(totals).map(k => '<span class="total-chip">' + esc(k) + ' ×' + totals[k] + '</span>').join('');
-}
 function renderRecipes(){
   if (VIEW.recipes && !(VIEW.recipes.tags instanceof Set)) VIEW.recipes.tags = new Set();
 
@@ -4277,7 +4261,7 @@ let list = recipeMatches();
     });
   }
   $('#recipeCountTop').textContent = list.length;
-  $('#recipeCount').textContent = list.length;
+  var __rc = list.length; $('#recipeCount').textContent = __rc; var __rct = document.getElementById('recipeCountTop'); if(__rct) __rct.textContent = __rc;
   $('#recipeGrid').innerHTML = list.slice(0, VIEW.recipes.page).map(recipeCard).join('') || emptyBox('沒有符合的料理，試著減少材料條件或換個關鍵字。');
   $('#recipeMore').innerHTML = pageButtons(list, VIEW.recipes.page, 'recipes');
   renderPrep();
@@ -5032,17 +5016,19 @@ function renderCreatureFilters(){
   $('#creatureTotal').textContent = all.length;
 }
 function creatureCard(c){
+  const TT = (typeof tText==='function')?tText:function(x){return x;};
+  const T = (typeof t==='function')?t:function(k,fb){return fb||k;};
   const locLine = [c.location, c.region].filter(Boolean).join(' · ');
   const timeLine = [c.season || '全年', c.time || '全天', (c.weather && c.weather !== '不限' ? c.weather : '任意天氣')].join(' · ');
   const sizeTxt = (c.size && String(c.size).trim() && String(c.size).trim() !== '待補充') ? String(c.size).replace(/釐|厘/g, '公分') : '';
   return '<article class="card" data-id="' + esc(c.id) + '" data-skip-decorate="1">' +
     '<span class="card-kind">' + esc(c.category || '生物') + '</span>' +
     collectBox(c) +
-    '<h3>' + (c.dexNo ? '<span class="dex-badge" title="遊戲內圖鑑編號">No.' + esc(c.dexNo) + '</span>' : '') + '<span class="wiki-tag" data-entity-name="' + esc(c.name) + '" title="查生物">' + esc(c.name) + '</span></h3>' +
+    '<h3>' + (c.dexNo ? '<span class="dex-badge" title="遊戲內圖鑑編號">No.' + esc(c.dexNo) + '</span>' : '') + '<span class="wiki-tag" data-entity-name="' + esc(c.name) + '" title="查生物">' + esc(TT(c.name)) + '</span></h3>' +
     '<div class="sub">' + esc(locLine) + '</div>' +
     '<div class="tags">' + qualityTag(c.quality) + tag(c.season || '全年', 'green') + tag(c.time || '全天') + tag(c.weather || '不限', c.weather && c.weather !== '不限' ? 'blue' : '') + '</div>' +
-    '<div class="kv"><span>出沒地點</span><b>' + esc(locLine) + '</b></div>' +
-    '<div class="kv"><span>時段／天氣</span><b>' + esc(timeLine) + '</b></div>' +
+    '<div class="kv"><span>' + T('ui.loc','出沒地點') + '</span><b>' + esc(TT(locLine)) + '</b></div>' +
+    '<div class="kv"><span>' + T('ui.timeWeather','時段／天氣') + '</span><b>' + esc(TT(timeLine)) + '</b></div>' +
     (sizeTxt ? '<div class="kv"><span>體長</span><b>' + esc(sizeTxt) + '</b></div>' : '') +
     (c.desc ? '<div class="desc">' + esc(c.desc) + '</div>' : '') +
     (c.note ? '<div class="desc" style="color:var(--purple);font-weight:700">⚠ ' + esc(c.note) + '</div>' : '') +
@@ -7424,14 +7410,16 @@ function renderAchievements(){
       const cond = a.cond || '待補充';
       const reward = a.reward || '待補充';
       const desc = a.desc || '';
+      var TT = (typeof tText==='function') ? tText : function(x){return x;};
+      var T = (typeof t==='function') ? t : function(k,fb){return fb||k;};
       return '<article class="card achieve-card">' +
-        '<h3>🎫 ' + esc(a.name) + '</h3>' +
+        '<h3>🎫 ' + esc(TT(a.name)) + '</h3>' +
         '<div class="tags">' + tags.join('') + '</div>' +
-        '<div class="kv achieve-kv"><span>取得條件</span><b>' + esc(cond) + '</b></div>' +
-        '<div class="kv achieve-kv"><span>獎勵</span><b>' + esc(reward) + '</b></div>' +
-        (desc ? '<div class="desc achieve-desc">' + esc(desc) + '</div>' : '') +
+        '<div class="kv achieve-kv"><span>' + T('ui.cond','取得條件') + '</span><b>' + esc(TT(cond)) + '</b></div>' +
+        '<div class="kv achieve-kv"><span>' + T('ui.reward','獎勵') + '</span><b>' + esc(TT(reward)) + '</b></div>' +
+        (desc ? '<div class="desc achieve-desc">' + esc(TT(desc)) + '</div>' : '') +
         '</article>';
-    }).join('') || emptyBox('沒有符合的成就／稱號。');
+    }).join('') || emptyBox((typeof t==='function')?t('ui.noAchieve','沒有符合的成就／稱號。'):'沒有符合的成就／稱號。');
   }
 }
 
