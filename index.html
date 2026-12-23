@@ -3,8 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>有毒多汁水蜜桃的星布谷地攻略</title>
+<title data-i18n="brand.name">Petit Planet Guide</title>
 <link rel="stylesheet" href="style.css">
+<script src="i18n-ui.js"></script>
+<script src="data-dex-npc.js"></script>
+<script src="data-recipe-achieve.js"></script>
+
 
 </head>
 <body>
@@ -13,12 +17,12 @@
 <header class="topbar">
   <div class="brand">
     <div class="logo"><img src="peach-logo.png" alt="有毒多汁水蜜桃" width="40" height="40" onerror="this.parentNode.textContent='🍑'"></div>
-    <div class="name" data-i18n="brand.name">有毒多汁水蜜桃的星布谷地攻略</div>
+    <div class="name" data-i18n="brand.name"></div>
   </div>
 
   <div class="global-search">
     <span class="s-ico">🔍</span>
-    <input id="globalSearch" type="search" autocomplete="off" placeholder="全站搜尋：食譜、生物、家具、穿搭…" aria-label="全站搜尋">
+    <input id="globalSearch" type="search" autocomplete="off" placeholder="" data-i18n-placeholder="search.ph" aria-label="全站搜尋">
     <button class="clear" id="globalClear" type="button" aria-label="清除搜尋">✕</button>
     <div class="search-dropdown" id="searchDropdown" hidden></div>
   </div>
@@ -30,8 +34,8 @@
       <button type="button" data-fontsize="112.5" aria-label="大">A+</button>
       <button type="button" data-fontsize="125" aria-label="特大">A++</button>
     </div>
-    <button class="btn" type="button" data-action="open-add" data-i18n="btn.add">➕ 新增圖鑑</button>
-    <button class="btn ghost" type="button" id="themeBtn" data-action="theme" data-i18n="btn.theme">🌙 黑夜紫模式</button>
+    <button class="btn" type="button" data-action="open-add" data-i18n="btn.add"></button>
+    <button class="btn ghost" type="button" id="themeBtn" data-action="theme" data-i18n="btn.theme"></button>
     <div class="lang-wrap">
       <div class="lang-btn-group">
         <button class="lang-btn" type="button" id="langBtn" data-action="lang-toggle" aria-haspopup="listbox" aria-expanded="false">
@@ -45,7 +49,7 @@
         </div>
       </div>
       <div class="privacy-btn-wrap">
-        <button type="button" class="privacy-btn" id="privacyBtn" data-action="open-privacy" data-i18n="privacy.btn" onclick="event.preventDefault();event.stopPropagation();if(window.openPrivacyPage)openPrivacyPage();">私隱聲明</button>
+        <button type="button" class="privacy-btn" id="privacyBtn" data-action="open-privacy" data-i18n="privacy.btn" onclick="event.preventDefault();event.stopPropagation();if(window.openPrivacyPage)openPrivacyPage();"></button>
       </div>
     </div>
   </div>
@@ -89,11 +93,11 @@
 
     <div class="hero-content">
       <div class="hero-eyebrow-row">
-        <div class="eyebrow" data-i18n="hero.eyebrow">🍑 非官方玩家攻略 · 圖鑑 · 小工具 · 可自定義</div>
+        <div class="eyebrow" data-i18n="hero.eyebrow"></div>
         <button type="button" class="hero-snow-btn" data-action="goto-snow-guide">❄️ 限定沐雪季攻略 ➔</button>
       </div>
-      <h1><span data-i18n="hero.title1">星布谷地</span></h1>
-      <p class="lead" data-i18n="hero.lead">把食譜、友鄰、生物、花卉、樹木、家具、穿搭、兌換碼與每日清單通通收進同一個抽屜：可搜尋、可篩選、可備料計算，也能隨手新增自己的圖鑑筆記。以遊戲內正式資料與公開測試整理為準；所有進度只存在你的瀏覽器。</p>
+      <h1><span data-i18n="hero.title1"></span></h1>
+      <p class="lead" data-i18n="hero.lead"></p>
       <div class="stats" id="statPills"></div>
       <p class="stat-note" style="margin:8px 0 0;font-size:0.75rem;opacity:.92;font-weight:700"><span id="heroWikiNote">非生物／食材／食譜才會進百科</span></p>
       <p class="hero-rand-tip" id="heroRandTip" role="button" tabindex="0" title="點擊換下一則" style="margin:0.4rem 0 0;font-size:0.75rem;line-height:1.55;opacity:.95;font-weight:700;cursor:pointer;max-width:42rem">你知道嗎? …</p>
@@ -106,22 +110,22 @@
 
   <!-- ============ 15 個分頁 ============ -->
   <nav class="tab-nav" aria-label="功能分頁">
-    <button class="tab active" type="button" data-tab="guide" onclick="window.__goTab && window.__goTab('guide')"><span class="ticon">🍑</span><span data-i18n="tab.guide">本該桃過的坑</span></button>
-    <button class="tab" type="button" data-tab="events" onclick="window.__goTab && window.__goTab('events')"><span class="ticon">🎊</span><span data-i18n="tab.events">過期就爛限時活動</span></button>
-    <button class="tab" type="button" data-tab="codes" onclick="window.__goTab && window.__goTab('codes')"><span class="ticon">🎟️</span><span data-i18n="tab.codes">多汁禮包碼</span></button>
-    <button class="tab" type="button" data-tab="gifts" onclick="window.__goTab && window.__goTab('gifts')"><span class="ticon">💌</span><span data-i18n="tab.gifts">桃好全星系NPC</span></button>
-    <button class="tab" type="button" data-tab="shops" onclick="window.__goTab && window.__goTab('shops')"><span class="ticon">🏪</span><span data-i18n="tab.shops">桃價還價雜貨鋪</span></button>
-    <button class="tab" type="button" data-tab="creatures" onclick="window.__goTab && window.__goTab('creatures')"><span class="ticon">🦋</span><span data-i18n="tab.creatures">荒野大桃殺</span></button>
-    <button class="tab" type="button" data-tab="plants" onclick="window.__goTab && window.__goTab('plants')"><span class="ticon">🌱</span><span data-i18n="tab.plants">桃心桃肺種花草</span></button>
-    <button class="tab" type="button" data-tab="recipes" onclick="window.__goTab && window.__goTab('recipes')"><span class="ticon">👨‍🍳</span><span data-i18n="tab.recipes">桃醉大廚神</span></button>
-    <button class="tab" type="button" data-tab="ingredients" onclick="window.__goTab && window.__goTab('ingredients')"><span class="ticon">🧺</span><span data-i18n="tab.ingredients">桃之助找食材</span></button>
-    <button class="tab" type="button" data-tab="wiki" onclick="window.__goTab && window.__goTab('wiki')"><span class="ticon">📖</span><span data-i18n="tab.wiki">桃空心思百科</span></button>
-    <button class="tab" type="button" data-tab="islets" onclick="window.__goTab && window.__goTab('islets')"><span class="ticon">🪐</span><span data-i18n="tab.islets">桃逛星嶼</span></button>
-    <button class="tab" type="button" data-tab="furniture" onclick="window.__goTab && window.__goTab('furniture')"><span class="ticon">🪑</span><span data-i18n="tab.furniture">桃冶性情裝潢</span></button>
-    <button class="tab" type="button" data-tab="outfits" onclick="window.__goTab && window.__goTab('outfits')"><span class="ticon">👗</span><span data-i18n="tab.outfits">桃氣滿分穿搭</span></button>
-    <button class="tab" type="button" data-tab="achievements" onclick="window.__goTab && window.__goTab('achievements')"><span class="ticon">🎫</span><span data-i18n="tab.achievements">桃李滿門榮譽榜</span></button>
-    <button class="tab" type="button" data-tab="daily" onclick="window.__goTab && window.__goTab('daily')"><span class="ticon">📝</span><span data-i18n="tab.daily">蜜桃社畜打卡鐘</span></button>
-    <button class="tab" type="button" data-tab="progress" onclick="window.__goTab && window.__goTab('progress')"><span class="ticon">🏆</span><span data-i18n="tab.progress">桃逃圖鑑</span></button>
+    <button class="tab active" type="button" data-tab="guide" onclick="window.__goTab && window.__goTab('guide')"><span class="ticon">🍑</span><span data-i18n="tab.guide"></span></button>
+    <button class="tab" type="button" data-tab="events" onclick="window.__goTab && window.__goTab('events')"><span class="ticon">🎊</span><span data-i18n="tab.events"></span></button>
+    <button class="tab" type="button" data-tab="codes" onclick="window.__goTab && window.__goTab('codes')"><span class="ticon">🎟️</span><span data-i18n="tab.codes"></span></button>
+    <button class="tab" type="button" data-tab="gifts" onclick="window.__goTab && window.__goTab('gifts')"><span class="ticon">💌</span><span data-i18n="tab.gifts"></span></button>
+    <button class="tab" type="button" data-tab="shops" onclick="window.__goTab && window.__goTab('shops')"><span class="ticon">🏪</span><span data-i18n="tab.shops"></span></button>
+    <button class="tab" type="button" data-tab="creatures" onclick="window.__goTab && window.__goTab('creatures')"><span class="ticon">🦋</span><span data-i18n="tab.creatures"></span></button>
+    <button class="tab" type="button" data-tab="plants" onclick="window.__goTab && window.__goTab('plants')"><span class="ticon">🌱</span><span data-i18n="tab.plants"></span></button>
+    <button class="tab" type="button" data-tab="recipes" onclick="window.__goTab && window.__goTab('recipes')"><span class="ticon">👨‍🍳</span><span data-i18n="tab.recipes"></span></button>
+    <button class="tab" type="button" data-tab="ingredients" onclick="window.__goTab && window.__goTab('ingredients')"><span class="ticon">🧺</span><span data-i18n="tab.ingredients"></span></button>
+    <button class="tab" type="button" data-tab="wiki" onclick="window.__goTab && window.__goTab('wiki')"><span class="ticon">📖</span><span data-i18n="tab.wiki"></span></button>
+    <button class="tab" type="button" data-tab="islets" onclick="window.__goTab && window.__goTab('islets')"><span class="ticon">🪐</span><span data-i18n="tab.islets"></span></button>
+    <button class="tab" type="button" data-tab="furniture" onclick="window.__goTab && window.__goTab('furniture')"><span class="ticon">🪑</span><span data-i18n="tab.furniture"></span></button>
+    <button class="tab" type="button" data-tab="outfits" onclick="window.__goTab && window.__goTab('outfits')"><span class="ticon">👗</span><span data-i18n="tab.outfits"></span></button>
+    <button class="tab" type="button" data-tab="achievements" onclick="window.__goTab && window.__goTab('achievements')"><span class="ticon">🎫</span><span data-i18n="tab.achievements"></span></button>
+    <button class="tab" type="button" data-tab="daily" onclick="window.__goTab && window.__goTab('daily')"><span class="ticon">📝</span><span data-i18n="tab.daily"></span></button>
+    <button class="tab" type="button" data-tab="progress" onclick="window.__goTab && window.__goTab('progress')"><span class="ticon">🏆</span><span data-i18n="tab.progress"></span></button>
   </nav>
 
   <!-- 攻略左側固定導覽：放在 view 外層，避免父層 overflow / display 影響 fixed -->
@@ -135,7 +139,7 @@
   <!-- ============ 綜合攻略 ============ -->
   <section class="view active" id="view-guide" data-view="guide">
     <div class="section-head">
-      <h2><span data-i18n="guide.h2">🍑 本該桃過的坑</span> <em data-i18n="guide.sub">· 前七天、抓蟹與避坑</em></h2>
+      <h2><span data-i18n="guide.h2"></span> <em data-i18n="guide.sub">· 前七天、抓蟹與避坑</em></h2>
       <p>先看「新手攻略前七天路線」，再看抓蟹／趕海生物、避坑與進階。內容整理自遊戲內實測與官方公開資訊；版本不同以遊戲內顯示為準。</p>
     </div>
     <div class="chips" id="guideTopics" style="margin-bottom:14px"></div>
@@ -192,14 +196,14 @@
     </details>
   
     <div class="bottom-add">
-      <button class="btn" type="button" data-action="open-add" data-add-type="recipe" data-i18n="btn.bottomAdd">➕ 偷塞新桃桃圖鑑</button>
+      <button class="btn" type="button" data-action="open-add" data-add-type="recipe" data-i18n="btn.bottomAdd"></button>
     </div>
 </section>
 
   <!-- ============ 遊戲百科 ============ -->
   <section class="view" id="view-wiki" data-view="wiki">
     <div class="section-head">
-      <h2 data-i18n="wiki.h2">📖 桃空心思百科</h2>
+      <h2 data-i18n="wiki.h2"></h2>
       <p>收錄生活指南的玩法介紹，以及碎錢、星果、奇物海啪、流星雨、工具、木材、礦石等貨幣、道具與素材說明。</p>
     </div>
 
@@ -295,7 +299,7 @@
     <div class="load-row" id="wikiMore"></div>
 
     <div class="bottom-add">
-      <button class="btn" type="button" data-action="open-add" data-add-type="ingredient" data-i18n="btn.bottomAdd">➕ 偷塞新桃桃圖鑑</button>
+      <button class="btn" type="button" data-action="open-add" data-add-type="ingredient" data-i18n="btn.bottomAdd"></button>
     </div>
 </section>
 
@@ -325,7 +329,7 @@
     </div>
   
     <div class="bottom-add">
-      <button class="btn" type="button" data-action="open-add" data-add-type="code" data-i18n="btn.bottomAdd">➕ 偷塞新桃桃圖鑑</button>
+      <button class="btn" type="button" data-action="open-add" data-add-type="code" data-i18n="btn.bottomAdd"></button>
     </div>
 </section>
 
@@ -343,7 +347,7 @@
     <div id="snowEventGrid" hidden style="display:none"></div>
   
     <div class="bottom-add">
-      <button class="btn" type="button" data-action="open-add" data-add-type="code" data-i18n="btn.bottomAdd">➕ 偷塞新桃桃圖鑑</button>
+      <button class="btn" type="button" data-action="open-add" data-add-type="code" data-i18n="btn.bottomAdd"></button>
     </div>
 </section>
 
@@ -351,7 +355,7 @@
   <section class="view" id="view-recipes" data-view="recipes">
     <div class="section-head">
       <h2 data-i18n="recipes.h2">👨‍🍳 桃醉大廚神 <em>· 🍲 食譜查詢</em></h2>
-      <p data-i18n="r2.sub">關鍵字、廚具、分類、廚師等級、效果、我有材料一次篩到底；還能加入備料計算機。</p>
+      <p data-i18n="r2.sub"></p>
       <p class="note">食譜名錄與材料、體力、效果為站內整理；未公開數值以遊戲內為準。</p>
       <div style="margin-top:12px">
         <button type="button" class="btn" data-action="goto-shop-sell-profit">💰 料理熟練度怎麼賣最賺？查看售價性價比攻略 →</button>
@@ -359,7 +363,7 @@
     </div>
     <div class="panel">
       <div class="toolbar">
-        <input class="search-input" id="recipe-local-search-input" data-view="recipes" type="search" placeholder="搜尋料理名稱或材料，例如：番茄、蛋糕、龍蝦" autocomplete="off">
+        <input class="search-input" id="recipe-local-search-input" data-view="recipes" type="search" placeholder="" data-i18n-placeholder="ui.searchRecipe" autocomplete="off">
         <button type="button" id="recipe-local-search-clear" class="btn ghost tiny" title="清除搜尋" aria-label="清除搜尋" style="padding:6px 10px;min-width:auto;flex:none">×</button>
         <select class="select" id="recipeSort" data-sort="recipes">
           <option value="">預設排序</option>
@@ -371,12 +375,12 @@
         </select>
         <span class="count" data-i18n-prefix="ui.recipesCount"><span data-i18n-ignore>共 </span><b id="recipeCountTop">0</b><span data-i18n-ignore> 道料理</span></span>
       </div>
-      <div class="filter-line"><span class="filter-label" data-i18n="r2.tool">廚具</span><div class="chips" id="recipeTools"></div>
+      <div class="filter-line"><span class="filter-label" data-i18n="r2.tool"></span><div class="chips" id="recipeTools"></div>
       <div class="filter-clear-row"><button type="button" class="btn-clear-filters" data-clear-view="recipes">↺ 清空所有已選標籤</button></div></div>
-      <div class="filter-line"><span class="filter-label" data-i18n="r2.cat">分類</span><div class="chips" id="recipeCats"></div></div>
-      <div class="filter-line"><span class="filter-label" data-i18n="r2.lv">廚師等級</span><div class="chips" id="recipeLevels"></div></div>
-      <div class="filter-line"><span class="filter-label" data-i18n="r2.effect">效果</span><div class="chips" id="recipeEffects"></div></div>
-      <div class="filter-line filter-mine-line"><span class="filter-label" data-i18n="r2.mine">我有材料</span>
+      <div class="filter-line"><span class="filter-label" data-i18n="r2.cat"></span><div class="chips" id="recipeCats"></div></div>
+      <div class="filter-line"><span class="filter-label" data-i18n="r2.lv"></span><div class="chips" id="recipeLevels"></div></div>
+      <div class="filter-line"><span class="filter-label" data-i18n="r2.effect"></span><div class="chips" id="recipeEffects"></div></div>
+      <div class="filter-line filter-mine-line"><span class="filter-label" data-i18n="r2.mine"></span>
         <div id="recipeIngredientsByCat" class="ingredient-cats" style="flex:1;display:flex;flex-direction:column;gap:8px;min-width:0"></div>
       </div>
       <div class="filter-line"><span class="filter-label"></span>
@@ -386,24 +390,24 @@
       </div>
       <div class="chips" id="recipeMoreIngredients" hidden style="margin-top:6px;display:none"></div>
       <div id="recipeIngredients" style="display:none" aria-hidden="true"></div>
-      <div class="filter-line"><span class="filter-label" data-i18n="r2.more">更多</span><div class="chips" id="recipeQuick" style="margin-top:0"></div></div>
+      <div class="filter-line"><span class="filter-label" data-i18n="r2.more"></span><div class="chips" id="recipeQuick" style="margin-top:0"></div></div>
     </div>
 
     <div class="panel" style="margin-top:12px">
-      <div class="panel-title"><span data-i18n="ui.prepTitle">🧺 烹飪備料計算機</span> <span class="count" id="prepCount">0</span><span class="spacer"></span><button class="btn ghost small" type="button" data-action="prep-clear" data-i18n="ui.prepClear">清空備料</button></div>
+      <div class="panel-title"><span data-i18n="ui.prepTitle"></span> <span class="count" id="prepCount">0</span><span class="spacer"></span><button class="btn ghost small" type="button" data-action="prep-clear" data-i18n="ui.prepClear"></button></div>
       <div id="prepList" style="margin-top:8px"></div>
       <div id="prepTotal" style="margin-top:6px"></div>
     </div>
 
     <div class="result-bar">
       <span data-i18n-prefix="ui.recipesCount">共 <b id="recipeCount">0</b> 道料理</span>
-      <span data-i18n="ui.prepHint">點卡片「＋備料」即可加入烹飪備料計算機</span>
+      <span data-i18n="ui.prepHint"></span>
     </div>
     <div class="grid" id="recipeGrid"></div>
     <div class="load-row" id="recipeMore"></div>
   
     <div class="bottom-add">
-      <button class="btn" type="button" data-action="open-add" data-add-type="recipe" data-i18n="btn.bottomAdd">➕ 偷塞新桃桃圖鑑</button>
+      <button class="btn" type="button" data-action="open-add" data-add-type="recipe" data-i18n="btn.bottomAdd"></button>
     </div>
 </section>
 
@@ -411,7 +415,7 @@
   <section class="view" id="view-gifts" data-view="gifts">
     <div class="section-head">
       <h2 data-i18n="gifts.title">💌 桃好全星系NPC <em>· 友鄰／居民／送禮／反查</em></h2>
-      <p data-i18n="gifts.desc">喜愛 +300%、好感 +200%、反感會被退回；每天每位友鄰可送一次禮物。連續兩天勿送同款（親密度加成會衰減），建議 2～3 種小物輪替。下方融合「桃色交易反查」。</p>
+      <p data-i18n="gifts.desc"></p>
     </div>
     <div class="npc-info-board" id="npcInfoBoard">
       <div class="panel">
@@ -496,7 +500,7 @@
 
     <div class="section-head" style="margin-top:28px">
       <h2 data-i18n="reverse.title">🔄 桃色交易反查 <em>· 手上有東西不知道送誰？</em></h2>
-      <p data-i18n="reverse.desc">輸入物品或標籤，例如：木製、雜草、甲殼；立刻看出誰喜愛、誰反感。</p>
+      <p data-i18n="reverse.desc"></p>
     </div>
     <div class="panel">
       <div class="toolbar">
@@ -516,7 +520,7 @@
     </div>
   
     <div class="bottom-add">
-      <button class="btn" type="button" data-action="open-add" data-add-type="npc" data-i18n="btn.bottomAdd">➕ 偷塞新桃桃圖鑑</button>
+      <button class="btn" type="button" data-action="open-add" data-add-type="npc" data-i18n="btn.bottomAdd"></button>
     </div>
 </section>
 
@@ -534,7 +538,7 @@
       <div class="chips" id="creatureTypes"></div>
       <div class="filter-clear-row"><button type="button" class="btn-clear-filters" data-clear-view="creatures">↺ 清空所有已選標籤</button></div>
       <div class="toolbar" style="margin-top:10px">
-        <input class="search-input" id="creatureSearch" data-view="creatures" type="search" placeholder="搜尋生物名稱或遊戲編號（例如：095、95、翻車魨、Blue Crab）">
+        <input class="search-input" id="creatureSearch" data-view="creatures" type="search" placeholder="" data-i18n-placeholder="ui.searchCreature">
         <span class="count">已收集 <b id="creatureCollected">0</b>/<b id="creatureTotal">0</b></span>
       </div>
       <div class="filter-line"><span class="filter-label">品質</span><div class="chips" id="creatureQuality"></div></div>
@@ -550,7 +554,7 @@
     <div class="load-row" id="creatureMore"></div>
   
     <div class="bottom-add">
-      <button class="btn" type="button" data-action="open-add" data-add-type="creature" data-i18n="btn.bottomAdd">➕ 偷塞新桃桃圖鑑</button>
+      <button class="btn" type="button" data-action="open-add" data-add-type="creature" data-i18n="btn.bottomAdd"></button>
     </div>
 </section>
 
@@ -794,8 +798,8 @@
 <details class="panel crop-guide" id="cropGuidePanel" data-id="cropguide" data-plant-target="crops-trees" style="margin-bottom:12px">
       <summary>
         <span class="cg-arrow" aria-hidden="true">▸</span>
-        <span data-i18n="cropGuide.title">🧬 純農作物種植與異變培育全攻略</span>
-        <span class="tag gold" data-i18n="cropGuide.badge">豐碩・奇異・夢幻果王</span>
+        <span data-i18n="cropGuide.title"></span>
+        <span class="tag gold" data-i18n="cropGuide.badge"></span>
         <span class="hint">點擊展開／收合</span>
       </summary>
       <div class="crop-guide-body">
@@ -808,7 +812,7 @@
       </details>
 
       <details class="collapse-block cg-sec">
-        <summary class="collapse-sum"><span data-i18n="cropGuide.sec1">一、農作物推薦（開荒衝等與賺錢首選）</span><span class="collapse-hint">點擊展開／收合</span></summary>
+        <summary class="collapse-sum"><span data-i18n="cropGuide.sec1"></span><span class="collapse-hint">點擊展開／收合</span></summary>
         <div class="collapse-body">
                   <ul>
                     <li><strong>開荒衝經驗首選（水稻、小麥）：</strong>兩者皆為 <strong>1 天成熟</strong>，第一天播種、第二天凌晨即可收成。此類短週期作物不支援加速肥料，建議搭配<strong>「生長肥料」</strong>使單格產出三個作物，能極速提升農學等級並解鎖後續功能。</li>
@@ -825,7 +829,7 @@
       </details>
 
       <details class="collapse-block cg-sec">
-        <summary class="collapse-sum"><span data-i18n="cropGuide.sec2">二、農作物「異變」培育機制總覽</span><span class="collapse-hint">點擊展開／收合</span></summary>
+        <summary class="collapse-sum"><span data-i18n="cropGuide.sec2"></span><span class="collapse-hint">點擊展開／收合</span></summary>
         <div class="collapse-body">
                   <p>主線任務很快會要求玩家提交異變作物。若全部農田僅採單一普通排列，將難以觸發突變，必須依靠<strong>特定空間擺法</strong>與<strong>高頻率澆水</strong>來提高異變機率。</p>
                   <div class="table-wrap">
@@ -857,7 +861,7 @@
       </details>
 
       <details class="collapse-block cg-sec">
-        <summary class="collapse-sum"><span data-i18n="cropGuide.sec3">三、種田擺位示意圖</span><span class="collapse-hint">點擊展開／收合</span></summary>
+        <summary class="collapse-sum"><span data-i18n="cropGuide.sec3"></span><span class="collapse-hint">點擊展開／收合</span></summary>
         <div class="collapse-body">
                   <h4>1. 「豐碩作物（巨大）」3×3 九宮格陣型</h4>
                   <p><strong>符號：</strong><code>[番]</code>＝番茄（可替換為任何同一款農作物）。</p>
@@ -933,7 +937,7 @@
       </details>
 
       <details class="collapse-block cg-sec">
-        <summary class="collapse-sum"><span data-i18n="cropGuide.sec4">四、必知種田流程與防坑技巧</span><span class="collapse-hint">點擊展開／收合</span></summary>
+        <summary class="collapse-sum"><span data-i18n="cropGuide.sec4"></span><span class="collapse-hint">點擊展開／收合</span></summary>
         <div class="collapse-body">
                   <div class="crop-tip">
                     <strong>關鍵防坑提醒：</strong>田間出現紫色「豐碩」或「奇異」作物時，<strong>千萬不要直接用手採摘</strong>（直接採摘會變成一次性果實）。務必切換<strong>鏟子將整株作物連根挖起</strong>存入背包，才能放入 2×2 陣型中無限次循環誘發「夢幻果王」。
@@ -1053,7 +1057,7 @@
 
 
     <div class="bottom-add">
-      <button class="btn" type="button" data-action="open-add" data-add-type="crop" data-i18n="btn.bottomAdd">➕ 偷塞新桃桃圖鑑</button>
+      <button class="btn" type="button" data-action="open-add" data-add-type="crop" data-i18n="btn.bottomAdd"></button>
     </div>
 </section>
 
@@ -1084,7 +1088,7 @@
     <div class="load-row" id="furnitureMore"></div>
   
     <div class="bottom-add">
-      <button class="btn" type="button" data-action="open-add" data-add-type="furniture" data-i18n="btn.bottomAdd">➕ 偷塞新桃桃圖鑑</button>
+      <button class="btn" type="button" data-action="open-add" data-add-type="furniture" data-i18n="btn.bottomAdd"></button>
     </div>
 </section>
 
@@ -1126,7 +1130,7 @@
     <div class="load-row" id="outfitMore"></div>
   
     <div class="bottom-add">
-      <button class="btn" type="button" data-action="open-add" data-add-type="outfit" data-i18n="btn.bottomAdd">➕ 偷塞新桃桃圖鑑</button>
+      <button class="btn" type="button" data-action="open-add" data-add-type="outfit" data-i18n="btn.bottomAdd"></button>
     </div>
 </section>
 
@@ -1156,7 +1160,7 @@
     <div class="load-row" id="ingredientMore"></div>
   
     <div class="bottom-add">
-      <button class="btn" type="button" data-action="open-add" data-add-type="ingredient" data-i18n="btn.bottomAdd">➕ 偷塞新桃桃圖鑑</button>
+      <button class="btn" type="button" data-action="open-add" data-add-type="ingredient" data-i18n="btn.bottomAdd"></button>
     </div>
 </section>
 
@@ -1237,7 +1241,7 @@
       </div>
     </div>
     <div class="bottom-add">
-      <button class="btn" type="button" data-action="open-add" data-add-type="ingredient" data-i18n="btn.bottomAdd">➕ 偷塞新桃桃圖鑑</button>
+      <button class="btn" type="button" data-action="open-add" data-add-type="ingredient" data-i18n="btn.bottomAdd"></button>
     </div>
   </section>
 
@@ -1268,13 +1272,13 @@
       </div>
       <div class="filter-clear-row"><button type="button" class="btn-clear-filters" data-clear-view="achievements">↺ 清空所有已選標籤</button></div>
       <div class="toolbar">
-        <input class="search-input" id="achieveSearch" type="search" placeholder="搜尋成就、稱號、足跡或獎勵…">
+        <input class="search-input" id="achieveSearch" type="search" placeholder="" data-i18n-placeholder="ui.searchAchieve">
         <span class="count">共 <b id="achieveCount">0</b> 項</span>
       </div>
     </div>
     <div class="grid" id="achieveGrid" style="margin-top:12px"></div>
     <div class="bottom-add">
-      <button class="btn" type="button" data-action="open-add" data-add-type="code" data-i18n="btn.bottomAdd">➕ 偷塞新桃桃圖鑑</button>
+      <button class="btn" type="button" data-action="open-add" data-add-type="code" data-i18n="btn.bottomAdd"></button>
     </div>
   </section>
 
@@ -1295,7 +1299,7 @@
     <div id="dailyGroups" style="margin-top:12px"></div>
   
     <div class="bottom-add">
-      <button class="btn" type="button" data-action="open-add" data-add-type="recipe" data-i18n="btn.bottomAdd">➕ 偷塞新桃桃圖鑑</button>
+      <button class="btn" type="button" data-action="open-add" data-add-type="recipe" data-i18n="btn.bottomAdd"></button>
     </div>
 </section>
 
@@ -1322,7 +1326,7 @@
     </div>
   
     <div class="bottom-add">
-      <button class="btn" type="button" data-action="open-add" data-add-type="creature" data-i18n="btn.bottomAdd">➕ 偷塞新桃桃圖鑑</button>
+      <button class="btn" type="button" data-action="open-add" data-add-type="creature" data-i18n="btn.bottomAdd"></button>
     </div>
 </section>
 
@@ -1383,7 +1387,7 @@
 <!-- ============ 新增圖鑑 Modal ============ -->
 <div class="modal" id="addModal" hidden>
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="addTitle">
-    <button class="modal-close" type="button" data-action="close-modal" data-target="addModal" aria-label="關閉">✕</button>
+    <button class="modal-close" type="button" data-action="close-modal" data-target="addModal" aria-label="Close" data-i18n-aria="ui.close">✕</button>
     <h2 id="addTitle">➕ 玩家自訂新增圖鑑</h2>
     <form id="addForm">
       <div class="form-cols">
@@ -1420,7 +1424,7 @@
 <!-- ============ 備份還原 Modal ============ -->
 <div class="modal" id="backupModal" hidden>
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="backupTitle">
-    <button class="modal-close" type="button" data-action="close-modal" data-target="backupModal" aria-label="關閉">✕</button>
+    <button class="modal-close" type="button" data-action="close-modal" data-target="backupModal" aria-label="Close" data-i18n-aria="ui.close">✕</button>
     <h2 id="backupTitle">📥 從備份放回</h2>
     <p class="note">貼上下載的備份檔案內容，或整段 Base64 備份代碼；匯入後會覆蓋目前的收集紀錄與自訂圖鑑。</p>
     <label class="field">備份內容
@@ -1483,9 +1487,6 @@
 <script src="tips.js"></script>
 <script src="guide_data.js"></script>
 <!-- 本輪拆分：多語系／圖鑑編號／NPC與食譜陣列 -->
-<script src="i18n.js"></script>
-<script src="data-dex.js"></script>
-<script src="data-npc-recipe.js"></script>
 <script>
 
 /* external data aliases */
@@ -8691,19 +8692,28 @@ window.addEventListener('load', function(){
 </script>
 
 <!-- 全站右下角懸浮：↑ 頂部 ＋ ☰ 快速跳頁 ＋ 底部 3 欄宮格抽屜 -->
-<div class="fab-stack" id="fabStack" aria-label="快速導覽" style="display:flex;visibility:visible;opacity:1">
-  <button type="button" class="fab-top" id="fabTopBtn" title="回到頂部" aria-label="回到頂部">↑</button>
-  <button type="button" class="fab-jump" id="fabJumpBtn" title="快速跳頁" aria-label="快速跳頁">☰<span class="fab-label"> 快速跳頁</span></button>
+<div class="fab-stack" id="fabStack" aria-label="Quick nav" data-i18n-aria="ui.fabJump" style="display:flex;visibility:visible;opacity:1">
+  <button type="button" class="fab-top" id="fabTopBtn" title="" aria-label="" data-i18n-title="ui.fabTop">↑</button>
+  <button type="button" class="fab-jump" id="fabJumpBtn" title="" aria-label="" data-i18n-title="ui.fabJump">☰<span class="fab-label"></span></button>
 </div>
 <div class="fab-sheet-mask" id="fabSheetMask" hidden></div>
 <div class="fab-sheet" id="fabSheet" role="dialog" aria-modal="true" aria-labelledby="fabSheetTitle" hidden>
   <div class="fab-sheet-head">
-    <h3 id="fabSheetTitle">🧭 快速切換分頁</h3>
-    <button type="button" class="fab-sheet-close" id="fabSheetClose" aria-label="關閉">✕</button>
+    <h3 id="fabSheetTitle" data-i18n="ui.fabSheetTitle"></h3>
+    <button type="button" class="fab-sheet-close" id="fabSheetClose" aria-label="Close" data-i18n-aria="ui.close">✕</button>
   </div>
   <div class="fab-tab-grid" id="fabTabGrid"></div>
 </div>
 
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  try {
+    var saved = localStorage.getItem('pp_lang');
+    if (saved && window.setLang) setLang(saved);
+    else if (window.applyI18n) applyI18n();
+  } catch(e){}
+});
+</script>
 </body>
 </html>
 <!-- (註：內容由 AI 生成) -->
