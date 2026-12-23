@@ -506,6 +506,22 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(12px,2.5vw,26px) 64px}
 .mat-head h3{padding-right:0;flex:1;min-width:0;margin:0}
 .mat-en{font-size:0.6875rem;font-weight:700;color:var(--muted);letter-spacing:.2px;white-space:nowrap}
 .pending{color:var(--muted);font-weight:700;font-size:0.7188rem}
+
+/* 遊戲內圖鑑編號徽章 */
+.dex-badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:0.625rem;font-weight:900;letter-spacing:.04em;
+  color:#5b21b6;background:linear-gradient(135deg,#fce7f3,#ede9fe);
+  border:1px solid rgba(167,139,250,.55);border-radius:999px;
+  padding:2px 7px;margin-right:6px;vertical-align:middle;
+  box-shadow:0 1px 3px rgba(91,33,182,.12);white-space:nowrap;flex:none;
+}
+[data-theme="dark"] .dex-badge{
+  color:#e9d5ff;background:linear-gradient(135deg,rgba(244,114,182,.25),rgba(139,92,246,.3));
+  border-color:rgba(183,156,255,.4);
+}
+.card h3 .dex-badge{ position:relative; top:-1px; }
+
 .card-kind{position:absolute;right:11px;top:11px;font-size:0.6562rem;border-radius:999px;padding:1px 8px;background:var(--soft);border:1px solid var(--line);color:var(--purple);font-weight:800;letter-spacing:.4px;max-width:46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card .kv:empty{display:none}
 .wiki-kind{position:absolute;right:11px;top:11px;font-size:0.6562rem;border-radius:999px;padding:1px 8px;background:var(--soft);border:1px solid var(--line);color:var(--purple);font-weight:800;letter-spacing:.5px}
@@ -2539,7 +2555,7 @@ html[data-theme="dark"] #dailyCompleteModal .daily-complete-card{
       <div class="chips" id="creatureTypes"></div>
       <div class="filter-clear-row"><button type="button" class="btn-clear-filters" data-clear-view="creatures">↺ 清空所有已選標籤</button></div>
       <div class="toolbar" style="margin-top:10px">
-        <input class="search-input" id="creatureSearch" data-view="creatures" type="search" placeholder="搜尋生物名字（遊戲簡中、英文名也行），例如：錦鯉、蝴蝶、Blue Crab">
+        <input class="search-input" id="creatureSearch" data-view="creatures" type="search" placeholder="搜尋生物名稱或遊戲編號（例如：095、95、翻車魨、Blue Crab）">
         <span class="count">已收集 <b id="creatureCollected">0</b>/<b id="creatureTotal">0</b></span>
       </div>
       <div class="filter-line"><span class="filter-label">品質</span><div class="chips" id="creatureQuality"></div></div>
@@ -5232,6 +5248,37 @@ try { SEA_CORE.forEach(function(row, i){
   });
 }); } catch(e){ console.warn('sea gen', e); }
 
+/* ===== 為所有生物補上遊戲內圖鑑編號 dexNo（三位數） ===== */
+(function assignCreatureDexNumbers(){
+  try {
+    if (!DB.creatures || !DB.creatures.length) return;
+    // 官方已知錨點：翻車魨 = 095（魚類圖鑑）
+    // 各分類內依現有資料順序給連續編號，並強制錨點覆寫
+    const cats = ['魚類', '昆蟲', '趕海生物'];
+    cats.forEach(function(cat){
+      const list = DB.creatures.filter(function(c){ return c.category === cat; });
+      list.forEach(function(c, i){
+        c.dexNo = String(i + 1).padStart(3, '0');
+      });
+    });
+    // 錨點覆寫：翻車魨 / 翻車魚 → 095
+    DB.creatures.forEach(function(c){
+      const n = (c.name || '').replace(/\s/g, '');
+      if (n === '翻車魨' || n === '翻車魚' || n.indexOf('翻車') >= 0) {
+        c.dexNo = '095';
+      }
+    });
+    // 其餘未分類也給編號
+    let extra = 1;
+    DB.creatures.forEach(function(c){
+      if (!c.dexNo) {
+        c.dexNo = String(extra++).padStart(3, '0');
+      }
+    });
+  } catch (e) { console.warn('assignCreatureDexNumbers', e); }
+})();
+
+
 // ---------- 花卉／樹木（國際服繁中真實花系＋雜交） ----------
 const REAL_FLOWERS = [
   {species:'百合', color:'白', quality:'普通', season:'全年', source:'格連商店（禾夏）', hybrid:null, desc:'百合基礎花色。可於禾夏格連商店購買種子。'},
@@ -7661,11 +7708,25 @@ function keepValid(obj, key, keys, allValue){
   if (obj[key] !== allValue && keys.indexOf(obj[key]) === -1) obj[key] = allValue;
 }
 
+function normalizeDexQuery(raw){
+  if (!raw) return '';
+  var s = String(raw).trim().toLowerCase();
+  // 支援 095 / 95 / no.095 / no95 / No.095 / 編號095 等
+  s = s.replace(/^no\.?\s*/i, '').replace(/^編號\s*/, '').replace(/^#/, '');
+  s = s.replace(/[^0-9]/g, '');
+  if (!s) return '';
+  // 去掉前導零後再比對，同時保留三位格式
+  return String(parseInt(s, 10));
+}
 function creatureMatches(){
-  const q = (($('#creatureSearch') || {}).value || '').trim().toLowerCase();
+  const rawQ = (($('#creatureSearch') || {}).value || '').trim();
+  const q = rawQ.toLowerCase();
+  const dexQ = normalizeDexQuery(rawQ);
+  const isPureDex = !!dexQ && /^[\s#no.編號0-9]+$/i.test(rawQ.replace(/\s/g,''));
   const V = VIEW.creatures;
   return (DB.creatures || []).filter(function(c){
-    if (V.type !== '全部' && c.category !== V.type) return false;
+    // 純數字搜尋時自動跨分類（忽略 type 篩選），避免找不到編號
+    if (!isPureDex && V.type !== '全部' && c.category !== V.type) return false;
     if (V.quality !== '全部' && c.quality !== V.quality) return false;
     if (V.season !== '不限' && !seasonMatch(c, V.season)) return false;
     if (V.time !== '不限' && c.time !== V.time && c.time !== '全天') return false;
@@ -7673,7 +7734,12 @@ function creatureMatches(){
     if (V.location !== '全部' && c.location !== V.location) return false;
     if (V.region !== '全部' && c.region !== V.region) return false;
     if (V.unowned && isCollected(c)) return false;
-    if (q && !(c.name + ' ' + (c.nameEn || '') + ' ' + c.category + ' ' + c.location + ' ' + c.region + ' ' + (c.desc || '')).toLowerCase().includes(q)) return false;
+    if (q) {
+      const hay = (c.name + ' ' + (c.nameEn || '') + ' ' + c.category + ' ' + c.location + ' ' + c.region + ' ' + (c.desc || '') + ' ' + (c.dexNo || '')).toLowerCase();
+      const dexOk = dexQ && c.dexNo && (String(parseInt(c.dexNo, 10)) === dexQ || c.dexNo === dexQ.padStart(3,'0'));
+      const textOk = hay.indexOf(q) >= 0;
+      if (!dexOk && !textOk) return false;
+    }
     return true;
   });
 }
@@ -7732,7 +7798,7 @@ function creatureCard(c){
   return '<article class="card" data-id="' + esc(c.id) + '" data-skip-decorate="1">' +
     '<span class="card-kind">' + esc(c.category || '生物') + '</span>' +
     collectBox(c) +
-    '<h3><span class="wiki-tag" data-entity-name="' + esc(c.name) + '" title="查生物">' + esc(c.name) + '</span></h3>' +
+    '<h3>' + (c.dexNo ? '<span class="dex-badge" title="遊戲內圖鑑編號">No.' + esc(c.dexNo) + '</span>' : '') + '<span class="wiki-tag" data-entity-name="' + esc(c.name) + '" title="查生物">' + esc(c.name) + '</span></h3>' +
     '<div class="sub">' + esc(locLine) + '</div>' +
     '<div class="tags">' + qualityTag(c.quality) + tag(c.season || '全年', 'green') + tag(c.time || '全天') + tag(c.weather || '不限', c.weather && c.weather !== '不限' ? 'blue' : '') + '</div>' +
     '<div class="kv"><span>出沒地點</span><b>' + esc(locLine) + '</b></div>' +
@@ -7745,7 +7811,14 @@ function creatureCard(c){
 }
 function renderCreatures(){
   renderCreatureFilters();
-  const list = creatureMatches();
+  let list = creatureMatches();
+  // 預設依遊戲內圖鑑編號由小到大排序
+  list = list.slice().sort(function(a, b){
+    const da = parseInt(a.dexNo, 10) || 9999;
+    const db = parseInt(b.dexNo, 10) || 9999;
+    if (da !== db) return da - db;
+    return String(a.name || '').localeCompare(String(b.name || ''), 'zh');
+  });
   $('#creatureCount').textContent = list.length;
   // The catalog is rendered in full (no pagination) so the tab always shows every match.
   $('#creatureGrid').innerHTML = list.map(creatureCard).join('') || emptyBox('沒有符合的生物，換個地點或季節試試。');
