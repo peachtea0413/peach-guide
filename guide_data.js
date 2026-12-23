@@ -201,7 +201,7 @@ window.VISIBLE_TAG_COUNTS = {
 
 window.HIDDEN_TAGS = ['蜂蜜','香草','奶油','起司','檸檬','蘋果','茶葉','麵粉','糖','堅果','海帶','豬肉','雞肉'];
 
-window.RECIPE_TAG_POOL = bagFrom(VISIBLE_TAG_COUNTS)
+window.RECIPE_TAG_POOL = (typeof bagFrom === 'function' && typeof VISIBLE_TAG_COUNTS !== 'undefined') ? bagFrom(VISIBLE_TAG_COUNTS) : (window.RECIPE_TAG_POOL || [])
 
 window.EXTRA_VISIBLE_TAGS = ['草莓','鮮奶'];
 
