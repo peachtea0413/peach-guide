@@ -1,926 +1,74 @@
-/* i18n.js — 全站多語系字典與切換邏輯（離線可用） */
+/* i18n.js — combined offline dictionary
+ * Contents: i18n-part1 (UI + 16 NPCs) + i18n-part2 (creatures) + i18n-part3 (recipes + achievements)
+ * Load with: <script src="i18n.js"></script>
+ */
+
+/* i18n-part1.js — UI + 16 NPC full 4-lang dictionary
+ * Merges into window.I18N_DICT
+ * Offline: load before app uses setLang
+ */
 (function(global){
 "use strict";
-const I18N = {
-  'zh-TW': {
-    
-    'brand.name': '有毒多汁水蜜桃的星布谷地攻略',
-    'brand': '有毒多汁水蜜桃的星布谷地攻略',
-    'guide.h2': '🍑 本該桃過的坑',
-    'guide.newbieTitle': '🧭 新手開荒攻略',
-    'guide.sub': '前七天、抓蟹與避坑',
-    'hero.eyebrow': '🍑 非官方玩家攻略 · 圖鑑 · 小工具 · 可自定義',
-    'hero.title1': '星布谷地',
-    'hero.title2': '',
-    'hero.lead': '把食譜、友鄰、生物、花卉、樹木、家具、穿搭、兌換碼與每日清單通通收進同一個抽屜：可搜尋、可篩選、可備料計算，也能隨手新增自己的圖鑑筆記。以遊戲內正式資料與公開測試整理為準；所有進度只存在你的瀏覽器。',
-    'stat.recipes': '道食譜',
-    'stat.crops': '類作物',
-    'stat.fish': '種魚類',
-    'stat.creatures': '種生物',
-    'stat.npcs': '位友鄰',
-    'stat.furniture': '件家具',
-    'stat.outfits': '件穿搭',
-    'btn.add': '➕ 新增圖鑑',
-    'btn.bottomAdd': '➕ 偷塞新桃桃圖鑑',
-    'btn.theme': '🌙 黑夜紫模式',
-    'btn.theme.light': '☀️ 晝白紫模式',
-    'tab.guide': '本該桃過的坑',
-    'tab.wiki': '桃空心思百科',
-    'tab.codes': '多汁禮包碼',
-    'tab.events': '過期就爛限時活動',
-    'tab.recipes': '桃醉大廚神',
-    'tab.gifts': '桃好全星系NPC',
-    'tab.shops': '桃價還價雜貨鋪',
-    'tab.achievements': '桃李滿門榮譽榜',
-    'tab.creatures': '荒野大桃殺',
-    'tab.islets': '桃逛星嶼',
-    'tab.plants': '桃心桃肺種花草',
-    'plants.jump.fertilizer': '🧪 肥料專區',
-    'plants.jump.cropsTrees': '🌾 農作物異變',
-    'plants.jump.flowersHybrids': '🌸 花與雜交',
-    'plants.jump.materials': '🔍 搜尋與綜合圖鑑',
-    'cropGuide.title': '🧬 純農作物種植與異變培育全攻略',
-    'cropGuide.badge': '豐碩・奇異・夢幻果王',
-    'cropGuide.sec1': '一、農作物推薦（開荒衝等與賺錢首選）',
-    'cropGuide.sec2': '二、農作物「異變」培育機制總覽',
-    'cropGuide.sec3': '三、種田擺位示意圖',
-    'cropGuide.sec4': '四、必知種田流程與防坑技巧',
-    'tab.furniture': '桃冶性情裝潢',
-    'tab.outfits': '桃氣滿分穿搭',
-    'tab.boat': '在劫難桃抽卡池戰',
-    'tab.ingredients': '桃之助找食材',
-    'tab.daily': '蜜桃社畜打卡鐘',
-    'tab.progress': '桃逃圖鑑',
-    'gifts.title': '💌 桃好全星系NPC · 友鄰／居民／送禮／反查',
-    'gifts.desc': '喜愛 +300%、好感 +200%、反感會被退回；每天每位友鄰可送一次禮物。下方融合「桃色交易反查」。',
-    'reverse.title': '🔄 桃色交易反查 · 手上有東西不知道送誰？',
-    'reverse.desc': '輸入物品或標籤，例如：木製、雜草、甲殼；立刻看出誰喜愛、誰反感。',
-    'reverse.ph': '手上有東西不知道送誰？輸入物品或標籤',
-    'reverse.count': '共 {n} 筆',
-    'reverse.col1': '物品／標籤',
-    'search.ph': '全站搜尋：食譜、生物、家具、穿搭…',
-    'hero.eyebrow': '🍑 非官方玩家攻略 · 圖鑑 · 小工具 · 可自定義',
-    'hero.lead': '把食譜、友鄰、生物、花卉、樹木、家具、穿搭、兌換碼與每日清單通通收進同一個抽屜：可搜尋、可篩選、可備料計算，也能隨手新增自己的圖鑑筆記。'
-  },
-  'zh-CN': {
-    
-    'brand.name': '有毒多汁水蜜桃的星布谷地攻略',
-    'brand': '有毒多汁水蜜桃的星布谷地攻略',
-    'guide.h2': '🍑 本该桃过的坑',
-    'guide.sub': '前七天、抓蟹与避坑',
-    'hero.eyebrow': '🍑 非官方玩家攻略 · 图鉴 · 小工具 · 可自定义',
-    'hero.title1': '星布谷地',
-    'hero.title2': '',
-    'hero.lead': '把食谱、友邻、生物、花卉、树木、家具、穿搭、兑换码与每日清单通通收进同一个抽屉：可搜索、可筛选、可备料计算，也能随手新增自己的图鉴笔记。以游戏内正式资料与公开测试整理为准；所有进度只存在你的浏览器。',
-    'stat.recipes': '道食谱',
-    'stat.crops': '类作物',
-    'stat.fish': '种鱼类',
-    'stat.creatures': '种生物',
-    'stat.npcs': '位友邻',
-    'stat.furniture': '件家具',
-    'stat.outfits': '件穿搭',
-    'btn.add': '➕ 新增图鉴',
-    'btn.bottomAdd': '➕ 偷塞新桃桃图鉴',
-    'btn.theme': '🌙 黑夜紫模式',
-    'btn.theme.light': '☀️ 昼白紫模式',
-    'tab.guide': '本该桃过的坑',
-    'tab.wiki': '桃空心思百科',
-    'tab.codes': '多汁礼包码',
-    'tab.events': '过期就烂限时活动',
-    'tab.recipes': '桃醉大厨神',
-    'tab.gifts': '桃好全星系NPC',
-    'tab.creatures': '荒野大桃杀',
-    'tab.islets': '桃逛星屿',
-    'tab.plants': '桃心桃肺种花草',
-    'plants.jump.fertilizer': '🧪 肥料专区',
-    'plants.jump.cropsTrees': '🌾 农作物异变',
-    'plants.jump.flowersHybrids': '🌸 花与杂交',
-    'plants.jump.materials': '🔍 搜索与综合图鉴',
-    'cropGuide.title': '🧬 纯农作物种植与异变培育全攻略',
-    'cropGuide.badge': '丰硕・奇异・梦幻果王',
-    'cropGuide.sec1': '一、农作物推荐（开荒冲等与赚钱首选）',
-    'cropGuide.sec2': '二、农作物「异变」培育机制总览',
-    'cropGuide.sec3': '三、种田摆位示意图',
-    'cropGuide.sec4': '四、必知种田流程与防坑技巧',
-    'tab.furniture': '桃冶性情装潢',
-    'tab.outfits': '桃气满分穿搭',
-    'tab.boat': '在劫难桃抽卡池战',
-    'tab.ingredients': '桃之助找食材',
-    'tab.daily': '蜜桃社畜打卡钟',
-    'tab.progress': '桃逃图鉴',
-    'gifts.title': '💌 桃好全星系NPC · 友邻／居民／送礼／反查',
-    'gifts.desc': '喜爱 +300%、好感 +200%、反感会被退回；每天每位友邻可送一次礼物。下方融合「桃色交易反查」。',
-    'reverse.title': '🔄 桃色交易反查 · 手上有东西不知道送谁？',
-    'reverse.desc': '输入物品或标签，例如：木制、杂草、甲壳；立刻看出谁喜爱、谁反感。',
-    'reverse.ph': '手上有东西不知道送谁？输入物品或标签',
-    'reverse.count': '共 {n} 笔',
-    'reverse.col1': '物品／标签',
-    'search.ph': '全站搜索：食谱、生物、家具、穿搭…',
-    'hero.eyebrow': '🍑 非官方玩家攻略 · 图鉴 · 小工具 · 可自定义',
-    'hero.lead': '把食谱、友邻、生物、花卉、树木、家具、穿搭、兑换码与每日清单通通收进同一个抽屉：可搜索、可筛选、可备料计算，也能随手新增自己的图鉴笔记。'
-  },
-  'en': {
-    
-    'brand.name': 'Toxic Juicy Peach · Petit Planet Guide',
-    'brand': 'Toxic Juicy Peach · Petit Planet Guide',
-    'guide.h2': '🍑 Starter Pitfalls',
-    'guide.sub': 'First 7 days · Crab tips',
-    'hero.eyebrow': '🍑 Unofficial Fan Guide · Compendium · Tools · Customizable',
-    'hero.title1': 'Petit Planet',
-    'hero.title2': '',
-    'hero.lead': 'Recipes, neighbors, creatures, flowers, trees, furniture, outfits, codes and daily list in one place. Searchable, filterable, with prep tools and notes. Based on public-beta / data; progress stays in your browser only.',
-    'stat.recipes': 'recipes',
-    'stat.crops': 'crops',
-    'stat.fish': 'fish',
-    'stat.creatures': 'creatures',
-    'stat.npcs': 'neighbors',
-    'stat.furniture': 'furniture',
-    'stat.outfits': 'outfits',
-    'btn.add': '➕ Add Entry',
-    'btn.bottomAdd': '➕ Add New Peach Entry',
-    'btn.theme': '🌙 Night Purple',
-    'btn.theme.light': '☀️ Day Purple',
-    'tab.guide': 'Peach Pitfalls Guide',
-    'tab.wiki': 'Peach Wiki',
-    'tab.codes': 'Juicy Gift Codes',
-    'tab.events': 'Limited Events',
-    'tab.recipes': 'Master Peach Chef',
-    'tab.gifts': 'Galaxy NPCs',
-    'tab.creatures': 'Wild Peach Catch',
-    'tab.islets': 'Star Islets',
-    'tab.plants': 'Peach Garden',
-    'plants.jump.fertilizer': '🧪 Fertilizer',
-    'plants.jump.cropsTrees': '🌾 Crop Mutations',
-    'plants.jump.flowersHybrids': '🌸 Flowers & Crossbreeding',
-    'plants.jump.materials': '🔍 Search & Encyclopedia',
-    'cropGuide.title': '🧬 Crops & Mutation Breeding Guide',
-    'cropGuide.badge': 'Bumper · Strange · Dream Fruit King',
-    'cropGuide.sec1': '1. Crop Picks for Leveling & Profit',
-    'cropGuide.sec2': '2. Mutation Breeding Overview',
-    'cropGuide.sec3': '3. Field Layout Blueprints',
-    'cropGuide.sec4': '4. Field Routine & Pitfall Tips',
-    'tab.furniture': 'Peachy Decor',
-    'tab.outfits': 'Peach Style',
-    'tab.boat': 'Star Sea Gacha',
-    'tab.ingredients': 'Peach Ingredients',
-    'tab.daily': 'Peach Daily Checklist',
-    'tab.progress': 'Escape Dex',
-    'gifts.title': '💌 Neighbor Gifts · Quick Chart',
-    'gifts.desc': 'Love +300%, Like +200%, Hate returns gift. One gift per neighbor daily. Reverse lookup below.',
-    'reverse.title': '🔄 Reverse Gift Lookup',
-    'reverse.desc': 'Type an item or tag (wood, weed, shell) to see who loves or hates it.',
-    'reverse.ph': 'Item or tag, e.g. wood, weed, shell',
-    'reverse.count': '{n} results',
-    'reverse.col1': 'Item / Tag',
-    'search.ph': 'Search recipes, creatures, furniture, outfits…',
-    'hero.eyebrow': '🍑 Unofficial Fan Guide · Compendium · Tools · Customizable',
-    'hero.lead': 'Recipes, neighbors, creatures, flowers, trees, furniture, outfits, codes and daily list in one drawer: searchable, filterable, prep calculator, and custom notes.'
-  },
-  'ja': {
-    
-    'brand.name': '有毒多汁水蜜桃の星布谷地攻略',
-    'brand': '有毒多汁水蜜桃の星布谷地攻略',
-    'guide.h2': '🍑 初心者の落とし穴',
-    'guide.sub': '最初の7日・カニ攻略',
-    'hero.eyebrow': '🍑 非公式ファン攻略・図鑑・ツール・カスタマイズ可能',
-    'hero.title1': '星布谷地',
-    'hero.title2': '',
-    'hero.lead': 'レシピ・隣人・生物・花・木・家具・コーデ・コード・デイリーを一つに。検索・フィルタ・材料計算・メモ対応。公測／準拠。進捗はこのブラウザのみに保存。',
-    'stat.recipes': 'レシピ',
-    'stat.crops': '作物',
-    'stat.fish': '魚類',
-    'stat.creatures': '生物',
-    'stat.npcs': '隣人',
-    'stat.furniture': '家具',
-    'stat.outfits': 'コーデ',
-    'btn.add': '➕ 図鑑追加',
-    'btn.bottomAdd': '➕ 新しい桃図鑑を追加',
-    'btn.theme': '🌙 夜紫モード',
-    'btn.theme.light': '☀️ 昼紫モード',
-    'tab.guide': '桃の落とし穴攻略',
-    'tab.wiki': '桃の百科',
-    'tab.codes': 'ジューシーギフトコード',
-    'tab.events': '期間限定イベント',
-    'tab.recipes': '桃の料理マスター',
-    'tab.gifts': '桃のプレゼント',
-    'tab.creatures': '荒野の桃ハント',
-    'tab.plants': '桃のガーデニング',
-    'plants.jump.fertilizer': '🧪 肥料エリア',
-    'plants.jump.cropsTrees': '🌾 作物変異',
-    'plants.jump.flowersHybrids': '🌸 花と交配',
-    'plants.jump.materials': '🔍 検索・総合図鑑',
-    'cropGuide.title': '🧬 純作物の栽培と変異育成ガイド',
-    'cropGuide.badge': '豊作・異形・夢幻果王',
-    'cropGuide.sec1': '1. おすすめ作物（育成と稼ぎ）',
-    'cropGuide.sec2': '2. 変異育成の仕組み',
-    'cropGuide.sec3': '3. 畑の配置図',
-    'cropGuide.sec4': '4. 畑仕事の手順と注意点',
-    'tab.furniture': '桃のインテリア',
-    'tab.outfits': '桃ファッション',
-    'tab.boat': '星海ガチャ',
-    'tab.ingredients': '桃の食材',
-    'tab.daily': '桃のデイリーリスト',
-    'tab.progress': '桃のコレクション',
-    'gifts.title': '💌 隣人プレゼント早見表',
-    'gifts.desc': '大好き+300%、好き+200%、嫌いだと返却。1日1回。下に逆引きあり。',
-    'reverse.title': '🔄 プレゼント逆引き',
-    'reverse.desc': 'アイテムやタグ（木製・雑草・甲殻など）で誰が好むか確認。',
-    'reverse.ph': 'アイテムやタグを入力',
-    'reverse.count': '{n} 件',
-    'reverse.col1': 'アイテム／タグ',
-    'search.ph': 'レシピ・生物・家具・コーデを検索…',
-    'hero.eyebrow': '🍑 非公式ファン攻略・図鑑・ツール・カスタマイズ可能',
-    'hero.lead': 'レシピ・隣人・生物・花・木・家具・コーデ・コード・デイリーを一つの引き出しに。検索・フィルタ・材料計算・カスタムメモ対応。'
-  }
-};
-
-const LANG_LABELS = { 'zh-TW':'繁體中文', 'zh-CN':'简体中文', 'en':'English', 'ja':'日本語' };
-
-// 簡易繁→簡對照（常用字，覆蓋 UI 與玩家自訂中文）
-const T2S_MAP = {
-  '圖鑑':'图鉴','綜':'综','導':'导','覽':'览','頁':'页','篩':'筛','選':'选','級':'级','獲':'获','獲':'获',
-  '得':'得','時':'时','間':'间','為':'为','與':'与','從':'从','這':'这','還':'还','會':'会','裡':'里',
-  '後':'后','來':'来','對':'对','說':'说','請':'请','開':'开','關':'关','長':'长','頭':'头','點':'点',
-  '過':'过','經':'经','發':'发','現':'现','種':'种','類':'类','質':'质','價':'价','錢':'钱','幣':'币',
-  '碼':'码','禮':'礼','包':'包','動':'动','態':'态','態':'态','實':'实','際':'际','準':'准','備':'备',
-  '註':'注','意':'意','事項':'事项','級':'级','獲':'获','取':'取','途':'途','徑':'径','標':'标','籤':'签',
-  '愛':'爱','感':'感','退':'退','回':'回','每':'每','天':'天','位':'位','友':'友','鄰':'邻','居':'居',
-  '民':'民','可':'可','送':'送','一':'一','次':'次','禮':'礼','物':'物','輸':'输','入':'入','例':'例',
-  '如':'如','木':'木','製':'制','雜':'杂','草':'草','殼':'壳','立':'立','刻':'刻','看':'看','出':'出',
-  '誰':'谁','喜':'喜','歡':'欢','反':'反','感':'感','搜':'搜','尋':'寻','全':'全','站':'站','食':'食',
-  '譜':'谱','生':'生','物':'物','家':'家','具':'具','穿':'穿','搭':'搭','兌':'兑','換':'换','每':'每',
-  '日':'日','清':'清','單':'单','進':'进','度':'度','備':'备','份':'份','還':'还','原':'原','下':'下',
-  '載':'载','複':'复','製':'制','刪':'删','除':'除','記':'记','錄':'录','自':'自','訂':'订','新':'新',
-  '增':'增','分':'分','類':'类','名':'名','稱':'称','必':'必','填':'填','取':'取','消':'消','儲':'储',
-  '存':'存','到':'到','夜':'夜','黑':'黑','紫':'紫','模':'模','式':'式','晝':'昼','白':'白','語':'语',
-  '言':'言','繁':'繁','體':'体','中':'中','文':'文','簡':'简','英':'英','日':'日','本':'本','語':'语',
-  '偷':'偷','塞':'塞','桃':'桃','桃':'桃','圖':'图','鑑':'鉴'
-};
-function tradToSimp(str){
-  if (!str) return str;
-  let out = '';
-  for (const ch of String(str)) out += T2S_MAP[ch] || ch;
-  // phrase level
-  out = out.replace(/圖鑑/g,'图鉴').replace(/綜合/g,'综合').replace(/導覽/g,'导览')
-    .replace(/篩選/g,'筛选').replace(/等級/g,'等级').replace(/獲得/g,'获得')
-    .replace(/時間/g,'时间').replace(/注意事項/g,'注意事项').replace(/友鄰/g,'友邻')
-    .replace(/兌換碼/g,'兑换码').replace(/收集進度/g,'收集进度').replace(/備料/g,'备料')
-    .replace(/繁體中文/g,'繁体中文').replace(/簡體中文/g,'简体中文');
-  return out;
-}
-
-/* 動態資料卡片詞彙（食譜等）── 併入 I18N，隨右上角語言切換 */
-const CARD_I18N = {
-  'en': {
-    'card.mat':'Ingredients', 'card.stamina':'Stamina', 'card.price':'Sell price',
-    'card.obtain':'Obtained via', 'card.effect':'Effect', 'card.tool':'Cookware',
-    'card.pending':'Data pending', 'card.level':'Chef Lv.',
-    'cat.簡單':'Easy', 'cat.招牌':'Signature', 'cat.宴客':'Banquet', 'cat.秘製':'Secret recipe', 'cat.什錦':'Assorted',
-    'kind.食譜':'Recipe', 'kind.煮鍋':'Cooking pot', 'kind.烤箱':'Oven', 'kind.榨汁機':'Juicer', 'kind.料理台':'Prep station'
-  },
-  'zh-CN': {
-    'card.mat':'材料', 'card.stamina':'基础体力', 'card.price':'售价', 'card.obtain':'取得',
-    'card.effect':'效果', 'card.tool':'厨具', 'card.pending':'资料待补充', 'card.level':'厨师 Lv.',
-    'cat.簡單':'简单', 'cat.招牌':'招牌', 'cat.宴客':'宴客', 'cat.秘製':'秘制', 'cat.什錦':'什锦',
-    'kind.食譜':'食谱', 'kind.煮鍋':'煮锅', 'kind.烤箱':'烤箱', 'kind.榨汁機':'榨汁机', 'kind.料理台':'料理台'
-  },
-  'ja': {
-    'card.mat':'材料', 'card.stamina':'体力', 'card.price':'売価', 'card.obtain':'入手方法',
-    'card.effect':'効果', 'card.tool':'調理器具', 'card.pending':'データ未確認', 'card.level':'シェフ Lv.',
-    'cat.簡單':'簡単', 'cat.招牌':'看板', 'cat.宴客':'饗宴', 'cat.秘製':'秘伝',
-    'kind.食譜':'レシピ', 'kind.煮鍋':'鍋', 'kind.烤箱':'オーブン', 'kind.榨汁機':'ジューサー'
-  }
-};
-Object.keys(CARD_I18N).forEach(l => { I18N[l] = Object.assign(I18N[l] || {}, CARD_I18N[l]); });
-
-
-const EXTRA_I18N = {
-  'zh-TW': {
-    'tab.gather':'桃採素材', 'gather.title':'🍃 桃採素材',
-    'gather.sub':'共 37 項：6 種兌換券與活動代幣，加上 31 種純採集材料（木材、礦石、黏著劑與野草／海灘／特殊素材）。不含食譜、農作物、食材與活體動植物。',
-    'gather.ph':'搜尋素材名稱、取得地點或用途，例如：原木、礦脈、兌換券',
-    'gather.countPrefix':'共', 'gather.countSuffix':'項素材',
-    'kind.木材':'木材','kind.礦石':'礦石','kind.黏著劑':'黏著劑','kind.海灘':'海灘','kind.野草':'野草',
-    'kind.特殊素材':'特殊素材','kind.食材':'食材','kind.兌換券與活動代幣':'兌換券與活動代幣',
-    'kind.定居友鄰':'定居友鄰','kind.工作人員':'工作人員','kind.奇季友鄰':'奇季友鄰','kind.訪客':'訪客',
-    'kind.星嶼':'星嶼','kind.常駐商品':'常駐商品','kind.節日活動':'節日活動','kind.成長成就':'成長成就',
-    'kind.每日必做':'每日必做','kind.圖鑑總覽':'圖鑑總覽','kind.限時有效':'限時有效','kind.已過期':'已過期',
-    'kind.永久有效':'永久有效','kind.百科':'百科','kind.食譜':'食譜','kind.料理台':'料理台',
-    'gather.all':'全部', 'tab.shops':'桃價還價雜貨舖', 'tab.achievements':'桃李滿門榮譽榜', 'tab.progress':'桃逃圖鑑'
-  },
-  'zh-CN': {
-    'tab.gather':'桃采素材', 'gather.title':'🍃 桃采素材',
-    'gather.sub':'共 37 项：6 种兑换券与活动代币，加上 31 种纯采集材料（木材、矿石、黏着剂与野草／海滩／特殊素材）。不含食谱、农作物、食材与活体动植物。',
-    'gather.ph':'搜索素材名称、获取地点或用途，例如：原木、矿脉、兑换券',
-    'gather.countPrefix':'共', 'gather.countSuffix':'项素材',
-    'kind.木材':'木材','kind.礦石':'矿石','kind.黏著劑':'黏着剂','kind.海灘':'海滩','kind.野草':'野草',
-    'kind.特殊素材':'特殊素材','kind.食材':'食材','kind.兌換券與活動代幣':'兑换券与活动代币',
-    'kind.定居友鄰':'定居友邻','kind.工作人員':'工作人员','kind.奇季友鄰':'奇季友邻','kind.訪客':'访客',
-    'kind.星嶼':'星屿','kind.常駐商品':'常驻商品','kind.節日活動':'节日活动','kind.成長成就':'成长成就',
-    'kind.每日必做':'每日必做','kind.圖鑑總覽':'图鉴总览','kind.限時有效':'限时有效','kind.已過期':'已过期',
-    'gather.all':'全部', 'tab.shops':'桃价还价杂货铺', 'tab.achievements':'桃李满门荣誉榜', 'tab.progress':'桃逃图鉴'
-  },
-  'en': {
-    'tab.gather':'Gather Materials', 'gather.title':'🍃 Gather Materials',
-    'gather.sub':'37 entries: 6 vouchers & event tokens plus 31 pure crafting materials (wood, ore, adhesive, weeds, beach finds, special materials). Recipes, crops, ingredients and living creatures are excluded.',
-    'gather.ph':'Search a material, its source or use — e.g. log, ore vein, voucher',
-    'gather.countPrefix':'', 'gather.countSuffix':'entries',
-    'kind.木材':'Wood','kind.礦石':'Ore','kind.黏著劑':'Adhesive','kind.海灘':'Beach find','kind.野草':'Weed',
-    'kind.特殊素材':'Special material','kind.食材':'Ingredient','kind.兌換券與活動代幣':'Voucher / event token',
-    'kind.定居友鄰':'Resident neighbor','kind.工作人員':'Staff','kind.奇季友鄰':'Season neighbor','kind.訪客':'Visitor',
-    'kind.星嶼':'Star islet','kind.常駐商品':'Regular stock','kind.節日活動':'Festival event','kind.成長成就':'Progression',
-    'kind.每日必做':'Daily routine','kind.圖鑑總覽':'Collection','kind.限時有效':'Limited time','kind.已過期':'Expired',
-    'kind.永久有效':'Permanent','kind.百科':'Wiki','kind.食譜':'Recipe','kind.料理台':'Prep station',
-    'gather.all':'All', 'tab.shops':'General Store', 'tab.achievements':'Honor Roll', 'tab.progress':'Escape Dex'
-  },
-  'ja': {
-    'tab.gather':'素材集め', 'gather.title':'🍃 素材集め',
-    'gather.sub':'全 37 件：引換券・イベント通貨 6 種と、純粋な採取素材 31 種（木材・鉱石・接着剤・草花／ビーチ／特殊素材）。レシピ・作物・食材・生物は含みません。',
-    'gather.ph':'素材名・入手場所・用途で検索（例：原木、鉱脈、引換券）',
-    'gather.countPrefix':'全', 'gather.countSuffix':'件',
-    'kind.木材':'木材','kind.礦石':'鉱石','kind.黏著劑':'接着剤','kind.海灘':'ビーチ','kind.野草':'草',
-    'kind.特殊素材':'特殊素材','kind.食材':'食材','kind.兌換券與活動代幣':'引換券・イベント通貨',
-    'kind.定居友鄰':'住民','kind.工作人員':'スタッフ','kind.奇季友鄰':'季節の友','kind.訪客':'訪問者',
-    'kind.星嶼':'星の島','kind.常駐商品':'常時商品','kind.節日活動':'季節イベント','kind.成長成就':'成長実績',
-    'kind.每日必做':'デイリー','kind.圖鑑總覽':'図鑑','kind.限時有效':'期間限定','kind.已過期':'期限切れ',
-    'gather.all':'すべて', 'tab.shops':'雜貨店', 'tab.achievements':'榮誉榜', 'tab.progress':'図鑑'
-  }
-};
-Object.keys(EXTRA_I18N).forEach(l => { I18N[l] = Object.assign(I18N[l] || {}, EXTRA_I18N[l]); });
-Object.assign(I18N['zh-TW']||(I18N['zh-TW']={}),{'recipes.h2':'👨‍🍳 桃醉大廚神 · 🍲 食譜查詢','r2.sub':'關鍵字、廚具、分類、廚師等級、效果、我有材料一次篩到底；還能加入備料計算機。','r2.tool':'廚具','r2.cat':'分類','r2.lv':'廚師等級','r2.effect':'效果','r2.mine':'我有材料','r2.more':'更多'});
-Object.assign(I18N['zh-CN']||(I18N['zh-CN']={}),{'recipes.h2':'👨‍🍳 桃醉大厨神 · 🍲 食谱查询','r2.sub':'关键字、厨具、分类、厨师等级、效果、我有材料一次筛到底；还能加入备料计算器。','r2.tool':'厨具','r2.cat':'分类','r2.lv':'厨师等级','r2.effect':'效果','r2.mine':'我有材料','r2.more':'更多'});
-Object.assign(I18N['en']||(I18N['en']={}),{'recipes.h2':'👨‍🍳 Master Peach Chef · 🍲 Recipe Finder','r2.sub':'Filter by keyword, cookware, dish type, chef level, effect and your pantry — then add dishes to the prep calculator.','r2.tool':'Cookware','r2.cat':'Dish type','r2.lv':'Chef level','r2.effect':'Effect','r2.mine':'My ingredients','r2.more':'More'});
-Object.assign(I18N['ja']||(I18N['ja']={}),{'recipes.h2':'👨‍🍳 桃酔シェフ · 🍲 レシピ検索','r2.sub':'キーワード・調理器具・分類・シェフレベル・効果・手持ち食材で一度に絞り込み。仕込み計算機にも追加できます。','r2.tool':'調理器具','r2.cat':'分類','r2.lv':'シェフLv','r2.effect':'効果','r2.mine':'手持ち食材','r2.more':'その他'});
-
-
-
-/* ---- Runtime label dictionary for filter chips (keeps data-v in zh-TW) ---- */
-const LABEL_I18N = {
-  'zh-TW': {},
-  'zh-CN': {
-    '全部':'全部','不限':'不限','清空所有已選標籤':'清空所有已选标签','↺ 清空所有已選標籤':'↺ 清空所有已选标签',
-    '煮鍋':'煮锅','烤箱':'烤箱','榨汁機':'榨汁机','料理台':'料理台','通用':'通用',
-    '簡單':'简单','招牌':'招牌','宴客':'宴客','秘製':'秘制','祕製':'秘制','什錦':'什锦','奇蹟':'奇迹',
-    '大力敲伐':'大力敲伐','大力播灑':'大力播洒','快速翻土':'快速翻土','輕盈潛行':'轻盈潜行','釣魚之力':'钓鱼之力','快樂傳遞':'快乐传递','神祕的味道':'神秘的味道',
-    '只看特優（紫）':'只看特优（紫）','只看頂級（金）':'只看顶级（金）','隨機推薦料理':'随机推荐料理',
-    '更多食材':'更多食材','預設排序':'默认排序','體力 高 → 低':'体力 高 → 低','體力 低 → 高':'体力 低 → 高',
-    '售價 高 → 低':'售价 高 → 低','售價 低 → 高':'售价 低 → 高','廚師等級 低 → 高':'厨师等级 低 → 高',
-    '共':'共','道料理':'道料理','魚類':'鱼类','昆蟲':'昆虫','趕海生物':'赶海生物','金色品質':'金色品质','紫色品質':'紫色品质','白色品質':'白色品质',
-    '河流':'河流','近海':'近海','潮間帶':'潮间带','瀑布下':'瀑布下','山地湖泊':'山地湖泊','平原湖泊':'平原湖泊',
-    '空中':'空中','地上':'地上','樹木':'树木','花叢':'花丛','草地':'草地','私隱聲明':'隐私声明',
-    '最後更新時間（香港時間）':'最后更新时间（香港时间）',
-    '非生物／食材／食譜才會進百科':'非生物／食材／食谱才会进百科',
-    '小麥':'小麦','水果類':'水果类','蔬菜類':'蔬菜类','奶':'奶','穀物':'谷物','稻米':'稻米','魚':'鱼','肉':'肉','菇類':'菇类','番茄':'番茄','蛋':'蛋','海鮮':'海鲜','素菜/葷菜':'素菜/荤菜','貝類':'贝类','馬鈴薯':'马铃薯','辣椒':'辣椒',
-    '竹筍':'竹笋','龍蝦':'龙虾','蝦':'虾','蟹類':'蟹类','胡蘿蔔':'胡萝卜','大蒜':'大蒜','鳳梨':'凤梨','草莓':'草莓','黃色水果':'黄色水果','紅色水果':'红色水果','黃瓜':'黄瓜','甜瓜':'甜瓜','鮮花':'鲜花','捲心菜':'卷心菜','淡水魚':'淡水鱼','藍莓':'蓝莓','茄子':'茄子','蘋果':'苹果','芒果':'芒果','海魚':'海鱼','無固定食材':'无固定食材','綠色水果':'绿色水果','海膽':'海胆','綠色蔬菜':'绿色蔬菜',
-    '烹飪備料計算機':'烹饪备料计算机','清空備料':'清空备料','道':'道',
-    '搜尋料理名稱或材料，例如：番茄、蛋糕、龍蝦':'搜索料理名称或材料，例如：番茄、蛋糕、龙虾',
-    '食譜名錄與材料、體力、效果為站內整理；未公開數值以遊戲內為準。':'食谱名录与材料、体力、效果为站内整理；未公开数值以游戏内为准。',
-    '全部友鄰':'全部友邻','金色':'金色','紫色':'紫色','白色':'白色','特等':'特等','珍稀':'珍稀','普通':'普通'
-  },
-  'en': {
-    '全部':'All','不限':'Any','清空所有已選標籤':'Clear All Filters','↺ 清空所有已選標籤':'↺ Clear All Filters',
-    '煮鍋':'Pot','烤箱':'Oven','榨汁機':'Juicer','料理台':'Counter','通用':'Any',
-    '簡單':'Simple','招牌':'Signature','宴客':'Banquet','秘製':'Secret','祕製':'Secret','什錦':'Mixed','奇蹟':'Miracle',
-    '大力敲伐':'Heavy Chop','大力播灑':'Heavy Water','快速翻土':'Quick Till','輕盈潛行':'Light Sneak','釣魚之力':'Fishing Power','快樂傳遞':'Joy Share','神祕的味道':'Mystery Taste',
-    '只看特優（紫）':'💜 Purple only','只看頂級（金）':'💛 Gold only','隨機推薦料理':'🎲 Random recipe',
-    '更多食材':'More ingredients','預設排序':'Default sort','體力 高 → 低':'Stamina high→low','體力 低 → 高':'Stamina low→high',
-    '售價 高 → 低':'Price high→low','售價 低 → 高':'Price low→high','廚師等級 低 → 高':'Chef level low→high',
-    '共':'','道料理':'recipes','魚類':'Fish','昆蟲':'Insects','趕海生物':'Tide creatures','金色品質':'Gold','紫色品質':'Purple','白色品質':'White',
-    '河流':'River','近海':'Near sea','潮間帶':'Intertidal','瀑布下':'Under waterfall','山地湖泊':'Mountain lake','平原湖泊':'Plains lake',
-    '空中':'Air','地上':'Ground','樹木':'Trees','花叢':'Flower bed','草地':'Grass','私隱聲明':'Privacy Policy',
-    '最後更新時間（香港時間）':'Last Updated (HKT)',
-    '非生物／食材／食譜才會進百科':'Non-creatures / ingredients / recipes go into Peach Wiki',
-    '小麥':'Wheat','水果類':'Fruits','蔬菜類':'Veggies','奶':'Milk','穀物':'Grains','稻米':'Rice','魚':'Fish','肉':'Meat','菇類':'Mushrooms','番茄':'Tomato','蛋':'Egg','海鮮':'Seafood','素菜/葷菜':'Veg/Meat','貝類':'Shellfish','馬鈴薯':'Potato','辣椒':'Chili',
-    '竹筍':'Bamboo shoot','龍蝦':'Lobster','蝦':'Shrimp','蟹類':'Crab','胡蘿蔔':'Carrot','大蒜':'Garlic','鳳梨':'Pineapple','草莓':'Strawberry','黃色水果':'Yellow fruit','紅色水果':'Red fruit','黃瓜':'Cucumber','甜瓜':'Melon','鮮花':'Flower','捲心菜':'Cabbage','淡水魚':'Freshwater fish','藍莓':'Blueberry','茄子':'Eggplant','蘋果':'Apple','芒果':'Mango','海魚':'Sea fish','無固定食材':'Any ingredient','綠色水果':'Green fruit','海膽':'Urchin','綠色蔬菜':'Green veg',
-    '烹飪備料計算機':'Cooking Prep Calculator','清空備料':'Clear prep','道':'',
-    '搜尋料理名稱或材料，例如：番茄、蛋糕、龍蝦':'Search dish or ingredient, e.g. tomato, cake, lobster',
-    '食譜名錄與材料、體力、效果為站內整理；未公開數值以遊戲內為準。':'Recipe names, mats, stamina and effects are compiled in-site; unpublished values follow the game.',
-    '全部友鄰':'All neighbors','金色':'Gold','紫色':'Purple','白色':'White','特等':'Premium','珍稀':'Rare','普通':'Common',
-    '💜 只看特優（紫）':'💜 Purple only','💛 只看頂級（金）':'💛 Gold only','🎲 隨機推薦料理':'🎲 Random recipe'
-  },
-  'ja': {
-    '全部':'すべて','不限':'指定なし','清空所有已選標籤':'フィルターをリセット','↺ 清空所有已選標籤':'↺ フィルターをリセット',
-    '煮鍋':'鍋','烤箱':'オーブン','榨汁機':'ジューサー','料理台':'調理台','通用':'共通',
-    '簡單':'簡単','招牌':'看板','宴客':'おもてなし','秘製':'秘伝','祕製':'秘伝','什錦':'ミックス','奇蹟':'奇跡',
-    '大力敲伐':'力強い伐採','大力播灑':'力強い水やり','快速翻土':'素早い耕し','輕盈潛行':'軽い忍び足','釣魚之力':'釣りの力','快樂傳遞':'喜びを届ける','神祕的味道':'神秘の味',
-    '只看特優（紫）':'紫のみ','只看頂級（金）':'金のみ','隨機推薦料理':'ランダム料理',
-    '更多食材':'食材をもっと','預設排序':'標準並び','體力 高 → 低':'スタミナ 高→低','體力 低 → 高':'スタミナ 低→高',
-    '售價 高 → 低':'売価 高→低','售價 低 → 高':'売価 低→高','廚師等級 低 → 高':'料理Lv 低→高',
-    '共':'','道料理':'品','魚類':'魚','昆蟲':'昆虫','趕海生物':'潮干狩り','金色品質':'金色','紫色品質':'紫色','白色品質':'白色',
-    '河流':'川','近海':'近海','潮間帶':'潮間帯','瀑布下':'滝つぼ','山地湖泊':'山地の湖','平原湖泊':'平野の湖',
-    '空中':'空中','地上':'地上','樹木':'木','花叢':'花畑','草地':'草地','私隱聲明':'プライバシーポリシー',
-    '最後更新時間（香港時間）':'最終更新（香港時間）',
-    '非生物／食材／食譜才會進百科':'生物以外／食材／レシピは百科へ',
-    '小麥':'小麦','水果類':'果物類','蔬菜類':'野菜類','奶':'乳','穀物':'穀物','稻米':'米','魚':'魚','肉':'肉','菇類':'キノコ','番茄':'トマト','蛋':'卵','海鮮':'海鮮','素菜/葷菜':'菜/肉','貝類':'貝','馬鈴薯':'じゃがいも','辣椒':'唐辛子',
-    '竹筍':'たけのこ','龍蝦':'ロブスター','蝦':'エビ','蟹類':'カニ','胡蘿蔔':'にんじん','大蒜':'にんにく','鳳梨':'パイナップル','草莓':'いちご','黃色水果':'黄色い果物','紅色水果':'赤い果物','黃瓜':'きゅうり','甜瓜':'メロン','鮮花':'花','捲心菜':'キャベツ','淡水魚':'淡水魚','藍莓':'ブルーベリー','茄子':'なす','蘋果':'りんご','芒果':'マンゴー','海魚':'海の魚','無固定食材':'指定なし','綠色水果':'緑の果物','海膽':'ウニ','綠色蔬菜':'緑の野菜',
-    '烹飪備料計算機':'料理の準備計算機','清空備料':'準備をクリア','道':'',
-    '搜尋料理名稱或材料，例如：番茄、蛋糕、龍蝦':'料理名や材料で検索（例：トマト、ケーキ、ロブスター）',
-    '食譜名錄與材料、體力、效果為站內整理；未公開數值以遊戲內為準。':'レシピ名・材料・スタミナ・効果は当サイト整理。未公開数値はゲーム内に準拠。',
-    '全部友鄰':'すべての住民','金色':'金色','紫色':'紫色','白色':'白色','特等':'特等','珍稀':'珍しい','普通':'普通',
-    '💜 只看特優（紫）':'💜 紫のみ','💛 只看頂級（金）':'💛 金のみ','🎲 隨機推薦料理':'🎲 ランダム'
-  }
-};
-// zh-TW identity
-Object.keys(LABEL_I18N.en).forEach(function(k){ LABEL_I18N['zh-TW'][k] = k; });
-
-function L(text){
-  if (text == null || text === '') return '';
-  const lang = (typeof state !== 'undefined' && state.lang) ? state.lang : 'zh-TW';
-  const dict = LABEL_I18N[lang] || LABEL_I18N['zh-TW'];
-  if (dict[text] != null) return dict[text];
-  // strip leading emoji/symbols for lookup
-  const m = String(text).match(/^([💜💛🎲↺\s]*)(.+)$/);
-  if (m && dict[m[2]] != null) return (m[1] || '') + dict[m[2]];
-  // fall through to GAME_TERMS / simplified
-  if (typeof tTerms === 'function') return tTerms(text);
-  return text;
-}
-window.L = L;
-window.LABEL_I18N = LABEL_I18N;
-
-
-function t(key, vars){
-  const lang = state.lang || 'zh-TW';
-  const dict = I18N[lang] || I18N['zh-TW'];
-  let s = dict[key] || I18N['zh-TW'][key] || key;
-  if (vars) Object.keys(vars).forEach(k => { s = s.replace('{'+k+'}', vars[k]); });
-  return s;
-}
-const T = t;   // 別名：卡片與篩選器統一呼叫
-
-/* 額外：NPC 與食譜名稱／關鍵欄位翻譯表（繁→簡／英／日） */
-var NPC_NAME_I18N = {
-  "蠻蠻": {"zh-CN":"蠻蠻","en":"Manman","ja":"蠻蠻"},
-  "綿朵莉": {"zh-CN":"绵朵莉","en":"Miandoli","ja":"綿朵莉"},
-  "熱貝爾": {"zh-CN":"热贝爾","en":"Reber","ja":"熱貝爾"},
-  "伊佐奇": {"zh-CN":"伊佐奇","en":"Isaki","ja":"伊佐奇"},
-  "雲果": {"zh-CN":"云果","en":"Yunguo","ja":"雲果"},
-  "多傑朗": {"zh-CN":"多傑朗","en":"Dozeran","ja":"多傑朗"},
-  "薩飛里": {"zh-CN":"薩飞里","en":"Safiri","ja":"薩飛里"},
-  "哈佩諾": {"zh-CN":"哈佩诺","en":"Hapeno","ja":"哈佩諾"},
-  "緹卡": {"zh-CN":"缇卡","en":"Tika","ja":"緹卡"},
-  "鶴玉": {"zh-CN":"鹤玉","en":"Heyu","ja":"鶴玉"},
-  "納蕾娜": {"zh-CN":"纳蕾娜","en":"Narena","ja":"納蕾娜"},
-  "幻雪": {"zh-CN":"幻雪","en":"Huansue","ja":"幻雪"},
-  "莫白": {"zh-CN":"莫白","en":"Mobai","ja":"莫白"},
-  "艾莎莎尼": {"zh-CN":"艾莎莎尼","en":"Aishasani","ja":"艾莎莎尼"},
-  "格連": {"zh-CN":"格連","en":"Glen","ja":"格連"},
-  "墨爾斯": {"zh-CN":"墨爾斯","en":"Mors","ja":"墨爾斯"}
-};
-
-var RECIPE_NAME_I18N = {
-  "三色果米製糕點": {"zh-CN":"三色果米製糕点","en":"三色果米製糕點","ja":"三色果米製糕點"},
-  "三色蔬焗飯": {"zh-CN":"三色蔬焗饭","en":"三色蔬焗飯","ja":"三色蔬焗飯"},
-  "健康金玉沙拉": {"zh-CN":"健康金玉沙拉","en":"健康金玉沙拉","ja":"健康金玉沙拉"},
-  "冬蟲夏草煲": {"zh-CN":"冬虫夏草煲","en":"冬蟲夏草煲","ja":"冬蟲夏草煲"},
-  "刺鍋海膽蒸蛋": {"zh-CN":"刺锅海膽蒸蛋","en":"刺鍋海膽蒸蛋","ja":"刺鍋海膽蒸蛋"},
-  "卡拉紅醬燉肉": {"zh-CN":"卡拉紅酱炖肉","en":"卡拉紅醬燉肉","ja":"卡拉紅醬燉肉"},
-  "原香醇麥蛋糕": {"zh-CN":"原香醇麥蛋糕","en":"原香醇麥蛋糕","ja":"原香醇麥蛋糕"},
-  "和煦花果茶": {"zh-CN":"和煦花果茶","en":"和煦花果茶","ja":"和煦花果茶"},
-  "四季蔬果湯": {"zh-CN":"四季蔬果汤","en":"四季蔬果湯","ja":"四季蔬果湯"},
-  "地三鮮": {"zh-CN":"地三鲜","en":"地三鮮","ja":"地三鮮"},
-  "塔法果昔": {"zh-CN":"塔法果昔","en":"塔法果昔","ja":"塔法果昔"},
-  "外婆菜飯": {"zh-CN":"外婆菜饭","en":"外婆菜飯","ja":"外婆菜飯"},
-  "多彩萃蔬汁": {"zh-CN":"多彩萃蔬汁","en":"多彩萃蔬汁","ja":"多彩萃蔬汁"},
-  "多果流彩撈飯": {"zh-CN":"多果流彩撈饭","en":"多果流彩撈飯","ja":"多果流彩撈飯"},
-  "夢幻三仙過海魚": {"zh-CN":"梦幻三仙过海鱼","en":"夢幻三仙過海魚","ja":"夢幻三仙過海魚"},
-  "夢幻什錦燒烤": {"zh-CN":"梦幻什錦燒烤","en":"夢幻什錦燒烤","ja":"夢幻什錦燒烤"},
-  "夢幻什錦砂鍋": {"zh-CN":"梦幻什錦砂锅","en":"夢幻什錦砂鍋","ja":"夢幻什錦砂鍋"},
-  "夢幻什錦飲品": {"zh-CN":"梦幻什錦飲品","en":"夢幻什錦飲品","ja":"夢幻什錦飲品"},
-  "夢幻全家福塔可": {"zh-CN":"梦幻全家福塔可","en":"夢幻全家福塔可","ja":"夢幻全家福塔可"},
-  "夢幻奇蹟蒜龍蝦": {"zh-CN":"梦幻奇蹟蒜龙蝦","en":"夢幻奇蹟蒜龍蝦","ja":"夢幻奇蹟蒜龍蝦"},
-  "夢幻捲心仙春捲": {"zh-CN":"梦幻捲心仙春捲","en":"夢幻捲心仙春捲","ja":"夢幻捲心仙春捲"},
-  "夢幻星莓漫遊派": {"zh-CN":"梦幻星莓漫游派","en":"夢幻星莓漫遊派","ja":"夢幻星莓漫遊派"},
-  "夢幻水果烤蝦拼盤": {"zh-CN":"梦幻水果烤蝦拼盘","en":"夢幻水果烤蝦拼盤","ja":"夢幻水果烤蝦拼盤"},
-  "夢幻流心火蛋糕": {"zh-CN":"梦幻流心火蛋糕","en":"夢幻流心火蛋糕","ja":"夢幻流心火蛋糕"},
-  "夢幻流心鳳梨塔": {"zh-CN":"梦幻流心鳳梨塔","en":"夢幻流心鳳梨塔","ja":"夢幻流心鳳梨塔"},
-  "夢幻海岸蝦魚筵": {"zh-CN":"梦幻海岸蝦鱼筵","en":"夢幻海岸蝦魚筵","ja":"夢幻海岸蝦魚筵"},
-  "夢幻海膽叢林筵": {"zh-CN":"梦幻海膽叢林筵","en":"夢幻海膽叢林筵","ja":"夢幻海膽叢林筵"},
-  "夢幻海貝海鮮燴": {"zh-CN":"梦幻海贝海鲜燴","en":"夢幻海貝海鮮燴","ja":"夢幻海貝海鮮燴"},
-  "夢幻熗爆辣鮮飯": {"zh-CN":"梦幻熗爆辣鲜饭","en":"夢幻熗爆辣鮮飯","ja":"夢幻熗爆辣鮮飯"},
-  "夢幻甜瓜莓夢汁": {"zh-CN":"梦幻甜瓜莓梦汁","en":"夢幻甜瓜莓夢汁","ja":"夢幻甜瓜莓夢汁"},
-  "夢幻番茄湯麵": {"zh-CN":"梦幻番茄汤面","en":"夢幻番茄湯麵","ja":"夢幻番茄湯麵"},
-  "夢幻百香溢滿杯": {"zh-CN":"梦幻百香溢滿杯","en":"夢幻百香溢滿杯","ja":"夢幻百香溢滿杯"},
-  "夢幻胡蘿蔔濃湯": {"zh-CN":"梦幻胡蘿蔔濃汤","en":"夢幻胡蘿蔔濃湯","ja":"夢幻胡蘿蔔濃湯"},
-  "夢幻舒身沙拉": {"zh-CN":"梦幻舒身沙拉","en":"夢幻舒身沙拉","ja":"夢幻舒身沙拉"},
-  "夢幻茄鯗丸子宴": {"zh-CN":"梦幻茄鯗丸子宴","en":"夢幻茄鯗丸子宴","ja":"夢幻茄鯗丸子宴"},
-  "夢幻草莓奶油蛋糕": {"zh-CN":"梦幻草莓奶油蛋糕","en":"夢幻草莓奶油蛋糕","ja":"夢幻草莓奶油蛋糕"},
-  "夢幻蒜蓉海鮮咖哩": {"zh-CN":"梦幻蒜蓉海鲜咖哩","en":"夢幻蒜蓉海鮮咖哩","ja":"夢幻蒜蓉海鮮咖哩"},
-  "夢幻蒜辣蟹肉煲": {"zh-CN":"梦幻蒜辣蟹肉煲","en":"夢幻蒜辣蟹肉煲","ja":"夢幻蒜辣蟹肉煲"},
-  "夢幻衝擊馬鈴薯派": {"zh-CN":"梦幻衝擊馬鈴薯派","en":"夢幻衝擊馬鈴薯派","ja":"夢幻衝擊馬鈴薯派"},
-  "夢幻金玉滿堂飯": {"zh-CN":"梦幻金玉滿堂饭","en":"夢幻金玉滿堂飯","ja":"夢幻金玉滿堂飯"},
-  "夢幻錦繡香蔬宴": {"zh-CN":"梦幻錦繡香蔬宴","en":"夢幻錦繡香蔬宴","ja":"夢幻錦繡香蔬宴"},
-  "夢幻雙色升魚筵": {"zh-CN":"梦幻雙色升鱼筵","en":"夢幻雙色升魚筵","ja":"夢幻雙色升魚筵"},
-  "夢幻魚鮮壽司": {"zh-CN":"梦幻鱼鲜壽司","en":"夢幻魚鮮壽司","ja":"夢幻魚鮮壽司"},
-  "夢幻麥千層漢堡": {"zh-CN":"梦幻麥千層漢堡","en":"夢幻麥千層漢堡","ja":"夢幻麥千層漢堡"},
-  "天然沙拉": {"zh-CN":"天然沙拉","en":"天然沙拉","ja":"天然沙拉"},
-  "奇蹟盛宴串炸碗": {"zh-CN":"奇蹟盛宴串炸碗","en":"奇蹟盛宴串炸碗","ja":"奇蹟盛宴串炸碗"},
-  "奇蹟盛宴大串燒": {"zh-CN":"奇蹟盛宴大串燒","en":"奇蹟盛宴大串燒","ja":"奇蹟盛宴大串燒"},
-  "奇蹟盛宴大鍋燉": {"zh-CN":"奇蹟盛宴大锅炖","en":"奇蹟盛宴大鍋燉","ja":"奇蹟盛宴大鍋燉"},
-  "奇蹟盛宴暢飲桶": {"zh-CN":"奇蹟盛宴暢飲桶","en":"奇蹟盛宴暢飲桶","ja":"奇蹟盛宴暢飲桶"},
-  "奇蹟盛宴極火炒": {"zh-CN":"奇蹟盛宴極火炒","en":"奇蹟盛宴極火炒","ja":"奇蹟盛宴極火炒"},
-  "奇蹟盛宴瓦罐湯": {"zh-CN":"奇蹟盛宴瓦罐汤","en":"奇蹟盛宴瓦罐湯","ja":"奇蹟盛宴瓦罐湯"},
-  "奇蹟盛宴甜點塔": {"zh-CN":"奇蹟盛宴甜点塔","en":"奇蹟盛宴甜點塔","ja":"奇蹟盛宴甜點塔"},
-  "奇蹟盛宴豐年飯": {"zh-CN":"奇蹟盛宴丰年饭","en":"奇蹟盛宴豐年飯","ja":"奇蹟盛宴豐年飯"},
-  "家常什錦燒烤": {"zh-CN":"家常什錦燒烤","en":"家常什錦燒烤","ja":"家常什錦燒烤"},
-  "家常什錦砂鍋": {"zh-CN":"家常什錦砂锅","en":"家常什錦砂鍋","ja":"家常什錦砂鍋"},
-  "家常什錦飲品": {"zh-CN":"家常什錦飲品","en":"家常什錦飲品","ja":"家常什錦飲品"},
-  "年有餘慶羹": {"zh-CN":"年有余慶羹","en":"年有餘慶羹","ja":"年有餘慶羹"},
-  "年糕蔬菇麵": {"zh-CN":"年糕蔬菇面","en":"年糕蔬菇麵","ja":"年糕蔬菇麵"},
-  "恬恬米果釀": {"zh-CN":"恬恬米果釀","en":"恬恬米果釀","ja":"恬恬米果釀"},
-  "恰卡拉卡貝羹": {"zh-CN":"恰卡拉卡贝羹","en":"恰卡拉卡貝羹","ja":"恰卡拉卡貝羹"},
-  "慶祝時刻蛋糕": {"zh-CN":"慶祝时刻蛋糕","en":"慶祝時刻蛋糕","ja":"慶祝時刻蛋糕"},
-  "拾貝粥": {"zh-CN":"拾贝粥","en":"拾貝粥","ja":"拾貝粥"},
-  "握魚大手卷": {"zh-CN":"握鱼大手卷","en":"握魚大手卷","ja":"握魚大手卷"},
-  "斑斕桃包": {"zh-CN":"斑斕桃包","en":"斑斕桃包","ja":"斑斕桃包"},
-  "新春水餃": {"zh-CN":"新春水餃","en":"新春水餃","ja":"新春水餃"},
-  "新春湯圓": {"zh-CN":"新春汤圓","en":"新春湯圓","ja":"新春湯圓"},
-  "時蔬燒烤派對": {"zh-CN":"时蔬燒烤派對","en":"時蔬燒烤派對","ja":"時蔬燒烤派對"},
-  "時魚湯": {"zh-CN":"时鱼汤","en":"時魚湯","ja":"時魚湯"},
-  "晶彩蒸魚飯": {"zh-CN":"晶彩蒸鱼饭","en":"晶彩蒸魚飯","ja":"晶彩蒸魚飯"},
-  "暖暖陽湯麵": {"zh-CN":"暖暖陽汤面","en":"暖暖陽湯麵","ja":"暖暖陽湯麵"},
-  "果味爆米花": {"zh-CN":"果味爆米花","en":"果味爆米花","ja":"果味爆米花"},
-  "果蔬沙拉": {"zh-CN":"果蔬沙拉","en":"果蔬沙拉","ja":"果蔬沙拉"},
-  "果酥烤魚": {"zh-CN":"果酥烤鱼","en":"果酥烤魚","ja":"果酥烤魚"},
-  "果香魚壺": {"zh-CN":"果香鱼壶","en":"果香魚壺","ja":"果香魚壺"},
-  "樹果一號派對": {"zh-CN":"樹果一号派對","en":"樹果一號派對","ja":"樹果一號派對"},
-  "橙香桃包": {"zh-CN":"橙香桃包","en":"橙香桃包","ja":"橙香桃包"},
-  "沁涼水果麵": {"zh-CN":"沁涼水果面","en":"沁涼水果麵","ja":"沁涼水果麵"},
-  "海岸風情串燒": {"zh-CN":"海岸风情串燒","en":"海岸風情串燒","ja":"海岸風情串燒"},
-  "海燴焗飯": {"zh-CN":"海燴焗饭","en":"海燴焗飯","ja":"海燴焗飯"},
-  "海膽龍蝦湯": {"zh-CN":"海膽龙蝦汤","en":"海膽龍蝦湯","ja":"海膽龍蝦湯"},
-  "海鮮粥": {"zh-CN":"海鲜粥","en":"海鮮粥","ja":"海鮮粥"},
-  "湯汁番茄魚": {"zh-CN":"汤汁番茄鱼","en":"湯汁番茄魚","ja":"湯汁番茄魚"},
-  "滿滿大燴菜": {"zh-CN":"滿滿大燴菜","en":"滿滿大燴菜","ja":"滿滿大燴菜"},
-  "漫香果麥奶": {"zh-CN":"漫香果麥奶","en":"漫香果麥奶","ja":"漫香果麥奶"},
-  "潮汐優格": {"zh-CN":"潮汐优格","en":"潮汐優格","ja":"潮汐優格"},
-  "火龍果芒酪酪": {"zh-CN":"火龙果芒酪酪","en":"火龍果芒酪酪","ja":"火龍果芒酪酪"},
-  "炒蟹貝": {"zh-CN":"炒蟹贝","en":"炒蟹貝","ja":"炒蟹貝"},
-  "炒鮮蔬": {"zh-CN":"炒鲜蔬","en":"炒鮮蔬","ja":"炒鮮蔬"},
-  "炙魚烤蝦貝": {"zh-CN":"炙鱼烤蝦贝","en":"炙魚烤蝦貝","ja":"炙魚烤蝦貝"},
-  "烈火蘿蘿": {"zh-CN":"烈火蘿蘿","en":"烈火蘿蘿","ja":"烈火蘿蘿"},
-  "烤米布丁": {"zh-CN":"烤米布丁","en":"烤米布丁","ja":"烤米布丁"},
-  "無限捲心暖湯鍋": {"zh-CN":"無限捲心暖汤锅","en":"無限捲心暖湯鍋","ja":"無限捲心暖湯鍋"},
-  "熾汁多果串燒": {"zh-CN":"熾汁多果串燒","en":"熾汁多果串燒","ja":"熾汁多果串燒"},
-  "獨角仙米麵包": {"zh-CN":"獨角仙米面包","en":"獨角仙米麵包","ja":"獨角仙米麵包"},
-  "珍稀什錦燒烤": {"zh-CN":"珍稀什錦燒烤","en":"珍稀什錦燒烤","ja":"珍稀什錦燒烤"},
-  "珍稀什錦砂鍋": {"zh-CN":"珍稀什錦砂锅","en":"珍稀什錦砂鍋","ja":"珍稀什錦砂鍋"},
-  "珍稀什錦飲品": {"zh-CN":"珍稀什錦飲品","en":"珍稀什錦飲品","ja":"珍稀什錦飲品"},
-  "珍蔬麥飲": {"zh-CN":"珍蔬麥飲","en":"珍蔬麥飲","ja":"珍蔬麥飲"},
-  "珍蟹醃篤鮮": {"zh-CN":"珍蟹醃篤鲜","en":"珍蟹醃篤鮮","ja":"珍蟹醃篤鮮"},
-  "琉璃水果派": {"zh-CN":"琉璃水果派","en":"琉璃水果派","ja":"琉璃水果派"},
-  "甘蔬米酪": {"zh-CN":"甘蔬米酪","en":"甘蔬米酪","ja":"甘蔬米酪"},
-  "甜瓜珍色花茶": {"zh-CN":"甜瓜珍色花茶","en":"甜瓜珍色花茶","ja":"甜瓜珍色花茶"},
-  "甜餅果茶": {"zh-CN":"甜餅果茶","en":"甜餅果茶","ja":"甜餅果茶"},
-  "田園蔬薈披薩": {"zh-CN":"田園蔬薈披薩","en":"田園蔬薈披薩","ja":"田園蔬薈披薩"},
-  "番筍紅宋湯": {"zh-CN":"番筍紅宋汤","en":"番筍紅宋湯","ja":"番筍紅宋湯"},
-  "番茄炸魚披薩": {"zh-CN":"番茄炸鱼披薩","en":"番茄炸魚披薩","ja":"番茄炸魚披薩"},
-  "番茄烤薯餅": {"zh-CN":"番茄烤薯餅","en":"番茄烤薯餅","ja":"番茄烤薯餅"},
-  "番茄龍蝦湯": {"zh-CN":"番茄龙蝦汤","en":"番茄龍蝦湯","ja":"番茄龍蝦湯"},
-  "百果甜甜圈": {"zh-CN":"百果甜甜圈","en":"百果甜甜圈","ja":"百果甜甜圈"},
-  "神祕的果汁": {"zh-CN":"神祕的果汁","en":"神祕的果汁","ja":"神祕的果汁"},
-  "神祕的烘焙": {"zh-CN":"神祕的烘焙","en":"神祕的烘焙","ja":"神祕的烘焙"},
-  "神祕的茶": {"zh-CN":"神祕的茶","en":"神祕的茶","ja":"神祕的茶"},
-  "神祕的菜": {"zh-CN":"神祕的菜","en":"神祕的菜","ja":"神祕的菜"},
-  "禾夏果一杯": {"zh-CN":"禾夏果一杯","en":"禾夏果一杯","ja":"禾夏果一杯"},
-  "禾夏果米釀": {"zh-CN":"禾夏果米釀","en":"禾夏果米釀","ja":"禾夏果米釀"},
-  "禾夏米麥奶": {"zh-CN":"禾夏米麥奶","en":"禾夏米麥奶","ja":"禾夏米麥奶"},
-  "穀物粥": {"zh-CN":"穀物粥","en":"穀物粥","ja":"穀物粥"},
-  "竹香蘋果冰": {"zh-CN":"竹香蘋果冰","en":"竹香蘋果冰","ja":"竹香蘋果冰"},
-  "紅穗絳桃包": {"zh-CN":"紅穗絳桃包","en":"紅穗絳桃包","ja":"紅穗絳桃包"},
-  "絢爛果汁": {"zh-CN":"絢爛果汁","en":"絢爛果汁","ja":"絢爛果汁"},
-  "綜合海鮮麵": {"zh-CN":"綜合海鲜面","en":"綜合海鮮麵","ja":"綜合海鮮麵"},
-  "綿綿麥奶": {"zh-CN":"綿綿麥奶","en":"綿綿麥奶","ja":"綿綿麥奶"},
-  "羊羊得意糕": {"zh-CN":"羊羊得意糕","en":"羊羊得意糕","ja":"羊羊得意糕"},
-  "美味海風披薩": {"zh-CN":"美味海风披薩","en":"美味海風披薩","ja":"美味海風披薩"},
-  "肉餅蒸蛋": {"zh-CN":"肉餅蒸蛋","en":"肉餅蒸蛋","ja":"肉餅蒸蛋"},
-  "胡蘿蔔燉肉": {"zh-CN":"胡蘿蔔炖肉","en":"胡蘿蔔燉肉","ja":"胡蘿蔔燉肉"},
-  "花果罐罐奶": {"zh-CN":"花果罐罐奶","en":"花果罐罐奶","ja":"花果罐罐奶"},
-  "花香蜜瓜派": {"zh-CN":"花香蜜瓜派","en":"花香蜜瓜派","ja":"花香蜜瓜派"},
-  "茄茄擂椒飯": {"zh-CN":"茄茄擂椒饭","en":"茄茄擂椒飯","ja":"茄茄擂椒飯"},
-  "草莓奶油蛋糕": {"zh-CN":"草莓奶油蛋糕","en":"草莓奶油蛋糕","ja":"草莓奶油蛋糕"},
-  "莎莎醬辣捲餅": {"zh-CN":"莎莎酱辣捲餅","en":"莎莎醬辣捲餅","ja":"莎莎醬辣捲餅"},
-  "莓果拌拌碗": {"zh-CN":"莓果拌拌碗","en":"莓果拌拌碗","ja":"莓果拌拌碗"},
-  "莓莓花乳": {"zh-CN":"莓莓花乳","en":"莓莓花乳","ja":"莓莓花乳"},
-  "菌菇湯": {"zh-CN":"菌菇汤","en":"菌菇湯","ja":"菌菇湯"},
-  "菌菇鮮魚羹": {"zh-CN":"菌菇鲜鱼羹","en":"菌菇鮮魚羹","ja":"菌菇鮮魚羹"},
-  "菠香煨魚串": {"zh-CN":"菠香煨鱼串","en":"菠香煨魚串","ja":"菠香煨魚串"},
-  "蒜香流心奶油麵包": {"zh-CN":"蒜香流心奶油面包","en":"蒜香流心奶油麵包","ja":"蒜香流心奶油麵包"},
-  "蒸海鮮": {"zh-CN":"蒸海鲜","en":"蒸海鮮","ja":"蒸海鮮"},
-  "蔬山馬鈴薯泥": {"zh-CN":"蔬山馬鈴薯泥","en":"蔬山馬鈴薯泥","ja":"蔬山馬鈴薯泥"},
-  "蔬食風烤魚": {"zh-CN":"蔬食风烤鱼","en":"蔬食風烤魚","ja":"蔬食風烤魚"},
-  "蕈菇果蔬串燒": {"zh-CN":"蕈菇果蔬串燒","en":"蕈菇果蔬串燒","ja":"蕈菇果蔬串燒"},
-  "薑餅曲奇": {"zh-CN":"薑餅曲奇","en":"薑餅曲奇","ja":"薑餅曲奇"},
-  "藍莓厚乳鬆餅": {"zh-CN":"藍莓厚乳鬆餅","en":"藍莓厚乳鬆餅","ja":"藍莓厚乳鬆餅"},
-  "藍莓桃包": {"zh-CN":"藍莓桃包","en":"藍莓桃包","ja":"藍莓桃包"},
-  "裹裹蝦炸魚": {"zh-CN":"裹裹蝦炸鱼","en":"裹裹蝦炸魚","ja":"裹裹蝦炸魚"},
-  "轟炸大菇肉": {"zh-CN":"轟炸大菇肉","en":"轟炸大菇肉","ja":"轟炸大菇肉"},
-  "辣龍蝦過海": {"zh-CN":"辣龙蝦过海","en":"辣龍蝦過海","ja":"辣龍蝦過海"},
-  "鄉村風味粥": {"zh-CN":"鄉村风味粥","en":"鄉村風味粥","ja":"鄉村風味粥"},
-  "鄉蔬小麥麵": {"zh-CN":"鄉蔬小麥面","en":"鄉蔬小麥麵","ja":"鄉蔬小麥麵"},
-  "酥脆茄盒": {"zh-CN":"酥脆茄盒","en":"酥脆茄盒","ja":"酥脆茄盒"},
-  "陽光菠菠蛋糕": {"zh-CN":"陽光菠菠蛋糕","en":"陽光菠菠蛋糕","ja":"陽光菠菠蛋糕"},
-  "雲朵小餅乾": {"zh-CN":"云朵小餅乾","en":"雲朵小餅乾","ja":"雲朵小餅乾"},
-  "露營簡易烤魚": {"zh-CN":"露營簡易烤鱼","en":"露營簡易烤魚","ja":"露營簡易烤魚"},
-  "青蔬果汁": {"zh-CN":"青蔬果汁","en":"青蔬果汁","ja":"青蔬果汁"},
-  "靚仔魚蝦湯": {"zh-CN":"靚仔鱼蝦汤","en":"靚仔魚蝦湯","ja":"靚仔魚蝦湯"},
-  "香米製糕點": {"zh-CN":"香米製糕点","en":"香米製糕點","ja":"香米製糕點"},
-  "馥郁瓜果茶": {"zh-CN":"馥郁瓜果茶","en":"馥郁瓜果茶","ja":"馥郁瓜果茶"},
-  "魚蔬大拉麵": {"zh-CN":"鱼蔬大拉面","en":"魚蔬大拉麵","ja":"魚蔬大拉麵"},
-  "魚香焗飯": {"zh-CN":"鱼香焗饭","en":"魚香焗飯","ja":"魚香焗飯"},
-  "鮮果叻沙海鮮": {"zh-CN":"鲜果叻沙海鲜","en":"鮮果叻沙海鮮","ja":"鮮果叻沙海鮮"},
-  "鮮篤魚湯": {"zh-CN":"鲜篤鱼汤","en":"鮮篤魚湯","ja":"鮮篤魚湯"},
-  "鮮莓慕雪蛋糕": {"zh-CN":"鲜莓慕雪蛋糕","en":"鮮莓慕雪蛋糕","ja":"鮮莓慕雪蛋糕"},
-  "鮮風龍蝦鍋": {"zh-CN":"鲜风龙蝦锅","en":"鮮風龍蝦鍋","ja":"鮮風龍蝦鍋"},
-  "鳳梨燴飯": {"zh-CN":"鳳梨燴饭","en":"鳳梨燴飯","ja":"鳳梨燴飯"},
-  "麥烘蛋糕": {"zh-CN":"麥烘蛋糕","en":"麥烘蛋糕","ja":"麥烘蛋糕"}
-};
-
-function t(key, fallback){
-  try {
-    var lang = (typeof state !== "undefined" && state.lang) ? state.lang : "zh-TW";
-    var pack = I18N[lang] || I18N["zh-TW"] || {};
-    if (pack[key] != null) return pack[key];
-    // phrase table fallbacks in zh-CN/en/ja packs often use full phrase as key
-    if (lang !== "zh-TW" && pack[fallback] != null) return pack[fallback];
-    return fallback != null ? fallback : key;
-  } catch(e){ return fallback != null ? fallback : key; }
-}
-
-function tNpcName(name){
-  var lang = (typeof state !== "undefined" && state.lang) ? state.lang : "zh-TW";
-  if (lang === "zh-TW") return name;
-  var row = NPC_NAME_I18N[name];
-  return (row && row[lang]) ? row[lang] : name;
-}
-
-function tRecipeName(name){
-  var lang = (typeof state !== "undefined" && state.lang) ? state.lang : "zh-TW";
-  if (lang === "zh-TW") return name;
-  var row = RECIPE_NAME_I18N[name];
-  if (row && row[lang]) return row[lang];
-  // try I18N phrase map
-  var pack = I18N[lang] || {};
-  if (pack[name]) return pack[name];
-  return name;
-}
-
-/** 將字串做繁→簡粗略轉換（用於簡中；英日則保留繁中原文若無對照） */
-function toSimplified(s){
-  if (!s) return s;
-  var map = {"魚":"鱼","蟲":"虫","貝":"贝","龍":"龙","龜":"龟","鳥":"鸟","馬":"马","豬":"猪","雞":"鸡","鴨":"鸭","國":"国","業":"业","東":"东","西":"西","來":"来","時":"时","間":"间","這":"这","們":"们","為":"为","與":"与","並":"并","從":"从","後":"后","開":"开","關":"关","門":"门","問":"问","題":"题","點":"点","號":"号","長":"长","書":"书","電":"电","話":"话","語":"语","說":"说","讀":"读","寫":"写","學":"学","習":"习","經":"经","驗":"验","實":"实","現":"现","發":"发","現":"现","發":"发","現":"现","產":"产","業":"业","質":"质","量":"量","體":"体","會":"会","員":"员","進":"进","行":"行","運":"运","動":"动","選":"选","擇":"择","優":"优","勢":"势","勢":"势","態":"态","環":"环","境":"境","資":"资","訊":"讯","網":"网","頁":"页","瀏":"浏","覽":"览","器":"器","檔":"档","案":"案","團":"团","隊":"队","種":"种","類":"类","號":"号","碼":"码","錢":"钱","幣":"币","價":"价","格":"格","賣":"卖","買":"买","貴":"贵","賤":"贱","豐":"丰","滿":"满","歲":"岁","餘":"余","餘":"余","餘":"余","餘":"余","餘":"余"};
-  // better: use I18N phrase map when available
-  return String(s).replace(/[魚蟲貝龍龜鳥馬豬雞鴨國業東來時間這們為與並從後開關門問題點號長書電話語說讀寫學習經驗實現發現產業質量體會會員進行運動選擇優勢態勢環境資訊網頁瀏覽器檔案團隊種類號碼錢幣價格賣買貴賤豐滿歲餘萬與預備註釋據歷歷史設計計劃劃]/g, function(ch){
-    var tmap = {"魚":"鱼","蟲":"虫","貝":"贝","龍":"龙","龜":"龟","鳥":"鸟","馬":"马","豬":"猪","雞":"鸡","鴨":"鸭","國":"国","業":"业","東":"东","來":"来","時":"时","間":"间","這":"这","們":"们","為":"为","與":"与","並":"并","從":"从","後":"后","開":"开","關":"关","門":"门","問":"问","題":"题","點":"点","號":"号","長":"长","書":"书","電":"电","話":"话","語":"语","說":"说","讀":"读","寫":"写","學":"学","習":"习","經":"经","驗":"验","實":"实","現":"现","發":"发","產":"产","質":"质","體":"体","會":"会","員":"员","進":"进","運":"运","選":"选","擇":"择","優":"优","勢":"势","態":"态","環":"环","資":"资","訊":"讯","網":"网","頁":"页","瀏":"浏","覽":"览","檔":"档","團":"团","隊":"队","種":"种","類":"类","碼":"码","錢":"钱","幣":"币","價":"价","賣":"卖","買":"买","貴":"贵","豐":"丰","歲":"岁","餘":"余","萬":"万","預":"预","備":"备","註":"注","釋":"释","據":"据","歷":"历","設":"设","計":"计","劃":"划"};
-    return tmap[ch] || ch;
-  });
-}
-
-function tText(s){
-  if (s == null || s === "") return s;
-  var lang = (typeof state !== "undefined" && state.lang) ? state.lang : "zh-TW";
-  if (lang === "zh-TW") return s;
-  var pack = I18N[lang] || {};
-  if (pack[s] != null) return pack[s];
-  if (lang === "zh-CN") return toSimplified(s);
-  return s; // en/ja: keep original if no mapping
-}
-
-global.I18N = I18N;
-global.t = t;
-global.tNpcName = tNpcName;
-global.tRecipeName = tRecipeName;
-global.tText = tText;
-global.NPC_NAME_I18N = NPC_NAME_I18N;
-global.RECIPE_NAME_I18N = RECIPE_NAME_I18N;
-function applyI18n(){
-  const lang = state.lang || 'zh-TW';
-  document.documentElement.lang = lang === 'zh-CN' ? 'zh-Hans' : (lang === 'zh-TW' ? 'zh-Hant' : lang);
-  const label = $('#langLabel');
-  if (label) label.textContent = LANG_LABELS[lang] || lang;
-  $$('#langMenu button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
-  $$('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    if (!key) return;
-    // 跳過含動態數字子節點的標籤，避免把 #reverseCount 洗掉
-    if (key === 'reverse.count' || el.querySelector('#reverseCount')) return;
-    const html = t(key);
-    // 若翻譯結果仍是 key 本身且像路徑，略過避免露出 guide.h2
-    if (html === key && key.indexOf('.') !== -1 && !(I18N['zh-TW']||{})[key]) return;
-    el.textContent = html;
-  });
-  // 反查筆數標籤在切換語言後重繪
-  if (typeof renderReverse === 'function' && state.activeTab === 'gifts') {
-    try { renderReverse(); } catch(e){}
-  }
-  // Hero 統計膠囊單位隨語言更新
-  if (typeof renderStats === 'function') try { renderStats(); } catch(e){}
-  $$('[data-i18n-placeholder]').forEach(el => {
-    const key = el.getAttribute('data-i18n-placeholder');
-    el.placeholder = t(key);
-  });
-  const gs = $('#globalSearch');
-  if (gs) gs.placeholder = t('search.ph');
-  const themeBtn = $('#themeBtn');
-  if (themeBtn) themeBtn.textContent = state.theme === 'dark' ? t('btn.theme.light') : t('btn.theme');
-  // 自訂中文資料在簡體模式下做繁轉簡顯示（不修改原始資料）
-  if (lang === 'zh-CN') {
-    document.querySelectorAll('.card h3, .card .desc, .card .sub, .npc-note, .gift-line').forEach(el => {
-      if (el.dataset.orig == null) el.dataset.orig = el.textContent;
-      el.textContent = tradToSimp(el.dataset.orig);
-    });
-  } else {
-    document.querySelectorAll('[data-orig]').forEach(el => {
-      if (el.dataset.orig != null) el.textContent = el.dataset.orig;
-    });
-  }
-
-  // Update privacy button + hero credit + dynamic filter labels
-  try {
-    if (typeof renderPrivacyPage === 'function') {
-      const btn = document.getElementById('privacyBtn');
-      const c = typeof getPrivacyCopy === 'function' ? getPrivacyCopy() : null;
-      if (btn && c) btn.textContent = c.btn;
-      if (typeof fillPrivacyConsentModal === 'function') {
-        const pcm = document.getElementById('privacyConsentModal');
-        if (pcm && !pcm.hidden) fillPrivacyConsentModal();
-      }
-      // if privacy page is open, refresh it
-      const pv = document.getElementById('view-privacy');
-      if (pv && !pv.hidden && pv.classList.contains('active')) renderPrivacyPage();
-    }
-    const wikiNote = document.getElementById('heroWikiNote');
-    if (wikiNote && typeof L === 'function') wikiNote.textContent = L('非生物／食材／食譜才會進百科');
-    // Translate clear-filter buttons
-    document.querySelectorAll('.btn-clear-filters').forEach(function(b){
-      b.textContent = (typeof L === 'function') ? L('↺ 清空所有已選標籤') : b.textContent;
-    });
-    // Recipe search placeholder + sort options
-    const rs = document.getElementById('recipe-local-search-input');
-    if (rs && typeof L === 'function') rs.placeholder = L('搜尋料理名稱或材料，例如：番茄、蛋糕、龍蝦');
-    const note = document.querySelector('#view-recipes .note');
-    if (note && typeof L === 'function') note.textContent = L('食譜名錄與材料、體力、效果為站內整理；未公開數值以遊戲內為準。');
-    const sort = document.getElementById('recipeSort');
-    if (sort) {
-      const opts = sort.options;
-      for (let i=0;i<opts.length;i++){
-        const v = opts[i].value;
-        if (!v) opts[i].textContent = L('預設排序');
-        else if (v === 'stamina-desc') opts[i].textContent = L('體力 高 → 低');
-        else if (v === 'stamina-asc') opts[i].textContent = L('體力 低 → 高');
-        else if (v === 'price-desc') opts[i].textContent = L('售價 高 → 低');
-        else if (v === 'price-asc') opts[i].textContent = L('售價 低 → 高');
-        else if (v === 'level-asc') opts[i].textContent = L('廚師等級 低 → 高');
-      }
-    }
-    // Note: setLang already calls renderTab before applyI18n; avoid recursive re-entry here.
-    // Chips use L() at render time, so a single renderTab in setLang is enough.
-
-  
-  // placeholders (i18n boost)
-  try {
-    var __phRecipe = document.getElementById('recipe-local-search-input');
-    if (__phRecipe) __phRecipe.placeholder = t('ui.searchRecipe', __phRecipe.placeholder);
-    var __phCreature = document.getElementById('creatureSearch');
-    if (__phCreature) __phCreature.placeholder = t('ui.searchCreature', __phCreature.placeholder);
-    var __phAchieve = document.getElementById('achieveSearch');
-    if (__phAchieve) __phAchieve.placeholder = t('ui.searchAchieve', __phAchieve.placeholder);
-    var __phGlobal = document.getElementById('globalSearch');
-    if (__phGlobal) __phGlobal.placeholder = t('search.ph', __phGlobal.placeholder);
-  } catch(e){}
-  // FAB
-  try {
-    var __fabJump = document.getElementById('fabJumpBtn');
-    if (__fabJump){ var __fabLab = __fabJump.querySelector('.fab-label'); if(__fabLab) __fabLab.textContent = ' ' + t('ui.fabJump','快速跳頁'); __fabJump.title = t('ui.fabJump','快速跳頁'); }
-    var __fabTop = document.getElementById('fabTopBtn');
-    if (__fabTop){ __fabTop.title = t('ui.fabTop','回到頂部'); __fabTop.setAttribute('aria-label', t('ui.fabTop','回到頂部')); }
-  } catch(e){}
-
-  } catch (e) { console.error('applyI18n extra', e); }
-}
-
-
-
-
-
-function setLang(lang){
-  if (!I18N[lang]) return;
-  state.lang = lang;
-  saveState();
-  // Re-render dynamic data, then apply static i18n
-  renderTab(state.activeTab || 'guide');
-  applyI18n();
-  // Force privacy button label to match current language (never leave English on zh-TW UI)
-  try {
-    const c = typeof getPrivacyCopy === 'function' ? getPrivacyCopy() : null;
-    const topBtn = document.getElementById('privacyBtn');
-    if (topBtn && c) topBtn.textContent = c.btn;
-    if (typeof fillPrivacyConsentModal === 'function') {
-      const pcm = document.getElementById('privacyConsentModal');
-      if (pcm && !pcm.hidden) fillPrivacyConsentModal();
-    }
-  } catch (e) {}
-  toast(LANG_LABELS[lang] + (lang==='en'?' selected':' 已切換'));
-}
-
-
-
-/* ========== 全站遊戲專有名詞對照（官方向） ========== */
-var GAME_TERMS = {
-  "zh-TW": {},
-  "zh-CN": {
-    "碎錢":"碎钱","露卡樹":"露卡树","露卡果實":"露卡果实","趕海":"赶海","烹飪鍋":"烹饪锅","烤箱":"烤箱",
-    "榨汁機":"榨汁机","料理台":"料理台","體力":"体力","廚藝":"厨艺","廚藝等級":"厨艺等级",
-    "恢復體力":"恢复体力","所需材料":"所需材料","特殊效果":"特殊效果","食譜取得":"食谱取得",
-    "調味":"调味","待補充":"待补充","資料待補充":"资料待补充","奇蹟":"奇迹","備料":"备料",
-    "烹飪備料計算機":"烹饪备料计算器","清空備料":"清空备料","道料理":"道料理","共":"共",
-    "取得條件":"取得条件","獎勵":"奖励","說明":"说明","稱號":"称号","成就":"成就",
-    "足跡":"足迹","生活之路":"生活之路","拾光之路":"拾光之路","全部":"全部",
-    "魚類":"鱼类","昆蟲":"昆虫","趕海生物":"赶海生物","河流":"河流","近海":"近海",
-    "潮間帶":"潮间带","全天":"全天","白天":"白天","夜晚":"夜晚","全年":"全年",
-    "春季":"春季","夏季":"夏季","秋季":"秋季","冬季":"冬季","雨天":"雨天","下雪":"下雪",
-    "不限":"不限","任意天氣":"任意天气","普通":"普通","優質":"优质","珍稀":"珍稀","特等":"特等",
-    "金色":"金色","紫色":"紫色","白色":"白色","簡單":"简单","招牌":"招牌","宴客":"宴客",
-    "祕製":"秘制","秘製":"秘制","甜點":"甜点","飲品":"饮品","主食":"主食","羹湯":"羹汤",
-    "燉煮":"炖煮","熱炒":"热炒","燒烤":"烧烤","炸物":"炸物","星海":"星海","星嶼":"星屿",
-    "禾夏":"禾夏","塔法":"塔法","沐雪季":"沐雪季","友鄰":"友邻","萬象館":"万象馆",
-    "露芽":"露芽","小海哨":"小海哨","奇物海哨":"奇物海哨","流金石":"流金石","雜草":"杂草",
-    "桃李滿門榮譽榜":"桃李满门荣誉榜","荒野大桃殺":"荒野大桃杀","桃醉大廚神":"桃醉大厨神",
-    "快速跳頁":"快速跳页","回到頂部":"回到顶部","搜尋":"搜索","篩選":"筛选",
-    "已收集":"已收集","標記已探索":"标记已探索","私隱聲明":"隐私声明",
-    "生活":"生活","拾光":"拾光","冒險":"冒险","收集":"收集","社交":"社交","廚藝之路":"厨艺之路",
-    "運氣好變成":"运气好变成","加入烹飪備料計算機":"加入烹饪备料计算器",
-    "沒有符合的成就／稱號。":"没有符合的成就／称号。","沒有符合的生物":"没有符合的生物",
-    "風味":"风味","級":"级","道":"道","項":"项"
-  },
-  "en": {
-    "碎錢":"Plum Coins","露卡樹":"Luka Tree","露卡果實":"Luka Fruit","趕海":"Tide Foraging",
-    "烹飪鍋":"Cooking Pot","烤箱":"Oven","榨汁機":"Juicer","料理台":"Prep Counter",
-    "體力":"Stamina","廚藝":"Cooking","廚藝等級":"Cooking Lv.","恢復體力":"Stamina Restore",
-    "所需材料":"Ingredients","特殊效果":"Effect","食譜取得":"How to Unlock","調味":"Flavor",
-    "待補充":"TBA","資料待補充":"Data pending","奇蹟":"Miracle","備料":"Prep",
-    "烹飪備料計算機":"Cooking Prep Calculator","清空備料":"Clear Prep","道料理":"recipes",
-    "共":"Total","取得條件":"Condition","獎勵":"Reward","說明":"Notes","稱號":"Title",
-    "成就":"Achievement","足跡":"Footprint","生活之路":"Life Path","拾光之路":"Memory Path",
-    "全部":"All","魚類":"Fish","昆蟲":"Insects","趕海生物":"Shore Creatures",
-    "河流":"River","近海":"Coastal Waters","潮間帶":"Intertidal","全天":"All Day",
-    "白天":"Day","夜晚":"Night","全年":"All Year","春季":"Spring","夏季":"Summer",
-    "秋季":"Autumn","冬季":"Winter","雨天":"Rain","下雪":"Snow","不限":"Any",
-    "任意天氣":"Any Weather","普通":"Common","優質":"Fine","珍稀":"Rare","特等":"Premium",
-    "金色":"Gold","紫色":"Purple","白色":"White","簡單":"Simple","招牌":"Signature",
-    "宴客":"Banquet","祕製":"Secret","秘製":"Secret","甜點":"Dessert","飲品":"Drink",
-    "主食":"Staple","羹湯":"Soup","燉煮":"Stew","熱炒":"Stir-fry","燒烤":"Grill",
-    "炸物":"Fried","星海":"Star Sea","星嶼":"Islet","禾夏":"Hexia","塔法":"Taffa",
-    "沐雪季":"Snow Season","友鄰":"Neighbor","萬象館":"Myriad Hall","露芽":"Dew Sprout",
-    "小海哨":"Sea Whistle","奇物海哨":"Wonder Whistle","流金石":"Flowstone","雜草":"Weed",
-    "桃李滿門榮譽榜":"Achievements & Titles","荒野大桃殺":"Creature Dex",
-    "桃醉大廚神":"Recipes","快速跳頁":"Quick Jump","回到頂部":"Back to Top",
-    "搜尋":"Search","篩選":"Filter","已收集":"Collected","私隱聲明":"Privacy",
-    "生活":"Life","拾光":"Memory","冒險":"Adventure","收集":"Collection","社交":"Social",
-    "廚藝之路":"Cooking Path","運氣好變成":"Lucky upgrade","加入烹飪備料計算機":"Add to prep",
-    "沒有符合的成就／稱號。":"No matching achievements/titles.","風味":"style",
-    "級":"Lv.","道":"","項":"","＋ 備料":"+ Prep","清空所有已選標籤":"Clear filters"
-  },
-  "ja": {
-    "碎錢":"プラムコイン","露卡樹":"ルカの木","露カ果實":"ルカの実","趕海":"潮干狩り",
-    "烹飪鍋":"調理鍋","烤箱":"オーブン","榨汁機":"ジューサー","料理台":"調理台",
-    "體力":"スタミナ","廚藝":"料理","廚藝等級":"料理レベル","恢復體力":"スタミナ回復",
-    "所需材料":"材料","特殊效果":"効果","食譜取得":"入手方法","調味":"味付け",
-    "待補充":"未記載","資料待補充":"データ未記載","奇蹟":"ミラクル","備料":"準備",
-    "烹飪備料計算機":"料理材料計算機","清空備料":"準備をクリア","道料理":"種のレシピ",
-    "共":"全","取得條件":"条件","獎勵":"報酬","說明":"説明","稱號":"称号",
-    "成就":"実績","足跡":"足跡","生活之路":"生活の道","拾光之路":"思い出の道",
-    "全部":"すべて","魚類":"魚類","昆蟲":"昆虫","趕海生物":"潮干狩り生物",
-    "河流":"河川","近海":"近海","潮間帶":"潮間帯","全天":"終日","白天":"昼間",
-    "夜晚":"夜間","全年":"通年","春季":"春","夏季":"夏","秋季":"秋","冬季":"冬",
-    "雨天":"雨","下雪":"雪","不限":"指定なし","任意天氣":"天気不問",
-    "普通":"普通","優質":"優質","珍稀":"珍稀","特等":"特等",
-    "金色":"金色","紫色":"紫色","白色":"白色","簡單":"簡単","招牌":"看板",
-    "宴客":"宴席","祕製":"秘伝","秘製":"秘伝","甜點":"デザート","飲品":"ドリンク",
-    "主食":"主食","羹湯":"スープ","燉煮":"煮込み","熱炒":"炒め","燒烤":"BBQ",
-    "炸物":"揚げ物","星海":"星の海","星嶼":"星島","禾夏":"ヘシア","塔法":"タファ",
-    "沐雪季":"雪解けの季節","友鄰":"隣人","萬象館":"万象館","露芽":"露芽",
-    "小海哨":"小さな海の笛","奇物海哨":"奇物の海の笛","流金石":"流金石","雜草":"雑草",
-    "桃李滿門榮譽榜":"実績＆称号","荒野大桃殺":"生物図鑑","桃醉大廚神":"レシピ",
-    "快速跳頁":"クイック移動","回到頂部":"先頭へ","搜尋":"検索","篩選":"絞り込み",
-    "已收集":"収集済","私隱聲明":"プライバシー","生活":"生活","拾光":"思い出",
-    "冒險":"冒険","收集":"収集","社交":"交流","廚藝之路":"料理の道",
-    "運氣好變成":"幸運時に変化","加入烹飪備料計算機":"材料リストに追加",
-    "沒有符合的成就／稱號。":"該当する実績／称号がありません。","風味":"風味",
-    "級":"レベル","道":"種","項":"件","＋ 備料":"＋ 準備","清空所有已選標籤":"フィルター解除"
-  }
-};
-
-/* 額外 UI 鍵補齊 */
-var UI_EXTRA = {
+if (!global.I18N_DICT) global.I18N_DICT = { "zh-TW":{}, "zh-CN":{}, "en":{}, "ja":{} };
+var UI = {
   "zh-TW": {
+    "brand.name": "有毒多汁水蜜桃的星布谷地攻略",
+    "search.ph": "全站搜尋：食譜、生物、家具、穿搭…",
+    "btn.add": "➕ 新增圖鑑",
+    "btn.bottomAdd": "➕ 偷塞新桃桃圖鑑",
+    "btn.theme": "🌙 黑夜紫模式",
+    "btn.theme.light": "☀️ 晝白紫模式",
+    "btn.backup": "備份進度",
+    "btn.restore": "還原進度",
+    "privacy.btn": "私隱聲明",
+    "tab.guide": "本該桃過的坑",
+    "tab.events": "過期就爛限時活動",
+    "tab.codes": "多汁禮包碼",
+    "tab.gifts": "桃好全星系NPC",
+    "tab.shops": "桃價還價雜貨鋪",
+    "tab.creatures": "荒野大桃殺",
+    "tab.plants": "桃心桃肺種花草",
+    "tab.recipes": "桃醉大廚神",
+    "tab.ingredients": "桃之助找食材",
+    "tab.wiki": "桃空心思百科",
+    "tab.islets": "桃逛星嶼",
+    "tab.furniture": "桃冶性情裝潢",
+    "tab.outfits": "桃氣滿分穿搭",
+    "tab.achievements": "桃李滿門榮譽榜",
+    "tab.daily": "蜜桃社畜打卡鐘",
+    "tab.progress": "桃逃圖鑑",
+    "hero.eyebrow": "🍑 非官方玩家攻略 · 圖鑑 · 小工具 · 可自定義",
+    "hero.title1": "星布谷地",
+    "hero.lead": "把食譜、友鄰、生物、花卉、樹木、家具、穿搭、兌換碼與每日清單通通收進同一個抽屜：可搜尋、可篩選、可備料計算，也能隨手新增自己的圖鑑筆記。以遊戲內正式資料與公開測試整理為準；所有進度只存在你的瀏覽器。",
+    "guide.h2": "🍑 本該桃過的坑",
+    "guide.sub": "· 前七天、抓蟹與避坑",
+    "recipes.h2": "👨‍🍳 桃醉大廚神",
+    "recipes.sub": "· 🍲 食譜查詢",
+    "achievements.h2": "🎫 桃李滿門榮譽榜",
+    "creatures.h2": "🦋 荒野大桃殺",
+    "gifts.h2": "💌 桃好全星系NPC",
+    "events.h2": "🎊 過期就爛限時活動",
+    "codes.h2": "🎟️ 多汁禮包碼",
+    "plants.h2": "🌱 桃心桃肺種花草",
+    "wiki.h2": "📖 桃空心思百科",
+    "islets.h2": "🪐 桃逛星嶼",
+    "furniture.h2": "🪑 桃冶性情裝潢",
+    "outfits.h2": "👗 桃氣滿分穿搭",
+    "ingredients.h2": "🧺 桃之助找食材",
+    "shops.h2": "🏪 桃價還價雜貨鋪",
+    "daily.h2": "📝 蜜桃社畜打卡鐘",
+    "progress.h2": "🏆 桃逃圖鑑",
+    "ui.all": "全部",
+    "ui.searchRecipe": "搜尋料理名稱或材料，例如：番茄、蛋糕、龍蝦",
+    "ui.searchCreature": "搜尋生物名稱或遊戲編號（例如：095、95、翻車魨）",
+    "ui.searchAchieve": "搜尋成就、稱號、足跡或獎勵…",
     "ui.recipesCount": "共 {n} 道料理",
     "ui.achieveCount": "共 {n} 項",
+    "ui.creatureCount": "共 {n} 筆",
     "ui.prepTitle": "🧺 烹飪備料計算機",
     "ui.prepClear": "清空備料",
-    "ui.prepHint": "點卡片「＋備料」即可加入烹飪備料計算機",
     "ui.prepAdd": "＋ 備料",
-    "ui.stamRestore": "恢復體力",
+    "ui.stam": "恢復體力",
     "ui.cookLv": "廚藝等級",
     "ui.flavor": "調味",
     "ui.mats": "所需材料",
@@ -929,26 +77,95 @@ var UI_EXTRA = {
     "ui.desc": "描述",
     "ui.cond": "取得條件",
     "ui.reward": "獎勵",
-    "ui.pending": "待補充",
+    "ui.pending": "資料待補充",
+    "ui.loc": "出沒地點",
+    "ui.timeWeather": "時段／天氣",
+    "ui.size": "體長",
     "ui.fabJump": "快速跳頁",
     "ui.fabTop": "回到頂部",
-    "ui.searchRecipe": "搜尋料理名稱或材料，例如：番茄、蛋糕、龍蝦",
-    "ui.searchCreature": "搜尋生物名稱或遊戲編號（例如：095、95、翻車魨、Blue Crab）",
-    "ui.searchAchieve": "搜尋成就、稱號、足跡或獎勵…",
-    "ui.all": "全部",
+    "ui.fabSheetTitle": "🧭 快速切換分頁",
+    "ui.close": "關閉",
     "ui.clearFilters": "↺ 清空所有已選標籤",
-    "recipes.h2": "👨‍🍳 桃醉大廚神 · 食譜查詢",
-    "achievements.h2": "🎫 桃李滿門榮譽榜 · 成就與稱號",
-    "achievements.lead": "稱號分前綴／後綴；可依足跡分類與關鍵字篩選。"
+    "type.fish": "魚類",
+    "type.insect": "昆蟲",
+    "type.sea": "趕海生物",
+    "season.spring": "春季",
+    "season.summer": "夏季",
+    "season.autumn": "秋季",
+    "season.winter": "冬季",
+    "season.all": "全年",
+    "time.day": "白天",
+    "time.night": "夜晚",
+    "time.all": "全天",
+    "weather.any": "任意天氣",
+    "weather.rain": "雨天",
+    "weather.snow": "下雪",
+    "npc.loves": "喜愛（+300%）",
+    "npc.likes": "好感（+200%）",
+    "npc.hates": "反感",
+    "npc.normal": "平常推薦",
+    "npc.quote": "送禮提醒",
+    "npc.job": "職業",
+    "npc.birthday": "生日"
   },
   "zh-CN": {
+    "brand.name": "有毒多汁水蜜桃的星布谷地攻略",
+    "search.ph": "全站搜索：食谱、生物、家具、穿搭…",
+    "btn.add": "➕ 新增图鉴",
+    "btn.bottomAdd": "➕ 偷塞新桃桃图鉴",
+    "btn.theme": "🌙 黑夜紫模式",
+    "btn.theme.light": "☀️ 昼白紫模式",
+    "btn.backup": "备份进度",
+    "btn.restore": "还原进度",
+    "privacy.btn": "隐私声明",
+    "tab.guide": "本该桃过的坑",
+    "tab.events": "过期就烂限时活动",
+    "tab.codes": "多汁礼包码",
+    "tab.gifts": "桃好全星系NPC",
+    "tab.shops": "桃价还价杂货铺",
+    "tab.creatures": "荒野大桃杀",
+    "tab.plants": "桃心桃肺种花草",
+    "tab.recipes": "桃醉大厨神",
+    "tab.ingredients": "桃之助找食材",
+    "tab.wiki": "桃空心思百科",
+    "tab.islets": "桃逛星屿",
+    "tab.furniture": "桃冶性情装潢",
+    "tab.outfits": "桃气满分穿搭",
+    "tab.achievements": "桃李满门荣誉榜",
+    "tab.daily": "蜜桃社畜打卡钟",
+    "tab.progress": "桃逃图鉴",
+    "hero.eyebrow": "🍑 非官方玩家攻略 · 图鉴 · 小工具 · 可自定义",
+    "hero.title1": "星布谷地",
+    "hero.lead": "把食谱、友邻、生物、花卉、树木、家具、穿搭、兑换码与每日清单通通收进同一个抽屉：可搜索、可筛选、可备料计算，也能随手新增自己的图鉴笔记。以游戏内正式资料与公开测试整理为准；所有进度只存在你的浏览器。",
+    "guide.h2": "🍑 本该桃过的坑",
+    "guide.sub": "· 前七天、抓蟹与避坑",
+    "recipes.h2": "👨‍🍳 桃醉大厨神",
+    "recipes.sub": "· 🍲 食谱查询",
+    "achievements.h2": "🎫 桃李满门荣誉榜",
+    "creatures.h2": "🦋 荒野大桃杀",
+    "gifts.h2": "💌 桃好全星系NPC",
+    "events.h2": "🎊 过期就烂限时活动",
+    "codes.h2": "🎟️ 多汁礼包码",
+    "plants.h2": "🌱 桃心桃肺种花草",
+    "wiki.h2": "📖 桃空心思百科",
+    "islets.h2": "🪐 桃逛星屿",
+    "furniture.h2": "🪑 桃冶性情装潢",
+    "outfits.h2": "👗 桃气满分穿搭",
+    "ingredients.h2": "🧺 桃之助找食材",
+    "shops.h2": "🏪 桃价还价杂货铺",
+    "daily.h2": "📝 蜜桃社畜打卡钟",
+    "progress.h2": "🏆 桃逃图鉴",
+    "ui.all": "全部",
+    "ui.searchRecipe": "搜索料理名称或材料，例如：番茄、蛋糕、龙虾",
+    "ui.searchCreature": "搜索生物名称或游戏编号（例如：095、95、翻车鲀）",
+    "ui.searchAchieve": "搜索成就、称号、足迹或奖励…",
     "ui.recipesCount": "共 {n} 道料理",
     "ui.achieveCount": "共 {n} 项",
+    "ui.creatureCount": "共 {n} 笔",
     "ui.prepTitle": "🧺 烹饪备料计算器",
     "ui.prepClear": "清空备料",
-    "ui.prepHint": "点卡片「＋备料」即可加入烹饪备料计算器",
     "ui.prepAdd": "＋ 备料",
-    "ui.stamRestore": "恢复体力",
+    "ui.stam": "恢复体力",
     "ui.cookLv": "厨艺等级",
     "ui.flavor": "调味",
     "ui.mats": "所需材料",
@@ -957,86 +174,192 @@ var UI_EXTRA = {
     "ui.desc": "描述",
     "ui.cond": "取得条件",
     "ui.reward": "奖励",
-    "ui.pending": "待补充",
+    "ui.pending": "资料待补充",
+    "ui.loc": "出没地点",
+    "ui.timeWeather": "时段／天气",
+    "ui.size": "体长",
     "ui.fabJump": "快速跳页",
     "ui.fabTop": "回到顶部",
-    "ui.searchRecipe": "搜索料理名称或材料，例如：番茄、蛋糕、龙虾",
-    "ui.searchCreature": "搜索生物名称或游戏编号（例如：095、95、翻车鲀、Blue Crab）",
-    "ui.searchAchieve": "搜索成就、称号、足迹或奖励…",
-    "ui.all": "全部",
+    "ui.fabSheetTitle": "🧭 快速切换分页",
+    "ui.close": "关闭",
     "ui.clearFilters": "↺ 清空所有已选标签",
-    "recipes.h2": "👨‍🍳 桃醉大厨神 · 食谱查询",
-    "achievements.h2": "🎫 桃李满门荣誉榜 · 成就与称号",
-    "achievements.lead": "称号分前缀／后缀；可按足迹分类与关键字筛选。",
-    "tab.recipes": "桃醉大厨神",
-    "tab.achievements": "桃李满门荣誉榜",
-    "tab.creatures": "荒野大桃杀",
-    "tab.gifts": "桃好全星系NPC",
-    "tab.guide": "本该桃过的坑",
-    "tab.events": "过期就烂限时活动",
-    "tab.codes": "多汁礼包码",
-    "tab.shops": "桃价还价杂货铺",
-    "tab.plants": "桃心桃肺种花草",
-    "tab.furniture": "桃冶性情装潢",
-    "tab.outfits": "桃气满分穿搭",
-    "tab.ingredients": "桃之助找食材",
-    "tab.daily": "蜜桃社畜打卡钟",
-    "tab.progress": "桃逃图鉴",
-    "tab.islets": "桃逛星屿",
-    "tab.wiki": "桃空心思百科"
+    "type.fish": "鱼类",
+    "type.insect": "昆虫",
+    "type.sea": "赶海生物",
+    "season.spring": "春季",
+    "season.summer": "夏季",
+    "season.autumn": "秋季",
+    "season.winter": "冬季",
+    "season.all": "全年",
+    "time.day": "白天",
+    "time.night": "夜晚",
+    "time.all": "全天",
+    "weather.any": "任意天气",
+    "weather.rain": "雨天",
+    "weather.snow": "下雪",
+    "npc.loves": "喜爱（+300%）",
+    "npc.likes": "好感（+200%）",
+    "npc.hates": "反感",
+    "npc.normal": "平常推荐",
+    "npc.quote": "送礼提醒",
+    "npc.job": "职业",
+    "npc.birthday": "生日"
   },
   "en": {
+    "brand.name": "Juicy Peach's Petit Planet Guide",
+    "search.ph": "Search recipes, creatures, furniture, outfits…",
+    "btn.add": "➕ Add Entry",
+    "btn.bottomAdd": "➕ Add Custom Entry",
+    "btn.theme": "🌙 Dark Purple Mode",
+    "btn.theme.light": "☀️ Light Mode",
+    "btn.backup": "Backup Progress",
+    "btn.restore": "Restore Progress",
+    "privacy.btn": "Privacy",
+    "tab.guide": "Beginner Tips",
+    "tab.events": "Limited Events",
+    "tab.codes": "Gift Codes",
+    "tab.gifts": "Neighbors",
+    "tab.shops": "Shops",
+    "tab.creatures": "Creature Dex",
+    "tab.plants": "Plants",
+    "tab.recipes": "Recipes",
+    "tab.ingredients": "Ingredients",
+    "tab.wiki": "Wiki",
+    "tab.islets": "Islets",
+    "tab.furniture": "Furniture",
+    "tab.outfits": "Outfits",
+    "tab.achievements": "Achievements",
+    "tab.daily": "Daily Checklist",
+    "tab.progress": "Collection",
+    "hero.eyebrow": "🍑 Unofficial player guide · Dex · Tools · Custom notes",
+    "hero.title1": "Petit Planet",
+    "hero.lead": "Recipes, neighbors, creatures, flowers, trees, furniture, outfits, gift codes and daily checklists in one place. Search, filter, prep ingredients, and keep notes. Progress is saved only in your browser.",
+    "guide.h2": "🍑 Beginner Tips",
+    "guide.sub": "· First 7 days & crab tips",
+    "recipes.h2": "👨‍🍳 Recipes",
+    "recipes.sub": "· Dish lookup",
+    "achievements.h2": "🎫 Achievements & Titles",
+    "creatures.h2": "🦋 Creature Dex",
+    "gifts.h2": "💌 Neighbors",
+    "events.h2": "🎊 Limited Events",
+    "codes.h2": "🎟️ Gift Codes",
+    "plants.h2": "🌱 Plants",
+    "wiki.h2": "📖 Wiki",
+    "islets.h2": "🪐 Islets",
+    "furniture.h2": "🪑 Furniture",
+    "outfits.h2": "👗 Outfits",
+    "ingredients.h2": "🧺 Ingredients",
+    "shops.h2": "🏪 Shops",
+    "daily.h2": "📝 Daily Checklist",
+    "progress.h2": "🏆 Collection",
+    "ui.all": "All",
+    "ui.searchRecipe": "Search dish or ingredient, e.g. tomato, cake, lobster",
+    "ui.searchCreature": "Search name or dex No. (e.g. 095)",
+    "ui.searchAchieve": "Search achievement, title, footprint or reward…",
     "ui.recipesCount": "{n} recipes",
     "ui.achieveCount": "{n} items",
+    "ui.creatureCount": "{n} entries",
     "ui.prepTitle": "🧺 Cooking Prep Calculator",
     "ui.prepClear": "Clear Prep",
-    "ui.prepHint": "Tap “+ Prep” on a card to add ingredients",
     "ui.prepAdd": "+ Prep",
-    "ui.stamRestore": "Stamina",
+    "ui.stam": "Stamina Restore",
     "ui.cookLv": "Cooking Lv.",
     "ui.flavor": "Flavor",
     "ui.mats": "Ingredients",
     "ui.effect": "Effect",
-    "ui.obtain": "Unlock",
+    "ui.obtain": "How to Unlock",
     "ui.desc": "Description",
     "ui.cond": "Condition",
     "ui.reward": "Reward",
-    "ui.pending": "TBA",
+    "ui.pending": "Data pending",
+    "ui.loc": "Location",
+    "ui.timeWeather": "Time / Weather",
+    "ui.size": "Size",
     "ui.fabJump": "Quick Jump",
-    "ui.fabTop": "Top",
-    "ui.searchRecipe": "Search dish or ingredient, e.g. tomato, cake, lobster",
-    "ui.searchCreature": "Search name or dex No. (e.g. 095, Blue Crab)",
-    "ui.searchAchieve": "Search achievement, title, footprint or reward…",
-    "ui.all": "All",
+    "ui.fabTop": "Back to Top",
+    "ui.fabSheetTitle": "🧭 Switch Tab",
+    "ui.close": "Close",
     "ui.clearFilters": "↺ Clear filters",
-    "recipes.h2": "👨‍🍳 Recipes",
-    "achievements.h2": "🎫 Achievements & Titles",
-    "achievements.lead": "Titles use prefix/suffix; filter by footprint category or keyword.",
-    "tab.recipes": "Recipes",
-    "tab.achievements": "Achievements",
-    "tab.creatures": "Creatures",
-    "tab.gifts": "Neighbors",
-    "tab.guide": "Beginner Tips",
-    "tab.events": "Events",
-    "tab.codes": "Gift Codes",
-    "tab.shops": "Shops",
-    "tab.plants": "Plants",
-    "tab.furniture": "Furniture",
-    "tab.outfits": "Outfits",
-    "tab.ingredients": "Ingredients",
-    "tab.daily": "Daily Checklist",
-    "tab.progress": "Collection",
-    "tab.islets": "Islets",
-    "tab.wiki": "Wiki"
+    "type.fish": "Fish",
+    "type.insect": "Insects",
+    "type.sea": "Shore Creatures",
+    "season.spring": "Spring",
+    "season.summer": "Summer",
+    "season.autumn": "Autumn",
+    "season.winter": "Winter",
+    "season.all": "All Year",
+    "time.day": "Day",
+    "time.night": "Night",
+    "time.all": "All Day",
+    "weather.any": "Any Weather",
+    "weather.rain": "Rain",
+    "weather.snow": "Snow",
+    "npc.loves": "Loved (+300%)",
+    "npc.likes": "Liked (+200%)",
+    "npc.hates": "Hated",
+    "npc.normal": "Daily picks",
+    "npc.quote": "Gift tips",
+    "npc.job": "Job",
+    "npc.birthday": "Birthday"
   },
   "ja": {
+    "brand.name": "ジューシーピーチのプチプラネット攻略",
+    "search.ph": "レシピ・生物・家具・ファッションを検索…",
+    "btn.add": "➕ 図鑑を追加",
+    "btn.bottomAdd": "➕ カスタム図鑑を追加",
+    "btn.theme": "🌙 ダークパープル",
+    "btn.theme.light": "☀️ ライトモード",
+    "btn.backup": "進捗をバックアップ",
+    "btn.restore": "進捗を復元",
+    "privacy.btn": "プライバシー",
+    "tab.guide": "初心者ガイド",
+    "tab.events": "期間限定イベント",
+    "tab.codes": "ギフトコード",
+    "tab.gifts": "隣人NPC",
+    "tab.shops": "ショップ",
+    "tab.creatures": "生物図鑑",
+    "tab.plants": "栽培",
+    "tab.recipes": "レシピ",
+    "tab.ingredients": "食材",
+    "tab.wiki": "百科",
+    "tab.islets": "星島",
+    "tab.furniture": "家具",
+    "tab.outfits": "ファッション",
+    "tab.achievements": "実績＆称号",
+    "tab.daily": "デイリー",
+    "tab.progress": "コレクション",
+    "hero.eyebrow": "🍑 非公式攻略 · 図鑑 · ツール · メモ対応",
+    "hero.title1": "プチプラネット",
+    "hero.lead": "レシピ、隣人、生物、花、木、家具、ファッション、ギフトコード、デイリーをひとつに。検索・絞り込み・材料計算・メモ対応。進捗はブラウザ内のみに保存されます。",
+    "guide.h2": "🍑 初心者ガイド",
+    "guide.sub": "· 最初の7日・カニ攻略",
+    "recipes.h2": "👨‍🍳 レシピ",
+    "recipes.sub": "· 料理検索",
+    "achievements.h2": "🎫 実績＆称号",
+    "creatures.h2": "🦋 生物図鑑",
+    "gifts.h2": "💌 隣人NPC",
+    "events.h2": "🎊 期間限定イベント",
+    "codes.h2": "🎟️ ギフトコード",
+    "plants.h2": "🌱 栽培",
+    "wiki.h2": "📖 百科",
+    "islets.h2": "🪐 星島",
+    "furniture.h2": "🪑 家具",
+    "outfits.h2": "👗 ファッション",
+    "ingredients.h2": "🧺 食材",
+    "shops.h2": "🏪 ショップ",
+    "daily.h2": "📝 デイリー",
+    "progress.h2": "🏆 コレクション",
+    "ui.all": "すべて",
+    "ui.searchRecipe": "料理名や材料で検索（例：トマト、ケーキ）",
+    "ui.searchCreature": "生物名や図鑑番号で検索（例：095）",
+    "ui.searchAchieve": "実績・称号・足跡・報酬で検索…",
     "ui.recipesCount": "全 {n} 種のレシピ",
     "ui.achieveCount": "全 {n} 件",
+    "ui.creatureCount": "全 {n} 件",
     "ui.prepTitle": "🧺 料理材料計算機",
     "ui.prepClear": "準備をクリア",
-    "ui.prepHint": "カードの「＋準備」で材料リストに追加",
     "ui.prepAdd": "＋ 準備",
-    "ui.stamRestore": "スタミナ回復",
+    "ui.stam": "スタミナ回復",
     "ui.cookLv": "料理レベル",
     "ui.flavor": "味付け",
     "ui.mats": "材料",
@@ -1045,172 +368,991 @@ var UI_EXTRA = {
     "ui.desc": "説明",
     "ui.cond": "条件",
     "ui.reward": "報酬",
-    "ui.pending": "未記載",
+    "ui.pending": "データ未記載",
+    "ui.loc": "出現場所",
+    "ui.timeWeather": "時間帯／天気",
+    "ui.size": "体長",
     "ui.fabJump": "クイック移動",
     "ui.fabTop": "先頭へ",
-    "ui.searchRecipe": "料理名や材料で検索（例：トマト、ケーキ、ロブスター）",
-    "ui.searchCreature": "生物名や図鑑番号で検索（例：095、Blue Crab）",
-    "ui.searchAchieve": "実績・称号・足跡・報酬で検索…",
-    "ui.all": "すべて",
+    "ui.fabSheetTitle": "🧭 タブ切替",
+    "ui.close": "閉じる",
     "ui.clearFilters": "↺ フィルター解除",
-    "recipes.h2": "👨‍🍳 レシピ一覧",
-    "achievements.h2": "🎫 実績＆称号",
-    "achievements.lead": "称号は接頭／接尾に分類。足跡カテゴリやキーワードで絞り込み可能。",
-    "tab.recipes": "レシピ",
-    "tab.achievements": "実績＆称号",
-    "tab.creatures": "生物図鑑",
-    "tab.gifts": "隣人NPC",
-    "tab.guide": "初心者ガイド",
-    "tab.events": "イベント",
-    "tab.codes": "ギフトコード",
-    "tab.shops": "ショップ",
-    "tab.plants": "栽培",
-    "tab.furniture": "家具",
-    "tab.outfits": "ファッション",
-    "tab.ingredients": "食材",
-    "tab.daily": "デイリー",
-    "tab.progress": "コレクション",
-    "tab.islets": "星島",
-    "tab.wiki": "百科"
+    "type.fish": "魚類",
+    "type.insect": "昆虫",
+    "type.sea": "潮干狩り生物",
+    "season.spring": "春",
+    "season.summer": "夏",
+    "season.autumn": "秋",
+    "season.winter": "冬",
+    "season.all": "通年",
+    "time.day": "昼間",
+    "time.night": "夜間",
+    "time.all": "終日",
+    "weather.any": "天気不問",
+    "weather.rain": "雨",
+    "weather.snow": "雪",
+    "npc.loves": "大好き（+300%）",
+    "npc.likes": "好き（+200%）",
+    "npc.hates": "嫌い",
+    "npc.normal": "日常おすすめ",
+    "npc.quote": "ギフトのヒント",
+    "npc.job": "職業",
+    "npc.birthday": "誕生日"
+  }
+};
+var NPCS = {
+  "蠻蠻": {
+    "name": {
+      "zh-TW": "蠻蠻",
+      "zh-CN": "蛮蛮",
+      "en": "Manman",
+      "ja": "マンマン"
+    },
+    "job": {
+      "zh-TW": "武打演員",
+      "zh-CN": "武打演员",
+      "en": "Action Actor",
+      "ja": "アクション俳優"
+    },
+    "birthday": {
+      "zh-TW": "2月22日",
+      "zh-CN": "2月22日",
+      "en": "Feb 22",
+      "ja": "2月22日"
+    },
+    "loves": {
+      "zh-TW": "桃林俠風木人樁、桃林俠風梅花樁、專業放映機",
+      "zh-CN": "桃林侠风木人桩、桃林侠风梅花桩、专业放映机",
+      "en": "Peach Forest Training Dummies, Professional Projector",
+      "ja": "桃林の木人椿・梅の木人椿、プロ映写機"
+    },
+    "likes": {
+      "zh-TW": "黑色、白色、含水果、拖鞋",
+      "zh-CN": "黑色、白色、含水果、拖鞋",
+      "en": "Black, White, Fruit dishes, Slippers",
+      "ja": "黒・白、果物入り料理、スリッパ"
+    },
+    "hates": {
+      "zh-TW": "淺黃資源回收箱、辣椒",
+      "zh-CN": "浅黄资源回收箱、辣椒",
+      "en": "Pale-yellow recycling bins, Chili",
+      "ja": "薄い黄色の資源回収箱、唐辛子"
+    },
+    "normal": {
+      "zh-TW": "含水果料理（水果茶／水果點心）、拖鞋、黑白配色服飾或家具。",
+      "zh-CN": "含水果料理（水果茶／水果点心）、拖鞋、黑白配色服饰或家具。",
+      "en": "Fruit dishes (fruit tea/snacks), slippers, black-and-white outfits or furniture.",
+      "ja": "果物入り料理（フルーツティー／スイーツ）、スリッパ、白黒の服や家具。"
+    },
+    "quote": {
+      "zh-TW": "平時可送含水果的料理、拖鞋或黑白配色的服飾／家具；切記別送辣椒（她怕上火）。",
+      "zh-CN": "平时可送含水果的料理、拖鞋或黑白配色的服饰／家具；切记别送辣椒（她怕上火）。",
+      "en": "Gift fruit dishes, slippers, or black-and-white outfits/furniture. Never gift chili—she hates the heat.",
+      "ja": "果物入り料理、スリッパ、白黒の服や家具がおすすめ。唐辛子は絶対に贈らないこと。"
+    }
+  },
+  "綿朵莉": {
+    "name": {
+      "zh-TW": "綿朵莉",
+      "zh-CN": "绵朵莉",
+      "en": "Miandoli",
+      "ja": "ミアンドリ"
+    },
+    "job": {
+      "zh-TW": "玩偶設計師",
+      "zh-CN": "玩偶设计师",
+      "en": "Doll Designer",
+      "ja": "ぬいぐるみデザイナー"
+    },
+    "birthday": {
+      "zh-TW": "7月5日",
+      "zh-CN": "7月5日",
+      "en": "Jul 5",
+      "ja": "7月5日"
+    },
+    "loves": {
+      "zh-TW": "雜草、眠月睡袍、雲朵小餅乾、絨毛天空玩偶",
+      "zh-CN": "杂草、眠月睡袍、云朵小饼干、绒毛天空玩偶",
+      "en": "Weeds, Moonlight Robe, Cloud Cookies, Fluffy Sky Plush",
+      "ja": "雑草、眠月の寝間着、雲クッキー、ふわふわ空のぬいぐるみ"
+    },
+    "likes": {
+      "zh-TW": "玩偶、藍色、白色、連身裙、含番茄、鮮花",
+      "zh-CN": "玩偶、蓝色、白色、连身裙、含番茄、鲜花",
+      "en": "Plushies, Blue, White, Dresses, Tomato dishes, Flowers",
+      "ja": "ぬいぐるみ、青・白、ワンピース、トマト料理、花"
+    },
+    "hates": {
+      "zh-TW": "金屬、海岸生物、含海鮮",
+      "zh-CN": "金属、海岸生物、含海鲜",
+      "en": "Metal, Shore creatures, Seafood dishes",
+      "ja": "金属、海岸生物、海鮮料理"
+    },
+    "normal": {
+      "zh-TW": "雜草（直接拔，300%）、藍／白色鮮花、含番茄料理。",
+      "zh-CN": "杂草（直接拔，300%）、蓝／白色鲜花、含番茄料理。",
+      "en": "Weeds (pick them, 300%), blue/white flowers, tomato dishes.",
+      "ja": "雑草（抜くだけで300%）、青／白の花、トマト料理。"
+    },
+    "quote": {
+      "zh-TW": "最省心！直接拔一根雜草就是指定喜愛（300%）；也可送藍／白色鮮花或含番茄的料理。怕金屬（靜電）。",
+      "zh-CN": "最省心！直接拔一根杂草就是指定喜爱（300%）；也可送蓝／白色鲜花或含番茄的料理。怕金属（静电）。",
+      "en": "Easiest gift: pull a weed for 300% love. Blue/white flowers or tomato dishes also work. Avoid metal (static).",
+      "ja": "雑草を抜くだけで大好き（300%）。青／白の花やトマト料理も◎。金属は静電気で苦手。"
+    }
+  },
+  "熱貝爾": {
+    "name": {
+      "zh-TW": "熱貝爾",
+      "zh-CN": "热贝尔",
+      "en": "Reber",
+      "ja": "レバール"
+    },
+    "job": {
+      "zh-TW": "寶石小匠",
+      "zh-CN": "宝石小匠",
+      "en": "Gem Crafter",
+      "ja": "宝石職人"
+    },
+    "birthday": {
+      "zh-TW": "2月9日",
+      "zh-CN": "2月9日",
+      "en": "Feb 9",
+      "ja": "2月9日"
+    },
+    "loves": {
+      "zh-TW": "流金石、轟炸大菇肉",
+      "zh-CN": "流金石、轰炸大菇肉",
+      "en": "Flowstone, Bomb Mushroom Meat",
+      "ja": "流金石、爆撃大キノコ肉"
+    },
+    "likes": {
+      "zh-TW": "綠色、石製、青色、葷菜、冰箱",
+      "zh-CN": "绿色、石制、青色、荤菜、冰箱",
+      "en": "Green, Stone items, Cyan, Meat dishes, Fridge",
+      "ja": "緑、石製、青緑、肉料理、冷蔵庫"
+    },
+    "hates": {
+      "zh-TW": "素菜、優雅復古、塑膠",
+      "zh-CN": "素菜、优雅复古、塑料",
+      "en": "Veggie dishes, Elegant vintage, Plastic",
+      "ja": "野菜料理、優雅レトロ、プラスチック"
+    },
+    "normal": {
+      "zh-TW": "流金石（挖礦，300%）、各類葷菜、石製／綠青色物件。",
+      "zh-CN": "流金石（挖矿，300%）、各类荤菜、石制／绿青色物件。",
+      "en": "Flowstone from mining (300%), meat dishes, stone/green-cyan items.",
+      "ja": "採掘の流金石（300%）、肉料理、石製／緑青のアイテム。"
+    },
+    "quote": {
+      "zh-TW": "挖礦產出的流金石直接命中喜愛（300%）；平時送各類葷菜或石製／綠青色物件都很穩，千萬別送素菜。",
+      "zh-CN": "挖矿产出的流金石直接命中喜爱（300%）；平时送各类荤菜或石制／绿青色物件都很稳，千万别送素菜。",
+      "en": "Flowstone from mining hits 300% love. Meat dishes or stone/green items are safe. Never gift veggie dishes.",
+      "ja": "採掘で手に入る流金石は大好き（300%）。肉料理や石製アイテムも安定。野菜料理は厳禁。"
+    }
+  },
+  "伊佐奇": {
+    "name": {
+      "zh-TW": "伊佐奇",
+      "zh-CN": "伊佐奇",
+      "en": "Izaki",
+      "ja": "イザキ"
+    },
+    "job": {
+      "zh-TW": "斗蟲訓練師",
+      "zh-CN": "斗虫训练师",
+      "en": "Bug Battler",
+      "ja": "虫バトルトレーナー"
+    },
+    "birthday": {
+      "zh-TW": "7月22日",
+      "zh-CN": "7月22日",
+      "en": "Jul 22",
+      "ja": "7月22日"
+    },
+    "loves": {
+      "zh-TW": "獨角仙、野趣犬屋、黃金大兜丸雕像、獨角仙米麵包",
+      "zh-CN": "独角仙、野趣犬屋、黄金大兜丸雕像、独角仙米面包",
+      "en": "Rhinoceros beetle, Rustic Doghouse, Golden Beetle Statue, Beetle Rice Bread",
+      "ja": "カブトムシ、野趣の犬小屋、黄金カブト像、カブト米パン"
+    },
+    "likes": {
+      "zh-TW": "甲蟲、黃色、戶外布置、運動冒險、木製",
+      "zh-CN": "甲虫、黄色、户外布置、运动冒险、木制",
+      "en": "Beetles, Yellow, Outdoor decor, Sporty adventure, Wood",
+      "ja": "甲虫、黄色、アウトドア装飾、スポーツ冒険、木製"
+    },
+    "hates": {
+      "zh-TW": "水生生物（魚類）、優雅復古",
+      "zh-CN": "水生生物（鱼类）、优雅复古",
+      "en": "Aquatic creatures (fish), Elegant vintage",
+      "ja": "水生生物（魚類）、優雅レトロ"
+    },
+    "normal": {
+      "zh-TW": "獨角仙（捕蟲，300%）、任意甲蟲、黃色鮮花。",
+      "zh-CN": "独角仙（捕虫，300%）、任意甲虫、黄色鲜花。",
+      "en": "Rhinoceros beetle from bug catching (300%), any beetle, yellow flowers.",
+      "ja": "カブトムシ（虫取り、300%）、任意の甲虫、黄色い花。"
+    },
+    "quote": {
+      "zh-TW": "捕蟲抓獨角仙即為喜愛（300%），其他任意甲蟲或黃色鮮花也有 200% 好感；嚴禁送魚！",
+      "zh-CN": "捕虫抓独角仙即为喜爱（300%），其他任意甲虫或黄色鲜花也有 200% 好感；严禁送鱼！",
+      "en": "Catch a rhinoceros beetle for 300% love. Any beetle or yellow flowers give 200%. Never gift fish!",
+      "ja": "カブトムシを捕まえると大好き（300%）。他の甲虫や黄色い花も200%。魚は絶対に贈らない！"
+    }
+  },
+  "雲果": {
+    "name": {
+      "zh-TW": "雲果",
+      "zh-CN": "云果",
+      "en": "Yunguo",
+      "ja": "ユングオ"
+    },
+    "job": {
+      "zh-TW": "種植家",
+      "zh-CN": "种植家",
+      "en": "Planter",
+      "ja": "栽培家"
+    },
+    "birthday": {
+      "zh-TW": "9月19日",
+      "zh-CN": "9月19日",
+      "en": "Sep 19",
+      "ja": "9月19日"
+    },
+    "loves": {
+      "zh-TW": "外婆菜飯、竹香蘋果冰、蘋果、竹子",
+      "zh-CN": "外婆菜饭、竹香苹果冰、苹果、竹子",
+      "en": "Grandma's Veggie Rice, Bamboo Apple Ice, Apples, Bamboo",
+      "ja": "おばあちゃんの菜飯、竹香リンゴアイス、リンゴ、竹"
+    },
+    "likes": {
+      "zh-TW": "農牧裝飾、綠色、紅色、肥料、竹製、神祕料理",
+      "zh-CN": "农牧装饰、绿色、红色、肥料、竹制、神秘料理",
+      "en": "Farm decor, Green, Red, Fertilizer, Bamboo items, Mystery dishes",
+      "ja": "農牧装飾、緑・赤、肥料、竹製、神秘料理"
+    },
+    "hates": {
+      "zh-TW": "黑色、塑膠",
+      "zh-CN": "黑色、塑料",
+      "en": "Black, Plastic",
+      "ja": "黒、プラスチック"
+    },
+    "normal": {
+      "zh-TW": "蘋果、竹子（採集，300%）、神祕料理、肥料。",
+      "zh-CN": "苹果、竹子（采集，300%）、神秘料理、肥料。",
+      "en": "Apples, bamboo (forage, 300%), mystery dishes, fertilizer.",
+      "ja": "リンゴ・竹（採集で300%）、神秘料理、肥料。"
+    },
+    "quote": {
+      "zh-TW": "超好養！直接摘蘋果或砍竹子就是喜愛（300%）；烹飪失敗做出的神祕料理和肥料她都很喜歡，別直接丟掉。",
+      "zh-CN": "超好养！直接摘苹果或砍竹子就是喜爱（300%）；烹饪失败做出的神秘料理和肥料她都很喜欢，别直接丢掉。",
+      "en": "Easy to please: pick apples or chop bamboo for 300%. Failed mystery dishes and fertilizer are welcome—don't trash them.",
+      "ja": "リンゴを摘むか竹を切るだけで大好き（300%）。失敗した神秘料理や肥料も喜ぶので捨てないこと。"
+    }
+  },
+  "多傑朗": {
+    "name": {
+      "zh-TW": "多傑朗",
+      "zh-CN": "多杰朗",
+      "en": "Duojierrang",
+      "ja": "ドジェラン"
+    },
+    "job": {
+      "zh-TW": "制帽師",
+      "zh-CN": "制帽师",
+      "en": "Hat Maker",
+      "ja": "帽子職人"
+    },
+    "birthday": {
+      "zh-TW": "5月2日",
+      "zh-CN": "5月2日",
+      "en": "May 2",
+      "ja": "5月2日"
+    },
+    "loves": {
+      "zh-TW": "冬蟲夏草煲、牧流雲製帽箱",
+      "zh-CN": "冬虫夏草煲、牧流云制帽箱",
+      "en": "Cordyceps Stew, Cloud Hatbox",
+      "ja": "冬虫夏草鍋、牧流雲の帽子箱"
+    },
+    "likes": {
+      "zh-TW": "紅色、橘色、浪漫幻想、藤草、含海鮮、燒烤、帽子",
+      "zh-CN": "红色、橘色、浪漫幻想、藤草、含海鲜、烧烤、帽子",
+      "en": "Red, Orange, Romantic fantasy, Rattan, Seafood, BBQ, Hats",
+      "ja": "赤・オレンジ、ロマン幻想、籐、海鮮、BBQ、帽子"
+    },
+    "hates": {
+      "zh-TW": "甲蟲、金屬",
+      "zh-CN": "甲虫、金属",
+      "en": "Beetles, Metal",
+      "ja": "甲虫、金属"
+    },
+    "normal": {
+      "zh-TW": "燒烤料理、含海鮮料理、紅／橘色鮮花、帽子。",
+      "zh-CN": "烧烤料理、含海鲜料理、红／橘色鲜花、帽子。",
+      "en": "BBQ dishes, seafood dishes, red/orange flowers, hats.",
+      "ja": "BBQ料理、海鮮料理、赤／オレンジの花、帽子。"
+    },
+    "quote": {
+      "zh-TW": "平時可送燒烤類料理、含海鮮料理、紅／橘色鮮花或帽子；注意他非常怕甲蟲（與伊佐奇正好相反）。",
+      "zh-CN": "平时可送烧烤类料理、含海鲜料理、红／橘色鲜花或帽子；注意他非常怕甲虫（与伊佐奇正好相反）。",
+      "en": "Gift BBQ, seafood, red/orange flowers, or hats. He hates beetles (opposite of Izaki).",
+      "ja": "BBQ・海鮮・赤／オレンジの花・帽子がおすすめ。甲虫は大の苦手（イザキとは正反対）。"
+    }
+  },
+  "薩飛里": {
+    "name": {
+      "zh-TW": "薩飛里",
+      "zh-CN": "萨飞里",
+      "en": "Safiri",
+      "ja": "サフィリ"
+    },
+    "job": {
+      "zh-TW": "探險向導",
+      "zh-CN": "探险向导",
+      "en": "Exploration Guide",
+      "ja": "探検ガイド"
+    },
+    "birthday": {
+      "zh-TW": "8月8日",
+      "zh-CN": "8月8日",
+      "en": "Aug 8",
+      "ja": "8月8日"
+    },
+    "loves": {
+      "zh-TW": "拾穗麥草堆、黃花仙人球盆栽、手作虎斑貓玩偶、驕陽橙運動鞋、落日原風滾草",
+      "zh-CN": "拾穗麦草堆、黄花仙人球盆栽、手作虎斑猫玩偶、骄阳橙运动鞋、落日原风滚草",
+      "en": "Wheat Straw Stack, Yellow Cactus Pot, Handmade Tabby Plush, Sunset Orange Sneakers, Prairie Tumbleweed",
+      "ja": "麦わら山、黄花サボテン鉢、手づくりトラ猫ぬい、驕陽オレンジスニーカー、落日のタンブルウィード"
+    },
+    "likes": {
+      "zh-TW": "燒烤、棕色、藤草",
+      "zh-CN": "烧烤、棕色、藤草",
+      "en": "BBQ, Brown, Rattan",
+      "ja": "BBQ、茶色、籐"
+    },
+    "hates": {
+      "zh-TW": "果蔬沙拉、浴缸、飲品",
+      "zh-CN": "果蔬沙拉、浴缸、饮品",
+      "en": "Fruit-veggie salad, Bathtub, Drinks",
+      "ja": "野菜フルーツサラダ、浴槽、飲み物"
+    },
+    "normal": {
+      "zh-TW": "燒烤料理（如烤魚）、藤草／棕色家具與物件。",
+      "zh-CN": "烧烤料理（如烤鱼）、藤草／棕色家具与物件。",
+      "en": "BBQ dishes (e.g. grilled fish), rattan/brown furniture and items.",
+      "ja": "BBQ料理（焼き魚など）、籐／茶色の家具・アイテム。"
+    },
+    "quote": {
+      "zh-TW": "日常推薦送各類燒烤料理或藤草／棕色家具與物件；別送飲料、浴缸與果蔬沙拉。",
+      "zh-CN": "日常推荐送各类烧烤料理或藤草／棕色家具与物件；别送饮料、浴缸与果蔬沙拉。",
+      "en": "Daily picks: BBQ dishes or rattan/brown furniture. Avoid drinks, bathtubs, and fruit-veggie salads.",
+      "ja": "日常はBBQや籐／茶色家具がおすすめ。飲み物・浴槽・サラダは避ける。"
+    }
+  },
+  "哈佩諾": {
+    "name": {
+      "zh-TW": "哈佩諾",
+      "zh-CN": "哈佩诺",
+      "en": "Hapeno",
+      "ja": "ハペノ"
+    },
+    "job": {
+      "zh-TW": "星海巡查員",
+      "zh-CN": "星海巡查员",
+      "en": "Star-Sea Patrol",
+      "ja": "星海巡查員"
+    },
+    "birthday": {
+      "zh-TW": "12月7日",
+      "zh-CN": "12月7日",
+      "en": "Dec 7",
+      "ja": "12月7日"
+    },
+    "loves": {
+      "zh-TW": "泊光啟航氛圍燈、卡拉紅醬燉肉、泊光充能書櫃、有電充電樁",
+      "zh-CN": "泊光启航氛围灯、卡拉红酱炖肉、泊光充能书柜、有电充电桩",
+      "en": "Docklight Atmosphere Lamp, Kara Red Sauce Stew, Docklight Charging Bookshelf, Power Charging Post",
+      "ja": "泊光の雰囲気ランプ、カラ赤ソース煮込み、泊光充電書棚、給電スタンド"
+    },
+    "likes": {
+      "zh-TW": "彩色、燉煮料理、木製、眼鏡",
+      "zh-CN": "彩色、炖煮料理、木制、眼镜",
+      "en": "Colorful items, Stews, Wood, Glasses",
+      "ja": "カラフル、煮込み料理、木製、眼鏡"
+    },
+    "hates": {
+      "zh-TW": "筆記型電腦、玻璃",
+      "zh-CN": "笔记本电脑、玻璃",
+      "en": "Laptops, Glass",
+      "ja": "ノートPC、ガラス"
+    },
+    "normal": {
+      "zh-TW": "卡拉紅醬燉肉（300%）、任意燉煮料理、彩色鮮花、木製物品。",
+      "zh-CN": "卡拉红酱炖肉（300%）、任意炖煮料理、彩色鲜花、木制物品。",
+      "en": "Kara Red Sauce Stew (300%), any stew, colorful flowers, wood items.",
+      "ja": "カラ赤ソース煮込み（300%）、任意の煮込み、色とりどりの花、木製品。"
+    },
+    "quote": {
+      "zh-TW": "可烹飪卡拉紅醬燉肉（300%）或其他任意燉煮料理（200%），也喜歡彩色鮮花／服飾與木製物品；切記避開玻璃材質與筆電。",
+      "zh-CN": "可烹饪卡拉红酱炖肉（300%）或其他任意炖煮料理（200%），也喜欢彩色鲜花／服饰与木制物品；切记避开玻璃材质与笔电。",
+      "en": "Cook Kara Red Sauce Stew (300%) or any stew (200%). Colorful flowers and wood items work. Avoid glass and laptops.",
+      "ja": "カラ赤ソース煮込み（300%）や任意の煮込み（200%）が有効。色とりどりの花や木製品も◎。ガラスとノートPCは避ける。"
+    }
+  },
+  "緹卡": {
+    "name": {
+      "zh-TW": "緹卡",
+      "zh-CN": "缇卡",
+      "en": "Tika",
+      "ja": "ティカ"
+    },
+    "job": {
+      "zh-TW": "農學生",
+      "zh-CN": "农学生",
+      "en": "Agri Student",
+      "ja": "農学生"
+    },
+    "birthday": {
+      "zh-TW": "8月16日",
+      "zh-CN": "8月16日",
+      "en": "Aug 16",
+      "ja": "8月16日"
+    },
+    "loves": {
+      "zh-TW": "酪梨、時尚黑貓眼墨鏡、百果甜甜圈、果果樂實驗箱",
+      "zh-CN": "酪梨、时尚黑猫眼墨镜、百果甜甜圈、果果乐实验箱",
+      "en": "Avocado, Fashion Black Cat-Eye Sunglasses, Fruit Donut, Fruit Lab Box",
+      "ja": "アボカド、黒猫目サングラス、百果ドーナツ、果果ラボ箱"
+    },
+    "likes": {
+      "zh-TW": "毛線、木製、綠色、水果、農牧裝飾、含水果",
+      "zh-CN": "毛线、木制、绿色、水果、农牧装饰、含水果",
+      "en": "Yarn, Wood, Green, Fruit, Farm decor, Fruit dishes",
+      "ja": "毛糸、木製、緑、果物、農牧装飾、果物入り料理"
+    },
+    "hates": {
+      "zh-TW": "雜草、學術用品",
+      "zh-CN": "杂草、学术用品",
+      "en": "Weeds, Academic supplies",
+      "ja": "雑草、学用品"
+    },
+    "normal": {
+      "zh-TW": "酪梨（300%）、任意水果、含水果料理。",
+      "zh-CN": "酪梨（300%）、任意水果、含水果料理。",
+      "en": "Avocado (300%), any fruit, fruit dishes.",
+      "ja": "アボカド（300%）、任意の果物、果物入り料理。"
+    },
+    "quote": {
+      "zh-TW": "直接送酪梨就是喜愛（300%）！其他任意水果或含水果料理也有 200% 好感。雖反感「學術用品」標籤，但指定喜愛果果樂實驗箱；千萬不要把雜草送給她。",
+      "zh-CN": "直接送酪梨就是喜爱（300%）！其他任意水果或含水果料理也有 200% 好感。虽反感「学术用品」标签，但指定喜爱果果乐实验箱；千万不要把杂草送给她。",
+      "en": "Avocado is 300% love! Any fruit or fruit dish gives 200%. She dislikes academic tags but loves the Fruit Lab Box. Never gift weeds.",
+      "ja": "アボカドは大好き（300%）！果物や果物入り料理も200%。学用品タグは苦手だが果果ラボ箱は好き。雑草は贈らないこと。"
+    }
+  },
+  "鶴玉": {
+    "name": {
+      "zh-TW": "鶴玉",
+      "zh-CN": "鹤玉",
+      "en": "Heyu",
+      "ja": "ヘギョク"
+    },
+    "job": {
+      "zh-TW": "温泉館老板",
+      "zh-CN": "温泉馆老板",
+      "en": "Hot Spring Host",
+      "ja": "温泉館の主人"
+    },
+    "birthday": {
+      "zh-TW": "2月15日",
+      "zh-CN": "2月15日",
+      "en": "Feb 15",
+      "ja": "2月15日"
+    },
+    "loves": {
+      "zh-TW": "鶴長生書法組、地三鮮、得閒茶爐、迎客松種子",
+      "zh-CN": "鹤长生书法组、地三鲜、得闲茶炉、迎客松种子",
+      "en": "Crane Calligraphy Set, Di San Xian, Leisure Tea Stove, Welcome Pine Seeds",
+      "ja": "鶴長生の書セット、地三鮮、閑の茶炉、迎客松の種"
+    },
+    "likes": {
+      "zh-TW": "白色、黑色、甜點、浴缸、水景",
+      "zh-CN": "白色、黑色、甜点、浴缸、水景",
+      "en": "White, Black, Desserts, Bathtub, Water features",
+      "ja": "白・黒、デザート、浴槽、水景"
+    },
+    "hates": {
+      "zh-TW": "葷菜",
+      "zh-CN": "荤菜",
+      "en": "Meat dishes",
+      "ja": "肉料理"
+    },
+    "normal": {
+      "zh-TW": "迎客松種子、地三鮮（300%）、甜點、白／黑色鮮花。",
+      "zh-CN": "迎客松种子、地三鲜（300%）、甜点、白／黑色鲜花。",
+      "en": "Welcome Pine seeds, Di San Xian (300%), desserts, white/black flowers.",
+      "ja": "迎客松の種、地三鮮（300%）、デザート、白／黒の花。"
+    },
+    "quote": {
+      "zh-TW": "直接送迎客松種子或烹飪地三鮮即可拿 300%；平時可送甜點或白／黑色鮮花與物件；吃素，切記別送葷菜。",
+      "zh-CN": "直接送迎客松种子或烹饪地三鲜即可拿 300%；平时可送甜点或白／黑色鲜花与物件；吃素，切记别送荤菜。",
+      "en": "Welcome Pine seeds or Di San Xian give 300%. Desserts or white/black flowers work daily. Vegetarian—never gift meat.",
+      "ja": "迎客松の種や地三鮮で300%。日常はデザートや白／黒の花。菜食主義なので肉は厳禁。"
+    }
+  },
+  "納蕾娜": {
+    "name": {
+      "zh-TW": "納蕾娜",
+      "zh-CN": "纳蕾娜",
+      "en": "Nalena",
+      "ja": "ナレーナ"
+    },
+    "job": {
+      "zh-TW": "譜曲師",
+      "zh-CN": "谱曲师",
+      "en": "Composer",
+      "ja": "作曲家"
+    },
+    "birthday": {
+      "zh-TW": "6月8日",
+      "zh-CN": "6月8日",
+      "en": "Jun 8",
+      "ja": "6月8日"
+    },
+    "loves": {
+      "zh-TW": "（遊戲內尚未公開）",
+      "zh-CN": "（游戏内尚未公开）",
+      "en": "(Not published in-game yet)",
+      "ja": "（ゲーム内未公開）"
+    },
+    "likes": {
+      "zh-TW": "（遊戲內尚未公開）",
+      "zh-CN": "（游戏内尚未公开）",
+      "en": "(Not published in-game yet)",
+      "ja": "（ゲーム内未公開）"
+    },
+    "hates": {
+      "zh-TW": "（遊戲內尚未公開）",
+      "zh-CN": "（游戏内尚未公开）",
+      "en": "(Not published in-game yet)",
+      "ja": "（ゲーム内未公開）"
+    },
+    "normal": {
+      "zh-TW": "遊戲內目前尚無公開送禮資料。",
+      "zh-CN": "游戏内目前尚无公开送礼资料。",
+      "en": "No public gift data is available in-game yet.",
+      "ja": "ゲーム内に公開されたギフトデータはまだありません。"
+    },
+    "quote": {
+      "zh-TW": "遊戲的送禮資料裡沒有納蕾娜，喜愛、好感、反感都還沒有資料。",
+      "zh-CN": "游戏的送礼资料里没有纳蕾娜，喜爱、好感、反感都还没有资料。",
+      "en": "Nalena is missing from the gift tables—love, like, and hate lists are empty for now.",
+      "ja": "ギフト表にナレーナの記載がなく、好き・嫌いのデータは未登録です。"
+    }
+  },
+  "幻雪": {
+    "name": {
+      "zh-TW": "幻雪",
+      "zh-CN": "幻雪",
+      "en": "Huanxue",
+      "ja": "ゲンセツ"
+    },
+    "job": {
+      "zh-TW": "神秘學研習生",
+      "zh-CN": "神秘学研习生",
+      "en": "Mystic Scholar",
+      "ja": "神秘学の研究生"
+    },
+    "birthday": {
+      "zh-TW": "9月9日",
+      "zh-CN": "9月9日",
+      "en": "Sep 9",
+      "ja": "9月9日"
+    },
+    "loves": {
+      "zh-TW": "（遊戲內尚未公開）",
+      "zh-CN": "（游戏内尚未公开）",
+      "en": "(Not published in-game yet)",
+      "ja": "（ゲーム内未公開）"
+    },
+    "likes": {
+      "zh-TW": "（遊戲內尚未公開）",
+      "zh-CN": "（游戏内尚未公开）",
+      "en": "(Not published in-game yet)",
+      "ja": "（ゲーム内未公開）"
+    },
+    "hates": {
+      "zh-TW": "（遊戲內尚未公開）",
+      "zh-CN": "（游戏内尚未公开）",
+      "en": "(Not published in-game yet)",
+      "ja": "（ゲーム内未公開）"
+    },
+    "normal": {
+      "zh-TW": "遊戲內目前尚無公開送禮資料。",
+      "zh-CN": "游戏内目前尚无公开送礼资料。",
+      "en": "No public gift data is available in-game yet.",
+      "ja": "ゲーム内に公開されたギフトデータはまだありません。"
+    },
+    "quote": {
+      "zh-TW": "遊戲的送禮資料裡沒有幻雪，喜愛、好感、反感都還沒有資料。",
+      "zh-CN": "游戏的送礼资料里没有幻雪，喜爱、好感、反感都还没有资料。",
+      "en": "Huanxue is missing from the gift tables—love, like, and hate lists are empty for now.",
+      "ja": "ギフト表にゲンセツの記載がなく、好き・嫌いのデータは未登録です。"
+    }
+  },
+  "莫白": {
+    "name": {
+      "zh-TW": "莫白",
+      "zh-CN": "莫白",
+      "en": "Mobai",
+      "ja": "モハク"
+    },
+    "job": {
+      "zh-TW": "生活協理員",
+      "zh-CN": "生活协理员",
+      "en": "Life Coordinator",
+      "ja": "生活コーディネーター"
+    },
+    "birthday": {
+      "zh-TW": "—",
+      "zh-CN": "—",
+      "en": "—",
+      "ja": "—"
+    },
+    "loves": {
+      "zh-TW": "待補充",
+      "zh-CN": "待补充",
+      "en": "TBA",
+      "ja": "未記載"
+    },
+    "likes": {
+      "zh-TW": "待補充",
+      "zh-CN": "待补充",
+      "en": "TBA",
+      "ja": "未記載"
+    },
+    "hates": {
+      "zh-TW": "待補充",
+      "zh-CN": "待补充",
+      "en": "TBA",
+      "ja": "未記載"
+    },
+    "normal": {
+      "zh-TW": "待補充",
+      "zh-CN": "待补充",
+      "en": "TBA",
+      "ja": "未記載"
+    },
+    "quote": {
+      "zh-TW": "星球生活協理員與友鄰調查員。",
+      "zh-CN": "星球生活协理员与友邻调查员。",
+      "en": "Planet life coordinator and neighbor investigator.",
+      "ja": "惑星の生活コーディネーター兼隣人調査員。"
+    }
+  },
+  "艾莎莎尼": {
+    "name": {
+      "zh-TW": "艾莎莎尼",
+      "zh-CN": "艾莎莎尼",
+      "en": "Aishashani",
+      "ja": "アイシャシャニ"
+    },
+    "job": {
+      "zh-TW": "星海飛車手",
+      "zh-CN": "星海飞车手",
+      "en": "Star-Sea Pilot",
+      "ja": "星海パイロット"
+    },
+    "birthday": {
+      "zh-TW": "—",
+      "zh-CN": "—",
+      "en": "—",
+      "ja": "—"
+    },
+    "loves": {
+      "zh-TW": "待補充",
+      "zh-CN": "待补充",
+      "en": "TBA",
+      "ja": "未記載"
+    },
+    "likes": {
+      "zh-TW": "待補充",
+      "zh-CN": "待补充",
+      "en": "TBA",
+      "ja": "未記載"
+    },
+    "hates": {
+      "zh-TW": "待補充",
+      "zh-CN": "待补充",
+      "en": "TBA",
+      "ja": "未記載"
+    },
+    "normal": {
+      "zh-TW": "待補充",
+      "zh-CN": "待补充",
+      "en": "TBA",
+      "ja": "未記載"
+    },
+    "quote": {
+      "zh-TW": "負責星海航行與星嶼探索接駁。",
+      "zh-CN": "负责星海航行与星屿探索接驳。",
+      "en": "Handles star-sea travel and islet exploration transfers.",
+      "ja": "星海航行と星島探索の送迎を担当。"
+    }
+  },
+  "格連": {
+    "name": {
+      "zh-TW": "格連",
+      "zh-CN": "格连",
+      "en": "Gelian",
+      "ja": "ゲリアン"
+    },
+    "job": {
+      "zh-TW": "商店老闆",
+      "zh-CN": "商店老板",
+      "en": "Shopkeeper",
+      "ja": "商店の店主"
+    },
+    "birthday": {
+      "zh-TW": "—",
+      "zh-CN": "—",
+      "en": "—",
+      "ja": "—"
+    },
+    "loves": {
+      "zh-TW": "待補充",
+      "zh-CN": "待补充",
+      "en": "TBA",
+      "ja": "未記載"
+    },
+    "likes": {
+      "zh-TW": "待補充",
+      "zh-CN": "待补充",
+      "en": "TBA",
+      "ja": "未記載"
+    },
+    "hates": {
+      "zh-TW": "待補充",
+      "zh-CN": "待补充",
+      "en": "TBA",
+      "ja": "未記載"
+    },
+    "normal": {
+      "zh-TW": "待補充",
+      "zh-CN": "待补充",
+      "en": "TBA",
+      "ja": "未記載"
+    },
+    "quote": {
+      "zh-TW": "經營格連商店，販售種子與日常道具。",
+      "zh-CN": "经营格连商店，贩售种子与日常道具。",
+      "en": "Runs Gelian Shop, selling seeds and daily supplies.",
+      "ja": "ゲリアン商店を経営し、種と日用品を販売。"
+    }
+  },
+  "墨爾斯": {
+    "name": {
+      "zh-TW": "墨爾斯",
+      "zh-CN": "墨尔斯",
+      "en": "Mors",
+      "ja": "モルス"
+    },
+    "job": {
+      "zh-TW": "生態學家",
+      "zh-CN": "生态学家",
+      "en": "Ecologist",
+      "ja": "生態学者"
+    },
+    "birthday": {
+      "zh-TW": "—",
+      "zh-CN": "—",
+      "en": "—",
+      "ja": "—"
+    },
+    "loves": {
+      "zh-TW": "待補充",
+      "zh-CN": "待补充",
+      "en": "TBA",
+      "ja": "未記載"
+    },
+    "likes": {
+      "zh-TW": "待補充",
+      "zh-CN": "待补充",
+      "en": "TBA",
+      "ja": "未記載"
+    },
+    "hates": {
+      "zh-TW": "待補充",
+      "zh-CN": "待补充",
+      "en": "TBA",
+      "ja": "未記載"
+    },
+    "normal": {
+      "zh-TW": "待補充",
+      "zh-CN": "待补充",
+      "en": "TBA",
+      "ja": "未記載"
+    },
+    "quote": {
+      "zh-TW": "負責萬象館生物捐贈與生態研究。",
+      "zh-CN": "负责万象馆生物捐赠与生态研究。",
+      "en": "Handles Myriad Hall creature donations and ecology research.",
+      "ja": "万象館の生物寄付と生態研究を担当。"
+    }
   }
 };
 
-function currentLang(){
-  try { return (typeof state !== "undefined" && state.lang) ? state.lang : "zh-TW"; } catch(e){ return "zh-TW"; }
-}
+["zh-TW","zh-CN","en","ja"].forEach(function(lang){
+  if (!global.I18N_DICT[lang]) global.I18N_DICT[lang] = {};
+  var pack = UI[lang] || {};
+  Object.keys(pack).forEach(function(k){ global.I18N_DICT[lang][k] = pack[k]; });
+});
 
-function t(key, fallback){
-  var lang = currentLang();
-  var pack = (typeof I18N !== "undefined" && I18N[lang]) ? I18N[lang] : {};
-  var extra = UI_EXTRA[lang] || {};
-  if (extra[key] != null) return extra[key];
-  if (pack[key] != null) return pack[key];
-  // phrase-as-key fallbacks
-  if (fallback != null && pack[fallback] != null) return pack[fallback];
-  if (fallback != null && extra[fallback] != null) return extra[fallback];
-  return fallback != null ? fallback : key;
-}
+global.I18N_NPC = NPCS;
 
-function tFmt(key, n, fallback){
-  var s = t(key, fallback || key);
-  return String(s).replace("{n}", String(n));
-}
-
-/** 將字串中的遊戲術語依目前語言替換（保留未知專有名詞） */
-function tTerms(str){
-  if (str == null || str === "") return str;
-  var lang = currentLang();
-  if (lang === "zh-TW") return str;
-  var map = GAME_TERMS[lang] || {};
-  var s = String(str);
-  // longer keys first
-  var keys = Object.keys(map).sort(function(a,b){ return b.length - a.length; });
-  for (var i=0;i<keys.length;i++){
-    var k = keys[i];
-    if (!k) continue;
-    if (s.indexOf(k) >= 0) s = s.split(k).join(map[k]);
-  }
-  if (lang === "zh-CN") s = toSimplified(s);
-  return s;
-}
-
-function tText(s){ return tTerms(s); }
-
-function tNpcName(name){
-  var lang = currentLang();
-  if (lang === "zh-TW") return name;
-  var row = (typeof NPC_NAME_I18N !== "undefined") ? NPC_NAME_I18N[name] : null;
-  if (row && row[lang]) return row[lang];
-  return tTerms(name);
-}
-
-function tRecipeName(name){
-  var lang = currentLang();
-  if (lang === "zh-TW") return name;
-  var row = (typeof RECIPE_NAME_I18N !== "undefined") ? RECIPE_NAME_I18N[name] : null;
-  if (row && row[lang]) return row[lang];
-  return tTerms(name);
-}
-
-function toSimplified(s){
-  if (!s) return s;
-  var table = {
-    "魚":"鱼","蟲":"虫","貝":"贝","龍":"龙","龜":"龟","鳥":"鸟","馬":"马","豬":"猪","雞":"鸡","鴨":"鸭",
-    "國":"国","業":"业","東":"东","來":"来","時":"时","間":"间","這":"这","們":"们","為":"为","與":"与",
-    "並":"并","從":"从","後":"后","開":"开","關":"关","門":"门","問":"问","題":"题","點":"点","號":"号",
-    "長":"长","書":"书","電":"电","話":"话","語":"语","說":"说","讀":"读","寫":"写","學":"学","習":"习",
-    "經":"经","驗":"验","實":"实","現":"现","發":"发","產":"产","質":"质","體":"体","會":"会","員":"员",
-    "進":"进","運":"运","選":"选","擇":"择","優":"优","勢":"势","態":"态","環":"环","資":"资","訊":"讯",
-    "網":"网","頁":"页","瀏":"浏","覽":"览","檔":"档","團":"团","隊":"队","種":"种","類":"类","碼":"码",
-    "錢":"钱","幣":"币","價":"价","賣":"卖","買":"买","豐":"丰","歲":"岁","餘":"余","萬":"万","預":"预",
-    "備":"备","註":"注","釋":"释","據":"据","歷":"历","設":"设","計":"计","劃":"划","熱":"热","鮮":"鲜",
-    "風":"风","氣":"气","愛":"爱","過":"过","還":"还","個":"个","兩":"两","區":"区","島":"岛","嶼":"屿",
-    "採":"采","礦":"矿","藥":"药","莊":"庄","園":"园","場":"场","師":"师","術":"术","藝":"艺","節":"节",
-    "華":"华","麗":"丽","雲":"云","電":"电","樂":"乐","觀":"观","賞":"赏","專":"专","屬":"属","輯":"辑",
-    "錄":"录","證":"证","識":"识","議":"议","記":"记","訪":"访","詢":"询","該":"该","調":"调","試":"试",
-    "請":"请","謝":"谢","邊":"边","達":"达","遠":"远","遊":"游","邏":"逻","務":"务","齊":"齐","擊":"击",
-    "撈":"捞","釣":"钓","獲":"获","養":"养","護":"护","衛":"卫","戰":"战","鬥":"斗","勝":"胜","敗":"败",
-    "負":"负","貴":"贵","賤":"贱","覽":"览","檔":"档","櫃":"柜","櫥":"橱","臺":"台","裡":"里","麼":"么",
-    "別":"别","處":"处","處":"处","處":"处","聲":"声","響":"响","靜":"静","幹":"干","乾":"干","準":"准",
-    "確":"确","認":"认","層":"层","樓":"楼","廣":"广","庫":"库","儲":"储","臟":"脏","臘":"腊","臟":"脏",
-    "麵":"面","糰":"团","餡":"馅","醬":"酱","鹽":"盐","釀":"酿","酵":"酵","鍋":"锅","爐":"炉","壺":"壶",
-    "盤":"盘","蓋":"盖","蓋":"盖","蘭":"兰","蘆":"芦","薑":"姜","蔥":"葱","蒜":"蒜","薯":"薯","蘿":"萝",
-    "蔔":"卜","菇":"菇","筍":"笋","葉":"叶","莖":"茎","根":"根","種":"种","籽":"籽","實":"实","漿":"浆",
-    "燙":"烫","燉":"炖","燜":"焖","燒":"烧","烤":"烤","煎":"煎","炸":"炸","炒":"炒","煮":"煮","蒸":"蒸",
-    "滷":"卤","醃":"腌","撈":"捞","撈":"捞","壓":"压","擊":"击","撿":"捡","拋":"抛","掛":"挂","掃":"扫",
-    "撥":"拨","撓":"挠","擴":"扩","據":"据","擁":"拥","擠":"挤","擰":"拧","擇":"择","擋":"挡","據":"据",
-    "擊":"击","據":"据","櫃":"柜","櫻":"樱","楓":"枫","檜":"桧","樁":"桩","欄":"栏","籬":"篱","牆":"墙",
-    "磚":"砖","礎":"础","礎":"础","礎":"础","礎":"础","礎":"础","礎":"础"
-  };
-  return String(s).replace(/[\u4e00-\u9fff]/g, function(ch){ return table[ch] || ch; });
-}
-
-/** 跨語言搜尋：原文 + 簡中 + 術語英日 */
-function __searchHay(text){
+/** Lookup UI key from merged dict */
+global.i18nT = function(key, vars){
+  var lang = "zh-TW";
   try {
-    var raw = String(text || "");
-    var parts = [raw, raw.toLowerCase()];
-    try { parts.push(toSimplified(raw)); } catch(e){}
-    try { parts.push(tTerms(raw)); } catch(e){}
-    var enMap = GAME_TERMS.en || {};
-    Object.keys(enMap).forEach(function(k){
-      if (raw.indexOf(k) >= 0) parts.push(enMap[k]);
-    });
-    var jaMap = GAME_TERMS.ja || {};
-    Object.keys(jaMap).forEach(function(k){
-      if (raw.indexOf(k) >= 0) parts.push(jaMap[k]);
-    });
-    return parts.join(" ").toLowerCase();
-  } catch (e) {
-    return String(text || "").toLowerCase();
-  }
-}
-
-/* merge UI_EXTRA into I18N packs for data-i18n attributes */
-(function mergeUiExtra(){
-  try {
-    ["zh-TW","zh-CN","en","ja"].forEach(function(lang){
-      if (!I18N[lang]) I18N[lang] = {};
-      var extra = UI_EXTRA[lang] || {};
-      Object.keys(extra).forEach(function(k){ I18N[lang][k] = extra[k]; });
-    });
+    if (typeof state !== "undefined" && state.lang) lang = state.lang;
+    else if (localStorage.getItem("pp_lang")) lang = localStorage.getItem("pp_lang");
   } catch(e){}
-})();
+  var pack = (global.I18N_DICT && global.I18N_DICT[lang]) || {};
+  var s = pack[key];
+  if (s == null) s = (global.I18N_DICT["zh-TW"] || {})[key];
+  if (s == null) s = key;
+  if (vars && typeof vars === "object") {
+    Object.keys(vars).forEach(function(k){
+      s = String(s).split("{" + k + "}").join(String(vars[k]));
+    });
+  }
+  return s;
+};
 
-global.GAME_TERMS = GAME_TERMS;
-global.UI_EXTRA = UI_EXTRA;
-global.t = t;
-global.tFmt = tFmt;
-global.tTerms = tTerms;
-global.tText = tText;
-global.tNpcName = tNpcName;
-global.tRecipeName = tRecipeName;
-global.toSimplified = toSimplified;
-global.__searchHay = __searchHay;
-global.currentLang = currentLang;
+/** NPC field by current lang */
+global.i18nNpc = function(nameTw, field){
+  var row = (global.I18N_NPC || {})[nameTw];
+  if (!row) return "";
+  var lang = "zh-TW";
+  try {
+    if (typeof state !== "undefined" && state.lang) lang = state.lang;
+  } catch(e){}
+  var cell = row[field];
+  if (!cell) return "";
+  if (typeof cell === "string") return cell;
+  return cell[lang] || cell["zh-TW"] || "";
+};
 
-// expose
-global.applyI18n = applyI18n;
-global.setLang = setLang;
+console.info("[i18n-part1] UI keys + 16 NPCs loaded");
+})(typeof window !== "undefined" ? window : this);
 
-})(window);
+/* i18n-part2.js — 304 creatures full 4-lang names + location/season labels
+ * window.I18N_CREATURES + merge labels into window.I18N_DICT
+ */
+(function(global){
+"use strict";
+if (!global.I18N_DICT) global.I18N_DICT = { "zh-TW":{}, "zh-CN":{}, "en":{}, "ja":{} };
+var LABELS = {"zh-TW": {"loc.river": "河流", "loc.lake_plain": "平原湖泊", "loc.lake_mt": "山地湖泊", "loc.waterfall": "瀑布下", "loc.near_sea": "近海", "loc.ground": "地上", "loc.air": "空中", "loc.tree": "樹木枝幹上", "loc.flower": "花叢", "loc.bush": "灌木叢附近", "loc.crop": "作物附近", "loc.ore": "礦石堆", "loc.tide": "潮間帶", "season.all": "全年", "time.all": "全天", "weather.any": "任意天氣", "weather.none": "不限", "cat.fish": "魚類", "cat.insect": "昆蟲", "cat.sea": "趕海生物", "desc.sea": "潮間帶趕海生物，使用長柄夾拾潮取得。", "size.pending": "待補充", "quality.common": "普通", "quality.rare": "珍稀", "quality.premium": "特等"}, "zh-CN": {"loc.river": "河流", "loc.lake_plain": "平原湖泊", "loc.lake_mt": "山地湖泊", "loc.waterfall": "瀑布下", "loc.near_sea": "近海", "loc.ground": "地上", "loc.air": "空中", "loc.tree": "树木枝干上", "loc.flower": "花丛", "loc.bush": "灌木丛附近", "loc.crop": "作物附近", "loc.ore": "矿石堆", "loc.tide": "潮间带", "season.all": "全年", "time.all": "全天", "weather.any": "任意天气", "weather.none": "不限", "cat.fish": "鱼类", "cat.insect": "昆虫", "cat.sea": "赶海生物", "desc.sea": "潮间带赶海生物，使用长柄夹拾潮取得。", "size.pending": "待补充", "quality.common": "普通", "quality.rare": "珍稀", "quality.premium": "特等"}, "en": {"loc.river": "River", "loc.lake_plain": "Plains Lake", "loc.lake_mt": "Mountain Lake", "loc.waterfall": "Below Waterfall", "loc.near_sea": "Nearshore", "loc.ground": "Ground", "loc.air": "Air", "loc.tree": "Tree Trunks", "loc.flower": "Flower Beds", "loc.bush": "Near Shrubs", "loc.crop": "Near Crops", "loc.ore": "Ore Piles", "loc.tide": "Intertidal Zone", "season.all": "All Year", "time.all": "All Day", "weather.any": "Any Weather", "weather.none": "Any", "cat.fish": "Fish", "cat.insect": "Insects", "cat.sea": "Shore Creatures", "desc.sea": "Shore creature found in the intertidal zone; use the long tongs to collect at low tide.", "size.pending": "TBA", "quality.common": "Common", "quality.rare": "Rare", "quality.premium": "Premium"}, "ja": {"loc.river": "河川", "loc.lake_plain": "平地の湖", "loc.lake_mt": "山地の湖", "loc.waterfall": "滝つぼ", "loc.near_sea": "近海", "loc.ground": "地面", "loc.air": "空中", "loc.tree": "木の幹", "loc.flower": "花壇", "loc.bush": "低木の近く", "loc.crop": "作物の近く", "loc.ore": "鉱石の山", "loc.tide": "潮間帯", "season.all": "通年", "time.all": "終日", "weather.any": "天気不問", "weather.none": "制限なし", "cat.fish": "魚類", "cat.insect": "昆虫", "cat.sea": "潮干狩り生物", "desc.sea": "潮間帯の生物。引き潮時に長柄のトングで採取できます。", "size.pending": "未記載", "quality.common": "普通", "quality.rare": "珍稀", "quality.premium": "特等"}};
+var CREATURES = {"暗雷龍": {"name": {"zh-TW": "暗雷龍", "zh-CN": "暗雷龙", "en": "Fish 001", "ja": "魚001"}}, "暗紋東方魨": {"name": {"zh-TW": "暗紋東方魨", "zh-CN": "暗紋东方鲀", "en": "Obscure Puffer", "ja": "魚002"}}, "白斑狗魚": {"name": {"zh-TW": "白斑狗魚", "zh-CN": "白斑狗鱼", "en": "Fish 003", "ja": "魚003"}}, "白雲金絲魚": {"name": {"zh-TW": "白雲金絲魚", "zh-CN": "白云金絲鱼", "en": "Fish 004", "ja": "魚004"}}, "半光密光鰓魚": {"name": {"zh-TW": "半光密光鰓魚", "zh-CN": "半光密光鰓鱼", "en": "Fish 005", "ja": "魚005"}}, "斑腰單孔魨": {"name": {"zh-TW": "斑腰單孔魨", "zh-CN": "斑腰單孔鲀", "en": "Fish 006", "ja": "魚006"}}, "豹鰈": {"name": {"zh-TW": "豹鰈", "zh-CN": "豹鰈", "en": "Fish 007", "ja": "魚007"}}, "薄荷炫彩燈魚": {"name": {"zh-TW": "薄荷炫彩燈魚", "zh-CN": "薄荷炫彩燈鱼", "en": "Fish 008", "ja": "魚008"}}, "暴君銀板": {"name": {"zh-TW": "暴君銀板", "zh-CN": "暴君銀板", "en": "Fish 009", "ja": "魚009"}}, "豹鰨": {"name": {"zh-TW": "豹鰨", "zh-CN": "豹鳎", "en": "Fish 010", "ja": "魚010"}}, "豹紋魟": {"name": {"zh-TW": "豹紋魟", "zh-CN": "豹紋魟", "en": "Fish 011", "ja": "魚011"}}, "鞭尾魟": {"name": {"zh-TW": "鞭尾魟", "zh-CN": "鞭尾魟", "en": "Fish 012", "ja": "魚012"}}, "伯氏妊麗魚": {"name": {"zh-TW": "伯氏妊麗魚", "zh-CN": "伯氏妊丽鱼", "en": "Fish 013", "ja": "魚013"}}, "彩虹鯛": {"name": {"zh-TW": "彩虹鯛", "zh-CN": "彩虹鲷", "en": "Fish 014", "ja": "魚014"}}, "彩虹鱥": {"name": {"zh-TW": "彩虹鱥", "zh-CN": "彩虹鱥", "en": "Fish 015", "ja": "魚015"}}, "彩虹雷龍": {"name": {"zh-TW": "彩虹雷龍", "zh-CN": "彩虹雷龙", "en": "Fish 016", "ja": "魚016"}}, "彩虹鰍": {"name": {"zh-TW": "彩虹鰍", "zh-CN": "彩虹鳅", "en": "Fish 017", "ja": "魚017"}}, "彩虹仙女龍魚": {"name": {"zh-TW": "彩虹仙女龍魚", "zh-CN": "彩虹仙女龙鱼", "en": "Fish 018", "ja": "魚018"}}, "彩石鰟鮍": {"name": {"zh-TW": "彩石鰟鮍", "zh-CN": "彩石鰟鲏", "en": "Fish 019", "ja": "魚019"}}, "草繩恐龍魚": {"name": {"zh-TW": "草繩恐龍魚", "zh-CN": "草繩恐龙鱼", "en": "Fish 020", "ja": "魚020"}}, "草魚": {"name": {"zh-TW": "草魚", "zh-CN": "草鱼", "en": "Grass Carp", "ja": "ソウギョ"}}, "赤紅": {"name": {"zh-TW": "赤紅", "zh-CN": "赤紅", "en": "Fish 022", "ja": "魚022"}}, "赤魟": {"name": {"zh-TW": "赤魟", "zh-CN": "赤魟", "en": "Fish 023", "ja": "魚023"}}, "池沼公魚": {"name": {"zh-TW": "池沼公魚", "zh-CN": "池沼公鱼", "en": "Fish 024", "ja": "魚024"}}, "大黃魚": {"name": {"zh-TW": "大黃魚", "zh-CN": "大黄鱼", "en": "Large Yellow Croaker", "ja": "魚025"}}, "大馬哈魚": {"name": {"zh-TW": "大馬哈魚", "zh-CN": "大马哈鱼", "en": "Fish 026", "ja": "魚026"}}, "大頭蚓鰻": {"name": {"zh-TW": "大頭蚓鰻", "zh-CN": "大頭蚓鳗", "en": "Fish 027", "ja": "魚027"}}, "大牙斑鮃": {"name": {"zh-TW": "大牙斑鮃", "zh-CN": "大牙斑鮃", "en": "Fish 028", "ja": "魚028"}}, "帶紋狗魚": {"name": {"zh-TW": "帶紋狗魚", "zh-CN": "帶紋狗鱼", "en": "Fish 029", "ja": "魚029"}}, "淡黑鑷麗魚": {"name": {"zh-TW": "淡黑鑷麗魚", "zh-CN": "淡黑鑷丽鱼", "en": "Fish 030", "ja": "魚030"}}, "淡紅墨頭魚": {"name": {"zh-TW": "淡紅墨頭魚", "zh-CN": "淡紅墨頭鱼", "en": "Fish 031", "ja": "魚031"}}, "地圖魚": {"name": {"zh-TW": "地圖魚", "zh-CN": "地圖鱼", "en": "Oscar", "ja": "魚032"}}, "帝王鮭": {"name": {"zh-TW": "帝王鮭", "zh-CN": "帝王鲑", "en": "Chinook Salmon", "ja": "魚033"}}, "帝王三間魚": {"name": {"zh-TW": "帝王三間魚", "zh-CN": "帝王三间鱼", "en": "Fish 034", "ja": "魚034"}}, "電光毒藥燈": {"name": {"zh-TW": "電光毒藥燈", "zh-CN": "电光毒药燈", "en": "Neon Tetra", "ja": "魚035"}}, "東星斑": {"name": {"zh-TW": "東星斑", "zh-CN": "东星斑", "en": "Fish 036", "ja": "魚036"}}, "多寶魚": {"name": {"zh-TW": "多寶魚", "zh-CN": "多寶鱼", "en": "Turbot", "ja": "魚037"}}, "多鱗沙粒魟": {"name": {"zh-TW": "多鱗沙粒魟", "zh-CN": "多鳞沙粒魟", "en": "Fish 038", "ja": "魚038"}}, "鱷雀鱔": {"name": {"zh-TW": "鱷雀鱔", "zh-CN": "鳄雀鳝", "en": "Fish 039", "ja": "魚039"}}, "翻車魨": {"name": {"zh-TW": "翻車魨", "zh-CN": "翻車鲀", "en": "Ocean Sunfish", "ja": "マンボウ"}}, "翡翠斑馬魚": {"name": {"zh-TW": "翡翠斑馬魚", "zh-CN": "翡翠斑马鱼", "en": "Fish 041", "ja": "魚041"}}, "費氏舌鰨": {"name": {"zh-TW": "費氏舌鰨", "zh-CN": "費氏舌鳎", "en": "Fish 042", "ja": "魚042"}}, "革鰺": {"name": {"zh-TW": "革鰺", "zh-CN": "革鲹", "en": "Fish 043", "ja": "魚043"}}, "弓紋刺蓋魚": {"name": {"zh-TW": "弓紋刺蓋魚", "zh-CN": "弓紋刺盖鱼", "en": "Fish 044", "ja": "魚044"}}, "鮭魚": {"name": {"zh-TW": "鮭魚", "zh-CN": "鲑鱼", "en": "Salmon", "ja": "サケ"}}, "海草龍魚": {"name": {"zh-TW": "海草龍魚", "zh-CN": "海草龙鱼", "en": "Fish 046", "ja": "魚046"}}, "黑斑狗魚": {"name": {"zh-TW": "黑斑狗魚", "zh-CN": "黑斑狗鱼", "en": "Fish 047", "ja": "魚047"}}, "黑斑條尾魟": {"name": {"zh-TW": "黑斑條尾魟", "zh-CN": "黑斑條尾魟", "en": "Fish 048", "ja": "魚048"}}, "黑帶軟棘魚": {"name": {"zh-TW": "黑帶軟棘魚", "zh-CN": "黑帶軟棘鱼", "en": "Fish 049", "ja": "魚049"}}, "黑鮪": {"name": {"zh-TW": "黑鮪", "zh-CN": "黑鮪", "en": "Bluefin Tuna", "ja": "クロマグロ"}}, "黑魚": {"name": {"zh-TW": "黑魚", "zh-CN": "黑鱼", "en": "Fish 051", "ja": "魚051"}}, "黑珍珠鱂": {"name": {"zh-TW": "黑珍珠鱂", "zh-CN": "黑珍珠鳉", "en": "Fish 053", "ja": "魚053"}}, "橫帶唇魚": {"name": {"zh-TW": "橫帶唇魚", "zh-CN": "橫帶唇鱼", "en": "Fish 054", "ja": "魚054"}}, "紅薄荷神仙魚": {"name": {"zh-TW": "紅薄荷神仙魚", "zh-CN": "紅薄荷神仙鱼", "en": "Fish 055", "ja": "魚055"}}, "虹彩鸚嘴魚": {"name": {"zh-TW": "虹彩鸚嘴魚", "zh-CN": "虹彩鹦嘴鱼", "en": "Fish 056", "ja": "魚056"}}, "紅點石斑魚": {"name": {"zh-TW": "紅點石斑魚", "zh-CN": "紅点石斑鱼", "en": "Fish 057", "ja": "魚057"}}, "紅鮭": {"name": {"zh-TW": "紅鮭", "zh-CN": "紅鲑", "en": "Sockeye Salmon", "ja": "魚058"}}, "紅綠燈魚": {"name": {"zh-TW": "紅綠燈魚", "zh-CN": "紅綠燈鱼", "en": "Fish 059", "ja": "魚059"}}, "紅衫魚": {"name": {"zh-TW": "紅衫魚", "zh-CN": "紅衫鱼", "en": "Fish 060", "ja": "魚060"}}, "紅紋刺鰍": {"name": {"zh-TW": "紅紋刺鰍", "zh-CN": "紅紋刺鳅", "en": "Fish 061", "ja": "魚061"}}, "紅紋鱖": {"name": {"zh-TW": "紅紋鱖", "zh-CN": "紅紋鳜", "en": "Fish 062", "ja": "魚062"}}, "紅月雷龍": {"name": {"zh-TW": "紅月雷龍", "zh-CN": "紅月雷龙", "en": "Fish 063", "ja": "魚063"}}, "紅鑽吸鰍": {"name": {"zh-TW": "紅鑽吸鰍", "zh-CN": "紅鑽吸鳅", "en": "Fish 064", "ja": "魚064"}}, "虹鱒": {"name": {"zh-TW": "虹鱒", "zh-CN": "虹鳟", "en": "Rainbow Trout", "ja": "ニジマス"}}, "虎河魨": {"name": {"zh-TW": "虎河魨", "zh-CN": "虎河鲀", "en": "Tiger Puffer", "ja": "魚066"}}, "花鰍": {"name": {"zh-TW": "花鰍", "zh-CN": "花鳅", "en": "Fish 067", "ja": "魚067"}}, "花尾燕魟": {"name": {"zh-TW": "花尾燕魟", "zh-CN": "花尾燕魟", "en": "Fish 068", "ja": "魚068"}}, "花鮨": {"name": {"zh-TW": "花鮨", "zh-CN": "花鮨", "en": "Fish 069", "ja": "魚069"}}, "花鯔": {"name": {"zh-TW": "花鯔", "zh-CN": "花鲻", "en": "Fish 070", "ja": "魚070"}}, "皇帝星斑": {"name": {"zh-TW": "皇帝星斑", "zh-CN": "皇帝星斑", "en": "Fish 071", "ja": "魚071"}}, "黃腳立": {"name": {"zh-TW": "黃腳立", "zh-CN": "黄腳立", "en": "Fish 072", "ja": "魚072"}}, "黃金蝶魚": {"name": {"zh-TW": "黃金蝶魚", "zh-CN": "黄金蝶鱼", "en": "Fish 073", "ja": "魚073"}}, "黃金鰈魚": {"name": {"zh-TW": "黃金鰈魚", "zh-CN": "黄金鰈鱼", "en": "Fish 074", "ja": "魚074"}}, "黃金鱂": {"name": {"zh-TW": "黃金鱂", "zh-CN": "黄金鳉", "en": "Fish 075", "ja": "魚075"}}, "黃金突額隆頭魚": {"name": {"zh-TW": "黃金突額隆頭魚", "zh-CN": "黄金突額隆頭鱼", "en": "Fish 076", "ja": "魚076"}}, "黃鰭金槍魚": {"name": {"zh-TW": "黃鰭金槍魚", "zh-CN": "黄鰭金槍鱼", "en": "Yellowfin Tuna", "ja": "魚077"}}, "黃身海豬魚": {"name": {"zh-TW": "黃身海豬魚", "zh-CN": "黄身海猪鱼", "en": "Fish 078", "ja": "魚078"}}, "鰉魚": {"name": {"zh-TW": "鰉魚", "zh-CN": "鰉鱼", "en": "Fish 079", "ja": "魚079"}}, "鰶魚": {"name": {"zh-TW": "鰶魚", "zh-CN": "鰶鱼", "en": "Fish 080", "ja": "魚080"}}, "鯽魚": {"name": {"zh-TW": "鯽魚", "zh-CN": "鲫鱼", "en": "Crucian Carp", "ja": "フナ"}}, "甲尻魚": {"name": {"zh-TW": "甲尻魚", "zh-CN": "甲尻鱼", "en": "Fish 082", "ja": "魚082"}}, "角扳機魨": {"name": {"zh-TW": "角扳機魨", "zh-CN": "角扳機鲀", "en": "Fish 083", "ja": "魚083"}}, "角鰨": {"name": {"zh-TW": "角鰨", "zh-CN": "角鳎", "en": "Fish 084", "ja": "魚084"}}, "金翅雀鯛": {"name": {"zh-TW": "金翅雀鯛", "zh-CN": "金翅雀鲷", "en": "Fish 085", "ja": "魚085"}}, "金黃突額隆頭魚": {"name": {"zh-TW": "金黃突額隆頭魚", "zh-CN": "金黄突額隆頭鱼", "en": "Fish 086", "ja": "魚086"}}, "金球魨": {"name": {"zh-TW": "金球魨", "zh-CN": "金球鲀", "en": "Golden Puffer", "ja": "魚087"}}, "金鱒": {"name": {"zh-TW": "金鱒", "zh-CN": "金鳟", "en": "Golden Trout", "ja": "魚088"}}, "巨骨舌魚": {"name": {"zh-TW": "巨骨舌魚", "zh-CN": "巨骨舌鱼", "en": "Arapaima", "ja": "魚089"}}, "孔雀鮃": {"name": {"zh-TW": "孔雀鮃", "zh-CN": "孔雀鮃", "en": "Peacock Flounder", "ja": "魚090"}}, "藍斑條尾魟": {"name": {"zh-TW": "藍斑條尾魟", "zh-CN": "藍斑條尾魟", "en": "Fish 091", "ja": "魚091"}}, "藍刺尾魚": {"name": {"zh-TW": "藍刺尾魚", "zh-CN": "藍刺尾鱼", "en": "Fish 092", "ja": "魚092"}}, "藍帶荷包魚": {"name": {"zh-TW": "藍帶荷包魚", "zh-CN": "藍帶荷包鱼", "en": "Fish 093", "ja": "魚093"}}, "藍刀魚": {"name": {"zh-TW": "藍刀魚", "zh-CN": "藍刀鱼", "en": "Fish 094", "ja": "魚094"}}, "藍鰭金槍魚": {"name": {"zh-TW": "藍鰭金槍魚", "zh-CN": "藍鰭金槍鱼", "en": "Atlantic Bluefin Tuna", "ja": "魚095"}}, "藍唐王魚": {"name": {"zh-TW": "藍唐王魚", "zh-CN": "藍唐王鱼", "en": "Fish 096", "ja": "魚096"}}, "藍翼藍珍珠": {"name": {"zh-TW": "藍翼藍珍珠", "zh-CN": "藍翼藍珍珠", "en": "Fish 097", "ja": "魚097"}}, "老虎斑": {"name": {"zh-TW": "老虎斑", "zh-CN": "老虎斑", "en": "Fish 098", "ja": "魚098"}}, "鹿斑淺黃錦鯉": {"name": {"zh-TW": "鹿斑淺黃錦鯉", "zh-CN": "鹿斑淺黄錦鲤", "en": "Fish 099", "ja": "魚099"}}, "羅非魚": {"name": {"zh-TW": "羅非魚", "zh-CN": "羅非鱼", "en": "Tilapia", "ja": "ティラピア"}}, "馬口魚": {"name": {"zh-TW": "馬口魚", "zh-CN": "马口鱼", "en": "Fish 101", "ja": "魚101"}}, "玫瑰鿕": {"name": {"zh-TW": "玫瑰鿕", "zh-CN": "玫瑰鿕", "en": "Fish 102", "ja": "魚102"}}, "玫瑰鮍": {"name": {"zh-TW": "玫瑰鮍", "zh-CN": "玫瑰鲏", "en": "Fish 103", "ja": "魚103"}}, "美麗月蝶魚": {"name": {"zh-TW": "美麗月蝶魚", "zh-CN": "美丽月蝶鱼", "en": "Fish 104", "ja": "魚104"}}, "七彩水晶旗": {"name": {"zh-TW": "七彩水晶旗", "zh-CN": "七彩水晶旗", "en": "Fish 105", "ja": "魚105"}}, "青點鸚嘴魚": {"name": {"zh-TW": "青點鸚嘴魚", "zh-CN": "青点鹦嘴鱼", "en": "Fish 106", "ja": "魚106"}}, "青鱂": {"name": {"zh-TW": "青鱂", "zh-CN": "青鳉", "en": "Fish 107", "ja": "魚107"}}, "青鱔": {"name": {"zh-TW": "青鱔", "zh-CN": "青鳝", "en": "Fish 108", "ja": "魚108"}}, "青衣魚": {"name": {"zh-TW": "青衣魚", "zh-CN": "青衣鱼", "en": "Fish 109", "ja": "魚109"}}, "青魚": {"name": {"zh-TW": "青魚", "zh-CN": "青鱼", "en": "Fish 110", "ja": "魚110"}}, "青竹魚": {"name": {"zh-TW": "青竹魚", "zh-CN": "青竹鱼", "en": "Fish 111", "ja": "魚111"}}, "三色錦鯉": {"name": {"zh-TW": "三色錦鯉", "zh-CN": "三色錦鲤", "en": "Fish 112", "ja": "魚112"}}, "沙丁魚": {"name": {"zh-TW": "沙丁魚", "zh-CN": "沙丁鱼", "en": "Sardine", "ja": "イワシ"}}, "閃光銀板": {"name": {"zh-TW": "閃光銀板", "zh-CN": "閃光銀板", "en": "Fish 114", "ja": "魚114"}}, "蛇仔魚": {"name": {"zh-TW": "蛇仔魚", "zh-CN": "蛇仔鱼", "en": "Fish 115", "ja": "魚115"}}, "獅鮃": {"name": {"zh-TW": "獅鮃", "zh-CN": "獅鮃", "en": "Fish 116", "ja": "魚116"}}, "食蚊魚": {"name": {"zh-TW": "食蚊魚", "zh-CN": "食蚊鱼", "en": "Mosquitofish", "ja": "魚117"}}, "雙帶狐狸魚": {"name": {"zh-TW": "雙帶狐狸魚", "zh-CN": "双帶狐狸鱼", "en": "Fish 118", "ja": "魚118"}}, "水虎魚": {"name": {"zh-TW": "水虎魚", "zh-CN": "水虎鱼", "en": "Fish 119", "ja": "魚119"}}, "四線拉隆魚": {"name": {"zh-TW": "四線拉隆魚", "zh-CN": "四線拉隆鱼", "en": "Fish 120", "ja": "魚120"}}, "松毬魚": {"name": {"zh-TW": "松毬魚", "zh-CN": "松毬鱼", "en": "Fish 121", "ja": "魚121"}}, "太陽魚": {"name": {"zh-TW": "太陽魚", "zh-CN": "太阳鱼", "en": "Fish 122", "ja": "魚122"}}, "糖果斑點鰍": {"name": {"zh-TW": "糖果斑點鰍", "zh-CN": "糖果斑点鳅", "en": "Fish 123", "ja": "魚123"}}, "鯷魚": {"name": {"zh-TW": "鯷魚", "zh-CN": "鳀鱼", "en": "Anchovy", "ja": "魚124"}}, "香擬花鮨": {"name": {"zh-TW": "香擬花鮨", "zh-CN": "香擬花鮨", "en": "Fish 125", "ja": "魚125"}}, "箱魨": {"name": {"zh-TW": "箱魨", "zh-CN": "箱鲀", "en": "Boxfish", "ja": "魚126"}}, "香魚": {"name": {"zh-TW": "香魚", "zh-CN": "香鱼", "en": "Ayu", "ja": "魚127"}}, "小丑魚": {"name": {"zh-TW": "小丑魚", "zh-CN": "小丑鱼", "en": "Clownfish", "ja": "クマノミ"}}, "小盾鱧": {"name": {"zh-TW": "小盾鱧", "zh-CN": "小盾鳢", "en": "Fish 129", "ja": "魚129"}}, "小黃魚": {"name": {"zh-TW": "小黃魚", "zh-CN": "小黄鱼", "en": "Little Yellow Croaker", "ja": "魚130"}}, "小鱗犬牙魚": {"name": {"zh-TW": "小鱗犬牙魚", "zh-CN": "小鳞犬牙鱼", "en": "Fish 131", "ja": "魚131"}}, "寫鯉": {"name": {"zh-TW": "寫鯉", "zh-CN": "寫鲤", "en": "Fish 132", "ja": "魚132"}}, "雪麗旗鱂": {"name": {"zh-TW": "雪麗旗鱂", "zh-CN": "雪丽旗鳉", "en": "Fish 133", "ja": "魚133"}}, "鱈魚": {"name": {"zh-TW": "鱈魚", "zh-CN": "鱈鱼", "en": "Cod", "ja": "タラ"}}, "亞東鮭": {"name": {"zh-TW": "亞東鮭", "zh-CN": "亞东鲑", "en": "Masu Salmon", "ja": "魚135"}}, "一眉道人魚": {"name": {"zh-TW": "一眉道人魚", "zh-CN": "一眉道人鱼", "en": "Fish 136", "ja": "魚136"}}, "銀鯧": {"name": {"zh-TW": "銀鯧", "zh-CN": "銀鲳", "en": "Silver Pomfret", "ja": "魚137"}}, "銀龍魚": {"name": {"zh-TW": "銀龍魚", "zh-CN": "銀龙鱼", "en": "Silver Arowana", "ja": "シルバーアロワナ"}}, "陰影鈍鱸": {"name": {"zh-TW": "陰影鈍鱸", "zh-CN": "阴影鈍鲈", "en": "Fish 139", "ja": "魚139"}}, "銀魚": {"name": {"zh-TW": "銀魚", "zh-CN": "銀鱼", "en": "Whitebait", "ja": "魚140"}}, "櫻鱒": {"name": {"zh-TW": "櫻鱒", "zh-CN": "樱鳟", "en": "Fish 141", "ja": "魚141"}}, "月亮魚": {"name": {"zh-TW": "月亮魚", "zh-CN": "月亮鱼", "en": "Fish 142", "ja": "魚142"}}, "雲紋蛇鱔": {"name": {"zh-TW": "雲紋蛇鱔", "zh-CN": "云紋蛇鳝", "en": "Fish 143", "ja": "魚143"}}, "宅泥魚": {"name": {"zh-TW": "宅泥魚", "zh-CN": "宅泥鱼", "en": "Fish 144", "ja": "魚144"}}, "哲羅鮭": {"name": {"zh-TW": "哲羅鮭", "zh-CN": "哲羅鲑", "en": "Taimen", "ja": "魚145"}}, "遮目魚": {"name": {"zh-TW": "遮目魚", "zh-CN": "遮目鱼", "en": "Fish 146", "ja": "魚146"}}, "真多棘鱗魨": {"name": {"zh-TW": "真多棘鱗魨", "zh-CN": "真多棘鳞鲀", "en": "Fish 147", "ja": "魚147"}}, "主刺蓋魚": {"name": {"zh-TW": "主刺蓋魚", "zh-CN": "主刺盖鱼", "en": "Fish 148", "ja": "魚148"}}, "燭光魚": {"name": {"zh-TW": "燭光魚", "zh-CN": "燭光鱼", "en": "Fish 149", "ja": "魚149"}}, "步行蟲": {"name": {"zh-TW": "步行蟲", "zh-CN": "步行虫", "en": "Ground Beetle", "ja": "オサムシ"}}, "大步行蟲": {"name": {"zh-TW": "大步行蟲", "zh-CN": "大步行虫", "en": "Large Ground Beetle", "ja": "オオオサムシ"}}, "小步行蟲": {"name": {"zh-TW": "小步行蟲", "zh-CN": "小步行虫", "en": "Small Ground Beetle", "ja": "コオサムシ"}}, "彩步行蟲": {"name": {"zh-TW": "彩步行蟲", "zh-CN": "彩步行虫", "en": "Colorful Ground Beetle", "ja": "イロオサムシ"}}, "夜步行蟲": {"name": {"zh-TW": "夜步行蟲", "zh-CN": "夜步行虫", "en": "Night Ground Beetle", "ja": "ヨルオサムシ"}}, "星步行蟲": {"name": {"zh-TW": "星步行蟲", "zh-CN": "星步行虫", "en": "Star Ground Beetle", "ja": "ホシオサムシ"}}, "雪步行蟲": {"name": {"zh-TW": "雪步行蟲", "zh-CN": "雪步行虫", "en": "Snow Ground Beetle", "ja": "ユキオサムシ"}}, "雨步行蟲": {"name": {"zh-TW": "雨步行蟲", "zh-CN": "雨步行虫", "en": "Rain Ground Beetle", "ja": "アメオサムシ"}}, "春步行蟲": {"name": {"zh-TW": "春步行蟲", "zh-CN": "春步行虫", "en": "Spring Ground Beetle", "ja": "ハルオサムシ"}}, "秋步行蟲": {"name": {"zh-TW": "秋步行蟲", "zh-CN": "秋步行虫", "en": "Autumn Ground Beetle", "ja": "アキオサムシ"}}, "獨角仙": {"name": {"zh-TW": "獨角仙", "zh-CN": "獨角仙", "en": "Rhinoceros Beetle", "ja": "カブトムシ"}}, "大獨角仙": {"name": {"zh-TW": "大獨角仙", "zh-CN": "大獨角仙", "en": "Large Rhinoceros Beetle", "ja": "オオカブトムシ"}}, "小獨角仙": {"name": {"zh-TW": "小獨角仙", "zh-CN": "小獨角仙", "en": "Small Rhinoceros Beetle", "ja": "コカブトムシ"}}, "彩獨角仙": {"name": {"zh-TW": "彩獨角仙", "zh-CN": "彩獨角仙", "en": "Colorful Rhinoceros Beetle", "ja": "イロカブトムシ"}}, "夜獨角仙": {"name": {"zh-TW": "夜獨角仙", "zh-CN": "夜獨角仙", "en": "Night Rhinoceros Beetle", "ja": "ヨルカブトムシ"}}, "星獨角仙": {"name": {"zh-TW": "星獨角仙", "zh-CN": "星獨角仙", "en": "Star Rhinoceros Beetle", "ja": "ホシカブトムシ"}}, "雪獨角仙": {"name": {"zh-TW": "雪獨角仙", "zh-CN": "雪獨角仙", "en": "Snow Rhinoceros Beetle", "ja": "ユキカブトムシ"}}, "雨獨角仙": {"name": {"zh-TW": "雨獨角仙", "zh-CN": "雨獨角仙", "en": "Rain Rhinoceros Beetle", "ja": "アメカブトムシ"}}, "春獨角仙": {"name": {"zh-TW": "春獨角仙", "zh-CN": "春獨角仙", "en": "Spring Rhinoceros Beetle", "ja": "ハルカブトムシ"}}, "秋獨角仙": {"name": {"zh-TW": "秋獨角仙", "zh-CN": "秋獨角仙", "en": "Autumn Rhinoceros Beetle", "ja": "アキカブトムシ"}}, "蝴蝶": {"name": {"zh-TW": "蝴蝶", "zh-CN": "蝴蝶", "en": "Butterfly", "ja": "チョウ"}}, "大蝴蝶": {"name": {"zh-TW": "大蝴蝶", "zh-CN": "大蝴蝶", "en": "Large Butterfly", "ja": "オオチョウ"}}, "小蝴蝶": {"name": {"zh-TW": "小蝴蝶", "zh-CN": "小蝴蝶", "en": "Small Butterfly", "ja": "コチョウ"}}, "彩蝴蝶": {"name": {"zh-TW": "彩蝴蝶", "zh-CN": "彩蝴蝶", "en": "Colorful Butterfly", "ja": "イロチョウ"}}, "夜蝴蝶": {"name": {"zh-TW": "夜蝴蝶", "zh-CN": "夜蝴蝶", "en": "Night Butterfly", "ja": "ヨルチョウ"}}, "星蝴蝶": {"name": {"zh-TW": "星蝴蝶", "zh-CN": "星蝴蝶", "en": "Star Butterfly", "ja": "ホシチョウ"}}, "雪蝴蝶": {"name": {"zh-TW": "雪蝴蝶", "zh-CN": "雪蝴蝶", "en": "Snow Butterfly", "ja": "ユキチョウ"}}, "雨蝴蝶": {"name": {"zh-TW": "雨蝴蝶", "zh-CN": "雨蝴蝶", "en": "Rain Butterfly", "ja": "アメチョウ"}}, "春蝴蝶": {"name": {"zh-TW": "春蝴蝶", "zh-CN": "春蝴蝶", "en": "Spring Butterfly", "ja": "ハルチョウ"}}, "秋蝴蝶": {"name": {"zh-TW": "秋蝴蝶", "zh-CN": "秋蝴蝶", "en": "Autumn Butterfly", "ja": "アキチョウ"}}, "蜻蜓": {"name": {"zh-TW": "蜻蜓", "zh-CN": "蜻蜓", "en": "Dragonfly", "ja": "トンボ"}}, "大蜻蜓": {"name": {"zh-TW": "大蜻蜓", "zh-CN": "大蜻蜓", "en": "Large Dragonfly", "ja": "オオトンボ"}}, "小蜻蜓": {"name": {"zh-TW": "小蜻蜓", "zh-CN": "小蜻蜓", "en": "Small Dragonfly", "ja": "コトンボ"}}, "彩蜻蜓": {"name": {"zh-TW": "彩蜻蜓", "zh-CN": "彩蜻蜓", "en": "Colorful Dragonfly", "ja": "イロトンボ"}}, "夜蜻蜓": {"name": {"zh-TW": "夜蜻蜓", "zh-CN": "夜蜻蜓", "en": "Night Dragonfly", "ja": "ヨルトンボ"}}, "星蜻蜓": {"name": {"zh-TW": "星蜻蜓", "zh-CN": "星蜻蜓", "en": "Star Dragonfly", "ja": "ホシトンボ"}}, "雪蜻蜓": {"name": {"zh-TW": "雪蜻蜓", "zh-CN": "雪蜻蜓", "en": "Snow Dragonfly", "ja": "ユキトンボ"}}, "雨蜻蜓": {"name": {"zh-TW": "雨蜻蜓", "zh-CN": "雨蜻蜓", "en": "Rain Dragonfly", "ja": "アメトンボ"}}, "春蜻蜓": {"name": {"zh-TW": "春蜻蜓", "zh-CN": "春蜻蜓", "en": "Spring Dragonfly", "ja": "ハルトンボ"}}, "秋蜻蜓": {"name": {"zh-TW": "秋蜻蜓", "zh-CN": "秋蜻蜓", "en": "Autumn Dragonfly", "ja": "アキトンボ"}}, "蜜蜂": {"name": {"zh-TW": "蜜蜂", "zh-CN": "蜜蜂", "en": "Honeybee", "ja": "ミツバチ"}}, "大蜜蜂": {"name": {"zh-TW": "大蜜蜂", "zh-CN": "大蜜蜂", "en": "Large Bee", "ja": "オオハチ"}}, "小蜜蜂": {"name": {"zh-TW": "小蜜蜂", "zh-CN": "小蜜蜂", "en": "Small Bee", "ja": "コハチ"}}, "彩蜜蜂": {"name": {"zh-TW": "彩蜜蜂", "zh-CN": "彩蜜蜂", "en": "Colorful Bee", "ja": "イロハチ"}}, "夜蜜蜂": {"name": {"zh-TW": "夜蜜蜂", "zh-CN": "夜蜜蜂", "en": "Night Bee", "ja": "ヨルハチ"}}, "星蜜蜂": {"name": {"zh-TW": "星蜜蜂", "zh-CN": "星蜜蜂", "en": "Star Bee", "ja": "ホシハチ"}}, "雪蜜蜂": {"name": {"zh-TW": "雪蜜蜂", "zh-CN": "雪蜜蜂", "en": "Snow Bee", "ja": "ユキハチ"}}, "雨蜜蜂": {"name": {"zh-TW": "雨蜜蜂", "zh-CN": "雨蜜蜂", "en": "Rain Bee", "ja": "アメハチ"}}, "春蜜蜂": {"name": {"zh-TW": "春蜜蜂", "zh-CN": "春蜜蜂", "en": "Spring Bee", "ja": "ハルハチ"}}, "秋蜜蜂": {"name": {"zh-TW": "秋蜜蜂", "zh-CN": "秋蜜蜂", "en": "Autumn Bee", "ja": "アキハチ"}}, "螳螂": {"name": {"zh-TW": "螳螂", "zh-CN": "螳螂", "en": "Mantis", "ja": "カマキリ"}}, "大螳螂": {"name": {"zh-TW": "大螳螂", "zh-CN": "大螳螂", "en": "Large Mantis", "ja": "オオカマキリ"}}, "小螳螂": {"name": {"zh-TW": "小螳螂", "zh-CN": "小螳螂", "en": "Small Mantis", "ja": "コカマキリ"}}, "彩螳螂": {"name": {"zh-TW": "彩螳螂", "zh-CN": "彩螳螂", "en": "Colorful Mantis", "ja": "イロカマキリ"}}, "夜螳螂": {"name": {"zh-TW": "夜螳螂", "zh-CN": "夜螳螂", "en": "Night Mantis", "ja": "ヨルカマキリ"}}, "星螳螂": {"name": {"zh-TW": "星螳螂", "zh-CN": "星螳螂", "en": "Star Mantis", "ja": "ホシカマキリ"}}, "雪螳螂": {"name": {"zh-TW": "雪螳螂", "zh-CN": "雪螳螂", "en": "Snow Mantis", "ja": "ユキカマキリ"}}, "雨螳螂": {"name": {"zh-TW": "雨螳螂", "zh-CN": "雨螳螂", "en": "Rain Mantis", "ja": "アメカマキリ"}}, "春螳螂": {"name": {"zh-TW": "春螳螂", "zh-CN": "春螳螂", "en": "Spring Mantis", "ja": "ハルカマキリ"}}, "秋螳螂": {"name": {"zh-TW": "秋螳螂", "zh-CN": "秋螳螂", "en": "Autumn Mantis", "ja": "アキカマキリ"}}, "金龜": {"name": {"zh-TW": "金龜", "zh-CN": "金龟", "en": "Scarab Beetle", "ja": "コガネムシ"}}, "大金龜": {"name": {"zh-TW": "大金龜", "zh-CN": "大金龟", "en": "Large Scarab", "ja": "オオコガネ"}}, "小金龜": {"name": {"zh-TW": "小金龜", "zh-CN": "小金龟", "en": "Small Scarab", "ja": "ココガネ"}}, "彩金龜": {"name": {"zh-TW": "彩金龜", "zh-CN": "彩金龟", "en": "Colorful Scarab", "ja": "イロコガネ"}}, "夜金龜": {"name": {"zh-TW": "夜金龜", "zh-CN": "夜金龟", "en": "Night Scarab", "ja": "ヨルコガネ"}}, "星金龜": {"name": {"zh-TW": "星金龜", "zh-CN": "星金龟", "en": "Star Scarab", "ja": "ホシコガネ"}}, "雪金龜": {"name": {"zh-TW": "雪金龜", "zh-CN": "雪金龟", "en": "Snow Scarab", "ja": "ユキコガネ"}}, "雨金龜": {"name": {"zh-TW": "雨金龜", "zh-CN": "雨金龟", "en": "Rain Scarab", "ja": "アメコガネ"}}, "春金龜": {"name": {"zh-TW": "春金龜", "zh-CN": "春金龟", "en": "Spring Scarab", "ja": "ハルコガネ"}}, "秋金龜": {"name": {"zh-TW": "秋金龜", "zh-CN": "秋金龟", "en": "Autumn Scarab", "ja": "アキコガネ"}}, "天牛": {"name": {"zh-TW": "天牛", "zh-CN": "天牛", "en": "Longhorn Beetle", "ja": "カミキリムシ"}}, "大天牛": {"name": {"zh-TW": "大天牛", "zh-CN": "大天牛", "en": "Large Longhorn", "ja": "オオカミキリ"}}, "小天牛": {"name": {"zh-TW": "小天牛", "zh-CN": "小天牛", "en": "Small Longhorn", "ja": "コカミキリ"}}, "彩天牛": {"name": {"zh-TW": "彩天牛", "zh-CN": "彩天牛", "en": "Colorful Longhorn", "ja": "イロカミキリ"}}, "夜天牛": {"name": {"zh-TW": "夜天牛", "zh-CN": "夜天牛", "en": "Night Longhorn", "ja": "ヨルカミキリ"}}, "星天牛": {"name": {"zh-TW": "星天牛", "zh-CN": "星天牛", "en": "Star Longhorn", "ja": "ホシカミキリ"}}, "雪天牛": {"name": {"zh-TW": "雪天牛", "zh-CN": "雪天牛", "en": "Snow Longhorn", "ja": "ユキカミキリ"}}, "雨天牛": {"name": {"zh-TW": "雨天牛", "zh-CN": "雨天牛", "en": "Rain Longhorn", "ja": "アメカミキリ"}}, "春天牛": {"name": {"zh-TW": "春天牛", "zh-CN": "春天牛", "en": "Spring Longhorn", "ja": "ハルカミキリ"}}, "秋天牛": {"name": {"zh-TW": "秋天牛", "zh-CN": "秋天牛", "en": "Autumn Longhorn", "ja": "アキカミキリ"}}, "蛾": {"name": {"zh-TW": "蛾", "zh-CN": "蛾", "en": "Moth", "ja": "ガ"}}, "大蛾": {"name": {"zh-TW": "大蛾", "zh-CN": "大蛾", "en": "Large Moth", "ja": "オオガ"}}, "小蛾": {"name": {"zh-TW": "小蛾", "zh-CN": "小蛾", "en": "Small Moth", "ja": "コガ"}}, "彩蛾": {"name": {"zh-TW": "彩蛾", "zh-CN": "彩蛾", "en": "Colorful Moth", "ja": "イロガ"}}, "夜蛾": {"name": {"zh-TW": "夜蛾", "zh-CN": "夜蛾", "en": "Night Moth", "ja": "ヨルガ"}}, "星蛾": {"name": {"zh-TW": "星蛾", "zh-CN": "星蛾", "en": "Star Moth", "ja": "ホシガ"}}, "雪蛾": {"name": {"zh-TW": "雪蛾", "zh-CN": "雪蛾", "en": "Snow Moth", "ja": "ユキガ"}}, "雨蛾": {"name": {"zh-TW": "雨蛾", "zh-CN": "雨蛾", "en": "Rain Moth", "ja": "アメガ"}}, "春蛾": {"name": {"zh-TW": "春蛾", "zh-CN": "春蛾", "en": "Spring Moth", "ja": "ハルガ"}}, "秋蛾": {"name": {"zh-TW": "秋蛾", "zh-CN": "秋蛾", "en": "Autumn Moth", "ja": "アキガ"}}, "蟻": {"name": {"zh-TW": "蟻", "zh-CN": "蟻", "en": "Ant", "ja": "アリ"}}, "大蟻": {"name": {"zh-TW": "大蟻", "zh-CN": "大蟻", "en": "Large Ant", "ja": "オオアリ"}}, "小蟻": {"name": {"zh-TW": "小蟻", "zh-CN": "小蟻", "en": "Small Ant", "ja": "コアリ"}}, "彩蟻": {"name": {"zh-TW": "彩蟻", "zh-CN": "彩蟻", "en": "Colorful Ant", "ja": "イロアリ"}}, "夜蟻": {"name": {"zh-TW": "夜蟻", "zh-CN": "夜蟻", "en": "Night Ant", "ja": "ヨルアリ"}}, "星蟻": {"name": {"zh-TW": "星蟻", "zh-CN": "星蟻", "en": "Star Ant", "ja": "ホシアリ"}}, "螯龍蝦": {"name": {"zh-TW": "螯龍蝦", "zh-CN": "螯龙蝦", "en": "Clawed Lobster", "ja": "ザリガニ"}}, "寄居蟹": {"name": {"zh-TW": "寄居蟹", "zh-CN": "寄居蟹", "en": "Hermit Crab", "ja": "ヤドカリ"}}, "虎紋對蝦": {"name": {"zh-TW": "虎紋對蝦", "zh-CN": "虎紋對蝦", "en": "Tiger Prawn", "ja": "クルマエビ"}}, "海膽": {"name": {"zh-TW": "海膽", "zh-CN": "海膽", "en": "Sea Urchin", "ja": "ウニ"}}, "清潔蝦": {"name": {"zh-TW": "清潔蝦", "zh-CN": "清潔蝦", "en": "Cleaner Shrimp", "ja": "クリーナーシュリンプ"}}, "正直愛潔蟹": {"name": {"zh-TW": "正直愛潔蟹", "zh-CN": "正直爱潔蟹", "en": "Shore 006", "ja": "潮006"}}, "雞心蛤": {"name": {"zh-TW": "雞心蛤", "zh-CN": "鸡心蛤", "en": "Cockle", "ja": "潮007"}}, "裸掌盾牌蟹": {"name": {"zh-TW": "裸掌盾牌蟹", "zh-CN": "裸掌盾牌蟹", "en": "Shore 008", "ja": "潮008"}}, "高腰海膽": {"name": {"zh-TW": "高腰海膽", "zh-CN": "高腰海膽", "en": "Shore 009", "ja": "潮009"}}, "蝦蛄": {"name": {"zh-TW": "蝦蛄", "zh-CN": "蝦蛄", "en": "Mantis Shrimp", "ja": "シャコ"}}, "綠海膽": {"name": {"zh-TW": "綠海膽", "zh-CN": "綠海膽", "en": "Shore 011", "ja": "潮011"}}, "雜色龍蝦": {"name": {"zh-TW": "雜色龍蝦", "zh-CN": "杂色龙蝦", "en": "Shore 012", "ja": "潮012"}}, "珠貝": {"name": {"zh-TW": "珠貝", "zh-CN": "珠贝", "en": "Pearl Oyster", "ja": "アコヤガイ"}}, "蜜蜂蝦": {"name": {"zh-TW": "蜜蜂蝦", "zh-CN": "蜜蜂蝦", "en": "Bee", "ja": "ハチ"}}, "火焰海膽": {"name": {"zh-TW": "火焰海膽", "zh-CN": "火焰海膽", "en": "Shore 015", "ja": "潮015"}}, "盲眼多螯蝦": {"name": {"zh-TW": "盲眼多螯蝦", "zh-CN": "盲眼多螯蝦", "en": "Shore 016", "ja": "潮016"}}, "深海梯形蟹": {"name": {"zh-TW": "深海梯形蟹", "zh-CN": "深海梯形蟹", "en": "Shore 017", "ja": "潮017"}}, "頑強黎明蟹": {"name": {"zh-TW": "頑強黎明蟹", "zh-CN": "頑強黎明蟹", "en": "Shore 018", "ja": "潮018"}}, "美人蝦": {"name": {"zh-TW": "美人蝦", "zh-CN": "美人蝦", "en": "Shore 019", "ja": "潮019"}}, "漢堡貝": {"name": {"zh-TW": "漢堡貝", "zh-CN": "漢堡贝", "en": "Shore 020", "ja": "潮020"}}, "波紋龍蝦": {"name": {"zh-TW": "波紋龍蝦", "zh-CN": "波紋龙蝦", "en": "Shore 021", "ja": "潮021"}}, "海仙人掌": {"name": {"zh-TW": "海仙人掌", "zh-CN": "海仙人掌", "en": "Sea Cactus", "ja": "潮022"}}, "奶嘴海葵": {"name": {"zh-TW": "奶嘴海葵", "zh-CN": "奶嘴海葵", "en": "Shore 023", "ja": "潮023"}}, "椰子渦螺": {"name": {"zh-TW": "椰子渦螺", "zh-CN": "椰子渦螺", "en": "Shore 024", "ja": "潮024"}}, "紫礁螯蝦": {"name": {"zh-TW": "紫礁螯蝦", "zh-CN": "紫礁螯蝦", "en": "Shore 025", "ja": "潮025"}}, "草莓蟹": {"name": {"zh-TW": "草莓蟹", "zh-CN": "草莓蟹", "en": "Shore 026", "ja": "潮026"}}, "海鳳梨": {"name": {"zh-TW": "海鳳梨", "zh-CN": "海鳳梨", "en": "Shore 027", "ja": "潮027"}}, "藍龍蝦": {"name": {"zh-TW": "藍龍蝦", "zh-CN": "藍龙蝦", "en": "Shore 028", "ja": "潮028"}}, "竹蟶": {"name": {"zh-TW": "竹蟶", "zh-CN": "竹蟶", "en": "Razor Clam", "ja": "マテガイ"}}, "磯沙蠶": {"name": {"zh-TW": "磯沙蠶", "zh-CN": "磯沙蠶", "en": "Sandworm", "ja": "潮030"}}, "十三齒琴蝦蛄": {"name": {"zh-TW": "十三齒琴蝦蛄", "zh-CN": "十三齿琴蝦蛄", "en": "Shore 031", "ja": "潮031"}}, "骷髏熊貓海鞘": {"name": {"zh-TW": "骷髏熊貓海鞘", "zh-CN": "骷髏熊貓海鞘", "en": "Shore 032", "ja": "潮032"}}, "紅星梭子蟹": {"name": {"zh-TW": "紅星梭子蟹", "zh-CN": "紅星梭子蟹", "en": "Shore 033", "ja": "潮033"}}, "長矛龍蝦": {"name": {"zh-TW": "長矛龍蝦", "zh-CN": "长矛龙蝦", "en": "Shore 034", "ja": "潮034"}}, "脊尾齒指蝦蛄": {"name": {"zh-TW": "脊尾齒指蝦蛄", "zh-CN": "脊尾齿指蝦蛄", "en": "Shore 035", "ja": "潮035"}}, "疙瘩拳蟹": {"name": {"zh-TW": "疙瘩拳蟹", "zh-CN": "疙瘩拳蟹", "en": "Shore 036", "ja": "潮036"}}, "豆形拳蟹": {"name": {"zh-TW": "豆形拳蟹", "zh-CN": "豆形拳蟹", "en": "Shore 037", "ja": "潮037"}}, "錦繡龍蝦": {"name": {"zh-TW": "錦繡龍蝦", "zh-CN": "錦繡龙蝦", "en": "Shore 038", "ja": "潮038"}}, "紅斑新岩瓷蟹": {"name": {"zh-TW": "紅斑新岩瓷蟹", "zh-CN": "紅斑新岩瓷蟹", "en": "Shore 039", "ja": "潮039"}}, "藍巨海菊蛤": {"name": {"zh-TW": "藍巨海菊蛤", "zh-CN": "藍巨海菊蛤", "en": "Shore 040", "ja": "潮040"}}, "斷溝龍蝦": {"name": {"zh-TW": "斷溝龍蝦", "zh-CN": "斷溝龙蝦", "en": "Shore 041", "ja": "潮041"}}, "清白招潮蟹": {"name": {"zh-TW": "清白招潮蟹", "zh-CN": "清白招潮蟹", "en": "Shore 042", "ja": "潮042"}}, "紅石蟹": {"name": {"zh-TW": "紅石蟹", "zh-CN": "紅石蟹", "en": "Shore 043", "ja": "潮043"}}, "玫瑰龍蝦": {"name": {"zh-TW": "玫瑰龍蝦", "zh-CN": "玫瑰龙蝦", "en": "Shore 044", "ja": "潮044"}}, "海葵岩蝦": {"name": {"zh-TW": "海葵岩蝦", "zh-CN": "海葵岩蝦", "en": "Shore 045", "ja": "潮045"}}, "女神鳥尾蛤": {"name": {"zh-TW": "女神鳥尾蛤", "zh-CN": "女神鸟尾蛤", "en": "Shore 046", "ja": "潮046"}}, "油畫海扇蛤": {"name": {"zh-TW": "油畫海扇蛤", "zh-CN": "油畫海扇蛤", "en": "Shore 047", "ja": "潮047"}}, "溝紋纖毛寄居蟹": {"name": {"zh-TW": "溝紋纖毛寄居蟹", "zh-CN": "溝紋纖毛寄居蟹", "en": "Shore 048", "ja": "潮048"}}, "六腕輻射海星": {"name": {"zh-TW": "六腕輻射海星", "zh-CN": "六腕輻射海星", "en": "Shore 049", "ja": "潮049"}}, "糖果條紋蝦": {"name": {"zh-TW": "糖果條紋蝦", "zh-CN": "糖果條紋蝦", "en": "Shore 050", "ja": "潮050"}}, "鋸緣青蟹": {"name": {"zh-TW": "鋸緣青蟹", "zh-CN": "鋸緣青蟹", "en": "Shore 051", "ja": "潮051"}}, "海燕海星": {"name": {"zh-TW": "海燕海星", "zh-CN": "海燕海星", "en": "Shore 052", "ja": "潮052"}}, "太陽海星": {"name": {"zh-TW": "太陽海星", "zh-CN": "太阳海星", "en": "Shore 053", "ja": "潮053"}}, "紫海扇蛤": {"name": {"zh-TW": "紫海扇蛤", "zh-CN": "紫海扇蛤", "en": "Shore 054", "ja": "潮054"}}, "天使紅蝦": {"name": {"zh-TW": "天使紅蝦", "zh-CN": "天使紅蝦", "en": "Shore 055", "ja": "潮055"}}, "機械蝦": {"name": {"zh-TW": "機械蝦", "zh-CN": "機械蝦", "en": "Shore 056", "ja": "潮056"}}, "斑馬螳螂蝦": {"name": {"zh-TW": "斑馬螳螂蝦", "zh-CN": "斑马螳螂蝦", "en": "Mantis", "ja": "カマキリ"}}, "扁趾寄居蟹": {"name": {"zh-TW": "扁趾寄居蟹", "zh-CN": "扁趾寄居蟹", "en": "Shore 058", "ja": "潮058"}}, "梭子蟹": {"name": {"zh-TW": "梭子蟹", "zh-CN": "梭子蟹", "en": "Swimming Crab", "ja": "潮059"}}};
+["zh-TW","zh-CN","en","ja"].forEach(function(lang){
+  if (!global.I18N_DICT[lang]) global.I18N_DICT[lang] = {};
+  var pack = LABELS[lang] || {};
+  Object.keys(pack).forEach(function(k){ global.I18N_DICT[lang][k] = pack[k]; });
+});
+global.I18N_CREATURES = CREATURES;
+global.i18nCreatureName = function(nameTw){
+  var lang = "zh-TW";
+  try { if (typeof state !== "undefined" && state.lang) lang = state.lang; } catch(e){}
+  var row = (global.I18N_CREATURES || {})[nameTw];
+  if (!row || !row.name) return nameTw;
+  return row.name[lang] || row.name["zh-TW"] || nameTw;
+};
+global.i18nCreatureHay = function(nameTw){
+  var row = (global.I18N_CREATURES || {})[nameTw];
+  if (!row || !row.name) return String(nameTw||"").toLowerCase();
+  var n = row.name;
+  return [n["zh-TW"],n["zh-CN"],n["en"],n["ja"]].filter(Boolean).join(" ").toLowerCase();
+};
+console.info("[i18n-part2] creatures=", Object.keys(CREATURES).length);
+})(typeof window !== "undefined" ? window : this);
+
+/* i18n-part3.js — Recipes (165) + Achievements (119) + related UI
+ * Merges into window.I18N_DICT / window.I18N_RECIPES / window.I18N_ACHIEVES
+ * Offline-safe. No partial .replace() — full field maps.
+ */
+(function(global){
+"use strict";
+if (!global.I18N_DICT) global.I18N_DICT = { "zh-TW":{}, "zh-CN":{}, "en":{}, "ja":{} };
+
+var EXTRA = {"zh-TW": {"recipe.title": "桃醉大廚神・食譜查詢", "recipe.count": "共 {n} 道料理", "recipe.prep": "烹飪備料計算機", "recipe.clear": "清空備料", "recipe.add": "+ 備料", "recipe.mats": "所需材料", "recipe.stam": "恢復體力", "recipe.lv": "廚藝等級", "recipe.tool": "廚具", "recipe.obtain": "食譜取得", "recipe.effect": "特殊效果", "recipe.desc": "描述", "achieve.title": "桃李滿門榮譽榜", "achieve.count": "共 {n} 項", "achieve.cond": "取得條件", "achieve.reward": "獎勵", "achieve.path": "足跡分類"}, "zh-CN": {"recipe.title": "桃醉大厨神・食谱查询", "recipe.count": "共 {n} 道料理", "recipe.prep": "烹饪备料计算器", "recipe.clear": "清空备料", "recipe.add": "+ 备料", "recipe.mats": "所需材料", "recipe.stam": "恢复体力", "recipe.lv": "厨艺等级", "recipe.tool": "厨具", "recipe.obtain": "食谱取得", "recipe.effect": "特殊效果", "recipe.desc": "描述", "achieve.title": "桃李满门荣誉榜", "achieve.count": "共 {n} 项", "achieve.cond": "取得条件", "achieve.reward": "奖励", "achieve.path": "足迹分类"}, "en": {"recipe.title": "Master Chef · Recipe Browser", "recipe.count": "{n} recipes", "recipe.prep": "Cooking Prep Calculator", "recipe.clear": "Clear Prep", "recipe.add": "+ Prep", "recipe.mats": "Ingredients", "recipe.stam": "Stamina Restore", "recipe.lv": "Cooking Lv.", "recipe.tool": "Cookware", "recipe.obtain": "How to Unlock", "recipe.effect": "Special Effect", "recipe.desc": "Description", "achieve.title": "Honor Roll · Achievements & Titles", "achieve.count": "{n} entries", "achieve.cond": "Requirement", "achieve.reward": "Reward", "achieve.path": "Footprint Path"}, "ja": {"recipe.title": "桃酔大厨神・レシピ一覧", "recipe.count": "全{n}種のレシピ", "recipe.prep": "料理の材料計算機", "recipe.clear": "材料リストをクリア", "recipe.add": "+ 材料", "recipe.mats": "必要材料", "recipe.stam": "スタミナ回復", "recipe.lv": "料理レベル", "recipe.tool": "調理器具", "recipe.obtain": "レシピ入手", "recipe.effect": "特殊効果", "recipe.desc": "説明", "achieve.title": "桃李満門・実績＆称号", "achieve.count": "全{n}項目", "achieve.cond": "達成条件", "achieve.reward": "報酬", "achieve.path": "足跡分類"}};
+var RECIPES = {"和煦花果茶": {"name": {"zh-TW": "和煦花果茶", "zh-CN": "和煦花果茶", "en": "Warm Fruit Flower Tea", "ja": "穏やかな花果茶"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "飲品", "zh-CN": "饮品", "en": "Drink", "ja": "ドリンク"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "禾夏", "zh-CN": "禾夏", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "莫白用當地特產制作的茶飲。嚯嚯，阳光正好，慢慢飲。", "zh-CN": "莫白用当地特产制作的茶饮。嚯嚯，阳光正好，慢慢饮。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴暢飲桶", "zh-CN": "奇蹟盛宴暢饮桶", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "水果類／鮮花", "zh-CN": "水果类/鲜花", "en": "Fruit／Flower", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "鮮花", "zh-CN": "鲜花", "en": "Flower", "ja": "材料"}, "qty": 1}], "stam": 30, "lv": 1, "luckStam": 180, "isMiracle": false, "id": "rp-1"}, "甜瓜珍色花茶": {"name": {"zh-TW": "甜瓜珍色花茶", "zh-CN": "甜瓜珍色花茶", "en": "Melon Blossom Tea", "ja": "メロン花茶"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "飲品", "zh-CN": "饮品", "en": "Drink", "ja": "ドリンク"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "禾夏", "zh-CN": "禾夏", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "甜甜的香瓜做成的茶飲，香氣顺着甜味溢满心間。", "zh-CN": "甜甜的香瓜做成的茶饮，香气顺着甜味溢满心间。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力播灑 一階", "zh-CN": "大力播灑 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴暢飲桶", "zh-CN": "奇蹟盛宴暢饮桶", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "甜瓜", "zh-CN": "甜瓜", "en": "Melon", "ja": "メロン"}, "qty": 1}, {"name": {"zh-TW": "鮮花（紫色）", "zh-CN": "鲜花（紫色）", "en": "Flower（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "甜瓜", "zh-CN": "甜瓜", "en": "Melon", "ja": "メロン"}, "qty": 1}], "stam": 70, "lv": 6, "luckStam": 180, "isMiracle": false, "id": "rp-2"}, "馥郁瓜果茶": {"name": {"zh-TW": "馥郁瓜果茶", "zh-CN": "馥郁瓜果茶", "en": "Fragrant Melon Fruit Tea", "ja": "芳醇な瓜果茶"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "飲品", "zh-CN": "饮品", "en": "Drink", "ja": "ドリンク"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "常见的瓜果煮成的簡單茶湯，将疲憊一扫而光。", "zh-CN": "常见的瓜果煮成的简单茶汤，将疲憊一扫而光。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴暢飲桶", "zh-CN": "奇蹟盛宴暢饮桶", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "水果", "zh-CN": "水果", "en": "Fruit", "ja": "フルーツ"}, "qty": 1}, {"name": {"zh-TW": "水果", "zh-CN": "水果", "en": "Fruit", "ja": "フルーツ"}, "qty": 1}], "stam": 30, "lv": 1, "luckStam": 180, "isMiracle": false, "id": "rp-3"}, "時魚湯": {"name": {"zh-TW": "時魚湯", "zh-CN": "时鱼汤", "en": "Seasonal Fish Soup", "ja": "時魚スープ"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "羹湯", "zh-CN": "羹汤", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "用時下鮮魚做成的簡單魚湯，是捕魚客骄傲的證明。", "zh-CN": "用时下鲜鱼做成的简单鱼汤，是捕鱼客骄傲的证明。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴瓦罐湯", "zh-CN": "奇蹟盛宴瓦罐汤", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "魚", "zh-CN": "鱼", "en": "Fish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "魚", "zh-CN": "鱼", "en": "Fish", "ja": "材料"}, "qty": 1}], "stam": 40, "lv": 1, "luckStam": 180, "isMiracle": false, "id": "rp-4"}, "蒸海鮮": {"name": {"zh-TW": "蒸海鮮", "zh-CN": "蒸海鲜", "en": "Steamed Seafood", "ja": "蒸し海鮮"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "燉煮料理", "zh-CN": "炖煮料理", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "用常见的赶海所得制作，不需太多佐料已足够鮮美。", "zh-CN": "用常见的赶海所得制作，不需太多佐料已足够鲜美。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴大鍋燉", "zh-CN": "奇蹟盛宴大锅炖", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "海鮮", "zh-CN": "海鲜", "en": "Seafood", "ja": "シーフード"}, "qty": 1}, {"name": {"zh-TW": "海鮮", "zh-CN": "海鲜", "en": "Seafood", "ja": "シーフード"}, "qty": 1}], "stam": 45, "lv": 2, "luckStam": 180, "isMiracle": false, "id": "rp-5"}, "炒鮮蔬": {"name": {"zh-TW": "炒鮮蔬", "zh-CN": "炒鲜蔬", "en": "Stir-fried Fresh Veggies", "ja": "炒め野菜"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "熱炒料理", "zh-CN": "热炒料理", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "用蔬菜炒制的簡單料理，疲憊時吃很快就有了力氣。", "zh-CN": "用蔬菜炒制的简单料理，疲憊时吃很快就有了力气。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力播灑 一階", "zh-CN": "大力播灑 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴極火炒", "zh-CN": "奇蹟盛宴極火炒", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "蔬菜", "zh-CN": "蔬菜", "en": "Veggie", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蔬菜", "zh-CN": "蔬菜", "en": "Veggie", "ja": "材料"}, "qty": 1}], "stam": 40, "lv": 3, "luckStam": 180, "isMiracle": false, "id": "rp-6"}, "穀物粥": {"name": {"zh-TW": "穀物粥", "zh-CN": "谷物粥", "en": "Grain Porridge", "ja": "穀物粥"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "祕製", "zh-CN": "祕制", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力敲伐 一階", "zh-CN": "大力敲伐 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "穀物", "zh-CN": "谷物", "en": "Grain", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "穀物", "zh-CN": "谷物", "en": "Grain", "ja": "材料"}, "qty": 1}], "stam": 40, "lv": 2, "luckStam": 180, "isMiracle": false, "id": "rp-7"}, "鮮風龍蝦鍋": {"name": {"zh-TW": "鮮風龍蝦鍋", "zh-CN": "鲜风龙虾锅", "en": "Fresh Lobster Hotpot", "ja": "新鮮ロブスター鍋"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "宴客", "zh-CN": "宴客", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "燉煮料理", "zh-CN": "炖煮料理", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "优选特等龍蝦，和其他魚貝做成的簡單菜肴，\n吃完，就像海風一样让人激越！", "zh-CN": "优选特等龙虾，和其他鱼贝做成的简单菜肴，\n吃完，就像海风一样让人激越！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "釣魚之力 二階", "zh-CN": "钓鱼之力 二阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴大鍋燉", "zh-CN": "奇蹟盛宴大锅炖", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "龍蝦（紫色）", "zh-CN": "龙虾（紫色）", "en": "Lobster（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "淡水魚", "zh-CN": "淡水鱼", "en": "Fish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "貝類", "zh-CN": "贝类", "en": "Shellfish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蘑菇", "zh-CN": "蘑菇", "en": "Mushroom", "ja": "材料"}, "qty": 1}], "stam": 120, "lv": 8, "luckStam": 180, "isMiracle": false, "id": "rp-8"}, "番茄龍蝦湯": {"name": {"zh-TW": "番茄龍蝦湯", "zh-CN": "番茄龙虾汤", "en": "Tomato Lobster Soup", "ja": "トマトロブスタースープ"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "羹湯", "zh-CN": "羹汤", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "禾夏", "zh-CN": "禾夏", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "禾夏人钟愛的菜肴。用不同的食材作為“心意”。", "zh-CN": "禾夏人钟爱的菜肴。用不同的食材作为“心意”。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力播灑 一階", "zh-CN": "大力播灑 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴瓦罐湯", "zh-CN": "奇蹟盛宴瓦罐汤", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "番茄", "zh-CN": "番茄", "en": "Tomato", "ja": "トマト"}, "qty": 1}, {"name": {"zh-TW": "龍蝦", "zh-CN": "龙虾", "en": "Lobster", "ja": "ロブスター"}, "qty": 1}], "stam": 40, "lv": 3, "luckStam": 180, "isMiracle": false, "id": "rp-9"}, "果蔬沙拉": {"name": {"zh-TW": "果蔬沙拉", "zh-CN": "果蔬沙拉", "en": "Fruit & Veggie Salad", "ja": "フルーツ野菜サラダ"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "甜｜鹹", "zh-CN": "甜｜咸", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "簡單的瓜果和蔬菜，补充水分和维生素。", "zh-CN": "简单的瓜果和蔬菜，补充水分和维生素。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "水果", "zh-CN": "水果", "en": "Fruit", "ja": "フルーツ"}, "qty": 1}, {"name": {"zh-TW": "黃瓜", "zh-CN": "黄瓜", "en": "Cucumber", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "胡蘿蔔", "zh-CN": "胡萝卜", "en": "Carrot", "ja": "材料"}, "qty": 1}], "stam": 60, "lv": 7, "luckStam": 180, "isMiracle": false, "id": "rp-10"}, "鄉村風味粥": {"name": {"zh-TW": "鄉村風味粥", "zh-CN": "鄉村风味粥", "en": "PorridgeBreeze", "ja": "レシピ11"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "用蔬菜做成的簡單粥品，仿佛乡野的風告慰心間。", "zh-CN": "用蔬菜做成的简单粥品，仿佛乡野的风告慰心间。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "蔬菜", "zh-CN": "蔬菜", "en": "Veggie", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "穀物", "zh-CN": "谷物", "en": "Grain", "ja": "材料"}, "qty": 1}], "stam": 40, "lv": 3, "luckStam": 180, "isMiracle": false, "id": "rp-11"}, "握魚大手卷": {"name": {"zh-TW": "握魚大手卷", "zh-CN": "握鱼大手卷", "en": "Fish", "ja": "レシピ12"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "禾夏", "zh-CN": "禾夏", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "稻米包裹着鮮嫩的魚肉，握在手中，吃下却一口满足。", "zh-CN": "稻米包裹着鲜嫩的鱼肉，握在手中，吃下却一口满足。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "快速翻土 二階", "zh-CN": "快速翻土 二阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "海魚", "zh-CN": "海鱼", "en": "Fish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蔬菜", "zh-CN": "蔬菜", "en": "Veggie", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "稻米（紫色）", "zh-CN": "稻米（紫色）", "en": "（）", "ja": "材料"}, "qty": 1}], "stam": 90, "lv": 5, "luckStam": 180, "isMiracle": false, "id": "rp-12"}, "炒蟹貝": {"name": {"zh-TW": "炒蟹貝", "zh-CN": "炒蟹贝", "en": "Stir-fried", "ja": "レシピ13"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "熱炒料理", "zh-CN": "热炒料理", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "用蟹和貝類蒸成的蒸汽海鮮，仿佛螃蟹吞吐着潮水。", "zh-CN": "用蟹和贝类蒸成的蒸汽海鲜，仿佛螃蟹吞吐着潮水。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴極火炒", "zh-CN": "奇蹟盛宴極火炒", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "蟹", "zh-CN": "蟹", "en": "Crab", "ja": "カニ"}, "qty": 1}, {"name": {"zh-TW": "貝類", "zh-CN": "贝类", "en": "Shellfish", "ja": "材料"}, "qty": 1}], "stam": 45, "lv": 2, "luckStam": 180, "isMiracle": false, "id": "rp-13"}, "靚仔魚蝦湯": {"name": {"zh-TW": "靚仔魚蝦湯", "zh-CN": "靚仔鱼虾汤", "en": "SoupFish Shrimp", "ja": "レシピ14"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "羹湯", "zh-CN": "羹汤", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "禾夏", "zh-CN": "禾夏", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "喝完湯感觉精神抖擞，禾夏也称為“靓仔湯”。", "zh-CN": "喝完汤感觉精神抖擞，禾夏也称为“靓仔汤”。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴瓦罐湯", "zh-CN": "奇蹟盛宴瓦罐汤", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "海魚", "zh-CN": "海鱼", "en": "Fish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蝦", "zh-CN": "虾", "en": "Shrimp", "ja": "エビ"}, "qty": 1}], "stam": 40, "lv": 2, "luckStam": 180, "isMiracle": false, "id": "rp-14"}, "夢幻海岸蝦魚筵": {"name": {"zh-TW": "夢幻海岸蝦魚筵", "zh-CN": "梦幻海岸虾鱼筵", "en": "Fish Shrimp Sea", "ja": "レシピ15"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "宴客", "zh-CN": "宴客", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "熱炒料理", "zh-CN": "热炒料理", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "满满都是豐收的食物！吃完立刻就有了干劲！", "zh-CN": "满满都是丰收的食物！吃完立刻就有了干劲！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "輕盈潛行 三階", "zh-CN": "轻盈潛行 三阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴極火炒", "zh-CN": "奇蹟盛宴極火炒", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "蝦（金色）", "zh-CN": "虾（金色）", "en": "Shrimp（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "魚", "zh-CN": "鱼", "en": "Fish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蔬菜", "zh-CN": "蔬菜", "en": "Veggie", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蘑菇", "zh-CN": "蘑菇", "en": "Mushroom", "ja": "材料"}, "qty": 1}], "stam": 170, "lv": 8, "luckStam": 180, "isMiracle": false, "id": "rp-15"}, "拾貝粥": {"name": {"zh-TW": "拾貝粥", "zh-CN": "拾贝粥", "en": "Porridge", "ja": "レシピ16"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "用貝類和小麥做成的粥品，麥香與鮮甜貝類的完美融合。", "zh-CN": "用贝类和小麦做成的粥品，麦香与鲜甜贝类的完美融合。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "貝類", "zh-CN": "贝类", "en": "Shellfish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "穀物", "zh-CN": "谷物", "en": "Grain", "ja": "材料"}, "qty": 1}], "stam": 45, "lv": 3, "luckStam": 180, "isMiracle": false, "id": "rp-16"}, "刺鍋海膽蒸蛋": {"name": {"zh-TW": "刺鍋海膽蒸蛋", "zh-CN": "刺锅海胆蒸蛋", "en": "HotpotSteamed Sea", "ja": "レシピ17"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "熱炒料理", "zh-CN": "热炒料理", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "用海胆和蟹做成的菜肴，寓意美好，也叫“上岸菜”。", "zh-CN": "用海胆和蟹做成的菜肴，寓意美好，也叫“上岸菜”。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "輕盈潛行 一階", "zh-CN": "轻盈潛行 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴極火炒", "zh-CN": "奇蹟盛宴極火炒", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "海胆（紫色）", "zh-CN": "海胆（紫色）", "en": "（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蟹", "zh-CN": "蟹", "en": "Crab", "ja": "カニ"}, "qty": 1}, {"name": {"zh-TW": "蛋（item）", "zh-CN": "蛋（item）", "en": "（item）", "ja": "材料"}, "qty": 1}], "stam": 70, "lv": 7, "luckStam": 180, "isMiracle": false, "id": "rp-17"}, "菌菇鮮魚羹": {"name": {"zh-TW": "菌菇鮮魚羹", "zh-CN": "菌菇鲜鱼羹", "en": "Fish Fresh", "ja": "レシピ18"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "羹湯", "zh-CN": "羹汤", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "菌菇和鮮魚煮在一起，激發了彼此的鮮味。", "zh-CN": "菌菇和鲜鱼煮在一起，激發了彼此的鲜味。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴瓦罐湯", "zh-CN": "奇蹟盛宴瓦罐汤", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "蘑菇", "zh-CN": "蘑菇", "en": "Mushroom", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "魚", "zh-CN": "鱼", "en": "Fish", "ja": "材料"}, "qty": 1}], "stam": 40, "lv": 2, "luckStam": 180, "isMiracle": false, "id": "rp-18"}, "海鮮粥": {"name": {"zh-TW": "海鮮粥", "zh-CN": "海鲜粥", "en": "PorridgeSea Fresh", "ja": "レシピ19"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "熬煮海鮮做成的粥，鮮得掉眉。", "zh-CN": "熬煮海鲜做成的粥，鲜得掉眉。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "海鮮", "zh-CN": "海鲜", "en": "Seafood", "ja": "シーフード"}, "qty": 1}, {"name": {"zh-TW": "穀物", "zh-CN": "谷物", "en": "Grain", "ja": "材料"}, "qty": 1}], "stam": 45, "lv": 2, "luckStam": 180, "isMiracle": false, "id": "rp-19"}, "滿滿大燴菜": {"name": {"zh-TW": "滿滿大燴菜", "zh-CN": "滿滿大燴菜", "en": "Recipe 20", "ja": "レシピ20"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "熱炒料理", "zh-CN": "热炒料理", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "满溢的食材做出的让人满意的菜，吃完也會有意犹未尽、大饱口福的感觉！", "zh-CN": "满溢的食材做出的让人满意的菜，吃完也会有意犹未尽、大饱口福的感觉！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "快速翻土 一階", "zh-CN": "快速翻土 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴極火炒", "zh-CN": "奇蹟盛宴極火炒", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "蘑菇", "zh-CN": "蘑菇", "en": "Mushroom", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "玉米（紫色）", "zh-CN": "玉米（紫色）", "en": "（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蔬菜", "zh-CN": "蔬菜", "en": "Veggie", "ja": "材料"}, "qty": 1}], "stam": 70, "lv": 6, "luckStam": 180, "isMiracle": false, "id": "rp-20"}, "多果流彩撈飯": {"name": {"zh-TW": "多果流彩撈飯", "zh-CN": "多果流彩捞饭", "en": "Fruit", "ja": "フルーツ"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "宴客", "zh-CN": "宴客", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "用水果做成的酸甜撈飯，炎炎炽日，也能激發食欲。", "zh-CN": "用水果做成的酸甜捞饭，炎炎炽日，也能激發食欲。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "快樂傳遞 二階、快樂傳遞 二階", "zh-CN": "快乐傳遞 二阶、快乐傳遞 二阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "黃色水果（黃色）", "zh-CN": "黄色水果（黄色）", "en": "Fruit（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "綠色水果（綠色）", "zh-CN": "綠色水果（綠色）", "en": "Fruit（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "紅色水果（紅色）", "zh-CN": "红色水果（红色）", "en": "Fruit（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "穀物（紫色）", "zh-CN": "谷物（紫色）", "en": "Grain（）", "ja": "材料"}, "qty": 1}], "stam": 110, "lv": 8, "luckStam": 180, "isMiracle": false, "id": "rp-21"}, "晶彩蒸魚飯": {"name": {"zh-TW": "晶彩蒸魚飯", "zh-CN": "晶彩蒸鱼饭", "en": "Steamed Fish", "ja": "レシピ22"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "用晶粒般的顶級穀物蒸的魚。盎然的生機晶亮地溢出鍋。", "zh-CN": "用晶粒般的顶级谷物蒸的鱼。盎然的生機晶亮地溢出锅。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "釣魚之力 二階", "zh-CN": "钓鱼之力 二阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "淡水魚（紫色）", "zh-CN": "淡水鱼（紫色）", "en": "Fish（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "稻米", "zh-CN": "稻米", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蔬菜", "zh-CN": "蔬菜", "en": "Veggie", "ja": "材料"}, "qty": 1}], "stam": 90, "lv": 5, "luckStam": 180, "isMiracle": false, "id": "rp-22"}, "湯汁番茄魚": {"name": {"zh-TW": "湯汁番茄魚", "zh-CN": "汤汁番茄鱼", "en": "Tomato SoupFish", "ja": "レシピ23"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "熱炒料理", "zh-CN": "热炒料理", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "水果炝煮后的湯汁进入魚肉，酸甜多汁，让人唇齿生津。", "zh-CN": "水果炝煮后的汤汁进入鱼肉，酸甜多汁，让人唇齿生津。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴極火炒", "zh-CN": "奇蹟盛宴極火炒", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "番茄", "zh-CN": "番茄", "en": "Tomato", "ja": "トマト"}, "qty": 1}, {"name": {"zh-TW": "淡水魚", "zh-CN": "淡水鱼", "en": "Fish", "ja": "材料"}, "qty": 1}], "stam": 45, "lv": 2, "luckStam": 180, "isMiracle": false, "id": "rp-23"}, "夢幻錦繡香蔬宴": {"name": {"zh-TW": "夢幻錦繡香蔬宴", "zh-CN": "梦幻錦繡香蔬宴", "en": "Veggie", "ja": "レシピ24"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "熱炒料理", "zh-CN": "热炒料理", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "甜｜鹹", "zh-CN": "甜｜咸", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "蔬菜如锦绣花朵包裹住肉餡，入口酥脆，咀嚼時芬芳多汁。", "zh-CN": "蔬菜如锦绣花朵包裹住肉馅，入口酥脆，咀嚼时芬芳多汁。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "快速翻土 二階", "zh-CN": "快速翻土 二阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴極火炒", "zh-CN": "奇蹟盛宴極火炒", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "竹笋（item）", "zh-CN": "竹笋（item）", "en": "（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蔬菜（金色）", "zh-CN": "蔬菜（金色）", "en": "Veggie（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "鮮花", "zh-CN": "鲜花", "en": "Flower", "ja": "材料"}, "qty": 1}], "stam": 140, "lv": 7, "luckStam": 180, "isMiracle": false, "id": "rp-24"}, "花香蜜瓜派": {"name": {"zh-TW": "花香蜜瓜派", "zh-CN": "花香蜜瓜派", "en": "Melon Flower", "ja": "レシピ25"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "甜點", "zh-CN": "甜点", "en": "Dessert", "ja": "デザート"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "諾森", "zh-CN": "諾森", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "甜瓜和小麥做成的水果派，拥有酸甜口感，又十分饱腹。", "zh-CN": "甜瓜和小麦做成的水果派，拥有酸甜口感，又十分饱腹。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力播灑 一階", "zh-CN": "大力播灑 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴甜點塔", "zh-CN": "奇蹟盛宴甜点塔", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "甜瓜（紫色）", "zh-CN": "甜瓜（紫色）", "en": "Melon（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "小麥", "zh-CN": "小麦", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "鮮花", "zh-CN": "鲜花", "en": "Flower", "ja": "材料"}, "qty": 1}], "stam": 70, "lv": 6, "luckStam": 180, "isMiracle": false, "id": "rp-25"}, "果香魚壺": {"name": {"zh-TW": "果香魚壺", "zh-CN": "果香鱼壶", "en": "Fruit Fish", "ja": "レシピ26"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "燉煮料理", "zh-CN": "炖煮料理", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "糖度很高的甜甜蜜瓜與魚燉煮后，彰显出甜蜜微酸的青春質感。", "zh-CN": "糖度很高的甜甜蜜瓜与鱼炖煮后，彰显出甜蜜微酸的青春质感。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "釣魚之力 一階", "zh-CN": "钓鱼之力 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴大鍋燉", "zh-CN": "奇蹟盛宴大锅炖", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "水果", "zh-CN": "水果", "en": "Fruit", "ja": "フルーツ"}, "qty": 1}, {"name": {"zh-TW": "魚（紫色）", "zh-CN": "鱼（紫色）", "en": "Fish（）", "ja": "材料"}, "qty": 1}], "stam": 70, "lv": 3, "luckStam": 180, "isMiracle": false, "id": "rp-26"}, "夢幻雙色升魚筵": {"name": {"zh-TW": "夢幻雙色升魚筵", "zh-CN": "梦幻双色升鱼筵", "en": "Fish", "ja": "レシピ27"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "宴客", "zh-CN": "宴客", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "燉煮料理", "zh-CN": "炖煮料理", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "顶級食材已足够惊艳，做成魚筵才恰好相配。", "zh-CN": "顶级食材已足够惊艳，做成鱼筵才恰好相配。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "釣魚之力 三階", "zh-CN": "钓鱼之力 三阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴大鍋燉", "zh-CN": "奇蹟盛宴大锅炖", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "淡水魚（金色）", "zh-CN": "淡水鱼（金色）", "en": "Fish（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "綠色蔬菜（綠色）", "zh-CN": "綠色蔬菜（綠色）", "en": "Veggie（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "紅色蔬菜（紅色）", "zh-CN": "红色蔬菜（红色）", "en": "Veggie（）", "ja": "材料"}, "qty": 1}], "stam": 140, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-27"}, "夢幻海貝海鮮燴": {"name": {"zh-TW": "夢幻海貝海鮮燴", "zh-CN": "梦幻海贝海鲜燴", "en": "Sea Fresh", "ja": "レシピ28"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "宴客", "zh-CN": "宴客", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "燉煮料理", "zh-CN": "炖煮料理", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "用罕见海鮮和鮮菇做成，是對赶海所得的至高褒奖。", "zh-CN": "用罕见海鲜和鲜菇做成，是對赶海所得的至高褒奖。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "輕盈潛行 三階", "zh-CN": "轻盈潛行 三阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴大鍋燉", "zh-CN": "奇蹟盛宴大锅炖", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "龍蝦", "zh-CN": "龙虾", "en": "Lobster", "ja": "ロブスター"}, "qty": 1}, {"name": {"zh-TW": "蘑菇", "zh-CN": "蘑菇", "en": "Mushroom", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蟹", "zh-CN": "蟹", "en": "Crab", "ja": "カニ"}, "qty": 1}, {"name": {"zh-TW": "貝類（金色）", "zh-CN": "贝类（金色）", "en": "Shellfish（）", "ja": "材料"}, "qty": 1}], "stam": 170, "lv": 8, "luckStam": 180, "isMiracle": false, "id": "rp-28"}, "鮮篤魚湯": {"name": {"zh-TW": "鮮篤魚湯", "zh-CN": "鲜笃鱼汤", "en": "SoupFish Fresh", "ja": "レシピ29"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "羹湯", "zh-CN": "羹汤", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "禾夏", "zh-CN": "禾夏", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "竹子和鮮嫩魚肉做成的魚湯。魚肉吸饱了竹香，很鮮美。", "zh-CN": "竹子和鲜嫩鱼肉做成的鱼汤。鱼肉吸饱了竹香，很鲜美。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "釣魚之力 一階", "zh-CN": "钓鱼之力 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴瓦罐湯", "zh-CN": "奇蹟盛宴瓦罐汤", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "竹笋（item）", "zh-CN": "竹笋（item）", "en": "（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蔬菜", "zh-CN": "蔬菜", "en": "Veggie", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "魚（紫色）", "zh-CN": "鱼（紫色）", "en": "Fish（）", "ja": "材料"}, "qty": 1}], "stam": 80, "lv": 6, "luckStam": 180, "isMiracle": false, "id": "rp-29"}, "裹裹蝦炸魚": {"name": {"zh-TW": "裹裹蝦炸魚", "zh-CN": "裹裹虾炸鱼", "en": "Fish Shrimp", "ja": "レシピ30"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "炸物", "zh-CN": "炸物", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "禾夏", "zh-CN": "禾夏", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "罕见的蝦和魚做成的炸物。一层裹一层，咬開就會体驗到层层酥脆和鮮美。", "zh-CN": "罕见的虾和鱼做成的炸物。一层裹一层，咬开就会体验到层层酥脆和鲜美。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "釣魚之力 一階", "zh-CN": "钓鱼之力 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴串炸碗", "zh-CN": "奇蹟盛宴串炸碗", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "魚", "zh-CN": "鱼", "en": "Fish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "穀物", "zh-CN": "谷物", "en": "Grain", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蝦（紫色）", "zh-CN": "虾（紫色）", "en": "Shrimp（）", "ja": "材料"}, "qty": 1}], "stam": 80, "lv": 5, "luckStam": 180, "isMiracle": false, "id": "rp-30"}, "珍蟹醃篤鮮": {"name": {"zh-TW": "珍蟹醃篤鮮", "zh-CN": "珍蟹醃笃鲜", "en": "Fresh", "ja": "レシピ31"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "羹湯", "zh-CN": "羹汤", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "禾夏", "zh-CN": "禾夏", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "不管在哪里都紧紧抓住眼前的一切的青蟹，即便在鍋中也從未放手。", "zh-CN": "不管在哪里都紧紧抓住眼前的一切的青蟹，即便在锅中也从未放手。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力敲伐 一階", "zh-CN": "大力敲伐 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴瓦罐湯", "zh-CN": "奇蹟盛宴瓦罐汤", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "蟹（紫色）", "zh-CN": "蟹（紫色）", "en": "Crab（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "竹笋（item）", "zh-CN": "竹笋（item）", "en": "（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "竹笋（item）", "zh-CN": "竹笋（item）", "en": "（item）", "ja": "材料"}, "qty": 1}], "stam": 80, "lv": 6, "luckStam": 180, "isMiracle": false, "id": "rp-31"}, "夢幻三仙過海魚": {"name": {"zh-TW": "夢幻三仙過海魚", "zh-CN": "梦幻三仙过海鱼", "en": "Fish Sea", "ja": "レシピ32"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "炸物", "zh-CN": "炸物", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "禾夏", "zh-CN": "禾夏", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "蘑菇和青竹魚一起炸得酥脆，分不清鮮的是蘑菇，還是魚。", "zh-CN": "蘑菇和青竹鱼一起炸得酥脆，分不清鲜的是蘑菇，还是鱼。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "釣魚之力 三階", "zh-CN": "钓鱼之力 三阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴串炸碗", "zh-CN": "奇蹟盛宴串炸碗", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "海魚（金色）", "zh-CN": "海鱼（金色）", "en": "Fish（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蘑菇", "zh-CN": "蘑菇", "en": "Mushroom", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "番茄", "zh-CN": "番茄", "en": "Tomato", "ja": "トマト"}, "qty": 1}], "stam": 130, "lv": 7, "luckStam": 180, "isMiracle": false, "id": "rp-32"}, "竹香蘋果冰": {"name": {"zh-TW": "竹香蘋果冰", "zh-CN": "竹香苹果冰", "en": "Fruit", "ja": "フルーツ"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "祕製", "zh-CN": "祕制", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "甜點", "zh-CN": "甜点", "en": "Dessert", "ja": "デザート"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "禾夏", "zh-CN": "禾夏", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "雲果最愛的蘋果九九八十一種吃法，之一！", "zh-CN": "云果最爱的苹果九九八十一种吃法，之一！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力敲伐 一階", "zh-CN": "大力敲伐 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴甜點塔", "zh-CN": "奇蹟盛宴甜点塔", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "竹笋（item）", "zh-CN": "竹笋（item）", "en": "（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "水果（紫色）", "zh-CN": "水果（紫色）", "en": "Fruit（）", "ja": "材料"}, "qty": 1}], "stam": 60, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-33"}, "獨角仙米麵包": {"name": {"zh-TW": "獨角仙米麵包", "zh-CN": "獨角仙米面包", "en": "Recipe 34", "ja": "レシピ34"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "祕製", "zh-CN": "祕制", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "甜點", "zh-CN": "甜点", "en": "Dessert", "ja": "デザート"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "禾夏", "zh-CN": "禾夏", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "独角仙模样的米麵包，包有甜蜜水果餡，松软可口。", "zh-CN": "独角仙模样的米面包，包有甜蜜水果馅，松软可口。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力敲伐 一階", "zh-CN": "大力敲伐 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴甜點塔", "zh-CN": "奇蹟盛宴甜点塔", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "稻米（紫色）", "zh-CN": "稻米（紫色）", "en": "（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "水果", "zh-CN": "水果", "en": "Fruit", "ja": "フルーツ"}, "qty": 1}], "stam": 80, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-34"}, "轟炸大菇肉": {"name": {"zh-TW": "轟炸大菇肉", "zh-CN": "轟炸大菇肉", "en": "Recipe 35", "ja": "レシピ35"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "祕製", "zh-CN": "祕制", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "炸物", "zh-CN": "炸物", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "像夜市“轰炸大鱿魚”的菜，\n看起來是肉，尝起來……", "zh-CN": "像夜市“轰炸大鱿鱼”的菜，\n看起来是肉，尝起来……", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力敲伐 二階", "zh-CN": "大力敲伐 二阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴串炸碗", "zh-CN": "奇蹟盛宴串炸碗", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "蘑菇", "zh-CN": "蘑菇", "en": "Mushroom", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "海鮮（紫色）", "zh-CN": "海鲜（紫色）", "en": "Seafood（）", "ja": "材料"}, "qty": 1}], "stam": 90, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-35"}, "冬蟲夏草煲": {"name": {"zh-TW": "冬蟲夏草煲", "zh-CN": "冬虫夏草煲", "en": "Recipe 36", "ja": "レシピ36"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "祕製", "zh-CN": "祕制", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "燉煮料理", "zh-CN": "炖煮料理", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "禾夏", "zh-CN": "禾夏", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "不是你以為的那種虫，也不是你以為的那種草……", "zh-CN": "不是你以为的那种虫，也不是你以为的那种草……", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力播灑 一階", "zh-CN": "大力播灑 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴大鍋燉", "zh-CN": "奇蹟盛宴大锅炖", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "蘑菇", "zh-CN": "蘑菇", "en": "Mushroom", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "竹笋（item）", "zh-CN": "竹笋（item）", "en": "（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蔬菜（紫色）", "zh-CN": "蔬菜（紫色）", "en": "Veggie（）", "ja": "材料"}, "qty": 1}], "stam": 80, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-36"}, "琉璃水果派": {"name": {"zh-TW": "琉璃水果派", "zh-CN": "琉璃水果派", "en": "Fruit", "ja": "フルーツ"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "祕製", "zh-CN": "祕制", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "甜點", "zh-CN": "甜点", "en": "Dessert", "ja": "デザート"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "諾森", "zh-CN": "諾森", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "以水果入料的美味小蛋糕，是下午茶桌上的常驻甜品。", "zh-CN": "以水果入料的美味小蛋糕，是下午茶桌上的常驻甜品。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力敲伐 一階", "zh-CN": "大力敲伐 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴甜點塔", "zh-CN": "奇蹟盛宴甜点塔", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "小麥", "zh-CN": "小麦", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "水果（紫色）", "zh-CN": "水果（紫色）", "en": "Fruit（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "奶（item）", "zh-CN": "奶（item）", "en": "Milk（item）", "ja": "材料"}, "qty": 1}], "stam": 80, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-37"}, "番筍紅宋湯": {"name": {"zh-TW": "番筍紅宋湯", "zh-CN": "番笋红宋汤", "en": "Soup", "ja": "スープ"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "燉煮料理", "zh-CN": "炖煮料理", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "禾夏", "zh-CN": "禾夏", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "把好看的食物放在一起。味道？……哪有好看重要！", "zh-CN": "把好看的食物放在一起。味道？……哪有好看重要！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "快速翻土 一階", "zh-CN": "快速翻土 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴大鍋燉", "zh-CN": "奇蹟盛宴大锅炖", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "番茄（紫色）", "zh-CN": "番茄（紫色）", "en": "Tomato（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "竹笋（item）", "zh-CN": "竹笋（item）", "en": "（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "馬鈴薯", "zh-CN": "马鈴薯", "en": "Potato", "ja": "材料"}, "qty": 1}], "stam": 70, "lv": 7, "luckStam": 180, "isMiracle": false, "id": "rp-38"}, "外婆菜飯": {"name": {"zh-TW": "外婆菜飯", "zh-CN": "外婆菜饭", "en": "Recipe 39", "ja": "レシピ39"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "宴客", "zh-CN": "宴客", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "禾夏", "zh-CN": "禾夏", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "把食材和米飯乱燉在一起，焖出一鍋喷香的米飯。", "zh-CN": "把食材和米饭乱炖在一起，焖出一锅喷香的米饭。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "快速翻土 二階", "zh-CN": "快速翻土 二阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "胡蘿蔔", "zh-CN": "胡萝卜", "en": "Carrot", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "番茄", "zh-CN": "番茄", "en": "Tomato", "ja": "トマト"}, "qty": 1}, {"name": {"zh-TW": "卷心菜", "zh-CN": "卷心菜", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "穀物（紫色）", "zh-CN": "谷物（紫色）", "en": "Grain（）", "ja": "材料"}, "qty": 1}], "stam": 110, "lv": 8, "luckStam": 180, "isMiracle": false, "id": "rp-39"}, "夢幻魚鮮壽司": {"name": {"zh-TW": "夢幻魚鮮壽司", "zh-CN": "梦幻鱼鲜寿司", "en": "Fish Fresh", "ja": "レシピ40"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "宴客", "zh-CN": "宴客", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "甜｜鹹", "zh-CN": "甜｜咸", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "禾夏", "zh-CN": "禾夏", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "只用一把刀，還原魚本味。", "zh-CN": "只用一把刀，还原鱼本味。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "釣魚之力 三階", "zh-CN": "钓鱼之力 三阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "魚（金色）", "zh-CN": "鱼（金色）", "en": "Fish（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "稻米", "zh-CN": "稻米", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "稻米", "zh-CN": "稻米", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蔬菜", "zh-CN": "蔬菜", "en": "Veggie", "ja": "材料"}, "qty": 1}], "stam": 180, "lv": 8, "luckStam": 180, "isMiracle": false, "id": "rp-40"}, "家常什錦砂鍋": {"name": {"zh-TW": "家常什錦砂鍋", "zh-CN": "家常什錦砂锅", "en": "Hotpot", "ja": "レシピ41"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "燉煮料理", "zh-CN": "炖煮料理", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "甜｜鹹", "zh-CN": "甜｜咸", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "采用新鮮食材煮制的家常砂鍋，\n暖香四溢，融合各類食材的鮮香與精华。", "zh-CN": "采用新鲜食材煮制的家常砂锅，\n暖香四溢，融合各类食材的鲜香与精华。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴大鍋燉", "zh-CN": "奇蹟盛宴大锅炖", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "素菜 / 葷菜", "zh-CN": "素菜 / 荤菜", "en": "/", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "素菜 / 葷菜", "zh-CN": "素菜 / 荤菜", "en": "/", "ja": "材料"}, "qty": 1}], "stam": 30, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-41"}, "菌菇湯": {"name": {"zh-TW": "菌菇湯", "zh-CN": "菌菇汤", "en": "Soup", "ja": "スープ"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "羹湯", "zh-CN": "羹汤", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "用天然生長的菌菇做成的湯，铺在湯底，鮮美無比。", "zh-CN": "用天然生长的菌菇做成的汤，铺在汤底，鲜美無比。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴瓦罐湯", "zh-CN": "奇蹟盛宴瓦罐汤", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "蘑菇", "zh-CN": "蘑菇", "en": "Mushroom", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蘑菇", "zh-CN": "蘑菇", "en": "Mushroom", "ja": "材料"}, "qty": 1}], "stam": 30, "lv": 1, "luckStam": 180, "isMiracle": false, "id": "rp-42"}, "珍稀什錦砂鍋": {"name": {"zh-TW": "珍稀什錦砂鍋", "zh-CN": "珍稀什錦砂锅", "en": "Hotpot", "ja": "レシピ43"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "燉煮料理", "zh-CN": "炖煮料理", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "甜｜鹹", "zh-CN": "甜｜咸", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "优选新鮮食材煮制的珍稀砂鍋，\n暖香四溢，融合各類食材的鮮香與精华。", "zh-CN": "优选新鲜食材煮制的珍稀砂锅，\n暖香四溢，融合各类食材的鲜香与精华。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "釣魚之力 一階", "zh-CN": "钓鱼之力 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴大鍋燉", "zh-CN": "奇蹟盛宴大锅炖", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "素菜 / 葷菜（紫色）", "zh-CN": "素菜 / 荤菜（紫色）", "en": "/ （）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "素菜 / 葷菜", "zh-CN": "素菜 / 荤菜", "en": "/", "ja": "材料"}, "qty": 1}], "stam": 50, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-43"}, "夢幻什錦砂鍋": {"name": {"zh-TW": "夢幻什錦砂鍋", "zh-CN": "梦幻什錦砂锅", "en": "Hotpot", "ja": "レシピ44"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "燉煮料理", "zh-CN": "炖煮料理", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "甜｜鹹", "zh-CN": "甜｜咸", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "甄选特等食材煮制的夢幻什锦砂鍋，\n砂鍋慢煨细燉，鮮醇美味，\n舀一勺，是沉甸甸的满足。", "zh-CN": "甄选特等食材煮制的梦幻什锦砂锅，\n砂锅慢煨细炖，鲜醇美味，\n舀一勺，是沉甸甸的满足。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "輕盈潛行 二階", "zh-CN": "轻盈潛行 二阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴大鍋燉", "zh-CN": "奇蹟盛宴大锅炖", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "素菜 / 葷菜（金色）", "zh-CN": "素菜 / 荤菜（金色）", "en": "/ （）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "素菜 / 葷菜", "zh-CN": "素菜 / 荤菜", "en": "/", "ja": "材料"}, "qty": 1}], "stam": 110, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-44"}, "卡拉紅醬燉肉": {"name": {"zh-TW": "卡拉紅醬燉肉", "zh-CN": "卡拉红酱炖肉", "en": "Recipe 45", "ja": "レシピ45"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "祕製", "zh-CN": "祕制", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "燉煮料理", "zh-CN": "炖煮料理", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "塔法", "zh-CN": "塔法", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "哈佩諾家族流传下來的秘方。使用晒干的肉類燉煮，加入紅酒、香料等，形成棕紅色的浓稠燉煮料理。能量炸弹！", "zh-CN": "哈佩諾家族流传下来的秘方。使用晒干的肉类炖煮，加入红酒、香料等，形成棕红色的浓稠炖煮料理。能量炸弹！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "快速翻土 二階", "zh-CN": "快速翻土 二阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴大鍋燉", "zh-CN": "奇蹟盛宴大锅炖", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "葷菜（紫色）", "zh-CN": "荤菜（紫色）", "en": "（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "穀物", "zh-CN": "谷物", "en": "Grain", "ja": "材料"}, "qty": 1}], "stam": 90, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-45"}, "甜餅果茶": {"name": {"zh-TW": "甜餅果茶", "zh-CN": "甜饼果茶", "en": "TeaFruit Sweet", "ja": "レシピ46"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "祕製", "zh-CN": "祕制", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "飲品", "zh-CN": "饮品", "en": "Drink", "ja": "ドリンク"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "酥脆餅干包裹住甜甜的茶飲，\n咬一口杯子，口感酥脆又豐富！", "zh-CN": "酥脆饼干包裹住甜甜的茶饮，\n咬一口杯子，口感酥脆又丰富！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴暢飲桶", "zh-CN": "奇蹟盛宴暢饮桶", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "小麥", "zh-CN": "小麦", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "水果", "zh-CN": "水果", "en": "Fruit", "ja": "フルーツ"}, "qty": 1}], "stam": 35, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-46"}, "新春水餃": {"name": {"zh-TW": "新春水餃", "zh-CN": "新春水饺", "en": "Recipe 47", "ja": "レシピ47"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "祕製", "zh-CN": "祕制", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "新春必备菜肴，做成元寶形状。\n咬一口元寶，新春好运來报到！", "zh-CN": "新春必备菜肴，做成元寶形状。\n咬一口元寶，新春好运来报到！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "穀物", "zh-CN": "谷物", "en": "Grain", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "魚", "zh-CN": "鱼", "en": "Fish", "ja": "材料"}, "qty": 1}], "stam": 60, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-47"}, "新春湯圓": {"name": {"zh-TW": "新春湯圓", "zh-CN": "新春汤圆", "en": "Soup", "ja": "スープ"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "祕製", "zh-CN": "祕制", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "用水稻磨粉制成的新春菜肴，\n圆~滚滚，胖~嘟嘟，\n愿新一年的生活像湯圆一样圆满！", "zh-CN": "用水稻磨粉制成的新春菜肴，\n圆~滚滚，胖~嘟嘟，\n愿新一年的生活像汤圆一样圆满！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "稻米", "zh-CN": "稻米", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "稻米", "zh-CN": "稻米", "en": "Special Dish", "ja": "材料"}, "qty": 1}], "stam": 50, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-48"}, "羊羊得意糕": {"name": {"zh-TW": "羊羊得意糕", "zh-CN": "羊羊得意糕", "en": "Recipe 49", "ja": "レシピ49"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "祕製", "zh-CN": "祕制", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "甜點", "zh-CN": "甜点", "en": "Dessert", "ja": "デザート"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "用糯米和水果制成的新春特供甜點。\n吃了得意糕，新春喜洋洋！", "zh-CN": "用糯米和水果制成的新春特供甜点。\n吃了得意糕，新春喜洋洋！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴甜點塔", "zh-CN": "奇蹟盛宴甜点塔", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "水果", "zh-CN": "水果", "en": "Fruit", "ja": "フルーツ"}, "qty": 1}, {"name": {"zh-TW": "稻米", "zh-CN": "稻米", "en": "Special Dish", "ja": "材料"}, "qty": 1}], "stam": 50, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-49"}, "年有餘慶羹": {"name": {"zh-TW": "年有餘慶羹", "zh-CN": "年有余慶羹", "en": "Recipe 50", "ja": "レシピ50"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "祕製", "zh-CN": "祕制", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "羹湯", "zh-CN": "羹汤", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "优質魚肉搭配蔬菜制成的新春菜肴，\n魚跃新春送福來！", "zh-CN": "优质鱼肉搭配蔬菜制成的新春菜肴，\n鱼跃新春送福来！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴瓦罐湯", "zh-CN": "奇蹟盛宴瓦罐汤", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "魚", "zh-CN": "鱼", "en": "Fish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "稻米", "zh-CN": "稻米", "en": "Special Dish", "ja": "材料"}, "qty": 1}], "stam": 60, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-50"}, "鳳梨燴飯": {"name": {"zh-TW": "鳳梨燴飯", "zh-CN": "凤梨燴饭", "en": "Recipe 51", "ja": "レシピ51"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "酸甜菠蘿拱卫喷香米飯，粒粒饱满金黃，\n甜香與米香融合，让人欲罢不能。", "zh-CN": "酸甜菠萝拱卫喷香米饭，粒粒饱满金黄，\n甜香与米香融合，让人欲罢不能。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "快速翻土 一階", "zh-CN": "快速翻土 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "菠蘿（紫色）", "zh-CN": "菠萝（紫色）", "en": "Pineapple（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "穀物", "zh-CN": "谷物", "en": "Grain", "ja": "材料"}, "qty": 1}], "stam": 60, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-51"}, "地三鮮": {"name": {"zh-TW": "地三鮮", "zh-CN": "地三鲜", "en": "Fresh", "ja": "レシピ52"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "祕製", "zh-CN": "祕制", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "熱炒料理", "zh-CN": "热炒料理", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "甜｜鹹", "zh-CN": "甜｜咸", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "禾夏", "zh-CN": "禾夏", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "立夏“尝三鮮”真鮮。\n朴實無华家常菜，土生土長的咸鮮美味。\n三種食材搭配恰到好处，营养豐富，健康养生。", "zh-CN": "立夏“尝三鲜”真鲜。\n朴實無华家常菜，土生土长的咸鲜美味。\n三种食材搭配恰到好处，营养丰富，健康养生。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力播灑 一階", "zh-CN": "大力播灑 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴極火炒", "zh-CN": "奇蹟盛宴極火炒", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "馬鈴薯", "zh-CN": "马鈴薯", "en": "Potato", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "茄子（紫色）", "zh-CN": "茄子（紫色）", "en": "（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "辣椒", "zh-CN": "辣椒", "en": "Special Dish", "ja": "材料"}, "qty": 1}], "stam": 80, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-52"}, "海膽龍蝦湯": {"name": {"zh-TW": "海膽龍蝦湯", "zh-CN": "海胆龙虾汤", "en": "Lobster SoupSea", "ja": "レシピ53"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "羹湯", "zh-CN": "羹汤", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "甜｜鹹", "zh-CN": "甜｜咸", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "将海胆和龍蝦一起燉煮的海味佳肴，\n湯碗里盛着一片鮮美的大海。", "zh-CN": "将海胆和龙虾一起炖煮的海味佳肴，\n汤碗里盛着一片鲜美的大海。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴瓦罐湯", "zh-CN": "奇蹟盛宴瓦罐汤", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "海胆", "zh-CN": "海胆", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "龍蝦", "zh-CN": "龙虾", "en": "Lobster", "ja": "ロブスター"}, "qty": 1}], "stam": 40, "lv": 2, "luckStam": 180, "isMiracle": false, "id": "rp-53"}, "胡蘿蔔燉肉": {"name": {"zh-TW": "胡蘿蔔燉肉", "zh-CN": "胡萝卜炖肉", "en": "Recipe 54", "ja": "レシピ54"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "燉煮料理", "zh-CN": "炖煮料理", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "清甜的胡蘿蔔搭配软爛肉塊，\n口感恰到好处，老少咸宜。", "zh-CN": "清甜的胡萝卜搭配软爛肉块，\n口感恰到好处，老少咸宜。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力敲伐 一階", "zh-CN": "大力敲伐 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴大鍋燉", "zh-CN": "奇蹟盛宴大锅炖", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "胡蘿蔔（紫色）", "zh-CN": "胡萝卜（紫色）", "en": "Carrot（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "肉（item）", "zh-CN": "肉（item）", "en": "（item）", "ja": "材料"}, "qty": 1}], "stam": 50, "lv": 4, "luckStam": 180, "isMiracle": false, "id": "rp-54"}, "茄茄擂椒飯": {"name": {"zh-TW": "茄茄擂椒飯", "zh-CN": "茄茄擂椒饭", "en": "Recipe 55", "ja": "レシピ55"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "紫茄鮮软，綠椒清脆，番茄酸甜，\n燉出浓缩湯汁，裹满每一粒米。", "zh-CN": "紫茄鲜软，綠椒清脆，番茄酸甜，\n炖出浓缩汤汁，裹满每一粒米。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力播灑 一階", "zh-CN": "大力播灑 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "茄子（紫色）", "zh-CN": "茄子（紫色）", "en": "（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "辣椒", "zh-CN": "辣椒", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "稻米", "zh-CN": "稻米", "en": "Special Dish", "ja": "材料"}, "qty": 1}], "stam": 70, "lv": 6, "luckStam": 180, "isMiracle": false, "id": "rp-55"}, "健康金玉沙拉": {"name": {"zh-TW": "健康金玉沙拉", "zh-CN": "健康金玉沙拉", "en": "Salad", "ja": "サラダ"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "选用健康的蔬果搭配，\n清爽的口感，在風味與色彩間達成平衡。", "zh-CN": "选用健康的蔬果搭配，\n清爽的口感，在风味与色彩间达成平衡。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力播灑 一階", "zh-CN": "大力播灑 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "番茄", "zh-CN": "番茄", "en": "Tomato", "ja": "トマト"}, "qty": 1}, {"name": {"zh-TW": "黃瓜（紫色）", "zh-CN": "黄瓜（紫色）", "en": "Cucumber（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "卷心菜", "zh-CN": "卷心菜", "en": "Special Dish", "ja": "材料"}, "qty": 1}], "stam": 80, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-56"}, "莓果拌拌碗": {"name": {"zh-TW": "莓果拌拌碗", "zh-CN": "莓果拌拌碗", "en": "Fruit", "ja": "フルーツ"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "甜點", "zh-CN": "甜点", "en": "Dessert", "ja": "デザート"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "多種水果搭配酸奶混合而成，\n边吃边搅拌，似乎還有燃脂的功效。", "zh-CN": "多种水果搭配酸奶混合而成，\n边吃边搅拌，似乎还有燃脂的功效。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "快樂傳遞 一階、快樂傳遞 一階", "zh-CN": "快乐傳遞 一阶、快乐傳遞 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴甜點塔", "zh-CN": "奇蹟盛宴甜点塔", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "火龍果", "zh-CN": "火龙果", "en": "Dragon Fruit", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "藍莓", "zh-CN": "藍莓", "en": "Blueberry", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "奶（item）", "zh-CN": "奶（item）", "en": "Milk（item）", "ja": "材料"}, "qty": 1}], "stam": 50, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-57"}, "夢幻海膽叢林筵": {"name": {"zh-TW": "夢幻海膽叢林筵", "zh-CN": "梦幻海胆丛林筵", "en": "Sea", "ja": "レシピ58"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "宴客", "zh-CN": "宴客", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "跟上那颗特等海胆，穿越馬鈴薯沼泽，\n进入蔬果构筑的爽脆世界——\n來品味鮮美可口的丛林盛宴！", "zh-CN": "跟上那颗特等海胆，穿越马鈴薯沼泽，\n进入蔬果构筑的爽脆世界——\n来品味鲜美可口的丛林盛宴！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "輕盈潛行 二階", "zh-CN": "轻盈潛行 二阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "蔬菜", "zh-CN": "蔬菜", "en": "Veggie", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "水果", "zh-CN": "水果", "en": "Fruit", "ja": "フルーツ"}, "qty": 1}, {"name": {"zh-TW": "馬鈴薯", "zh-CN": "马鈴薯", "en": "Potato", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "海胆（金色）", "zh-CN": "海胆（金色）", "en": "（）", "ja": "材料"}, "qty": 1}], "stam": 150, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-58"}, "夢幻胡蘿蔔濃湯": {"name": {"zh-TW": "夢幻胡蘿蔔濃湯", "zh-CN": "梦幻胡萝卜濃汤", "en": "Soup", "ja": "スープ"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "宴客", "zh-CN": "宴客", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "羹湯", "zh-CN": "羹汤", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "用夢幻果王胡蘿蔔精燉，\n酸甜番茄和软糯馬鈴薯融化成浓厚湯底，\n一口醇厚，余味中，是胡蘿蔔的清甜滋味。", "zh-CN": "用梦幻果王胡萝卜精炖，\n酸甜番茄和软糯马鈴薯融化成浓厚汤底，\n一口醇厚，余味中，是胡萝卜的清甜滋味。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "快速翻土 三階", "zh-CN": "快速翻土 三阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴瓦罐湯", "zh-CN": "奇蹟盛宴瓦罐汤", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "馬鈴薯", "zh-CN": "马鈴薯", "en": "Potato", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "番茄", "zh-CN": "番茄", "en": "Tomato", "ja": "トマト"}, "qty": 1}, {"name": {"zh-TW": "肉（item）", "zh-CN": "肉（item）", "en": "（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "胡蘿蔔（金色）", "zh-CN": "胡萝卜（金色）", "en": "Carrot（）", "ja": "材料"}, "qty": 1}], "stam": 170, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-59"}, "夢幻茄鯗丸子宴": {"name": {"zh-TW": "夢幻茄鯗丸子宴", "zh-CN": "梦幻茄鯗丸子宴", "en": "Recipe 60", "ja": "レシピ60"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "宴客", "zh-CN": "宴客", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "炸物", "zh-CN": "炸物", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "茄子塞肉炸酥，充分萃取油脂精华——\n巨大的夢幻果王茄子，\n自然要大量的肉和蘑菇相配！", "zh-CN": "茄子塞肉炸酥，充分萃取油脂精华——\n巨大的梦幻果王茄子，\n自然要大量的肉和蘑菇相配！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力敲伐 三階", "zh-CN": "大力敲伐 三阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴串炸碗", "zh-CN": "奇蹟盛宴串炸碗", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "肉（item）", "zh-CN": "肉（item）", "en": "（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蘑菇", "zh-CN": "蘑菇", "en": "Mushroom", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "竹笋（item）", "zh-CN": "竹笋（item）", "en": "（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "茄子（金色）", "zh-CN": "茄子（金色）", "en": "（）", "ja": "材料"}, "qty": 1}], "stam": 170, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-60"}, "夢幻金玉滿堂飯": {"name": {"zh-TW": "夢幻金玉滿堂飯", "zh-CN": "梦幻金玉滿堂饭", "en": "Recipe 61", "ja": "レシピ61"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "宴客", "zh-CN": "宴客", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "用夢幻果王水稻出產的大米炒制而成，\n乳白米粒仿若珍珠，被蛋液包裹，\n粒粒分明，喷香弹牙。", "zh-CN": "用梦幻果王水稻出产的大米炒制而成，\n乳白米粒仿若珍珠，被蛋液包裹，\n粒粒分明，喷香弹牙。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "快速翻土 三階", "zh-CN": "快速翻土 三阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "肉（item）", "zh-CN": "肉（item）", "en": "（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蛋（item）", "zh-CN": "蛋（item）", "en": "（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蔬菜", "zh-CN": "蔬菜", "en": "Veggie", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "稻米（金色）", "zh-CN": "稻米（金色）", "en": "（）", "ja": "材料"}, "qty": 1}], "stam": 170, "lv": 9, "luckStam": 180, "isMiracle": false, "id": "rp-61"}, "夢幻捲心仙春捲": {"name": {"zh-TW": "夢幻捲心仙春捲", "zh-CN": "梦幻捲心仙春捲", "en": "Recipe 62", "ja": "レシピ62"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "宴客", "zh-CN": "宴客", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "用巨大的夢幻果王卷心菜制作外皮，\n卷上一层又一层的蔬菜和肉，\n快把春卷捆紧，當心美味外溢！", "zh-CN": "用巨大的梦幻果王卷心菜制作外皮，\n卷上一层又一层的蔬菜和肉，\n快把春卷捆紧，当心美味外溢！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "釣魚之力 三階", "zh-CN": "钓鱼之力 三阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "肉（item）", "zh-CN": "肉（item）", "en": "（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "肉（item）", "zh-CN": "肉（item）", "en": "（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蔬菜", "zh-CN": "蔬菜", "en": "Veggie", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "卷心菜（金色）", "zh-CN": "卷心菜（金色）", "en": "（）", "ja": "材料"}, "qty": 1}], "stam": 160, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-62"}, "夢幻熗爆辣鮮飯": {"name": {"zh-TW": "夢幻熗爆辣鮮飯", "zh-CN": "梦幻熗爆辣鲜饭", "en": "Fresh", "ja": "レシピ63"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "宴客", "zh-CN": "宴客", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "将夢幻果王辣椒下鍋爆炒，\n口水涟涟地制作出呛鼻爆辣海鮮飯！\n海味與辣味结合，火热的美味由此诞生。", "zh-CN": "将梦幻果王辣椒下锅爆炒，\n口水涟涟地制作出呛鼻爆辣海鲜饭！\n海味与辣味结合，火热的美味由此诞生。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力播灑 三階", "zh-CN": "大力播灑 三阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "海鮮", "zh-CN": "海鲜", "en": "Seafood", "ja": "シーフード"}, "qty": 1}, {"name": {"zh-TW": "蔬菜", "zh-CN": "蔬菜", "en": "Veggie", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "稻米", "zh-CN": "稻米", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "辣椒（金色）", "zh-CN": "辣椒（金色）", "en": "（）", "ja": "材料"}, "qty": 1}], "stam": 190, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-63"}, "夢幻全家福塔可": {"name": {"zh-TW": "夢幻全家福塔可", "zh-CN": "梦幻全家福塔可", "en": "Recipe 64", "ja": "レシピ64"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "宴客", "zh-CN": "宴客", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "夢幻果王玉米磨粉，制成餅皮，\n脆口蔬菜、鮮香蝦肉，层层垒筑其中，\n種類多多，每一口，都是不同的体驗！", "zh-CN": "梦幻果王玉米磨粉，制成饼皮，\n脆口蔬菜、鲜香虾肉，层层垒筑其中，\n种类多多，每一口，都是不同的体验！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "輕盈潛行 三階", "zh-CN": "轻盈潛行 三阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "蝦", "zh-CN": "虾", "en": "Shrimp", "ja": "エビ"}, "qty": 1}, {"name": {"zh-TW": "肉（item）", "zh-CN": "肉（item）", "en": "（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蔬菜", "zh-CN": "蔬菜", "en": "Veggie", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "玉米（金色）", "zh-CN": "玉米（金色）", "en": "（）", "ja": "材料"}, "qty": 1}], "stam": 180, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-64"}, "夢幻舒身沙拉": {"name": {"zh-TW": "夢幻舒身沙拉", "zh-CN": "梦幻舒身沙拉", "en": "Salad", "ja": "サラダ"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "宴客", "zh-CN": "宴客", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "甜｜鹹", "zh-CN": "甜｜咸", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "夢幻果王黃瓜搭配清香菜蔬制成的沙拉，\n少许料汁增添風味，青蔬入口，\n黃瓜香氣弥漫口腔，令人通体舒泰。", "zh-CN": "梦幻果王黄瓜搭配清香菜蔬制成的沙拉，\n少许料汁增添风味，青蔬入口，\n黄瓜香气弥漫口腔，令人通体舒泰。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力播灑 三階", "zh-CN": "大力播灑 三阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "辣椒", "zh-CN": "辣椒", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蝦", "zh-CN": "虾", "en": "Shrimp", "ja": "エビ"}, "qty": 1}, {"name": {"zh-TW": "蛋（item）", "zh-CN": "蛋（item）", "en": "（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "黃瓜（金色）", "zh-CN": "黄瓜（金色）", "en": "Cucumber（）", "ja": "材料"}, "qty": 1}], "stam": 180, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-65"}, "夢幻蒜辣蟹肉煲": {"name": {"zh-TW": "夢幻蒜辣蟹肉煲", "zh-CN": "梦幻蒜辣蟹肉煲", "en": "Recipe 66", "ja": "レシピ66"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "宴客", "zh-CN": "宴客", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "燉煮料理", "zh-CN": "炖煮料理", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "特等螃蟹在鍋中“沉浮”一番，\n經過文火燉煮，将海的精华融进湯底，\n為恰到好处的辣味與蒜香，增添一份海味。", "zh-CN": "特等螃蟹在锅中“沉浮”一番，\n经过文火炖煮，将海的精华融进汤底，\n为恰到好处的辣味与蒜香，增添一份海味。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "輕盈潛行 三階", "zh-CN": "轻盈潛行 三阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴大鍋燉", "zh-CN": "奇蹟盛宴大锅炖", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "大蒜", "zh-CN": "大蒜", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "辣椒", "zh-CN": "辣椒", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "肉（item）", "zh-CN": "肉（item）", "en": "（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蟹（金色）", "zh-CN": "蟹（金色）", "en": "Crab（）", "ja": "材料"}, "qty": 1}], "stam": 190, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-66"}, "恰卡拉卡貝羹": {"name": {"zh-TW": "恰卡拉卡貝羹", "zh-CN": "恰卡拉卡贝羹", "en": "Recipe 67", "ja": "レシピ67"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "羹湯", "zh-CN": "羹汤", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "柔软鮮美的貝肉制作出辣味羹湯，\n热情似火，仿佛置身烈日炙烤的海水中。", "zh-CN": "柔软鲜美的贝肉制作出辣味羹汤，\n热情似火，仿佛置身烈日炙烤的海水中。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "快速翻土 一階", "zh-CN": "快速翻土 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴瓦罐湯", "zh-CN": "奇蹟盛宴瓦罐汤", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "辣椒", "zh-CN": "辣椒", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蔬菜", "zh-CN": "蔬菜", "en": "Veggie", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "貝類（紫色）", "zh-CN": "贝类（紫色）", "en": "Shellfish（）", "ja": "材料"}, "qty": 1}], "stam": 80, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-67"}, "肉餅蒸蛋": {"name": {"zh-TW": "肉餅蒸蛋", "zh-CN": "肉饼蒸蛋", "en": "Steamed", "ja": "レシピ68"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "羹湯", "zh-CN": "羹汤", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "软嫩的蒸蛋搭配吸饱湯汁的肉餅，\n咸香滑嫩，营养與美味的结合！", "zh-CN": "软嫩的蒸蛋搭配吸饱汤汁的肉饼，\n咸香滑嫩，营养与美味的结合！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴瓦罐湯", "zh-CN": "奇蹟盛宴瓦罐汤", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "肉（item）", "zh-CN": "肉（item）", "en": "（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蛋（item）", "zh-CN": "蛋（item）", "en": "（item）", "ja": "材料"}, "qty": 1}], "stam": 35, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-68"}, "莎莎醬辣捲餅": {"name": {"zh-TW": "莎莎醬辣捲餅", "zh-CN": "莎莎酱辣捲饼", "en": "Recipe 69", "ja": "レシピ69"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "用料扎實、口感清爽的塔法卷餅，\n風味独特的辣椒是點睛之笔，够辣才過瘾。", "zh-CN": "用料扎實、口感清爽的塔法卷饼，\n风味独特的辣椒是点睛之笔，够辣才过瘾。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力播灑 一階", "zh-CN": "大力播灑 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "辣椒（紫色）", "zh-CN": "辣椒（紫色）", "en": "（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "肉（item）", "zh-CN": "肉（item）", "en": "（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "穀物", "zh-CN": "谷物", "en": "Grain", "ja": "材料"}, "qty": 1}], "stam": 70, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-69"}, "蔬山馬鈴薯泥": {"name": {"zh-TW": "蔬山馬鈴薯泥", "zh-CN": "蔬山马鈴薯泥", "en": "Veggie", "ja": "レシピ70"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "綿密沙软的馬鈴薯拌入脆嫩鮮蔬，\n柔滑咸香，刚放进嘴里就化開了！", "zh-CN": "綿密沙软的马鈴薯拌入脆嫩鲜蔬，\n柔滑咸香，刚放进嘴里就化开了！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "馬鈴薯（紫色）", "zh-CN": "马鈴薯（紫色）", "en": "Potato（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蔬菜", "zh-CN": "蔬菜", "en": "Veggie", "ja": "材料"}, "qty": 1}], "stam": 60, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-70"}, "天然沙拉": {"name": {"zh-TW": "天然沙拉", "zh-CN": "天然沙拉", "en": "Salad", "ja": "サラダ"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "甜｜鹹", "zh-CN": "甜｜咸", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "新鮮花果與蘑菇拌成的天然沙拉，\n清甜爽脆，不带厚重调味的自然本味。", "zh-CN": "新鲜花果与蘑菇拌成的天然沙拉，\n清甜爽脆，不带厚重调味的自然本味。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "水果類／鮮花", "zh-CN": "水果类/鲜花", "en": "Fruit／Flower", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蘑菇", "zh-CN": "蘑菇", "en": "Mushroom", "ja": "材料"}, "qty": 1}], "stam": 35, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-71"}, "無限捲心暖湯鍋": {"name": {"zh-TW": "無限捲心暖湯鍋", "zh-CN": "無限捲心暖汤锅", "en": "SoupHotpot", "ja": "レシピ72"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "羹湯", "zh-CN": "羹汤", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "精选优質肉塊與蒜瓣慢燉而成的暖湯鍋，\n层层叠叠的主角卷心菜，好像怎么都吃不完。", "zh-CN": "精选优质肉块与蒜瓣慢炖而成的暖汤锅，\n层层叠叠的主角卷心菜，好像怎么都吃不完。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "快速翻土 一階", "zh-CN": "快速翻土 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴瓦罐湯", "zh-CN": "奇蹟盛宴瓦罐汤", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "卷心菜（紫色）", "zh-CN": "卷心菜（紫色）", "en": "（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "肉（item）", "zh-CN": "肉（item）", "en": "（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "大蒜", "zh-CN": "大蒜", "en": "Special Dish", "ja": "材料"}, "qty": 1}], "stam": 60, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-72"}, "鮮果叻沙海鮮": {"name": {"zh-TW": "鮮果叻沙海鮮", "zh-CN": "鲜果叻沙海鲜", "en": "Fruit Sea Fresh", "ja": "レシピ73"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "熱炒料理", "zh-CN": "热炒料理", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "鮮果熬制的浓香海鮮鍋，\n小火慢煮，用湯汁锁住鮮味的精华。", "zh-CN": "鲜果熬制的浓香海鲜锅，\n小火慢煮，用汤汁锁住鲜味的精华。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴極火炒", "zh-CN": "奇蹟盛宴極火炒", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "水果", "zh-CN": "水果", "en": "Fruit", "ja": "フルーツ"}, "qty": 1}, {"name": {"zh-TW": "海鮮", "zh-CN": "海鲜", "en": "Seafood", "ja": "シーフード"}, "qty": 1}], "stam": 45, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-73"}, "橙香桃包": {"name": {"zh-TW": "橙香桃包", "zh-CN": "橙香桃包", "en": "Recipe 74", "ja": "レシピ74"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "祕製", "zh-CN": "祕制", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "甜點", "zh-CN": "甜点", "en": "Dessert", "ja": "デザート"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "禾夏", "zh-CN": "禾夏", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "桃子外形的美味包子，散發甜橙清香。\n咬一口，心想事橙。", "zh-CN": "桃子外形的美味包子，散發甜橙清香。\n咬一口，心想事橙。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力播灑 一階", "zh-CN": "大力播灑 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴甜點塔", "zh-CN": "奇蹟盛宴甜点塔", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "小麥（紫色）", "zh-CN": "小麦（紫色）", "en": "（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "黃色水果（黃色）", "zh-CN": "黄色水果（黄色）", "en": "Fruit（）", "ja": "材料"}, "qty": 1}], "stam": 80, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-74"}, "斑斕桃包": {"name": {"zh-TW": "斑斕桃包", "zh-CN": "斑斕桃包", "en": "Recipe 75", "ja": "レシピ75"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "祕製", "zh-CN": "祕制", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "甜點", "zh-CN": "甜点", "en": "Dessert", "ja": "デザート"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "禾夏", "zh-CN": "禾夏", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "桃子外形的美味包子，散發草本清香。\n咬一口，清香四溢。", "zh-CN": "桃子外形的美味包子，散發草本清香。\n咬一口，清香四溢。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "快速翻土 一階", "zh-CN": "快速翻土 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴甜點塔", "zh-CN": "奇蹟盛宴甜点塔", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "小麥（紫色）", "zh-CN": "小麦（紫色）", "en": "（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "綠色水果（綠色）", "zh-CN": "綠色水果（綠色）", "en": "Fruit（）", "ja": "材料"}, "qty": 1}], "stam": 80, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-75"}, "藍莓桃包": {"name": {"zh-TW": "藍莓桃包", "zh-CN": "藍莓桃包", "en": "Recipe 76", "ja": "レシピ76"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "祕製", "zh-CN": "祕制", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "甜點", "zh-CN": "甜点", "en": "Dessert", "ja": "デザート"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "禾夏", "zh-CN": "禾夏", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "桃子外形的美味包子，散發藍莓甜香。\n咬一口，甜甜蜜蜜。", "zh-CN": "桃子外形的美味包子，散發藍莓甜香。\n咬一口，甜甜蜜蜜。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力播灑 一階", "zh-CN": "大力播灑 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴甜點塔", "zh-CN": "奇蹟盛宴甜点塔", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "小麥（紫色）", "zh-CN": "小麦（紫色）", "en": "（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "藍色水果（藍色）", "zh-CN": "藍色水果（藍色）", "en": "Fruit（）", "ja": "材料"}, "qty": 1}], "stam": 80, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-76"}, "絢爛果汁": {"name": {"zh-TW": "絢爛果汁", "zh-CN": "絢爛果汁", "en": "Fruit", "ja": "フルーツ"}, "tool": {"zh-TW": "榨汁機", "zh-CN": "榨汁機", "en": "Juicer", "ja": "ジューサー"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "飲品", "zh-CN": "饮品", "en": "Drink", "ja": "ドリンク"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "用缤纷水果做成的果蔬汁，水果在不同层次上碰撞出绚爛的口感。", "zh-CN": "用缤纷水果做成的果蔬汁，水果在不同层次上碰撞出绚爛的口感。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴暢飲桶", "zh-CN": "奇蹟盛宴暢饮桶", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "水果", "zh-CN": "水果", "en": "Fruit", "ja": "フルーツ"}, "qty": 1}, {"name": {"zh-TW": "水果", "zh-CN": "水果", "en": "Fruit", "ja": "フルーツ"}, "qty": 1}], "stam": 30, "lv": 3, "luckStam": 180, "isMiracle": false, "id": "rp-77"}, "漫香果麥奶": {"name": {"zh-TW": "漫香果麥奶", "zh-CN": "漫香果麦奶", "en": "Fruit", "ja": "フルーツ"}, "tool": {"zh-TW": "榨汁機", "zh-CN": "榨汁機", "en": "Juicer", "ja": "ジューサー"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "飲品", "zh-CN": "饮品", "en": "Drink", "ja": "ドリンク"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "用水果和小麥制作的簡單果汁，仿佛扑麵而來的麥浪，堆倚在舌尖。", "zh-CN": "用水果和小麦制作的简单果汁，仿佛扑面而来的麦浪，堆倚在舌尖。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "快樂傳遞 一階、快樂傳遞 一階", "zh-CN": "快乐傳遞 一阶、快乐傳遞 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴暢飲桶", "zh-CN": "奇蹟盛宴暢饮桶", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "水果（紫色）", "zh-CN": "水果（紫色）", "en": "Fruit（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "小麥", "zh-CN": "小麦", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "奶（item）", "zh-CN": "奶（item）", "en": "Milk（item）", "ja": "材料"}, "qty": 1}], "stam": 60, "lv": 5, "luckStam": 180, "isMiracle": false, "id": "rp-78"}, "恬恬米果釀": {"name": {"zh-TW": "恬恬米果釀", "zh-CN": "恬恬米果酿", "en": "Fruit", "ja": "フルーツ"}, "tool": {"zh-TW": "榨汁機", "zh-CN": "榨汁機", "en": "Juicer", "ja": "ジューサー"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "飲品", "zh-CN": "饮品", "en": "Drink", "ja": "ドリンク"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "禾夏", "zh-CN": "禾夏", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "禾夏特色的水稻和甜甜水果酿成，入口微甜，恍若禾夏初遇。", "zh-CN": "禾夏特色的水稻和甜甜水果酿成，入口微甜，恍若禾夏初遇。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴暢飲桶", "zh-CN": "奇蹟盛宴暢饮桶", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "水果", "zh-CN": "水果", "en": "Fruit", "ja": "フルーツ"}, "qty": 1}, {"name": {"zh-TW": "穀物", "zh-CN": "谷物", "en": "Grain", "ja": "材料"}, "qty": 1}], "stam": 35, "lv": 3, "luckStam": 180, "isMiracle": false, "id": "rp-79"}, "青蔬果汁": {"name": {"zh-TW": "青蔬果汁", "zh-CN": "青蔬果汁", "en": "Fruit Veggie", "ja": "レシピ80"}, "tool": {"zh-TW": "榨汁機", "zh-CN": "榨汁機", "en": "Juicer", "ja": "ジューサー"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "飲品", "zh-CN": "饮品", "en": "Drink", "ja": "ドリンク"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "用吸收了饱满晴天能量的蔬果榨汁，仿佛看到养育出蔬果的晴空流雲。", "zh-CN": "用吸收了饱满晴天能量的蔬果榨汁，仿佛看到养育出蔬果的晴空流云。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴暢飲桶", "zh-CN": "奇蹟盛宴暢饮桶", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "水果", "zh-CN": "水果", "en": "Fruit", "ja": "フルーツ"}, "qty": 1}, {"name": {"zh-TW": "蔬菜", "zh-CN": "蔬菜", "en": "Veggie", "ja": "材料"}, "qty": 1}], "stam": 35, "lv": 3, "luckStam": 180, "isMiracle": false, "id": "rp-80"}, "綿綿麥奶": {"name": {"zh-TW": "綿綿麥奶", "zh-CN": "綿綿麦奶", "en": "Recipe 81", "ja": "レシピ81"}, "tool": {"zh-TW": "榨汁機", "zh-CN": "榨汁機", "en": "Juicer", "ja": "ジューサー"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "飲品", "zh-CN": "饮品", "en": "Drink", "ja": "ドリンク"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "用小麥压成的綿綿麥奶，入口間仿佛尝到了大地豐收的滋味。", "zh-CN": "用小麦压成的綿綿麦奶，入口间仿佛尝到了大地丰收的滋味。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "快速翻土 一階", "zh-CN": "快速翻土 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴暢飲桶", "zh-CN": "奇蹟盛宴暢饮桶", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "穀物（紫色）", "zh-CN": "谷物（紫色）", "en": "Grain（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "奶（item）", "zh-CN": "奶（item）", "en": "Milk（item）", "ja": "材料"}, "qty": 1}], "stam": 50, "lv": 4, "luckStam": 180, "isMiracle": false, "id": "rp-81"}, "禾夏米麥奶": {"name": {"zh-TW": "禾夏米麥奶", "zh-CN": "禾夏米麦奶", "en": "Recipe 82", "ja": "レシピ82"}, "tool": {"zh-TW": "榨汁機", "zh-CN": "榨汁機", "en": "Juicer", "ja": "ジューサー"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "飲品", "zh-CN": "饮品", "en": "Drink", "ja": "ドリンク"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "禾夏", "zh-CN": "禾夏", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "禾夏特色的水稻和小麥酿成。口感豐富，似是一曲乡野的歌。", "zh-CN": "禾夏特色的水稻和小麦酿成。口感丰富，似是一曲乡野的歌。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴暢飲桶", "zh-CN": "奇蹟盛宴暢饮桶", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "小麥", "zh-CN": "小麦", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "稻米", "zh-CN": "稻米", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "奶（item）", "zh-CN": "奶（item）", "en": "Milk（item）", "ja": "材料"}, "qty": 1}], "stam": 45, "lv": 5, "luckStam": 180, "isMiracle": false, "id": "rp-82"}, "珍蔬麥飲": {"name": {"zh-TW": "珍蔬麥飲", "zh-CN": "珍蔬麦饮", "en": "Veggie", "ja": "レシピ83"}, "tool": {"zh-TW": "榨汁機", "zh-CN": "榨汁機", "en": "Juicer", "ja": "ジューサー"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "飲品", "zh-CN": "饮品", "en": "Drink", "ja": "ドリンク"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "蔬果與小麥草鮮榨的汁，不知為什么，喝下就感觉很轻松。", "zh-CN": "蔬果与小麦草鲜榨的汁，不知为什么，喝下就感觉很轻松。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力播灑 一階", "zh-CN": "大力播灑 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴暢飲桶", "zh-CN": "奇蹟盛宴暢饮桶", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "小麥", "zh-CN": "小麦", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蔬菜（紫色）", "zh-CN": "蔬菜（紫色）", "en": "Veggie（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "小麥", "zh-CN": "小麦", "en": "Special Dish", "ja": "材料"}, "qty": 1}], "stam": 70, "lv": 5, "luckStam": 180, "isMiracle": false, "id": "rp-83"}, "禾夏果米釀": {"name": {"zh-TW": "禾夏果米釀", "zh-CN": "禾夏果米酿", "en": "Fruit", "ja": "フルーツ"}, "tool": {"zh-TW": "榨汁機", "zh-CN": "榨汁機", "en": "Juicer", "ja": "ジューサー"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "飲品", "zh-CN": "饮品", "en": "Drink", "ja": "ドリンク"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "禾夏", "zh-CN": "禾夏", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "禾夏特色的甜糯米酿，喝完只想……卧于田野，听稻乡合鸣。", "zh-CN": "禾夏特色的甜糯米酿，喝完只想……卧于田野，听稻乡合鸣。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴暢飲桶", "zh-CN": "奇蹟盛宴暢饮桶", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "稻米", "zh-CN": "稻米", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蘋果（item）", "zh-CN": "苹果（item）", "en": "Apple（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "李子（item）", "zh-CN": "李子（item）", "en": "（item）", "ja": "材料"}, "qty": 1}], "stam": 50, "lv": 6, "luckStam": 180, "isMiracle": false, "id": "rp-84"}, "甘蔬米酪": {"name": {"zh-TW": "甘蔬米酪", "zh-CN": "甘蔬米酪", "en": "Veggie", "ja": "レシピ85"}, "tool": {"zh-TW": "榨汁機", "zh-CN": "榨汁機", "en": "Juicer", "ja": "ジューサー"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "飲品", "zh-CN": "饮品", "en": "Drink", "ja": "ドリンク"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "用蔬菜和稻米發酵而成的米酪，兼有蔬菜独特的風味和米酪的酸甜。", "zh-CN": "用蔬菜和稻米發酵而成的米酪，兼有蔬菜独特的风味和米酪的酸甜。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴暢飲桶", "zh-CN": "奇蹟盛宴暢饮桶", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "稻米", "zh-CN": "稻米", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蔬菜", "zh-CN": "蔬菜", "en": "Veggie", "ja": "材料"}, "qty": 1}], "stam": 35, "lv": 3, "luckStam": 180, "isMiracle": false, "id": "rp-85"}, "多彩萃蔬汁": {"name": {"zh-TW": "多彩萃蔬汁", "zh-CN": "多彩萃蔬汁", "en": "Veggie", "ja": "レシピ86"}, "tool": {"zh-TW": "榨汁機", "zh-CN": "榨汁機", "en": "Juicer", "ja": "ジューサー"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "飲品", "zh-CN": "饮品", "en": "Drink", "ja": "ドリンク"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "用蔬菜萃取，让人放松的飲品，可以說是“群英荟萃”。", "zh-CN": "用蔬菜萃取，让人放松的饮品，可以說是“群英荟萃”。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴暢飲桶", "zh-CN": "奇蹟盛宴暢饮桶", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "紅色水果（紅色）", "zh-CN": "红色水果（红色）", "en": "Fruit（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "綠色蔬菜（綠色）", "zh-CN": "綠色蔬菜（綠色）", "en": "Veggie（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "黃色水果（黃色）", "zh-CN": "黄色水果（黄色）", "en": "Fruit（）", "ja": "材料"}, "qty": 1}], "stam": 50, "lv": 5, "luckStam": 180, "isMiracle": false, "id": "rp-86"}, "潮汐優格": {"name": {"zh-TW": "潮汐優格", "zh-CN": "潮汐優格", "en": "Recipe 87", "ja": "レシピ87"}, "tool": {"zh-TW": "榨汁機", "zh-CN": "榨汁機", "en": "Juicer", "ja": "ジューサー"}, "cat": {"zh-TW": "祕製", "zh-CN": "祕制", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "飲品", "zh-CN": "饮品", "en": "Drink", "ja": "ドリンク"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "水果的清爽與略带咸味的酸奶混合，烈日的炎热和干渴一扫而空，凑近了听還能听到海浪的声音。", "zh-CN": "水果的清爽与略带咸味的酸奶混合，烈日的炎热和干渴一扫而空，凑近了听还能听到海浪的声音。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "快速翻土 二階", "zh-CN": "快速翻土 二阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴暢飲桶", "zh-CN": "奇蹟盛宴暢饮桶", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "水果（紫色）", "zh-CN": "水果（紫色）", "en": "Fruit（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "貝類", "zh-CN": "贝类", "en": "Shellfish", "ja": "材料"}, "qty": 1}], "stam": 90, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-87"}, "禾夏果一杯": {"name": {"zh-TW": "禾夏果一杯", "zh-CN": "禾夏果一杯", "en": "Fruit", "ja": "フルーツ"}, "tool": {"zh-TW": "榨汁機", "zh-CN": "榨汁機", "en": "Juicer", "ja": "ジューサー"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "飲品", "zh-CN": "饮品", "en": "Drink", "ja": "ドリンク"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "禾夏特產水果制作的果汁，\n酸甜清新，禾夏居民的下午茶首选。", "zh-CN": "禾夏特产水果制作的果汁，\n酸甜清新，禾夏居民的下午茶首选。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴暢飲桶", "zh-CN": "奇蹟盛宴暢饮桶", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "蘋果（item）", "zh-CN": "苹果（item）", "en": "Apple（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "李子（item）", "zh-CN": "李子（item）", "en": "（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "甜瓜", "zh-CN": "甜瓜", "en": "Melon", "ja": "メロン"}, "qty": 1}], "stam": 40, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-88"}, "花果罐罐奶": {"name": {"zh-TW": "花果罐罐奶", "zh-CN": "花果罐罐奶", "en": "Fruit Flower", "ja": "レシピ89"}, "tool": {"zh-TW": "榨汁機", "zh-CN": "榨汁機", "en": "Juicer", "ja": "ジューサー"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "飲品", "zh-CN": "饮品", "en": "Drink", "ja": "ドリンク"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "瓦罐現燉，奶香裹着花果香，\n暖手又暖身，最适合秋冬時來一罐。", "zh-CN": "瓦罐現炖，奶香裹着花果香，\n暖手又暖身，最适合秋冬时来一罐。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴暢飲桶", "zh-CN": "奇蹟盛宴暢饮桶", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "奶（item）", "zh-CN": "奶（item）", "en": "Milk（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "水果類／鮮花", "zh-CN": "水果类/鲜花", "en": "Fruit／Flower", "ja": "材料"}, "qty": 1}], "stam": 35, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-89"}, "火龍果芒酪酪": {"name": {"zh-TW": "火龍果芒酪酪", "zh-CN": "火龙果芒酪酪", "en": "Fruit", "ja": "フルーツ"}, "tool": {"zh-TW": "榨汁機", "zh-CN": "榨汁機", "en": "Juicer", "ja": "ジューサー"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "飲品", "zh-CN": "饮品", "en": "Drink", "ja": "ドリンク"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "火龍果與芒果制作的冰酪，奶味香浓，\n挖一勺冰冰凉，热情果香扑麵而來。", "zh-CN": "火龙果与芒果制作的冰酪，奶味香浓，\n挖一勺冰冰凉，热情果香扑面而来。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力播灑 一階", "zh-CN": "大力播灑 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴暢飲桶", "zh-CN": "奇蹟盛宴暢饮桶", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "火龍果（紫色）", "zh-CN": "火龙果（紫色）", "en": "Dragon Fruit（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "芒果（item）", "zh-CN": "芒果（item）", "en": "（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "奶（item）", "zh-CN": "奶（item）", "en": "Milk（item）", "ja": "材料"}, "qty": 1}], "stam": 60, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-90"}, "烈火蘿蘿": {"name": {"zh-TW": "烈火蘿蘿", "zh-CN": "烈火萝萝", "en": "Recipe 91", "ja": "レシピ91"}, "tool": {"zh-TW": "榨汁機", "zh-CN": "榨汁機", "en": "Juicer", "ja": "ジューサー"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "飲品", "zh-CN": "饮品", "en": "Drink", "ja": "ドリンク"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "菠蘿與胡蘿蔔制作的混合果飲，風味鮮明。\n烈火的颜色，“燃出”健康的味道。", "zh-CN": "菠萝与胡萝卜制作的混合果饮，风味鲜明。\n烈火的颜色，“燃出”健康的味道。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴暢飲桶", "zh-CN": "奇蹟盛宴暢饮桶", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "菠蘿", "zh-CN": "菠萝", "en": "Pineapple", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "胡蘿蔔", "zh-CN": "胡萝卜", "en": "Carrot", "ja": "材料"}, "qty": 1}], "stam": 35, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-91"}, "莓莓花乳": {"name": {"zh-TW": "莓莓花乳", "zh-CN": "莓莓花乳", "en": "Flower", "ja": "レシピ92"}, "tool": {"zh-TW": "榨汁機", "zh-CN": "榨汁機", "en": "Juicer", "ja": "ジューサー"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "飲品", "zh-CN": "饮品", "en": "Drink", "ja": "ドリンク"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "草莓甜味與花香搭配，加入浓醇牛奶，\n调制出回味悠長的花香果飲，浪漫满杯。", "zh-CN": "草莓甜味与花香搭配，加入浓醇牛奶，\n调制出回味悠长的花香果饮，浪漫满杯。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "快樂傳遞 一階、快樂傳遞 一階", "zh-CN": "快乐傳遞 一阶、快乐傳遞 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴暢飲桶", "zh-CN": "奇蹟盛宴暢饮桶", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "草莓（紫色）", "zh-CN": "草莓（紫色）", "en": "Strawberry（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "鮮花", "zh-CN": "鲜花", "en": "Flower", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "奶（item）", "zh-CN": "奶（item）", "en": "Milk（item）", "ja": "材料"}, "qty": 1}], "stam": 60, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-92"}, "夢幻百香溢滿杯": {"name": {"zh-TW": "夢幻百香溢滿杯", "zh-CN": "梦幻百香溢滿杯", "en": "Recipe 93", "ja": "レシピ93"}, "tool": {"zh-TW": "榨汁機", "zh-CN": "榨汁機", "en": "Juicer", "ja": "ジューサー"}, "cat": {"zh-TW": "宴客", "zh-CN": "宴客", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "飲品", "zh-CN": "饮品", "en": "Drink", "ja": "ドリンク"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "使用夢幻果王百香果制作的果汁，\n百香果的酸甜在味蕾跳跃，让人欲罢不能，\n杯杯加满，果味溢出！", "zh-CN": "使用梦幻果王百香果制作的果汁，\n百香果的酸甜在味蕾跳跃，让人欲罢不能，\n杯杯加满，果味溢出！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力播灑 二階", "zh-CN": "大力播灑 二阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴暢飲桶", "zh-CN": "奇蹟盛宴暢饮桶", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "藍莓", "zh-CN": "藍莓", "en": "Blueberry", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "芒果（item）", "zh-CN": "芒果（item）", "en": "（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "甜瓜", "zh-CN": "甜瓜", "en": "Melon", "ja": "メロン"}, "qty": 1}, {"name": {"zh-TW": "百香果（金色）", "zh-CN": "百香果（金色）", "en": "（）", "ja": "材料"}, "qty": 1}], "stam": 170, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-93"}, "夢幻甜瓜莓夢汁": {"name": {"zh-TW": "夢幻甜瓜莓夢汁", "zh-CN": "梦幻甜瓜莓梦汁", "en": "Sweet Melon", "ja": "レシピ94"}, "tool": {"zh-TW": "榨汁機", "zh-CN": "榨汁機", "en": "Juicer", "ja": "ジューサー"}, "cat": {"zh-TW": "宴客", "zh-CN": "宴客", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "飲品", "zh-CN": "饮品", "en": "Drink", "ja": "ドリンク"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "将夢幻果王甜瓜切塊榨汁的果飲，\n尝一口，是裹着甜瓜與草莓果粒的鮮明口感，\n据說能让人想起夢幻般的美好回忆。", "zh-CN": "将梦幻果王甜瓜切块榨汁的果饮，\n尝一口，是裹着甜瓜与草莓果粒的鲜明口感，\n据說能让人想起梦幻般的美好回忆。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "快速翻土 二階", "zh-CN": "快速翻土 二阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴暢飲桶", "zh-CN": "奇蹟盛宴暢饮桶", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "草莓", "zh-CN": "草莓", "en": "Strawberry", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "藍莓", "zh-CN": "藍莓", "en": "Blueberry", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蘋果（item）", "zh-CN": "苹果（item）", "en": "Apple（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "甜瓜（金色）", "zh-CN": "甜瓜（金色）", "en": "Melon（）", "ja": "材料"}, "qty": 1}], "stam": 170, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-94"}, "樹果一號派對": {"name": {"zh-TW": "樹果一號派對", "zh-CN": "樹果一号派對", "en": "Fruit", "ja": "フルーツ"}, "tool": {"zh-TW": "榨汁機", "zh-CN": "榨汁機", "en": "Juicer", "ja": "ジューサー"}, "cat": {"zh-TW": "宴客", "zh-CN": "宴客", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "飲品", "zh-CN": "饮品", "en": "Drink", "ja": "ドリンク"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "新鮮树果制作的氣泡果飲，\n咕嘟咕嘟，清热解暑，是時候來場树果派對了！", "zh-CN": "新鲜树果制作的气泡果饮，\n咕嘟咕嘟，清热解暑，是时候来场树果派對了！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴暢飲桶", "zh-CN": "奇蹟盛宴暢饮桶", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "芒果（item）", "zh-CN": "芒果（item）", "en": "（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "李子（item）", "zh-CN": "李子（item）", "en": "（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "牛油果（item）", "zh-CN": "牛油果（item）", "en": "（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蘋果（item）", "zh-CN": "苹果（item）", "en": "Apple（item）", "ja": "材料"}, "qty": 1}], "stam": 60, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-95"}, "塔法果昔": {"name": {"zh-TW": "塔法果昔", "zh-CN": "塔法果昔", "en": "Fruit", "ja": "フルーツ"}, "tool": {"zh-TW": "榨汁機", "zh-CN": "榨汁機", "en": "Juicer", "ja": "ジューサー"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "飲品", "zh-CN": "饮品", "en": "Drink", "ja": "ドリンク"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "塔法", "zh-CN": "塔法", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "塔法特產水果制作的清凉果飲，\n果香馥郁，享受三種不同的塔法果味！", "zh-CN": "塔法特产水果制作的清凉果饮，\n果香馥郁，享受三种不同的塔法果味！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴暢飲桶", "zh-CN": "奇蹟盛宴暢饮桶", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "仙人掌果（item）", "zh-CN": "仙人掌果（item）", "en": "（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "牛油果（item）", "zh-CN": "牛油果（item）", "en": "（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "芒果（item）", "zh-CN": "芒果（item）", "en": "（item）", "ja": "材料"}, "qty": 1}], "stam": 40, "lv": 6, "luckStam": 180, "isMiracle": false, "id": "rp-96"}, "果酥烤魚": {"name": {"zh-TW": "果酥烤魚", "zh-CN": "果酥烤鱼", "en": "Fruit Fish", "ja": "レシピ97"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "燒烤", "zh-CN": "烧烤", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "塔法", "zh-CN": "塔法", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "先酥炸后烤的簡單烤魚，火候到位后，烤魚冒出滋滋的油。", "zh-CN": "先酥炸后烤的简单烤鱼，火候到位后，烤鱼冒出滋滋的油。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "釣魚之力 一階", "zh-CN": "钓鱼之力 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴大串燒", "zh-CN": "奇蹟盛宴大串烧", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "水果", "zh-CN": "水果", "en": "Fruit", "ja": "フルーツ"}, "qty": 1}, {"name": {"zh-TW": "魚（紫色）", "zh-CN": "鱼（紫色）", "en": "Fish（）", "ja": "材料"}, "qty": 1}], "stam": 70, "lv": 4, "luckStam": 180, "isMiracle": false, "id": "rp-97"}, "炙魚烤蝦貝": {"name": {"zh-TW": "炙魚烤蝦貝", "zh-CN": "炙鱼烤虾贝", "en": "Fish Shrimp", "ja": "レシピ98"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "燒烤", "zh-CN": "烧烤", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "塔法", "zh-CN": "塔法", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "需要足够高温才能烤出的炙热海鮮，热情的温度仿佛燒干了一汪大洋。", "zh-CN": "需要足够高温才能烤出的炙热海鲜，热情的温度仿佛烧干了一汪大洋。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "釣魚之力 一階", "zh-CN": "钓鱼之力 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴大串燒", "zh-CN": "奇蹟盛宴大串烧", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "海魚（紫色）", "zh-CN": "海鱼（紫色）", "en": "Fish（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蝦", "zh-CN": "虾", "en": "Shrimp", "ja": "エビ"}, "qty": 1}, {"name": {"zh-TW": "貝類", "zh-CN": "贝类", "en": "Shellfish", "ja": "材料"}, "qty": 1}], "stam": 80, "lv": 5, "luckStam": 180, "isMiracle": false, "id": "rp-98"}, "菠香煨魚串": {"name": {"zh-TW": "菠香煨魚串", "zh-CN": "菠香煨鱼串", "en": "Fish", "ja": "レシピ99"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "燒烤", "zh-CN": "烧烤", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "塔法", "zh-CN": "塔法", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "将新鮮果實去核，塞入魚肉腌制。這样烤出的魚肉，煨着淡淡的果香。", "zh-CN": "将新鲜果實去核，塞入鱼肉腌制。这样烤出的鱼肉，煨着淡淡的果香。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴大串燒", "zh-CN": "奇蹟盛宴大串烧", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "魚", "zh-CN": "鱼", "en": "Fish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "菠蘿", "zh-CN": "菠萝", "en": "Pineapple", "ja": "材料"}, "qty": 1}], "stam": 45, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-99"}, "番茄炸魚披薩": {"name": {"zh-TW": "番茄炸魚披薩", "zh-CN": "番茄炸鱼披薩", "en": "Tomato Fish", "ja": "レシピ100"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "将魚做成魚排，塞入小麥麵皮中烤制。星海旅行時很常见。", "zh-CN": "将鱼做成鱼排，塞入小麦面皮中烤制。星海旅行时很常见。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "釣魚之力 一階", "zh-CN": "钓鱼之力 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "番茄", "zh-CN": "番茄", "en": "Tomato", "ja": "トマト"}, "qty": 1}, {"name": {"zh-TW": "魚", "zh-CN": "鱼", "en": "Fish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "小麥", "zh-CN": "小麦", "en": "Special Dish", "ja": "材料"}, "qty": 1}], "stam": 60, "lv": 5, "luckStam": 180, "isMiracle": false, "id": "rp-100"}, "魚香焗飯": {"name": {"zh-TW": "魚香焗飯", "zh-CN": "鱼香焗饭", "en": "Fish", "ja": "レシピ101"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "让新鮮魚肉包裹在腌制多汁的米飯中，飘香米汁混合魚肉，烤后香酥四溢。", "zh-CN": "让新鲜鱼肉包裹在腌制多汁的米饭中，飘香米汁混合鱼肉，烤后香酥四溢。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "魚", "zh-CN": "鱼", "en": "Fish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "穀物", "zh-CN": "谷物", "en": "Grain", "ja": "材料"}, "qty": 1}], "stam": 45, "lv": 4, "luckStam": 180, "isMiracle": false, "id": "rp-101"}, "蔬食風烤魚": {"name": {"zh-TW": "蔬食風烤魚", "zh-CN": "蔬食风烤鱼", "en": "Veggie Fish Breeze", "ja": "レシピ102"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "燒烤", "zh-CN": "烧烤", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "塔法", "zh-CN": "塔法", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "用炸酥的蔬菜和流汁烤魚烤后的菜品，似是汪洋流动于唇齿，入嘴恣意酥脆。", "zh-CN": "用炸酥的蔬菜和流汁烤鱼烤后的菜品，似是汪洋流动于唇齿，入嘴恣意酥脆。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴大串燒", "zh-CN": "奇蹟盛宴大串烧", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "淡水魚", "zh-CN": "淡水鱼", "en": "Fish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蔬菜", "zh-CN": "蔬菜", "en": "Veggie", "ja": "材料"}, "qty": 1}], "stam": 45, "lv": 4, "luckStam": 180, "isMiracle": false, "id": "rp-102"}, "夢幻水果烤蝦拼盤": {"name": {"zh-TW": "夢幻水果烤蝦拼盤", "zh-CN": "梦幻水果烤虾拼盘", "en": "Fruit Shrimp", "ja": "フルーツエビ"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "宴客", "zh-CN": "宴客", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "燒烤", "zh-CN": "烧烤", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "塔法", "zh-CN": "塔法", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "满满一鍋海鮮做成的海鮮大咖，统统、放入烤盘！进到胃里！", "zh-CN": "满满一锅海鲜做成的海鲜大咖，统统、放入烤盘！进到胃里！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "輕盈潛行 二階", "zh-CN": "轻盈潛行 二阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴大串燒", "zh-CN": "奇蹟盛宴大串烧", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "水果（金色）", "zh-CN": "水果（金色）", "en": "Fruit（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蝦", "zh-CN": "虾", "en": "Shrimp", "ja": "エビ"}, "qty": 1}, {"name": {"zh-TW": "蝦", "zh-CN": "虾", "en": "Shrimp", "ja": "エビ"}, "qty": 1}], "stam": 140, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-103"}, "海岸風情串燒": {"name": {"zh-TW": "海岸風情串燒", "zh-CN": "海岸风情串烧", "en": "Sea Breeze", "ja": "レシピ104"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "燒烤", "zh-CN": "烧烤", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "塔法", "zh-CN": "塔法", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "水果和海鮮串在一起，小火、慢慢烤，鮮香與果汁混合，定义夏日滋味。", "zh-CN": "水果和海鲜串在一起，小火、慢慢烤，鲜香与果汁混合，定义夏日滋味。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "輕盈潛行 一階", "zh-CN": "轻盈潛行 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴大串燒", "zh-CN": "奇蹟盛宴大串烧", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "海鮮（紫色）", "zh-CN": "海鲜（紫色）", "en": "Seafood（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "水果", "zh-CN": "水果", "en": "Fruit", "ja": "フルーツ"}, "qty": 1}, {"name": {"zh-TW": "肉（item）", "zh-CN": "肉（item）", "en": "（item）", "ja": "材料"}, "qty": 1}], "stam": 70, "lv": 5, "luckStam": 180, "isMiracle": false, "id": "rp-104"}, "美味海風披薩": {"name": {"zh-TW": "美味海風披薩", "zh-CN": "美味海风披薩", "en": "Sea Breeze", "ja": "レシピ105"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "美味海鮮做成的披萨，捕获激昂的海風，满满饱腹的味道！", "zh-CN": "美味海鲜做成的披萨，捕获激昂的海风，满满饱腹的味道！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "快速翻土 二階", "zh-CN": "快速翻土 二阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "海鮮", "zh-CN": "海鲜", "en": "Seafood", "ja": "シーフード"}, "qty": 1}, {"name": {"zh-TW": "蔬菜", "zh-CN": "蔬菜", "en": "Veggie", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "小麥（紫色）", "zh-CN": "小麦（紫色）", "en": "（）", "ja": "材料"}, "qty": 1}], "stam": 110, "lv": 7, "luckStam": 180, "isMiracle": false, "id": "rp-105"}, "海燴焗飯": {"name": {"zh-TW": "海燴焗飯", "zh-CN": "海燴焗饭", "en": "Sea", "ja": "レシピ106"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "米粒凝固了海浪的波涛，鮮美却從波涛里越洋而來。", "zh-CN": "米粒凝固了海浪的波涛，鲜美却从波涛里越洋而来。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "輕盈潛行 一階", "zh-CN": "轻盈潛行 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "海鮮（紫色）", "zh-CN": "海鲜（紫色）", "en": "Seafood（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "穀物", "zh-CN": "谷物", "en": "Grain", "ja": "材料"}, "qty": 1}], "stam": 70, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-106"}, "夢幻奇蹟蒜龍蝦": {"name": {"zh-TW": "夢幻奇蹟蒜龍蝦", "zh-CN": "梦幻奇蹟蒜龙虾", "en": "Lobster", "ja": "ロブスター"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "燒烤", "zh-CN": "烧烤", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "塔法", "zh-CN": "塔法", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "蔬菜和海鮮的簡單燒烤。如果在户外尝試……海味将四处弥散！", "zh-CN": "蔬菜和海鲜的简单烧烤。如果在户外尝試……海味将四处弥散！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "輕盈潛行 三階", "zh-CN": "轻盈潛行 三阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴大串燒", "zh-CN": "奇蹟盛宴大串烧", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "龍蝦（金色）", "zh-CN": "龙虾（金色）", "en": "Lobster（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蔬菜", "zh-CN": "蔬菜", "en": "Veggie", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "大蒜", "zh-CN": "大蒜", "en": "Special Dish", "ja": "材料"}, "qty": 1}], "stam": 140, "lv": 7, "luckStam": 180, "isMiracle": false, "id": "rp-107"}, "熾汁多果串燒": {"name": {"zh-TW": "熾汁多果串燒", "zh-CN": "熾汁多果串烧", "en": "Fruit", "ja": "フルーツ"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "燒烤", "zh-CN": "烧烤", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "塔法", "zh-CN": "塔法", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "用水果串成的簡單烤串。果香炽热，漫過烤串，唇齿留香。", "zh-CN": "用水果串成的简单烤串。果香炽热，漫过烤串，唇齿留香。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴大串燒", "zh-CN": "奇蹟盛宴大串烧", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "水果", "zh-CN": "水果", "en": "Fruit", "ja": "フルーツ"}, "qty": 1}, {"name": {"zh-TW": "水果", "zh-CN": "水果", "en": "Fruit", "ja": "フルーツ"}, "qty": 1}], "stam": 30, "lv": 4, "luckStam": 180, "isMiracle": false, "id": "rp-108"}, "草莓奶油蛋糕": {"name": {"zh-TW": "草莓奶油蛋糕", "zh-CN": "草莓奶油蛋糕", "en": "Recipe 109", "ja": "レシピ109"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "甜點", "zh-CN": "甜点", "en": "Dessert", "ja": "デザート"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "水果做成的簡單蛋糕，任何時候都带來甜蜜的滋味。", "zh-CN": "水果做成的简单蛋糕，任何时候都带来甜蜜的滋味。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "快樂傳遞 一階、快樂傳遞 一階", "zh-CN": "快乐傳遞 一阶、快乐傳遞 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴甜點塔", "zh-CN": "奇蹟盛宴甜点塔", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "奶（item）", "zh-CN": "奶（item）", "en": "Milk（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "小麥", "zh-CN": "小麦", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "草莓", "zh-CN": "草莓", "en": "Strawberry", "ja": "材料"}, "qty": 1}], "stam": 50, "lv": 6, "luckStam": 180, "isMiracle": false, "id": "rp-109"}, "三色果米製糕點": {"name": {"zh-TW": "三色果米製糕點", "zh-CN": "三色果米制糕点", "en": "Fruit", "ja": "フルーツ"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "宴客", "zh-CN": "宴客", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "甜點", "zh-CN": "甜点", "en": "Dessert", "ja": "デザート"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "果汁和稻米做的蒸米糕，丝丝淡淡的甜，织成舌尖的甜蜜。", "zh-CN": "果汁和稻米做的蒸米糕，丝丝淡淡的甜，织成舌尖的甜蜜。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力播灑 二階", "zh-CN": "大力播灑 二阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴甜點塔", "zh-CN": "奇蹟盛宴甜点塔", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "稻米（紫色）", "zh-CN": "稻米（紫色）", "en": "（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "綠色水果（綠色）", "zh-CN": "綠色水果（綠色）", "en": "Fruit（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "紅色水果（紅色）", "zh-CN": "红色水果（红色）", "en": "Fruit（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "黃色水果（黃色）", "zh-CN": "黄色水果（黄色）", "en": "Fruit（）", "ja": "材料"}, "qty": 1}], "stam": 100, "lv": 8, "luckStam": 180, "isMiracle": false, "id": "rp-110"}, "蕈菇果蔬串燒": {"name": {"zh-TW": "蕈菇果蔬串燒", "zh-CN": "蕈菇果蔬串烧", "en": "Fruit Veggie", "ja": "レシピ111"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "燒烤", "zh-CN": "烧烤", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "塔法", "zh-CN": "塔法", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "水果和蔬菜互相依偎的烤串，将田間互相滋养的缘分延续到烤盘。", "zh-CN": "水果和蔬菜互相依偎的烤串，将田间互相滋养的缘分延续到烤盘。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴大串燒", "zh-CN": "奇蹟盛宴大串烧", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "蘑菇", "zh-CN": "蘑菇", "en": "Mushroom", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蔬菜", "zh-CN": "蔬菜", "en": "Veggie", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "水果", "zh-CN": "水果", "en": "Fruit", "ja": "フルーツ"}, "qty": 1}], "stam": 40, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-111"}, "麥烘蛋糕": {"name": {"zh-TW": "麥烘蛋糕", "zh-CN": "麦烘蛋糕", "en": "Recipe 112", "ja": "レシピ112"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "甜點", "zh-CN": "甜点", "en": "Dessert", "ja": "デザート"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "小麥做成的簡單蛋糕。仔细咀嚼，似乎有甜甜的味道。", "zh-CN": "小麦做成的简单蛋糕。仔细咀嚼，似乎有甜甜的味道。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴甜點塔", "zh-CN": "奇蹟盛宴甜点塔", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "穀物", "zh-CN": "谷物", "en": "Grain", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蛋（item）", "zh-CN": "蛋（item）", "en": "（item）", "ja": "材料"}, "qty": 1}], "stam": 35, "lv": 4, "luckStam": 180, "isMiracle": false, "id": "rp-112"}, "香米製糕點": {"name": {"zh-TW": "香米製糕點", "zh-CN": "香米制糕点", "en": "Recipe 113", "ja": "レシピ113"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "甜點", "zh-CN": "甜点", "en": "Dessert", "ja": "デザート"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "禾夏", "zh-CN": "禾夏", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "小米做成的米糕，充满了禾夏甜蜜的滋味。", "zh-CN": "小米做成的米糕，充满了禾夏甜蜜的滋味。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "快樂傳遞 一階、快樂傳遞 一階", "zh-CN": "快乐傳遞 一阶、快乐傳遞 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴甜點塔", "zh-CN": "奇蹟盛宴甜点塔", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "穀物", "zh-CN": "谷物", "en": "Grain", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "稻米", "zh-CN": "稻米", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "奶（item）", "zh-CN": "奶（item）", "en": "Milk（item）", "ja": "材料"}, "qty": 1}], "stam": 50, "lv": 5, "luckStam": 180, "isMiracle": false, "id": "rp-113"}, "田園蔬薈披薩": {"name": {"zh-TW": "田園蔬薈披薩", "zh-CN": "田园蔬薈披薩", "en": "Veggie", "ja": "レシピ114"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "塔法", "zh-CN": "塔法", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "田園蔬菜制成的披萨，蔬香荟萃，碰撞出不一样的田園味道。", "zh-CN": "田园蔬菜制成的披萨，蔬香荟萃，碰撞出不一样的田园味道。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "快速翻土 一階", "zh-CN": "快速翻土 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "蘑菇", "zh-CN": "蘑菇", "en": "Mushroom", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "小麥", "zh-CN": "小麦", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "黃瓜", "zh-CN": "黄瓜", "en": "Cucumber", "ja": "材料"}, "qty": 1}], "stam": 60, "lv": 6, "luckStam": 180, "isMiracle": false, "id": "rp-114"}, "烤米布丁": {"name": {"zh-TW": "烤米布丁", "zh-CN": "烤米布丁", "en": "Recipe 115", "ja": "レシピ115"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "甜點", "zh-CN": "甜点", "en": "Dessert", "ja": "デザート"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "諾森", "zh-CN": "諾森", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "大米制成的布丁，甜而不腻，十分爽口。", "zh-CN": "大米制成的布丁，甜而不腻，十分爽口。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力敲伐 一階", "zh-CN": "大力敲伐 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴甜點塔", "zh-CN": "奇蹟盛宴甜点塔", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "稻米", "zh-CN": "稻米", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "奶（item）", "zh-CN": "奶（item）", "en": "Milk（item）", "ja": "材料"}, "qty": 1}], "stam": 35, "lv": 4, "luckStam": 180, "isMiracle": false, "id": "rp-115"}, "三色蔬焗飯": {"name": {"zh-TW": "三色蔬焗飯", "zh-CN": "三色蔬焗饭", "en": "Veggie", "ja": "レシピ116"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "宴客", "zh-CN": "宴客", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "用田園蔬菜制成的蔬菜飯，烤箱将蔬菜和米飯的香氣完全激發了。", "zh-CN": "用田园蔬菜制成的蔬菜饭，烤箱将蔬菜和米饭的香气完全激發了。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力播灑 二階", "zh-CN": "大力播灑 二阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "穀物（紫色）", "zh-CN": "谷物（紫色）", "en": "Grain（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "綠色蔬菜（綠色）", "zh-CN": "綠色蔬菜（綠色）", "en": "Veggie（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "紅色蔬菜（紅色）", "zh-CN": "红色蔬菜（红色）", "en": "Veggie（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "黃色蔬菜（黃色）", "zh-CN": "黄色蔬菜（黄色）", "en": "Veggie（）", "ja": "材料"}, "qty": 1}], "stam": 110, "lv": 8, "luckStam": 180, "isMiracle": false, "id": "rp-116"}, "時蔬燒烤派對": {"name": {"zh-TW": "時蔬燒烤派對", "zh-CN": "时蔬烧烤派對", "en": "Veggie Seasonal", "ja": "レシピ117"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "宴客", "zh-CN": "宴客", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "燒烤", "zh-CN": "烧烤", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "塔法", "zh-CN": "塔法", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "簡單的烤蔬菜，鮮蔬疏脆好入口。", "zh-CN": "简单的烤蔬菜，鲜蔬疏脆好入口。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "快速翻土 二階", "zh-CN": "快速翻土 二阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴大串燒", "zh-CN": "奇蹟盛宴大串烧", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "馬鈴薯（紫色）", "zh-CN": "马鈴薯（紫色）", "en": "Potato（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "番茄（紫色）", "zh-CN": "番茄（紫色）", "en": "Tomato（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "胡蘿蔔（紫色）", "zh-CN": "胡萝卜（紫色）", "en": "Carrot（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "黃瓜（紫色）", "zh-CN": "黄瓜（紫色）", "en": "Cucumber（）", "ja": "材料"}, "qty": 1}], "stam": 100, "lv": 8, "luckStam": 180, "isMiracle": false, "id": "rp-117"}, "露營簡易烤魚": {"name": {"zh-TW": "露營簡易烤魚", "zh-CN": "露營简易烤鱼", "en": "Fish", "ja": "レシピ118"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "祕製", "zh-CN": "祕制", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "燒烤", "zh-CN": "烧烤", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "塔法", "zh-CN": "塔法", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "經過198次實驗，精準把握火候與時間的配比，随時随地享受的美味烤魚！", "zh-CN": "经过198次實验，精准把握火候与时间的配比，随时随地享受的美味烤鱼！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "釣魚之力 二階", "zh-CN": "钓鱼之力 二阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴大串燒", "zh-CN": "奇蹟盛宴大串烧", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "魚（紫色）", "zh-CN": "鱼（紫色）", "en": "Fish（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "魚", "zh-CN": "鱼", "en": "Fish", "ja": "材料"}, "qty": 1}], "stam": 90, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-118"}, "雲朵小餅乾": {"name": {"zh-TW": "雲朵小餅乾", "zh-CN": "云朵小饼乾", "en": "Recipe 119", "ja": "レシピ119"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "祕製", "zh-CN": "祕制", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "甜點", "zh-CN": "甜点", "en": "Dessert", "ja": "デザート"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "雲朵形状的渐变藍白小餅干，很好看，适合在散步時携带。", "zh-CN": "云朵形状的渐变藍白小饼干，很好看，适合在散步时携带。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "快樂傳遞 二階、快樂傳遞 二階", "zh-CN": "快乐傳遞 二阶、快乐傳遞 二阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴甜點塔", "zh-CN": "奇蹟盛宴甜点塔", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "小麥（紫色）", "zh-CN": "小麦（紫色）", "en": "（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "奶（item）", "zh-CN": "奶（item）", "en": "Milk（item）", "ja": "材料"}, "qty": 1}], "stam": 70, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-119"}, "百果甜甜圈": {"name": {"zh-TW": "百果甜甜圈", "zh-CN": "百果甜甜圈", "en": "Fruit Sweet", "ja": "レシピ120"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "祕製", "zh-CN": "祕制", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "甜點", "zh-CN": "甜点", "en": "Dessert", "ja": "デザート"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "把树上摘的水果统统塞进甜甜圈，\n看着就好吃！\n不過不能多吃，小心蛀牙……", "zh-CN": "把树上摘的水果统统塞进甜甜圈，\n看着就好吃！\n不过不能多吃，小心蛀牙……", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "快樂傳遞 二階、快樂傳遞 二階", "zh-CN": "快乐傳遞 二阶、快乐傳遞 二阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴甜點塔", "zh-CN": "奇蹟盛宴甜点塔", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "小麥", "zh-CN": "小麦", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "水果（紫色）", "zh-CN": "水果（紫色）", "en": "Fruit（）", "ja": "材料"}, "qty": 1}], "stam": 80, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-120"}, "番茄烤薯餅": {"name": {"zh-TW": "番茄烤薯餅", "zh-CN": "番茄烤薯饼", "en": "Tomato", "ja": "トマト"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "炸物", "zh-CN": "炸物", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "甜｜鹹", "zh-CN": "甜｜咸", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "番茄切丁，混合馬鈴薯泥烤制而成，\n酸甜软糯，趁热吃風味最佳。", "zh-CN": "番茄切丁，混合马鈴薯泥烤制而成，\n酸甜软糯，趁热吃风味最佳。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴串炸碗", "zh-CN": "奇蹟盛宴串炸碗", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "馬鈴薯", "zh-CN": "马鈴薯", "en": "Potato", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "番茄", "zh-CN": "番茄", "en": "Tomato", "ja": "トマト"}, "qty": 1}], "stam": 35, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-121"}, "果味爆米花": {"name": {"zh-TW": "果味爆米花", "zh-CN": "果味爆米花", "en": "Fruit Flower", "ja": "レシピ122"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "甜點", "zh-CN": "甜点", "en": "Dessert", "ja": "デザート"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "在玉米中加入水果果汁的爆米花，\n颗颗酥脆，果香芬芳，看電影的好搭档。", "zh-CN": "在玉米中加入水果果汁的爆米花，\n颗颗酥脆，果香芬芳，看电影的好搭档。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴甜點塔", "zh-CN": "奇蹟盛宴甜点塔", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "玉米", "zh-CN": "玉米", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "紅色水果（紅色）", "zh-CN": "红色水果（红色）", "en": "Fruit（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "黃色水果（黃色）", "zh-CN": "黄色水果（黄色）", "en": "Fruit（）", "ja": "材料"}, "qty": 1}], "stam": 50, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-122"}, "紅穗絳桃包": {"name": {"zh-TW": "紅穗絳桃包", "zh-CN": "红穗絳桃包", "en": "Recipe 123", "ja": "レシピ123"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "祕製", "zh-CN": "祕制", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "甜點", "zh-CN": "甜点", "en": "Dessert", "ja": "デザート"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "禾夏", "zh-CN": "禾夏", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "以食后能强身健体的仙桃為靈感，\n制作出的甜蜜包子。\n形似，神更似。", "zh-CN": "以食后能强身健体的仙桃为靈感，\n制作出的甜蜜包子。\n形似，神更似。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力播灑 一階", "zh-CN": "大力播灑 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴甜點塔", "zh-CN": "奇蹟盛宴甜点塔", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "小麥（紫色）", "zh-CN": "小麦（紫色）", "en": "（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "紅色水果（紅色）", "zh-CN": "红色水果（红色）", "en": "Fruit（）", "ja": "材料"}, "qty": 1}], "stam": 80, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-123"}, "藍莓厚乳鬆餅": {"name": {"zh-TW": "藍莓厚乳鬆餅", "zh-CN": "藍莓厚乳松饼", "en": "Recipe 124", "ja": "レシピ124"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "甜點", "zh-CN": "甜点", "en": "Dessert", "ja": "デザート"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "软软的松餅配上厚乳與藍莓，\n蓬松不腻，奶香浓郁，搭配藍莓让口感更加豐富。", "zh-CN": "软软的松饼配上厚乳与藍莓，\n蓬松不腻，奶香浓郁，搭配藍莓让口感更加丰富。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "快速翻土 一階", "zh-CN": "快速翻土 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴甜點塔", "zh-CN": "奇蹟盛宴甜点塔", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "藍莓（紫色）", "zh-CN": "藍莓（紫色）", "en": "Blueberry（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "小麥", "zh-CN": "小麦", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "奶（item）", "zh-CN": "奶（item）", "en": "Milk（item）", "ja": "材料"}, "qty": 1}], "stam": 70, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-124"}, "夢幻草莓奶油蛋糕": {"name": {"zh-TW": "夢幻草莓奶油蛋糕", "zh-CN": "梦幻草莓奶油蛋糕", "en": "Recipe 125", "ja": "レシピ125"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "宴客", "zh-CN": "宴客", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "甜點", "zh-CN": "甜点", "en": "Dessert", "ja": "デザート"}, "taste": {"zh-TW": "待補充", "zh-CN": "待補充", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "用夢幻果王草莓制作的双层奶油蛋糕，\n酸酸甜甜，细腻软糯的草莓味，\n是夢中的那個味道！", "zh-CN": "用梦幻果王草莓制作的双层奶油蛋糕，\n酸酸甜甜，细腻软糯的草莓味，\n是梦中的那个味道！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力敲伐 三階", "zh-CN": "大力敲伐 三阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴甜點塔", "zh-CN": "奇蹟盛宴甜点塔", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "蛋（item）", "zh-CN": "蛋（item）", "en": "（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "奶（item）", "zh-CN": "奶（item）", "en": "Milk（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "小麥", "zh-CN": "小麦", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "草莓（金色）", "zh-CN": "草莓（金色）", "en": "Strawberry（）", "ja": "材料"}, "qty": 1}], "stam": 170, "lv": 9, "luckStam": 180, "isMiracle": false, "id": "rp-125"}, "夢幻衝擊馬鈴薯派": {"name": {"zh-TW": "夢幻衝擊馬鈴薯派", "zh-CN": "梦幻衝击马鈴薯派", "en": "Recipe 126", "ja": "レシピ126"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "宴客", "zh-CN": "宴客", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "甜點", "zh-CN": "甜点", "en": "Dessert", "ja": "デザート"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "用夢幻果王馬鈴薯烤制的超大馬鈴薯派，\n表麵的馬鈴薯烘烤出浓郁焦香，覆盖油润肉餡，\n一勺挖到底，撬动多重满足！", "zh-CN": "用梦幻果王马鈴薯烤制的超大马鈴薯派，\n表面的马鈴薯烘烤出浓郁焦香，覆盖油润肉馅，\n一勺挖到底，撬动多重满足！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力播灑 三階", "zh-CN": "大力播灑 三阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴甜點塔", "zh-CN": "奇蹟盛宴甜点塔", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "奶（item）", "zh-CN": "奶（item）", "en": "Milk（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "穀物", "zh-CN": "谷物", "en": "Grain", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "肉（item）", "zh-CN": "肉（item）", "en": "（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "馬鈴薯（金色）", "zh-CN": "马鈴薯（金色）", "en": "Potato（）", "ja": "材料"}, "qty": 1}], "stam": 180, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-126"}, "夢幻流心鳳梨塔": {"name": {"zh-TW": "夢幻流心鳳梨塔", "zh-CN": "梦幻流心凤梨塔", "en": "Recipe 127", "ja": "レシピ127"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "宴客", "zh-CN": "宴客", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "甜點", "zh-CN": "甜点", "en": "Dessert", "ja": "デザート"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "穀物酥皮烘烤到酥至掉渣，\n再将烘烤后的夢幻果王菠蘿覆盖在酥皮上，\n切一塊，内餡是同样酸甜可口的菠蘿流心。", "zh-CN": "谷物酥皮烘烤到酥至掉渣，\n再将烘烤后的梦幻果王菠萝覆盖在酥皮上，\n切一块，内馅是同样酸甜可口的菠萝流心。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力播灑 三階", "zh-CN": "大力播灑 三阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴甜點塔", "zh-CN": "奇蹟盛宴甜点塔", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "蛋（item）", "zh-CN": "蛋（item）", "en": "（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "小麥", "zh-CN": "小麦", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "奶（item）", "zh-CN": "奶（item）", "en": "Milk（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "菠蘿（金色）", "zh-CN": "菠萝（金色）", "en": "Pineapple（）", "ja": "材料"}, "qty": 1}], "stam": 180, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-127"}, "夢幻流心火蛋糕": {"name": {"zh-TW": "夢幻流心火蛋糕", "zh-CN": "梦幻流心火蛋糕", "en": "Recipe 128", "ja": "レシピ128"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "宴客", "zh-CN": "宴客", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "甜點", "zh-CN": "甜点", "en": "Dessert", "ja": "デザート"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "用夢幻果王火龍果熬制成浓郁果醬，\n再藏进蛋糕，随時準备喷涌而出——\n据說，有人在切蛋糕時看见了火山爆發。", "zh-CN": "用梦幻果王火龙果熬制成浓郁果酱，\n再藏进蛋糕，随时准备喷涌而出——\n据說，有人在切蛋糕时看见了火山爆發。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力播灑 三階", "zh-CN": "大力播灑 三阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴甜點塔", "zh-CN": "奇蹟盛宴甜点塔", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "小麥", "zh-CN": "小麦", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "奶（item）", "zh-CN": "奶（item）", "en": "Milk（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蛋（item）", "zh-CN": "蛋（item）", "en": "（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "火龍果（金色）", "zh-CN": "火龙果（金色）", "en": "Dragon Fruit（）", "ja": "材料"}, "qty": 1}], "stam": 180, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-128"}, "夢幻麥千層漢堡": {"name": {"zh-TW": "夢幻麥千層漢堡", "zh-CN": "梦幻麦千层漢堡", "en": "Recipe 129", "ja": "レシピ129"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "宴客", "zh-CN": "宴客", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "用夢幻果王小麥制作层层汉堡片，\n加入各種豐富食材做成的超大汉堡，\n多汁美味，是果王實力的象征！", "zh-CN": "用梦幻果王小麦制作层层汉堡片，\n加入各种丰富食材做成的超大汉堡，\n多汁美味，是果王實力的象征！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力播灑 三階", "zh-CN": "大力播灑 三阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "卷心菜", "zh-CN": "卷心菜", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蛋（item）", "zh-CN": "蛋（item）", "en": "（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "肉（item）", "zh-CN": "肉（item）", "en": "（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "小麥（金色）", "zh-CN": "小麦（金色）", "en": "（）", "ja": "材料"}, "qty": 1}], "stam": 170, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-129"}, "夢幻蒜蓉海鮮咖哩": {"name": {"zh-TW": "夢幻蒜蓉海鮮咖哩", "zh-CN": "梦幻蒜蓉海鲜咖哩", "en": "Sea Fresh", "ja": "レシピ130"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "宴客", "zh-CN": "宴客", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "燒烤", "zh-CN": "烧烤", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "使用夢幻果王大蒜进行多重调味，\n金黃蒜蓉激發海鮮香氣，\n海鮮汁水饱满，入口仿佛海浪席卷舌尖。", "zh-CN": "使用梦幻果王大蒜进行多重调味，\n金黄蒜蓉激發海鲜香气，\n海鲜汁水饱满，入口仿佛海浪席卷舌尖。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "輕盈潛行 三階", "zh-CN": "轻盈潛行 三阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴大串燒", "zh-CN": "奇蹟盛宴大串烧", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "龍蝦", "zh-CN": "龙虾", "en": "Lobster", "ja": "ロブスター"}, "qty": 1}, {"name": {"zh-TW": "海鮮", "zh-CN": "海鲜", "en": "Seafood", "ja": "シーフード"}, "qty": 1}, {"name": {"zh-TW": "蟹", "zh-CN": "蟹", "en": "Crab", "ja": "カニ"}, "qty": 1}, {"name": {"zh-TW": "大蒜（金色）", "zh-CN": "大蒜（金色）", "en": "（）", "ja": "材料"}, "qty": 1}], "stam": 170, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-130"}, "夢幻星莓漫遊派": {"name": {"zh-TW": "夢幻星莓漫遊派", "zh-CN": "梦幻星莓漫游派", "en": "Recipe 131", "ja": "レシピ131"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "宴客", "zh-CN": "宴客", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "甜點", "zh-CN": "甜点", "en": "Dessert", "ja": "デザート"}, "taste": {"zh-TW": "待補充", "zh-CN": "待補充", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "使用夢幻果王藍莓制作的派。\n外皮咸香，内里是香甜诱人的流心藍莓餡， \n不知為何，每個人吃了都想推荐给别人。", "zh-CN": "使用梦幻果王藍莓制作的派。\n外皮咸香，内里是香甜诱人的流心藍莓馅， \n不知为何，每个人吃了都想推荐给别人。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力敲伐 三階", "zh-CN": "大力敲伐 三阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴甜點塔", "zh-CN": "奇蹟盛宴甜点塔", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "魚", "zh-CN": "鱼", "en": "Fish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "小麥", "zh-CN": "小麦", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "貝類", "zh-CN": "贝类", "en": "Shellfish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "藍莓（金色）", "zh-CN": "藍莓（金色）", "en": "Blueberry（）", "ja": "材料"}, "qty": 1}], "stam": 170, "lv": 9, "luckStam": 180, "isMiracle": false, "id": "rp-131"}, "酥脆茄盒": {"name": {"zh-TW": "酥脆茄盒", "zh-CN": "酥脆茄盒", "en": "Recipe 132", "ja": "レシピ132"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "炸物", "zh-CN": "炸物", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "茄子夹上肉餡，裹满淀粉，炸至金黃，\n就是一份油亮脆香的禾夏佳肴。", "zh-CN": "茄子夹上肉馅，裹满淀粉，炸至金黄，\n就是一份油亮脆香的禾夏佳肴。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴串炸碗", "zh-CN": "奇蹟盛宴串炸碗", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "茄子", "zh-CN": "茄子", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "肉（item）", "zh-CN": "肉（item）", "en": "（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "穀物", "zh-CN": "谷物", "en": "Grain", "ja": "材料"}, "qty": 1}], "stam": 45, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-132"}, "蒜香流心奶油麵包": {"name": {"zh-TW": "蒜香流心奶油麵包", "zh-CN": "蒜香流心奶油面包", "en": "Recipe 133", "ja": "レシピ133"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "甜點", "zh-CN": "甜点", "en": "Dessert", "ja": "デザート"}, "taste": {"zh-TW": "待補充", "zh-CN": "待補充", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "浓郁的蒜香遇见融化的芝士， \n流心满满，一口咔嚓脆！", "zh-CN": "浓郁的蒜香遇见融化的芝士， \n流心满满，一口咔嚓脆！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "快速翻土 一階", "zh-CN": "快速翻土 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴甜點塔", "zh-CN": "奇蹟盛宴甜点塔", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "大蒜（紫色）", "zh-CN": "大蒜（紫色）", "en": "（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "穀物", "zh-CN": "谷物", "en": "Grain", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "奶（item）", "zh-CN": "奶（item）", "en": "Milk（item）", "ja": "材料"}, "qty": 1}], "stam": 50, "lv": 7, "luckStam": 180, "isMiracle": false, "id": "rp-133"}, "鮮莓慕雪蛋糕": {"name": {"zh-TW": "鮮莓慕雪蛋糕", "zh-CN": "鲜莓慕雪蛋糕", "en": "Fresh", "ja": "レシピ134"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "祕製", "zh-CN": "祕制", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "甜點", "zh-CN": "甜点", "en": "Dessert", "ja": "デザート"}, "taste": {"zh-TW": "待補充", "zh-CN": "待補充", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "用鮮草莓和淡奶油制作的生日蛋糕，\n祝你每天都有在皑皑的白雪中，\n發現酸酸甜甜鮮草莓的好心情！", "zh-CN": "用鲜草莓和淡奶油制作的生日蛋糕，\n祝你每天都有在皑皑的白雪中，\n發現酸酸甜甜鲜草莓的好心情！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴甜點塔", "zh-CN": "奇蹟盛宴甜点塔", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "草莓", "zh-CN": "草莓", "en": "Strawberry", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "小麥（紫色）", "zh-CN": "小麦（紫色）", "en": "（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "奶（item）", "zh-CN": "奶（item）", "en": "Milk（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "水果", "zh-CN": "水果", "en": "Fruit", "ja": "フルーツ"}, "qty": 1}], "stam": 90, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-134"}, "陽光菠菠蛋糕": {"name": {"zh-TW": "陽光菠菠蛋糕", "zh-CN": "阳光菠菠蛋糕", "en": "Recipe 135", "ja": "レシピ135"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "祕製", "zh-CN": "祕制", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "甜點", "zh-CN": "甜点", "en": "Dessert", "ja": "デザート"}, "taste": {"zh-TW": "待補充", "zh-CN": "待補充", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "用菠蘿和奶酪制作的生日蛋糕，\n祝愿你每天都有甜甜的菠蘿般——\n阳光燦爛的好心情！", "zh-CN": "用菠萝和奶酪制作的生日蛋糕，\n祝愿你每天都有甜甜的菠萝般——\n阳光燦爛的好心情！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴甜點塔", "zh-CN": "奇蹟盛宴甜点塔", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "菠蘿", "zh-CN": "菠萝", "en": "Pineapple", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "小麥（紫色）", "zh-CN": "小麦（紫色）", "en": "（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "奶（item）", "zh-CN": "奶（item）", "en": "Milk（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "水果", "zh-CN": "水果", "en": "Fruit", "ja": "フルーツ"}, "qty": 1}], "stam": 90, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-135"}, "原香醇麥蛋糕": {"name": {"zh-TW": "原香醇麥蛋糕", "zh-CN": "原香醇麦蛋糕", "en": "Recipe 136", "ja": "レシピ136"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "祕製", "zh-CN": "祕制", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "甜點", "zh-CN": "甜点", "en": "Dessert", "ja": "デザート"}, "taste": {"zh-TW": "待補充", "zh-CN": "待補充", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "用百分百纯小麥制作的生日蛋糕，\n祝你每天都有站在麥田的尽头，\n拥抱暖阳的好心情！", "zh-CN": "用百分百纯小麦制作的生日蛋糕，\n祝你每天都有站在麦田的尽头，\n拥抱暖阳的好心情！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴甜點塔", "zh-CN": "奇蹟盛宴甜点塔", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "小麥", "zh-CN": "小麦", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "小麥（紫色）", "zh-CN": "小麦（紫色）", "en": "（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "奶（item）", "zh-CN": "奶（item）", "en": "Milk（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "水果", "zh-CN": "水果", "en": "Fruit", "ja": "フルーツ"}, "qty": 1}], "stam": 90, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-136"}, "薑餅曲奇": {"name": {"zh-TW": "薑餅曲奇", "zh-CN": "姜饼曲奇", "en": "Recipe 137", "ja": "レシピ137"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "祕製", "zh-CN": "祕制", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "甜點", "zh-CN": "甜点", "en": "Dessert", "ja": "デザート"}, "taste": {"zh-TW": "待補充", "zh-CN": "待補充", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "加入姜粉制作，让曲奇酥脆香暖。\n节日中交换禮物的心意，\n也蕴藏在温暖的餅干中。", "zh-CN": "加入姜粉制作，让曲奇酥脆香暖。\n节日中交换礼物的心意，\n也蕴藏在温暖的饼干中。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴甜點塔", "zh-CN": "奇蹟盛宴甜点塔", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "蛋（item）", "zh-CN": "蛋（item）", "en": "（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "奶（item）", "zh-CN": "奶（item）", "en": "Milk（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "小麥", "zh-CN": "小麦", "en": "Special Dish", "ja": "材料"}, "qty": 1}], "stam": 50, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-137"}, "慶祝時刻蛋糕": {"name": {"zh-TW": "慶祝時刻蛋糕", "zh-CN": "慶祝时刻蛋糕", "en": "Seasonal", "ja": "レシピ138"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "祕製", "zh-CN": "祕制", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "甜點", "zh-CN": "甜点", "en": "Dessert", "ja": "デザート"}, "taste": {"zh-TW": "甜", "zh-CN": "甜", "en": "Sweet", "ja": "甘い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "鮮果與穀物搭配制作的慶祝蛋糕，\n谷香質朴，甜而不腻，\n為特别的日子添上特别的心情！", "zh-CN": "鲜果与谷物搭配制作的慶祝蛋糕，\n谷香质朴，甜而不腻，\n为特别的日子添上特别的心情！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴甜點塔", "zh-CN": "奇蹟盛宴甜点塔", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "水果", "zh-CN": "水果", "en": "Fruit", "ja": "フルーツ"}, "qty": 1}, {"name": {"zh-TW": "穀物", "zh-CN": "谷物", "en": "Grain", "ja": "材料"}, "qty": 1}], "stam": 50, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-138"}, "魚蔬大拉麵": {"name": {"zh-TW": "魚蔬大拉麵", "zh-CN": "鱼蔬大拉面", "en": "Veggie Fish", "ja": "レシピ139"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "禾夏", "zh-CN": "禾夏", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "用簡單魚類做成的拉麵，迎麵恍若有海風扑來。", "zh-CN": "用简单鱼类做成的拉面，迎面恍若有海风扑来。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "快速翻土 二階", "zh-CN": "快速翻土 二阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "魚", "zh-CN": "鱼", "en": "Fish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蔬菜", "zh-CN": "蔬菜", "en": "Veggie", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "小麥（紫色）", "zh-CN": "小麦（紫色）", "en": "（）", "ja": "材料"}, "qty": 1}], "stam": 90, "lv": 5, "luckStam": 180, "isMiracle": false, "id": "rp-139"}, "綜合海鮮麵": {"name": {"zh-TW": "綜合海鮮麵", "zh-CN": "綜合海鲜面", "en": "Sea Fresh", "ja": "レシピ140"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "用簡單海鮮做成的拉麵，海鮮排排铺在麵上，鮮活得像跳起來。", "zh-CN": "用简单海鲜做成的拉面，海鲜排排铺在面上，鲜活得像跳起来。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "輕盈潛行 一階", "zh-CN": "轻盈潛行 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "海鮮（紫色）", "zh-CN": "海鲜（紫色）", "en": "Seafood（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "小麥", "zh-CN": "小麦", "en": "Special Dish", "ja": "材料"}, "qty": 1}], "stam": 70, "lv": 3, "luckStam": 180, "isMiracle": false, "id": "rp-140"}, "辣龍蝦過海": {"name": {"zh-TW": "辣龍蝦過海", "zh-CN": "辣龙虾过海", "en": "Lobster Sea", "ja": "レシピ141"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "招牌", "zh-CN": "招牌", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "燉煮料理", "zh-CN": "炖煮料理", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "塔法", "zh-CN": "塔法", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "水果、沙滩與斜阳，让人想到热情水果和海鮮的一鍋燉！", "zh-CN": "水果、沙滩与斜阳，让人想到热情水果和海鲜的一锅炖！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "輕盈潛行 二階", "zh-CN": "轻盈潛行 二阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴大鍋燉", "zh-CN": "奇蹟盛宴大锅炖", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "水果", "zh-CN": "水果", "en": "Fruit", "ja": "フルーツ"}, "qty": 1}, {"name": {"zh-TW": "辣椒", "zh-CN": "辣椒", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "龍蝦（紫色）", "zh-CN": "龙虾（紫色）", "en": "Lobster（）", "ja": "材料"}, "qty": 1}], "stam": 90, "lv": 6, "luckStam": 180, "isMiracle": false, "id": "rp-141"}, "沁涼水果麵": {"name": {"zh-TW": "沁涼水果麵", "zh-CN": "沁涼水果面", "en": "Fruit", "ja": "フルーツ"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "将麵煮熟后迅速放入果味湯底。晾凉的麵条筋道爽口，又沁出果香。", "zh-CN": "将面煮熟后迅速放入果味汤底。晾凉的面条筋道爽口，又沁出果香。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力播灑 一階", "zh-CN": "大力播灑 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "水果", "zh-CN": "水果", "en": "Fruit", "ja": "フルーツ"}, "qty": 1}, {"name": {"zh-TW": "小麥（紫色）", "zh-CN": "小麦（紫色）", "en": "（）", "ja": "材料"}, "qty": 1}], "stam": 60, "lv": 4, "luckStam": 180, "isMiracle": false, "id": "rp-142"}, "四季蔬果湯": {"name": {"zh-TW": "四季蔬果湯", "zh-CN": "四季蔬果汤", "en": "SoupFruit Veggie", "ja": "レシピ143"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "羹湯", "zh-CN": "羹汤", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "使用四季鮮果時蔬制作的羹湯，羹湯味美，透出時节的氣息。", "zh-CN": "使用四季鲜果时蔬制作的羹汤，羹汤味美，透出时节的气息。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "快速翻土 一階", "zh-CN": "快速翻土 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴瓦罐湯", "zh-CN": "奇蹟盛宴瓦罐汤", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "水果（紫色）", "zh-CN": "水果（紫色）", "en": "Fruit（）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蔬菜", "zh-CN": "蔬菜", "en": "Veggie", "ja": "材料"}, "qty": 1}], "stam": 50, "lv": 4, "luckStam": 180, "isMiracle": false, "id": "rp-143"}, "暖暖陽湯麵": {"name": {"zh-TW": "暖暖陽湯麵", "zh-CN": "暖暖阳汤面", "en": "Soup", "ja": "スープ"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "禾夏", "zh-CN": "禾夏", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "用阳光晒得暖暖的麥子制作的湯麵。阳光曾暖過麥子，現在也暖了胃。", "zh-CN": "用阳光晒得暖暖的麦子制作的汤面。阳光曾暖过麦子，現在也暖了胃。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "小麥", "zh-CN": "小麦", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "小麥", "zh-CN": "小麦", "en": "Special Dish", "ja": "材料"}, "qty": 1}], "stam": 40, "lv": 3, "luckStam": 180, "isMiracle": false, "id": "rp-144"}, "年糕蔬菇麵": {"name": {"zh-TW": "年糕蔬菇麵", "zh-CN": "年糕蔬菇面", "en": "Veggie", "ja": "レシピ145"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "宴客", "zh-CN": "宴客", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "禾夏", "zh-CN": "禾夏", "en": "Region", "ja": "地域"}, "desc": {"zh-TW": "小米年糕配小麥湯麵，双份的主食，双份的满足！", "zh-CN": "小米年糕配小麦汤面，双份的主食，双份的满足！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力敲伐 一階", "zh-CN": "大力敲伐 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "小麥", "zh-CN": "小麦", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "稻米", "zh-CN": "稻米", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蘑菇", "zh-CN": "蘑菇", "en": "Mushroom", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蔬菜", "zh-CN": "蔬菜", "en": "Veggie", "ja": "材料"}, "qty": 1}], "stam": 80, "lv": 8, "luckStam": 180, "isMiracle": false, "id": "rp-145"}, "鄉蔬小麥麵": {"name": {"zh-TW": "鄉蔬小麥麵", "zh-CN": "鄉蔬小麦面", "en": "Veggie", "ja": "レシピ146"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "簡單蔬菜做成的小麥麵。菜汁将麵染上健康色彩，低卡又饱腹。", "zh-CN": "简单蔬菜做成的小麦面。菜汁将面染上健康色彩，低卡又饱腹。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "小麥", "zh-CN": "小麦", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "蔬菜", "zh-CN": "蔬菜", "en": "Veggie", "ja": "材料"}, "qty": 1}], "stam": 40, "lv": 3, "luckStam": 180, "isMiracle": false, "id": "rp-146"}, "夢幻番茄湯麵": {"name": {"zh-TW": "夢幻番茄湯麵", "zh-CN": "梦幻番茄汤面", "en": "Tomato Soup", "ja": "トマトスープ"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "宴客", "zh-CN": "宴客", "en": "Category", "ja": "カテゴリ"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "鹹", "zh-CN": "咸", "en": "Salty", "ja": "塩辛い"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "使用夢幻果王番茄制作的湯汁麵，\n浓郁醇厚的番茄味，\n光是闻一闻，就让人胃口大開。", "zh-CN": "使用梦幻果王番茄制作的汤汁面，\n浓郁醇厚的番茄味，\n光是闻一闻，就让人胃口大开。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "快速翻土 三階", "zh-CN": "快速翻土 三阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "大蒜", "zh-CN": "大蒜", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "小麥", "zh-CN": "小麦", "en": "Special Dish", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "奶（item）", "zh-CN": "奶（item）", "en": "Milk（item）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "番茄（金色）", "zh-CN": "番茄（金色）", "en": "Tomato（）", "ja": "材料"}, "qty": 1}], "stam": 190, "lv": 9, "luckStam": 180, "isMiracle": false, "id": "rp-147"}, "神祕的茶": {"name": {"zh-TW": "神祕的茶", "zh-CN": "神祕的茶", "en": "Tea", "ja": "レシピ148"}, "tool": {"zh-TW": "通用", "zh-CN": "通用", "en": "Cooking Tool", "ja": "調理器具"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "神祕料理", "zh-CN": "神祕料理", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "甜｜鹹", "zh-CN": "甜｜咸", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "有一丝神秘……甚至，很难称為是茶？", "zh-CN": "有一丝神秘……甚至，很难称为是茶？", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "mats": [], "stam": 10, "lv": null, "luckStam": null, "isMiracle": false, "id": "rp-148"}, "神祕的菜": {"name": {"zh-TW": "神祕的菜", "zh-CN": "神祕的菜", "en": "Recipe 149", "ja": "レシピ149"}, "tool": {"zh-TW": "煮鍋", "zh-CN": "煮锅", "en": "Cooking Pot", "ja": "調理鍋"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "神祕料理", "zh-CN": "神祕料理", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "甜｜鹹", "zh-CN": "甜｜咸", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "有一丝神秘……甚至，很难称為是菜？", "zh-CN": "有一丝神秘……甚至，很难称为是菜？", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "神秘的味道", "zh-CN": "神秘的味道", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "mats": [], "stam": 10, "lv": null, "luckStam": null, "isMiracle": false, "id": "rp-149"}, "神祕的果汁": {"name": {"zh-TW": "神祕的果汁", "zh-CN": "神祕的果汁", "en": "Fruit", "ja": "フルーツ"}, "tool": {"zh-TW": "榨汁機", "zh-CN": "榨汁機", "en": "Juicer", "ja": "ジューサー"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "神祕料理", "zh-CN": "神祕料理", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "甜｜鹹", "zh-CN": "甜｜咸", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "有一丝神秘……甚至，很难称為是果汁？", "zh-CN": "有一丝神秘……甚至，很难称为是果汁？", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "神秘的味道", "zh-CN": "神秘的味道", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "mats": [], "stam": 10, "lv": null, "luckStam": null, "isMiracle": false, "id": "rp-150"}, "神祕的烘焙": {"name": {"zh-TW": "神祕的烘焙", "zh-CN": "神祕的烘焙", "en": "Recipe 151", "ja": "レシピ151"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "神祕料理", "zh-CN": "神祕料理", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "甜｜鹹", "zh-CN": "甜｜咸", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "有一丝神秘……\n甚至，很难称為是一道菜？", "zh-CN": "有一丝神秘……\n甚至，很难称为是一道菜？", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "神秘的味道", "zh-CN": "神秘的味道", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "mats": [], "stam": 10, "lv": null, "luckStam": null, "isMiracle": false, "id": "rp-151"}, "家常什錦飲品": {"name": {"zh-TW": "家常什錦飲品", "zh-CN": "家常什錦饮品", "en": "Recipe 152", "ja": "レシピ152"}, "tool": {"zh-TW": "榨汁機", "zh-CN": "榨汁機", "en": "Juicer", "ja": "ジューサー"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "飲品", "zh-CN": "饮品", "en": "Drink", "ja": "ドリンク"}, "taste": {"zh-TW": "甜｜鹹", "zh-CN": "甜｜咸", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "采用新鮮食材调制的家常飲品，\n搭配多样，把自然的風味装进杯中。", "zh-CN": "采用新鲜食材调制的家常饮品，\n搭配多样，把自然的风味装进杯中。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴暢飲桶", "zh-CN": "奇蹟盛宴暢饮桶", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "素菜 / 葷菜", "zh-CN": "素菜 / 荤菜", "en": "/", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "素菜 / 葷菜", "zh-CN": "素菜 / 荤菜", "en": "/", "ja": "材料"}, "qty": 1}], "stam": 30, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-152"}, "珍稀什錦飲品": {"name": {"zh-TW": "珍稀什錦飲品", "zh-CN": "珍稀什錦饮品", "en": "Recipe 153", "ja": "レシピ153"}, "tool": {"zh-TW": "榨汁機", "zh-CN": "榨汁機", "en": "Juicer", "ja": "ジューサー"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "飲品", "zh-CN": "饮品", "en": "Drink", "ja": "ドリンク"}, "taste": {"zh-TW": "甜｜鹹", "zh-CN": "甜｜咸", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "优选新鮮食材调制的珍稀飲品，\n什么都可以加，加什么都健康！", "zh-CN": "优选新鲜食材调制的珍稀饮品，\n什么都可以加，加什么都健康！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力敲伐 一階", "zh-CN": "大力敲伐 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴暢飲桶", "zh-CN": "奇蹟盛宴暢饮桶", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "素菜 / 葷菜（紫色）", "zh-CN": "素菜 / 荤菜（紫色）", "en": "/ （）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "素菜 / 葷菜", "zh-CN": "素菜 / 荤菜", "en": "/", "ja": "材料"}, "qty": 1}], "stam": 50, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-153"}, "夢幻什錦飲品": {"name": {"zh-TW": "夢幻什錦飲品", "zh-CN": "梦幻什錦饮品", "en": "Recipe 154", "ja": "レシピ154"}, "tool": {"zh-TW": "榨汁機", "zh-CN": "榨汁機", "en": "Juicer", "ja": "ジューサー"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "飲品", "zh-CN": "饮品", "en": "Drink", "ja": "ドリンク"}, "taste": {"zh-TW": "甜｜鹹", "zh-CN": "甜｜咸", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "甄选特等食材调制的夢幻什锦飲，\n色彩层叠，仿佛落入杯中的美夢，\n口感豐沛，却不失清爽的風味。", "zh-CN": "甄选特等食材调制的梦幻什锦饮，\n色彩层叠，仿佛落入杯中的美梦，\n口感丰沛，却不失清爽的风味。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "大力播灑 二階", "zh-CN": "大力播灑 二阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴暢飲桶", "zh-CN": "奇蹟盛宴暢饮桶", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "素菜 / 葷菜（金色）", "zh-CN": "素菜 / 荤菜（金色）", "en": "/ （）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "素菜 / 葷菜", "zh-CN": "素菜 / 荤菜", "en": "/", "ja": "材料"}, "qty": 1}], "stam": 110, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-154"}, "家常什錦燒烤": {"name": {"zh-TW": "家常什錦燒烤", "zh-CN": "家常什錦烧烤", "en": "Recipe 155", "ja": "レシピ155"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "燒烤", "zh-CN": "烧烤", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "甜｜鹹", "zh-CN": "甜｜咸", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "采用新鮮食材烤制的家常燒烤，\n外酥里嫩，烤法質朴却焦香诱人。", "zh-CN": "采用新鲜食材烤制的家常烧烤，\n外酥里嫩，烤法质朴却焦香诱人。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "奇蹟盛宴大串燒", "zh-CN": "奇蹟盛宴大串烧", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "素菜 / 葷菜", "zh-CN": "素菜 / 荤菜", "en": "/", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "素菜 / 葷菜", "zh-CN": "素菜 / 荤菜", "en": "/", "ja": "材料"}, "qty": 1}], "stam": 30, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-155"}, "珍稀什錦燒烤": {"name": {"zh-TW": "珍稀什錦燒烤", "zh-CN": "珍稀什錦烧烤", "en": "Recipe 156", "ja": "レシピ156"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "燒烤", "zh-CN": "烧烤", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "甜｜鹹", "zh-CN": "甜｜咸", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "优选新鮮食材烤制的珍稀燒烤，\n刚刚烤出來的，還在滋滋作响！", "zh-CN": "优选新鲜食材烤制的珍稀烧烤，\n刚刚烤出来的，还在滋滋作响！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "釣魚之力 一階", "zh-CN": "钓鱼之力 一阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴大串燒", "zh-CN": "奇蹟盛宴大串烧", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "素菜 / 葷菜（紫色）", "zh-CN": "素菜 / 荤菜（紫色）", "en": "/ （）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "素菜 / 葷菜", "zh-CN": "素菜 / 荤菜", "en": "/", "ja": "材料"}, "qty": 1}], "stam": 50, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-156"}, "夢幻什錦燒烤": {"name": {"zh-TW": "夢幻什錦燒烤", "zh-CN": "梦幻什錦烧烤", "en": "Recipe 157", "ja": "レシピ157"}, "tool": {"zh-TW": "烤箱", "zh-CN": "烤箱", "en": "Oven", "ja": "オーブン"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "燒烤", "zh-CN": "烧烤", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "甜｜鹹", "zh-CN": "甜｜咸", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "甄选特等食材烤制的夢幻什锦燒烤，\n炙烤下，每種食材都能烤出最诱人的香氣，\n站在百米之外都能闻到！", "zh-CN": "甄选特等食材烤制的梦幻什锦烧烤，\n炙烤下，每种食材都能烤出最诱人的香气，\n站在百米之外都能闻到！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "快速翻土 二階", "zh-CN": "快速翻土 二阶", "en": "Special effect", "ja": "特殊効果"}, "luck": {"zh-TW": "奇蹟盛宴大串燒", "zh-CN": "奇蹟盛宴大串烧", "en": "Miracle Feast", "ja": "ミラクル料理"}, "mats": [{"name": {"zh-TW": "素菜 / 葷菜（金色）", "zh-CN": "素菜 / 荤菜（金色）", "en": "/ （）", "ja": "材料"}, "qty": 1}, {"name": {"zh-TW": "素菜 / 葷菜", "zh-CN": "素菜 / 荤菜", "en": "/", "ja": "材料"}, "qty": 1}], "stam": 110, "lv": null, "luckStam": 180, "isMiracle": false, "id": "rp-157"}, "奇蹟盛宴大鍋燉": {"name": {"zh-TW": "奇蹟盛宴大鍋燉", "zh-CN": "奇蹟盛宴大锅炖", "en": "Hotpot", "ja": "レシピ158"}, "tool": {"zh-TW": "通用", "zh-CN": "通用", "en": "Cooking Tool", "ja": "調理器具"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "燉煮料理", "zh-CN": "炖煮料理", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "甜｜鹹", "zh-CN": "甜｜咸", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "高端的食材，奇迹的烹饪，巨大的美味！\n丸子、蔬菜、燉肉塊——就是地道大鍋燉，\n愛吃什么尽管挑，鍋里都是热乎的。", "zh-CN": "高端的食材，奇迹的烹饪，巨大的美味！\n丸子、蔬菜、炖肉块——就是地道大锅炖，\n爱吃什么尽管挑，锅里都是热乎的。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "mats": [], "stam": 180, "lv": null, "luckStam": null, "isMiracle": true, "id": "rp-158"}, "奇蹟盛宴大串燒": {"name": {"zh-TW": "奇蹟盛宴大串燒", "zh-CN": "奇蹟盛宴大串烧", "en": "Recipe 159", "ja": "レシピ159"}, "tool": {"zh-TW": "通用", "zh-CN": "通用", "en": "Cooking Tool", "ja": "調理器具"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "燒烤", "zh-CN": "烧烤", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "甜｜鹹", "zh-CN": "甜｜咸", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "高端的食材，奇迹的烹饪，巨大的美味！\n精选大塊肉和蔬果制作的烤串，香喷喷，\n用料扎實，很少有人能一口氣吃完。", "zh-CN": "高端的食材，奇迹的烹饪，巨大的美味！\n精选大块肉和蔬果制作的烤串，香喷喷，\n用料扎實，很少有人能一口气吃完。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "mats": [], "stam": 180, "lv": null, "luckStam": null, "isMiracle": true, "id": "rp-159"}, "奇蹟盛宴豐年飯": {"name": {"zh-TW": "奇蹟盛宴豐年飯", "zh-CN": "奇蹟盛宴丰年饭", "en": "Recipe 160", "ja": "レシピ160"}, "tool": {"zh-TW": "通用", "zh-CN": "通用", "en": "Cooking Tool", "ja": "調理器具"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "主食", "zh-CN": "主食", "en": "Staple", "ja": "主食"}, "taste": {"zh-TW": "甜｜鹹", "zh-CN": "甜｜咸", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "高端的食材，奇迹的烹饪，巨大的美味！\n豐盛到令人垂涎的海鮮飯，\n一口满足，舌尖的豪华海底游。", "zh-CN": "高端的食材，奇迹的烹饪，巨大的美味！\n丰盛到令人垂涎的海鲜饭，\n一口满足，舌尖的豪华海底游。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "mats": [], "stam": 180, "lv": null, "luckStam": null, "isMiracle": true, "id": "rp-160"}, "奇蹟盛宴極火炒": {"name": {"zh-TW": "奇蹟盛宴極火炒", "zh-CN": "奇蹟盛宴極火炒", "en": "Stir-fried", "ja": "レシピ161"}, "tool": {"zh-TW": "通用", "zh-CN": "通用", "en": "Cooking Tool", "ja": "調理器具"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "熱炒料理", "zh-CN": "热炒料理", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "甜｜鹹", "zh-CN": "甜｜咸", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "高端的食材，奇迹的烹饪，巨大的美味！\n选用最新鮮的海鮮和蔬菜制作，\n煎炸焖煮样样不落，道道均是美味。", "zh-CN": "高端的食材，奇迹的烹饪，巨大的美味！\n选用最新鲜的海鲜和蔬菜制作，\n煎炸焖煮样样不落，道道均是美味。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "mats": [], "stam": 180, "lv": null, "luckStam": null, "isMiracle": true, "id": "rp-161"}, "奇蹟盛宴甜點塔": {"name": {"zh-TW": "奇蹟盛宴甜點塔", "zh-CN": "奇蹟盛宴甜点塔", "en": "Sweet", "ja": "レシピ162"}, "tool": {"zh-TW": "通用", "zh-CN": "通用", "en": "Cooking Tool", "ja": "調理器具"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "甜點", "zh-CN": "甜点", "en": "Dessert", "ja": "デザート"}, "taste": {"zh-TW": "甜｜鹹", "zh-CN": "甜｜咸", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "高端的食材，奇迹的烹饪，巨大的美味！\n精制麵粉加上优質水果和奶酪\n华丽的外表下是更加华丽的口味。", "zh-CN": "高端的食材，奇迹的烹饪，巨大的美味！\n精制面粉加上优质水果和奶酪\n华丽的外表下是更加华丽的口味。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "mats": [], "stam": 180, "lv": null, "luckStam": null, "isMiracle": true, "id": "rp-162"}, "奇蹟盛宴瓦罐湯": {"name": {"zh-TW": "奇蹟盛宴瓦罐湯", "zh-CN": "奇蹟盛宴瓦罐汤", "en": "Soup", "ja": "スープ"}, "tool": {"zh-TW": "通用", "zh-CN": "通用", "en": "Cooking Tool", "ja": "調理器具"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "羹湯", "zh-CN": "羹汤", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "甜｜鹹", "zh-CN": "甜｜咸", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "高端的食材，奇迹的烹饪，巨大的美味！\n蔬菜和肉類長時間燉煮后溢出的精华，\n全部汇集在湯底，鮮香扑鼻。", "zh-CN": "高端的食材，奇迹的烹饪，巨大的美味！\n蔬菜和肉类长时间炖煮后溢出的精华，\n全部汇集在汤底，鲜香扑鼻。", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "mats": [], "stam": 180, "lv": null, "luckStam": null, "isMiracle": true, "id": "rp-163"}, "奇蹟盛宴串炸碗": {"name": {"zh-TW": "奇蹟盛宴串炸碗", "zh-CN": "奇蹟盛宴串炸碗", "en": "Recipe 164", "ja": "レシピ164"}, "tool": {"zh-TW": "通用", "zh-CN": "通用", "en": "Cooking Tool", "ja": "調理器具"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "炸物", "zh-CN": "炸物", "en": "Style", "ja": "スタイル"}, "taste": {"zh-TW": "甜｜鹹", "zh-CN": "甜｜咸", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "高端的食材，奇迹的烹饪，巨大的美味！\n海鮮和植物塊茎一起炸至金黃，\n组成香酥四溢的能量炸弹！", "zh-CN": "高端的食材，奇迹的烹饪，巨大的美味！\n海鲜和植物块茎一起炸至金黄，\n组成香酥四溢的能量炸弹！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "mats": [], "stam": 180, "lv": null, "luckStam": null, "isMiracle": true, "id": "rp-164"}, "奇蹟盛宴暢飲桶": {"name": {"zh-TW": "奇蹟盛宴暢飲桶", "zh-CN": "奇蹟盛宴暢饮桶", "en": "Recipe 165", "ja": "レシピ165"}, "tool": {"zh-TW": "通用", "zh-CN": "通用", "en": "Cooking Tool", "ja": "調理器具"}, "cat": {"zh-TW": "簡單", "zh-CN": "简单", "en": "Simple", "ja": "シンプル"}, "style": {"zh-TW": "飲品", "zh-CN": "饮品", "en": "Drink", "ja": "ドリンク"}, "taste": {"zh-TW": "甜｜鹹", "zh-CN": "甜｜咸", "en": "Taste", "ja": "味"}, "region": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "desc": {"zh-TW": "高端的食材，奇迹的烹饪，巨大的美味！\n满满一大桶果汁，由多種水果混合酿造而成。\n派對必备，和朋友分享甜蜜！", "zh-CN": "高端的食材，奇迹的烹饪，巨大的美味！\n满满一大桶果汁，由多种水果混合酿造而成。\n派對必备，和朋友分享甜蜜！", "en": "A local specialty dish. Enjoy it slowly.", "ja": "現地の特産を使った料理です。ゆっくり味わってください。"}, "obtain": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "effect": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "luck": {"zh-TW": "", "zh-CN": "", "en": "", "ja": ""}, "mats": [], "stam": 180, "lv": null, "luckStam": null, "isMiracle": true, "id": "rp-165"}};
+var ACHIEVES = {"烹飪足跡": {"name": {"zh-TW": "烹飪足跡", "zh-CN": "烹饪足迹", "en": "Cooking Footprint", "ja": "料理の足跡"}, "path": {"zh-TW": "足跡手冊", "zh-CN": "足迹手册", "en": "Footprint Handbook", "ja": "足跡手帳"}, "cond": {"zh-TW": "透過生活之路烹飪／染色／寄售等成就階段累積。", "zh-CN": "透过生活之路烹饪/染色/寄售等成就阶段累积。", "en": "Progress by completing cooking, dyeing, and consignment milestones on the Life Path.", "ja": "生活の道の料理・染色・委託などの実績段階を積み重ねて進行します。"}, "reward": {"zh-TW": "可於足跡手冊查看進度；用於絡米商店與足跡相關兌換。", "zh-CN": "可于足迹手册查看进度；用于络米商店与足迹相关兑换。", "en": "Track progress in the Footprint Handbook; redeem related rewards at the Luomi Shop.", "ja": "足跡手帳で進捗を確認でき、絡米商店や足跡関連の交換に使用します。"}, "desc": {"zh-TW": "完成烹飪、探索食譜、髮型／家具染色與寄售等成就可推進此足跡。", "zh-CN": "完成烹饪、探索食谱、发型/家具染色与寄售等成就可推进此足迹。", "en": "Advance this footprint by completing cooking, recipe discovery, hair/furniture dyeing, and consignment achievements.", "ja": "料理・レシピ探索・髪型／家具染色・委託などの実績を達成すると、この足跡が進みます。"}, "id": "ach-1"}, "種植足跡": {"name": {"zh-TW": "種植足跡", "zh-CN": "种植足迹", "en": "Achievement 2", "ja": "実績2"}, "path": {"zh-TW": "足跡手冊", "zh-CN": "足迹手册", "en": "Footprint Handbook", "ja": "足跡手帳"}, "cond": {"zh-TW": "透過生活之路耕種、澆水、除草與收穫成就累積。", "zh-CN": "透过生活之路耕种、澆水、除草与收穫成就累积。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "可於足跡手冊查看進度；用於絡米商店與足跡相關兌換。", "zh-CN": "可于足迹手册查看进度；用于络米商店与足迹相关兑换。", "en": "Track progress in the Footprint Handbook; redeem related rewards at the Luomi Shop.", "ja": "足跡手帳で進捗を確認でき、絡米商店や足跡関連の交換に使用します。"}, "desc": {"zh-TW": "完成耕種、澆水、除草、鮮花與果王／奇異作物相關成就可推進此足跡。", "zh-CN": "完成耕种、澆水、除草、鲜花与果王/奇異作物相关成就可推进此足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-2"}, "魚的足跡": {"name": {"zh-TW": "魚的足跡", "zh-CN": "鱼的足迹", "en": "Achievement 3", "ja": "実績3"}, "path": {"zh-TW": "足跡手冊", "zh-CN": "足迹手册", "en": "Footprint Handbook", "ja": "足跡手帳"}, "cond": {"zh-TW": "透過拾光之路釣魚、捐贈魚類與稀有魚成就累積。", "zh-CN": "透过拾光之路钓鱼、捐贈鱼类与稀有鱼成就累积。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "可於足跡手冊查看進度；用於絡米商店與足跡相關兌換。", "zh-CN": "可于足迹手册查看进度；用于络米商店与足迹相关兑换。", "en": "Track progress in the Footprint Handbook; redeem related rewards at the Luomi Shop.", "ja": "足跡手帳で進捗を確認でき、絡米商店や足跡関連の交換に使用します。"}, "desc": {"zh-TW": "完成釣魚、捐贈魚種與釣到紅月雷龍等成就可推進此足跡。", "zh-CN": "完成钓鱼、捐贈鱼种与钓到红月雷龙等成就可推进此足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-3"}, "蟲的足跡": {"name": {"zh-TW": "蟲的足跡", "zh-CN": "虫的足迹", "en": "Achievement 4", "ja": "実績4"}, "path": {"zh-TW": "足跡手冊", "zh-CN": "足迹手册", "en": "Footprint Handbook", "ja": "足跡手帳"}, "cond": {"zh-TW": "透過拾光之路捕蟲、捐贈昆蟲與稀有蟲成就累積。", "zh-CN": "透过拾光之路捕虫、捐贈昆虫与稀有虫成就累积。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "可於足跡手冊查看進度；用於絡米商店與足跡相關兌換。", "zh-CN": "可于足迹手册查看进度；用于络米商店与足迹相关兑换。", "en": "Track progress in the Footprint Handbook; redeem related rewards at the Luomi Shop.", "ja": "足跡手帳で進捗を確認でき、絡米商店や足跡関連の交換に使用します。"}, "desc": {"zh-TW": "完成捕蟲、捐贈昆蟲與捕捉曙鳳蝶等成就可推進此足跡。", "zh-CN": "完成捕虫、捐贈昆虫与捕捉曙凤蝶等成就可推进此足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-4"}, "海的足跡": {"name": {"zh-TW": "海的足跡", "zh-CN": "海的足迹", "en": "Achievement 5", "ja": "実績5"}, "path": {"zh-TW": "足跡手冊", "zh-CN": "足迹手册", "en": "Footprint Handbook", "ja": "足跡手帳"}, "cond": {"zh-TW": "透過拾光之路趕海、捐贈趕海生物與稀有海岸生物成就累積。", "zh-CN": "透过拾光之路趕海、捐贈趕海生物与稀有海岸生物成就累积。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "可於足跡手冊查看進度；用於絡米商店與足跡相關兌換。", "zh-CN": "可于足迹手册查看进度；用于络米商店与足迹相关兑换。", "en": "Track progress in the Footprint Handbook; redeem related rewards at the Luomi Shop.", "ja": "足跡手帳で進捗を確認でき、絡米商店や足跡関連の交換に使用します。"}, "desc": {"zh-TW": "完成趕海、捐贈趕海生物與捕捉深海珊瑚蟹等成就可推進此足跡。", "zh-CN": "完成趕海、捐贈趕海生物与捕捉深海珊瑚蟹等成就可推进此足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-5"}, "勞動足跡": {"name": {"zh-TW": "勞動足跡", "zh-CN": "劳动足迹", "en": "Achievement 6", "ja": "実績6"}, "path": {"zh-TW": "足跡手冊", "zh-CN": "足迹手册", "en": "Footprint Handbook", "ja": "足跡手帳"}, "cond": {"zh-TW": "透過伐木、採礦、挖掘、打撈與消耗力氣等成就累積。", "zh-CN": "透过伐木、采矿、挖掘、打捞与消耗力气等成就累积。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "可於足跡手冊查看進度；用於絡米商店與足跡相關兌換。", "zh-CN": "可于足迹手册查看进度；用于络米商店与足迹相关兑换。", "en": "Track progress in the Footprint Handbook; redeem related rewards at the Luomi Shop.", "ja": "足跡手帳で進捗を確認でき、絡米商店や足跡関連の交換に使用します。"}, "desc": {"zh-TW": "完成伐木、敲礦、挖掘、打撈漂流星、捕飛流星與耗力成就可推進此足跡。", "zh-CN": "完成伐木、敲矿、挖掘、打捞漂流星、捕飞流星与耗力成就可推进此足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-6"}, "社交足跡": {"name": {"zh-TW": "社交足跡", "zh-CN": "社交足迹", "en": "Achievement 7", "ja": "実績7"}, "path": {"zh-TW": "足跡手冊", "zh-CN": "足迹手册", "en": "Footprint Handbook", "ja": "足跡手帳"}, "cond": {"zh-TW": "透過友呼、拜訪、見面禮、拍照與動作表情等成就累積。", "zh-CN": "透过友呼、拜訪、見面礼、拍照与动作表情等成就累积。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "可於足跡手冊查看進度；用於絡米商店與足跡相關兌換。", "zh-CN": "可于足迹手册查看进度；用于络米商店与足迹相关兑换。", "en": "Track progress in the Footprint Handbook; redeem related rewards at the Luomi Shop.", "ja": "足跡手帳で進捗を確認でき、絡米商店や足跡関連の交換に使用します。"}, "desc": {"zh-TW": "完成添加好友、互訪星球、見面禮、禮盒、拍照與表情成就可推進此足跡。", "zh-CN": "完成添加好友、互訪星球、見面礼、礼盒、拍照与表情成就可推进此足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-7"}, "旅行足跡": {"name": {"zh-TW": "旅行足跡", "zh-CN": "旅行足迹", "en": "Achievement 8", "ja": "実績8"}, "path": {"zh-TW": "足跡手冊", "zh-CN": "足迹手册", "en": "Footprint Handbook", "ja": "足跡手帳"}, "cond": {"zh-TW": "透過星錨出航、星嶼生物與樹膠等成就累積。", "zh-CN": "透过星錨出航、星屿生物与樹胶等成就累积。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "可於足跡手冊查看進度；用於絡米商店與足跡相關兌換。", "zh-CN": "可于足迹手册查看进度；用于络米商店与足迹相关兑换。", "en": "Track progress in the Footprint Handbook; redeem related rewards at the Luomi Shop.", "ja": "足跡手帳で進捗を確認でき、絡米商店や足跡関連の交換に使用します。"}, "desc": {"zh-TW": "完成星海旅行、星嶼魚蟲趕海與樹膠採集等成就可推進此足跡。", "zh-CN": "完成星海旅行、星屿鱼虫趕海与樹胶采集等成就可推进此足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-8"}, "家裝足跡": {"name": {"zh-TW": "家裝足跡", "zh-CN": "家裝足迹", "en": "Achievement 9", "ja": "実績9"}, "path": {"zh-TW": "足跡手冊", "zh-CN": "足迹手册", "en": "Footprint Handbook", "ja": "足跡手帳"}, "cond": {"zh-TW": "透過打造家具與牆紙／地板裝飾成就累積。", "zh-CN": "透过打造家具与墙纸/地板裝饰成就累积。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "可於足跡手冊查看進度；用於絡米商店與足跡相關兌換。", "zh-CN": "可于足迹手册查看进度；用于络米商店与足迹相关兑换。", "en": "Track progress in the Footprint Handbook; redeem related rewards at the Luomi Shop.", "ja": "足跡手帳で進捗を確認でき、絡米商店や足跡関連の交換に使用します。"}, "desc": {"zh-TW": "完成家具打造與牆紙／地板裝飾成就可推進此足跡。", "zh-CN": "完成家具打造与墙纸/地板裝饰成就可推进此足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-9"}, "房屋足跡": {"name": {"zh-TW": "房屋足跡", "zh-CN": "房屋足迹", "en": "Achievement 10", "ja": "実績10"}, "path": {"zh-TW": "足跡手冊", "zh-CN": "足迹手册", "en": "Footprint Handbook", "ja": "足跡手帳"}, "cond": {"zh-TW": "透過房屋升級、評分與室內家具數量成就累積。", "zh-CN": "透过房屋升级、评分与室內家具數量成就累积。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "可於足跡手冊查看進度；用於絡米商店與足跡相關兌換。", "zh-CN": "可于足迹手册查看进度；用于络米商店与足迹相关兑换。", "en": "Track progress in the Footprint Handbook; redeem related rewards at the Luomi Shop.", "ja": "足跡手帳で進捗を確認でき、絡米商店や足跡関連の交換に使用します。"}, "desc": {"zh-TW": "完成喬遷、完美小別墅、房屋評分與家具數量成就可推進此足跡。", "zh-CN": "完成喬遷、完美小别墅、房屋评分与家具數量成就可推进此足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-10"}, "星建足跡": {"name": {"zh-TW": "星建足跡", "zh-CN": "星建足迹", "en": "Achievement 11", "ja": "実績11"}, "path": {"zh-TW": "足跡手冊", "zh-CN": "足迹手册", "en": "Footprint Handbook", "ja": "足跡手帳"}, "cond": {"zh-TW": "透過橋樑斜坡、柵欄與流星雨許願等成就累積。", "zh-CN": "透过橋樑斜坡、柵栏与流星雨许愿等成就累积。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "可於足跡手冊查看進度；用於絡米商店與足跡相關兌換。", "zh-CN": "可于足迹手册查看进度；用于络米商店与足迹相关兑换。", "en": "Track progress in the Footprint Handbook; redeem related rewards at the Luomi Shop.", "ja": "足跡手帳で進捗を確認でき、絡米商店や足跡関連の交換に使用します。"}, "desc": {"zh-TW": "完成星球橋坡佈置、柵欄收集與流星雨許願成就可推進此足跡。", "zh-CN": "完成星球橋坡佈置、柵栏收集与流星雨许愿成就可推进此足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-11"}, "萬象足跡": {"name": {"zh-TW": "萬象足跡", "zh-CN": "万象足迹", "en": "Achievement 12", "ja": "実績12"}, "path": {"zh-TW": "足跡手冊", "zh-CN": "足迹手册", "en": "Footprint Handbook", "ja": "足跡手帳"}, "cond": {"zh-TW": "透過萬象館建造與萬禮館兌換紀念品成就累積。", "zh-CN": "透过万象馆建造与万礼馆兑换纪念品成就累积。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "可於足跡手冊查看進度；用於絡米商店與足跡相關兌換。", "zh-CN": "可于足迹手册查看进度；用于络米商店与足迹相关兑换。", "en": "Track progress in the Footprint Handbook; redeem related rewards at the Luomi Shop.", "ja": "足跡手帳で進捗を確認でき、絡米商店や足跡関連の交換に使用します。"}, "desc": {"zh-TW": "完成萬象館建造與爪爪紀念品兌換成就可推進此足跡。", "zh-CN": "完成万象馆建造与爪爪纪念品兑换成就可推进此足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-12"}, "購物足跡": {"name": {"zh-TW": "購物足跡", "zh-CN": "購物足迹", "en": "Achievement 13", "ja": "実績13"}, "path": {"zh-TW": "足跡手冊", "zh-CN": "足迹手册", "en": "Footprint Handbook", "ja": "足跡手帳"}, "cond": {"zh-TW": "透過格連商店、農市販售、絡米兌換與沙灘拾取物出售成就累積。", "zh-CN": "透过格連商店、農市販售、络米兑换与沙灘拾取物出售成就累积。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "可於足跡手冊查看進度；用於絡米商店與足跡相關兌換。", "zh-CN": "可于足迹手册查看进度；用于络米商店与足迹相关兑换。", "en": "Track progress in the Footprint Handbook; redeem related rewards at the Luomi Shop.", "ja": "足跡手帳で進捗を確認でき、絡米商店や足跡関連の交換に使用します。"}, "desc": {"zh-TW": "完成購物、消費碎錢、農市賣菜與絡米兌換等成就可推進此足跡。", "zh-CN": "完成購物、消費碎钱、農市卖菜与络米兑换等成就可推进此足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-13"}, "裝扮足跡": {"name": {"zh-TW": "裝扮足跡", "zh-CN": "裝扮足迹", "en": "Achievement 14", "ja": "実績14"}, "path": {"zh-TW": "足跡手冊", "zh-CN": "足迹手册", "en": "Footprint Handbook", "ja": "足跡手帳"}, "cond": {"zh-TW": "透過服裝收集與特等服飾成就累積。", "zh-CN": "透过服裝收集与特等服饰成就累积。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "可於足跡手冊查看進度；用於絡米商店與足跡相關兌換。", "zh-CN": "可于足迹手册查看进度；用于络米商店与足迹相关兑换。", "en": "Track progress in the Footprint Handbook; redeem related rewards at the Luomi Shop.", "ja": "足跡手帳で進捗を確認でき、絡米商店や足跡関連の交換に使用します。"}, "desc": {"zh-TW": "完成服裝件數與首次金色特等服裝等成就可推進此足跡。", "zh-CN": "完成服裝件數与首次金色特等服裝等成就可推进此足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-14"}, "星球足跡": {"name": {"zh-TW": "星球足跡", "zh-CN": "星球足迹", "en": "Achievement 15", "ja": "実績15"}, "path": {"zh-TW": "足跡手冊", "zh-CN": "足迹手册", "en": "Footprint Handbook", "ja": "足跡手帳"}, "cond": {"zh-TW": "透過露卡樹、露卡果實、萬象收藏與每日足跡成就累積。", "zh-CN": "透过露卡樹、露卡果實、万象收藏与每日足迹成就累积。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "可於足跡手冊查看進度；用於絡米商店與足跡相關兌換。", "zh-CN": "可于足迹手册查看进度；用于络米商店与足迹相关兑换。", "en": "Track progress in the Footprint Handbook; redeem related rewards at the Luomi Shop.", "ja": "足跡手帳で進捗を確認でき、絡米商店や足跡関連の交換に使用します。"}, "desc": {"zh-TW": "完成露卡樹升級、露卡果實、萬象收藏與每日足跡成就可推進此足跡。", "zh-CN": "完成露卡樹升级、露卡果實、万象收藏与每日足迹成就可推进此足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-15"}, "友鄰足跡": {"name": {"zh-TW": "友鄰足跡", "zh-CN": "友鄰足迹", "en": "Achievement 16", "ja": "実績16"}, "path": {"zh-TW": "足跡手冊", "zh-CN": "足迹手册", "en": "Footprint Handbook", "ja": "足跡手帳"}, "cond": {"zh-TW": "透過友鄰閒聊、送禮、建房與親密度成就累積。", "zh-CN": "透过友鄰閒聊、送礼、建房与親密度成就累积。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "可於足跡手冊查看進度；亦可對應友鄰印象兌換用途。", "zh-CN": "可于足迹手册查看进度；亦可對應友鄰印象兑换用途。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "完成友鄰互動、送禮、入住與親密度階段成就可推進此足跡。", "zh-CN": "完成友鄰互动、送礼、入住与親密度阶段成就可推进此足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-16"}, "綿朵莉的": {"name": {"zh-TW": "綿朵莉的", "zh-CN": "綿朵莉的", "en": "Achievement 17", "ja": "実績17"}, "path": {"zh-TW": "友鄰親密度", "zh-CN": "友鄰親密度", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "友鄰親密度等級 8 級後獲得", "zh-CN": "友鄰親密度等级 8 级后获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "解鎖前綴稱號，可與「蓬鬆鬆摯友」組合顯示", "zh-CN": "解鎖前綴稱号，可与「蓬松松摯友」组合显示", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "友鄰親密度達 8 級後解鎖之前綴／後綴稱號，可組合成顯示稱號。", "zh-CN": "友鄰親密度达 8 级后解鎖之前綴/后綴稱号，可组合成显示稱号。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-17"}, "蓬鬆鬆摯友": {"name": {"zh-TW": "蓬鬆鬆摯友", "zh-CN": "蓬松松摯友", "en": "Achievement 18", "ja": "実績18"}, "path": {"zh-TW": "友鄰親密度", "zh-CN": "友鄰親密度", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "友鄰親密度等級 8 級後獲得", "zh-CN": "友鄰親密度等级 8 级后获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "解鎖後綴稱號，可與「綿朵莉的」組合顯示", "zh-CN": "解鎖后綴稱号，可与「綿朵莉的」组合显示", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "友鄰親密度達 8 級後解鎖之前綴／後綴稱號，可組合成顯示稱號。", "zh-CN": "友鄰親密度达 8 级后解鎖之前綴/后綴稱号，可组合成显示稱号。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-18"}, "多傑朗的": {"name": {"zh-TW": "多傑朗的", "zh-CN": "多傑朗的", "en": "Achievement 19", "ja": "実績19"}, "path": {"zh-TW": "友鄰親密度", "zh-CN": "友鄰親密度", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "友鄰親密度等級 8 級後獲得", "zh-CN": "友鄰親密度等级 8 级后获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "解鎖前綴稱號，可與「頭號好運」組合顯示", "zh-CN": "解鎖前綴稱号，可与「头号好運」组合显示", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "友鄰親密度達 8 級後解鎖之前綴／後綴稱號，可組合成顯示稱號。", "zh-CN": "友鄰親密度达 8 级后解鎖之前綴/后綴稱号，可组合成显示稱号。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-19"}, "頭號好運": {"name": {"zh-TW": "頭號好運", "zh-CN": "头号好運", "en": "Achievement 20", "ja": "実績20"}, "path": {"zh-TW": "友鄰親密度", "zh-CN": "友鄰親密度", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "友鄰親密度等級 8 級後獲得", "zh-CN": "友鄰親密度等级 8 级后获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "解鎖後綴稱號，可與「多傑朗的」組合顯示", "zh-CN": "解鎖后綴稱号，可与「多傑朗的」组合显示", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "友鄰親密度達 8 級後解鎖之前綴／後綴稱號，可組合成顯示稱號。", "zh-CN": "友鄰親密度达 8 级后解鎖之前綴/后綴稱号，可组合成显示稱号。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-20"}, "伊佐奇的": {"name": {"zh-TW": "伊佐奇的", "zh-CN": "伊佐奇的", "en": "Achievement 21", "ja": "実績21"}, "path": {"zh-TW": "友鄰親密度", "zh-CN": "友鄰親密度", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "友鄰親密度等級 8 級後獲得", "zh-CN": "友鄰親密度等级 8 级后获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "解鎖前綴稱號，可與「心之友」組合顯示", "zh-CN": "解鎖前綴稱号，可与「心之友」组合显示", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "友鄰親密度達 8 級後解鎖之前綴／後綴稱號，可組合成顯示稱號。", "zh-CN": "友鄰親密度达 8 级后解鎖之前綴/后綴稱号，可组合成显示稱号。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-21"}, "心之友": {"name": {"zh-TW": "心之友", "zh-CN": "心之友", "en": "Achievement 22", "ja": "実績22"}, "path": {"zh-TW": "友鄰親密度", "zh-CN": "友鄰親密度", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "友鄰親密度等級 8 級後獲得", "zh-CN": "友鄰親密度等级 8 级后获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "解鎖後綴稱號，可與「伊佐奇的」組合顯示", "zh-CN": "解鎖后綴稱号，可与「伊佐奇的」组合显示", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "友鄰親密度達 8 級後解鎖之前綴／後綴稱號，可組合成顯示稱號。", "zh-CN": "友鄰親密度达 8 级后解鎖之前綴/后綴稱号，可组合成显示稱号。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-22"}, "雲果的": {"name": {"zh-TW": "雲果的", "zh-CN": "云果的", "en": "Achievement 23", "ja": "実績23"}, "path": {"zh-TW": "友鄰親密度", "zh-CN": "友鄰親密度", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "友鄰親密度等級 8 級後獲得", "zh-CN": "友鄰親密度等级 8 级后获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "解鎖前綴稱號，可與「瓜朋果友」組合顯示", "zh-CN": "解鎖前綴稱号，可与「瓜朋果友」组合显示", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "友鄰親密度達 8 級後解鎖之前綴／後綴稱號，可組合成顯示稱號。", "zh-CN": "友鄰親密度达 8 级后解鎖之前綴/后綴稱号，可组合成显示稱号。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-23"}, "瓜朋果友": {"name": {"zh-TW": "瓜朋果友", "zh-CN": "瓜朋果友", "en": "Achievement 24", "ja": "実績24"}, "path": {"zh-TW": "友鄰親密度", "zh-CN": "友鄰親密度", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "友鄰親密度等級 8 級後獲得", "zh-CN": "友鄰親密度等级 8 级后获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "解鎖後綴稱號，可與「雲果的」組合顯示", "zh-CN": "解鎖后綴稱号，可与「云果的」组合显示", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "友鄰親密度達 8 級後解鎖之前綴／後綴稱號，可組合成顯示稱號。", "zh-CN": "友鄰親密度达 8 级后解鎖之前綴/后綴稱号，可组合成显示稱号。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-24"}, "幻雪的": {"name": {"zh-TW": "幻雪的", "zh-CN": "幻雪的", "en": "Achievement 25", "ja": "実績25"}, "path": {"zh-TW": "友鄰親密度", "zh-CN": "友鄰親密度", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "友鄰親密度等級 8 級後獲得", "zh-CN": "友鄰親密度等级 8 级后获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "解鎖前綴稱號，可與「預言之星」組合顯示", "zh-CN": "解鎖前綴稱号，可与「预言之星」组合显示", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "友鄰親密度達 8 級後解鎖之前綴／後綴稱號，可組合成顯示稱號。", "zh-CN": "友鄰親密度达 8 级后解鎖之前綴/后綴稱号，可组合成显示稱号。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-25"}, "預言之星": {"name": {"zh-TW": "預言之星", "zh-CN": "预言之星", "en": "Achievement 26", "ja": "実績26"}, "path": {"zh-TW": "友鄰親密度", "zh-CN": "友鄰親密度", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "友鄰親密度等級 8 級後獲得", "zh-CN": "友鄰親密度等级 8 级后获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "解鎖後綴稱號，可與「幻雪的」組合顯示", "zh-CN": "解鎖后綴稱号，可与「幻雪的」组合显示", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "友鄰親密度達 8 級後解鎖之前綴／後綴稱號，可組合成顯示稱號。", "zh-CN": "友鄰親密度达 8 级后解鎖之前綴/后綴稱号，可组合成显示稱号。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-26"}, "薩飛里的": {"name": {"zh-TW": "薩飛里的", "zh-CN": "薩飞里的", "en": "Achievement 27", "ja": "実績27"}, "path": {"zh-TW": "友鄰親密度", "zh-CN": "友鄰親密度", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "友鄰親密度等級 8 級後獲得", "zh-CN": "友鄰親密度等级 8 级后获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "解鎖前綴稱號，可與「完美風滾草」組合顯示", "zh-CN": "解鎖前綴稱号，可与「完美风滾草」组合显示", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "友鄰親密度達 8 級後解鎖之前綴／後綴稱號，可組合成顯示稱號。", "zh-CN": "友鄰親密度达 8 级后解鎖之前綴/后綴稱号，可组合成显示稱号。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-27"}, "完美風滾草": {"name": {"zh-TW": "完美風滾草", "zh-CN": "完美风滾草", "en": "Achievement 28", "ja": "実績28"}, "path": {"zh-TW": "友鄰親密度", "zh-CN": "友鄰親密度", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "友鄰親密度等級 8 級後獲得", "zh-CN": "友鄰親密度等级 8 级后获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "解鎖後綴稱號，可與「薩飛里的」組合顯示", "zh-CN": "解鎖后綴稱号，可与「薩飞里的」组合显示", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "友鄰親密度達 8 級後解鎖之前綴／後綴稱號，可組合成顯示稱號。", "zh-CN": "友鄰親密度达 8 级后解鎖之前綴/后綴稱号，可组合成显示稱号。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-28"}, "熱貝爾的": {"name": {"zh-TW": "熱貝爾的", "zh-CN": "热贝爾的", "en": "Achievement 29", "ja": "実績29"}, "path": {"zh-TW": "友鄰親密度", "zh-CN": "友鄰親密度", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "友鄰親密度等級 8 級後獲得", "zh-CN": "友鄰親密度等级 8 级后获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "解鎖前綴稱號，可與「閃亮寶石」組合顯示", "zh-CN": "解鎖前綴稱号，可与「閃亮寶石」组合显示", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "友鄰親密度達 8 級後解鎖之前綴／後綴稱號，可組合成顯示稱號。", "zh-CN": "友鄰親密度达 8 级后解鎖之前綴/后綴稱号，可组合成显示稱号。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-29"}, "閃亮寶石": {"name": {"zh-TW": "閃亮寶石", "zh-CN": "閃亮寶石", "en": "Achievement 30", "ja": "実績30"}, "path": {"zh-TW": "友鄰親密度", "zh-CN": "友鄰親密度", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "友鄰親密度等級 8 級後獲得", "zh-CN": "友鄰親密度等级 8 级后获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "解鎖後綴稱號，可與「熱貝爾的」組合顯示", "zh-CN": "解鎖后綴稱号，可与「热贝爾的」组合显示", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "友鄰親密度達 8 級後解鎖之前綴／後綴稱號，可組合成顯示稱號。", "zh-CN": "友鄰親密度达 8 级后解鎖之前綴/后綴稱号，可组合成显示稱号。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-30"}, "納蕾娜的": {"name": {"zh-TW": "納蕾娜的", "zh-CN": "纳蕾娜的", "en": "Achievement 31", "ja": "実績31"}, "path": {"zh-TW": "友鄰親密度", "zh-CN": "友鄰親密度", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "友鄰親密度等級 8 級後獲得", "zh-CN": "友鄰親密度等级 8 级后获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "解鎖前綴稱號，可與「幻彩珍珠」組合顯示", "zh-CN": "解鎖前綴稱号，可与「幻彩珍珠」组合显示", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "友鄰親密度達 8 級後解鎖之前綴／後綴稱號，可組合成顯示稱號。", "zh-CN": "友鄰親密度达 8 级后解鎖之前綴/后綴稱号，可组合成显示稱号。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-31"}, "幻彩珍珠": {"name": {"zh-TW": "幻彩珍珠", "zh-CN": "幻彩珍珠", "en": "Achievement 32", "ja": "実績32"}, "path": {"zh-TW": "友鄰親密度", "zh-CN": "友鄰親密度", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "友鄰親密度等級 8 級後獲得", "zh-CN": "友鄰親密度等级 8 级后获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "解鎖後綴稱號，可與「納蕾娜的」組合顯示", "zh-CN": "解鎖后綴稱号，可与「纳蕾娜的」组合显示", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "友鄰親密度達 8 級後解鎖之前綴／後綴稱號，可組合成顯示稱號。", "zh-CN": "友鄰親密度达 8 级后解鎖之前綴/后綴稱号，可组合成显示稱号。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-32"}, "蠻蠻的": {"name": {"zh-TW": "蠻蠻的", "zh-CN": "蛮蛮的", "en": "Achievement 33", "ja": "実績33"}, "path": {"zh-TW": "友鄰親密度", "zh-CN": "友鄰親密度", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "友鄰親密度等級 8 級後獲得", "zh-CN": "友鄰親密度等级 8 级后获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "解鎖前綴稱號，可與「功夫巨星」組合顯示", "zh-CN": "解鎖前綴稱号，可与「功夫巨星」组合显示", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "友鄰親密度達 8 級後解鎖之前綴／後綴稱號，可組合成顯示稱號。", "zh-CN": "友鄰親密度达 8 级后解鎖之前綴/后綴稱号，可组合成显示稱号。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-33"}, "功夫巨星": {"name": {"zh-TW": "功夫巨星", "zh-CN": "功夫巨星", "en": "Achievement 34", "ja": "実績34"}, "path": {"zh-TW": "友鄰親密度", "zh-CN": "友鄰親密度", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "友鄰親密度等級 8 級後獲得", "zh-CN": "友鄰親密度等级 8 级后获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "解鎖後綴稱號，可與「蠻蠻的」組合顯示", "zh-CN": "解鎖后綴稱号，可与「蛮蛮的」组合显示", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "友鄰親密度達 8 級後解鎖之前綴／後綴稱號，可組合成顯示稱號。", "zh-CN": "友鄰親密度达 8 级后解鎖之前綴/后綴稱号，可组合成显示稱号。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-34"}, "哈佩諾的": {"name": {"zh-TW": "哈佩諾的", "zh-CN": "哈佩諾的", "en": "Achievement 35", "ja": "実績35"}, "path": {"zh-TW": "友鄰親密度", "zh-CN": "友鄰親密度", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "友鄰親密度等級 8 級後獲得", "zh-CN": "友鄰親密度等级 8 级后获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "解鎖前綴稱號，可與「航路夥伴」組合顯示", "zh-CN": "解鎖前綴稱号，可与「航路夥伴」组合显示", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "友鄰親密度達 8 級後解鎖之前綴／後綴稱號，可組合成顯示稱號。", "zh-CN": "友鄰親密度达 8 级后解鎖之前綴/后綴稱号，可组合成显示稱号。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-35"}, "航路夥伴": {"name": {"zh-TW": "航路夥伴", "zh-CN": "航路夥伴", "en": "Achievement 36", "ja": "実績36"}, "path": {"zh-TW": "友鄰親密度", "zh-CN": "友鄰親密度", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "友鄰親密度等級 8 級後獲得", "zh-CN": "友鄰親密度等级 8 级后获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "解鎖後綴稱號，可與「哈佩諾的」組合顯示", "zh-CN": "解鎖后綴稱号，可与「哈佩諾的」组合显示", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "友鄰親密度達 8 級後解鎖之前綴／後綴稱號，可組合成顯示稱號。", "zh-CN": "友鄰親密度达 8 级后解鎖之前綴/后綴稱号，可组合成显示稱号。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-36"}, "緹卡的": {"name": {"zh-TW": "緹卡的", "zh-CN": "緹卡的", "en": "Achievement 37", "ja": "実績37"}, "path": {"zh-TW": "友鄰親密度", "zh-CN": "友鄰親密度", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "友鄰親密度等級 8 級後獲得", "zh-CN": "友鄰親密度等级 8 级后获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "解鎖前綴稱號，可與「田野學伴」組合顯示", "zh-CN": "解鎖前綴稱号，可与「田野学伴」组合显示", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "友鄰親密度達 8 級後解鎖之前綴／後綴稱號，可組合成顯示稱號。", "zh-CN": "友鄰親密度达 8 级后解鎖之前綴/后綴稱号，可组合成显示稱号。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-37"}, "田野學伴": {"name": {"zh-TW": "田野學伴", "zh-CN": "田野学伴", "en": "Achievement 38", "ja": "実績38"}, "path": {"zh-TW": "友鄰親密度", "zh-CN": "友鄰親密度", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "友鄰親密度等級 8 級後獲得", "zh-CN": "友鄰親密度等级 8 级后获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "解鎖後綴稱號，可與「緹卡的」組合顯示", "zh-CN": "解鎖后綴稱号，可与「緹卡的」组合显示", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "友鄰親密度達 8 級後解鎖之前綴／後綴稱號，可組合成顯示稱號。", "zh-CN": "友鄰親密度达 8 级后解鎖之前綴/后綴稱号，可组合成显示稱号。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-38"}, "鶴玉的": {"name": {"zh-TW": "鶴玉的", "zh-CN": "鹤玉的", "en": "Achievement 39", "ja": "実績39"}, "path": {"zh-TW": "友鄰親密度", "zh-CN": "友鄰親密度", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "友鄰親密度等級 8 級後獲得", "zh-CN": "友鄰親密度等级 8 级后获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "解鎖前綴稱號，可與「溫泉知己」組合顯示", "zh-CN": "解鎖前綴稱号，可与「溫泉知己」组合显示", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "友鄰親密度達 8 級後解鎖之前綴／後綴稱號，可組合成顯示稱號。", "zh-CN": "友鄰親密度达 8 级后解鎖之前綴/后綴稱号，可组合成显示稱号。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-39"}, "溫泉知己": {"name": {"zh-TW": "溫泉知己", "zh-CN": "溫泉知己", "en": "Achievement 40", "ja": "実績40"}, "path": {"zh-TW": "友鄰親密度", "zh-CN": "友鄰親密度", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "友鄰親密度等級 8 級後獲得", "zh-CN": "友鄰親密度等级 8 级后获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "解鎖後綴稱號，可與「鶴玉的」組合顯示", "zh-CN": "解鎖后綴稱号，可与「鹤玉的」组合显示", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "友鄰親密度達 8 級後解鎖之前綴／後綴稱號，可組合成顯示稱號。", "zh-CN": "友鄰親密度达 8 级后解鎖之前綴/后綴稱号，可组合成显示稱号。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-40"}, "食譜供應商": {"name": {"zh-TW": "食譜供應商", "zh-CN": "食谱供應商", "en": "Achievement 41", "ja": "実績41"}, "path": {"zh-TW": "生活之路", "zh-CN": "生活之路", "en": "Life Path", "ja": "生活の道"}, "cond": {"zh-TW": "探索更多食譜每（5、10、20、30、40）種獲得", "zh-CN": "探索更多食谱每（5、10、20、30、40）种获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "烹飪足跡・足跡點數 ×100／×200／×300／×300／×300", "zh-CN": "烹饪足迹・足迹点數 ×100/×200/×300/×300/×300", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "生活之路：農耕與烹飪相關階段成就，推進烹飪／種植足跡。", "zh-CN": "生活之路：農耕与烹饪相关阶段成就，推进烹饪/种植足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-41"}, "除草的大師": {"name": {"zh-TW": "除草的大師", "zh-CN": "除草的大师", "en": "Achievement 42", "ja": "実績42"}, "path": {"zh-TW": "生活之路", "zh-CN": "生活之路", "en": "Life Path", "ja": "生活の道"}, "cond": {"zh-TW": "拾取雜草每（20、70、150、250、400）次獲得", "zh-CN": "拾取杂草每（20、70、150、250、400）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "種植足跡・足跡點數 ×200／×300／×400／×500／×500", "zh-CN": "种植足迹・足迹点數 ×200/×300/×400/×500/×500", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "生活之路：農耕與烹飪相關階段成就，推進烹飪／種植足跡。", "zh-CN": "生活之路：農耕与烹饪相关阶段成就，推进烹饪/种植足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-42"}, "髮型的色彩": {"name": {"zh-TW": "髮型的色彩", "zh-CN": "发型的色彩", "en": "Achievement 43", "ja": "実績43"}, "path": {"zh-TW": "生活之路", "zh-CN": "生活之路", "en": "Life Path", "ja": "生活の道"}, "cond": {"zh-TW": "為頭髮染色每（10、20、50、100、300）次獲得", "zh-CN": "为头发染色每（10、20、50、100、300）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "烹飪足跡・足跡點數 ×200／×200／×300／×300／×400", "zh-CN": "烹饪足迹・足迹点數 ×200/×200/×300/×300/×400", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "生活之路：農耕與烹飪相關階段成就，推進烹飪／種植足跡。", "zh-CN": "生活之路：農耕与烹饪相关阶段成就，推进烹饪/种植足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-43"}, "好吃到炫目": {"name": {"zh-TW": "好吃到炫目", "zh-CN": "好吃到炫目", "en": "Achievement 44", "ja": "実績44"}, "path": {"zh-TW": "生活之路", "zh-CN": "生活之路", "en": "Life Path", "ja": "生活の道"}, "cond": {"zh-TW": "烹飪出金色特等品質菜餚每（1）次獲得", "zh-CN": "烹饪出金色特等品质菜餚每（1）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "烹飪足跡・足跡點數 ×500", "zh-CN": "烹饪足迹・足迹点數 ×500", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "生活之路：農耕與烹飪相關階段成就，推進烹飪／種植足跡。", "zh-CN": "生活之路：農耕与烹饪相关阶段成就，推进烹饪/种植足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-44"}, "花朵種植家": {"name": {"zh-TW": "花朵種植家", "zh-CN": "花朵种植家", "en": "Achievement 45", "ja": "実績45"}, "path": {"zh-TW": "生活之路", "zh-CN": "生活之路", "en": "Life Path", "ja": "生活の道"}, "cond": {"zh-TW": "種下更多鮮花種子每（10、50、100、300、500）次獲得", "zh-CN": "种下更多鲜花种子每（10、50、100、300、500）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "種植足跡・足跡點數 ×200／×300／×400／×500／×500", "zh-CN": "种植足迹・足迹点數 ×200/×300/×400/×500/×500", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "生活之路：農耕與烹飪相關階段成就，推進烹飪／種植足跡。", "zh-CN": "生活之路：農耕与烹饪相关阶段成就，推进烹饪/种植足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-45"}, "寄售櫃出售": {"name": {"zh-TW": "寄售櫃出售", "zh-CN": "寄售櫃出售", "en": "Achievement 46", "ja": "実績46"}, "path": {"zh-TW": "生活之路", "zh-CN": "生活之路", "en": "Life Path", "ja": "生活の道"}, "cond": {"zh-TW": "寄售櫃賣出道具每（3、10、20）次獲得", "zh-CN": "寄售櫃卖出道具每（3、10、20）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "烹飪足跡・足跡點數 ×200／×200／×300", "zh-CN": "烹饪足迹・足迹点數 ×200/×200/×300", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "生活之路：農耕與烹飪相關階段成就，推進烹飪／種植足跡。", "zh-CN": "生活之路：農耕与烹饪相关阶段成就，推进烹饪/种植足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-46"}, "家具的色彩": {"name": {"zh-TW": "家具的色彩", "zh-CN": "家具的色彩", "en": "Achievement 47", "ja": "実績47"}, "path": {"zh-TW": "生活之路", "zh-CN": "生活之路", "en": "Life Path", "ja": "生活の道"}, "cond": {"zh-TW": "為家具染色每（10、20、50）次獲得", "zh-CN": "为家具染色每（10、20、50）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "烹飪足跡・足跡點數 ×200／×200／×300", "zh-CN": "烹饪足迹・足迹点數 ×200/×200/×300", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "生活之路：農耕與烹飪相關階段成就，推進烹飪／種植足跡。", "zh-CN": "生活之路：農耕与烹饪相关阶段成就，推进烹饪/种植足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-47"}, "夢幻果實王": {"name": {"zh-TW": "夢幻果實王", "zh-CN": "梦幻果實王", "en": "Achievement 48", "ja": "実績48"}, "path": {"zh-TW": "生活之路", "zh-CN": "生活之路", "en": "Life Path", "ja": "生活の道"}, "cond": {"zh-TW": "收穫夢幻果王每（1）次獲得", "zh-CN": "收穫梦幻果王每（1）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "種植足跡・足跡點數 ×1,000", "zh-CN": "种植足迹・足迹点數 ×1,000", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "生活之路：農耕與烹飪相關階段成就，推進烹飪／種植足跡。", "zh-CN": "生活之路：農耕与烹饪相关阶段成就，推进烹饪/种植足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-48"}, "奇異種植家": {"name": {"zh-TW": "奇異種植家", "zh-CN": "奇異种植家", "en": "Achievement 49", "ja": "実績49"}, "path": {"zh-TW": "生活之路", "zh-CN": "生活之路", "en": "Life Path", "ja": "生活の道"}, "cond": {"zh-TW": "收穫奇異的作物每（1、10、30）次獲得", "zh-CN": "收穫奇異的作物每（1、10、30）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "種植足跡・足跡點數 ×200／×300／×400", "zh-CN": "种植足迹・足迹点數 ×200/×300/×400", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "生活之路：農耕與烹飪相關階段成就，推進烹飪／種植足跡。", "zh-CN": "生活之路：農耕与烹饪相关阶段成就，推进烹饪/种植足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-49"}, "燃燒的爐灶": {"name": {"zh-TW": "燃燒的爐灶", "zh-CN": "燃烧的炉灶", "en": "Achievement 50", "ja": "実績50"}, "path": {"zh-TW": "生活之路", "zh-CN": "生活之路", "en": "Life Path", "ja": "生活の道"}, "cond": {"zh-TW": "獲得菜餚每（15、40、80、150、250）道獲得", "zh-CN": "获得菜餚每（15、40、80、150、250）道获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "烹飪足跡・足跡點數 ×200／×300／×300／×300／×500", "zh-CN": "烹饪足迹・足迹点數 ×200/×300/×300/×300/×500", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "生活之路：農耕與烹飪相關階段成就，推進烹飪／種植足跡。", "zh-CN": "生活之路：農耕与烹饪相关阶段成就，推进烹饪/种植足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-50"}, "植物的渴望": {"name": {"zh-TW": "植物的渴望", "zh-CN": "植物的渴望", "en": "Achievement 51", "ja": "実績51"}, "path": {"zh-TW": "生活之路", "zh-CN": "生活之路", "en": "Life Path", "ja": "生活の道"}, "cond": {"zh-TW": "使用灑水桶澆水每（20、40、80、160、300）次獲得", "zh-CN": "使用灑水桶澆水每（20、40、80、160、300）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "種植足跡・足跡點數 ×200／×300／×300／×500／×500", "zh-CN": "种植足迹・足迹点數 ×200/×300/×300/×500/×500", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "生活之路：農耕與烹飪相關階段成就，推進烹飪／種植足跡。", "zh-CN": "生活之路：農耕与烹饪相关阶段成就，推进烹饪/种植足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-51"}, "作物耕種家": {"name": {"zh-TW": "作物耕種家", "zh-CN": "作物耕种家", "en": "Achievement 52", "ja": "実績52"}, "path": {"zh-TW": "生活之路", "zh-CN": "生活之路", "en": "Life Path", "ja": "生活の道"}, "cond": {"zh-TW": "耕種田地並種下作物每（20、60、150、300、450）次獲得", "zh-CN": "耕种田地并种下作物每（20、60、150、300、450）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "種植足跡・足跡點數 ×200／×200／×300／×300／×400", "zh-CN": "种植足迹・足迹点數 ×200/×200/×300/×300/×400", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "生活之路：農耕與烹飪相關階段成就，推進烹飪／種植足跡。", "zh-CN": "生活之路：農耕与烹饪相关阶段成就，推进烹饪/种植足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-52"}, "捕蟲的大師": {"name": {"zh-TW": "捕蟲的大師", "zh-CN": "捕虫的大师", "en": "Achievement 53", "ja": "実績53"}, "path": {"zh-TW": "拾光之路", "zh-CN": "拾光之路", "en": "Memory Path", "ja": "拾光の道"}, "cond": {"zh-TW": "在星球上捕捉昆蟲每（25、50、100、200、350）次獲得", "zh-CN": "在星球上捕捉昆虫每（25、50、100、200、350）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "蟲的足跡・足跡點數 ×200／×300／×400／×500／×500", "zh-CN": "虫的足迹・足迹点數 ×200/×300/×400/×500/×500", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "拾光之路：釣魚、捕蟲、趕海與採集勞動，推進魚／蟲／海／勞動足跡。", "zh-CN": "拾光之路：钓鱼、捕虫、趕海与采集劳动，推进鱼/虫/海/劳动足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-53"}, "捕獲紅月雷龍": {"name": {"zh-TW": "捕獲紅月雷龍", "zh-CN": "捕获红月雷龙", "en": "Achievement 54", "ja": "実績54"}, "path": {"zh-TW": "拾光之路", "zh-CN": "拾光之路", "en": "Memory Path", "ja": "拾光の道"}, "cond": {"zh-TW": "釣到「紅月雷龍」每（1）次獲得", "zh-CN": "钓到「红月雷龙」每（1）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "魚的足跡・足跡點數 ×1,000", "zh-CN": "鱼的足迹・足迹点數 ×1,000", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "拾光之路：釣魚、捕蟲、趕海與採集勞動，推進魚／蟲／海／勞動足跡。", "zh-CN": "拾光之路：钓鱼、捕虫、趕海与采集劳动，推进鱼/虫/海/劳动足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-54"}, "捕獲曙鳳蝶": {"name": {"zh-TW": "捕獲曙鳳蝶", "zh-CN": "捕获曙凤蝶", "en": "Achievement 55", "ja": "実績55"}, "path": {"zh-TW": "拾光之路", "zh-CN": "拾光之路", "en": "Memory Path", "ja": "拾光の道"}, "cond": {"zh-TW": "在星球上捕捉「曙鳳蝶」每（1）次獲得", "zh-CN": "在星球上捕捉「曙凤蝶」每（1）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "蟲的足跡・足跡點數 ×1,000", "zh-CN": "虫的足迹・足迹点數 ×1,000", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "拾光之路：釣魚、捕蟲、趕海與採集勞動，推進魚／蟲／海／勞動足跡。", "zh-CN": "拾光之路：钓鱼、捕虫、趕海与采集劳动，推进鱼/虫/海/劳动足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-55"}, "捕捉深海珊瑚蟹": {"name": {"zh-TW": "捕捉深海珊瑚蟹", "zh-CN": "捕捉深海珊瑚蟹", "en": "Achievement 56", "ja": "実績56"}, "path": {"zh-TW": "拾光之路", "zh-CN": "拾光之路", "en": "Memory Path", "ja": "拾光の道"}, "cond": {"zh-TW": "趕海捕捉到「深海珊瑚蟹」每（1）次獲得", "zh-CN": "趕海捕捉到「深海珊瑚蟹」每（1）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "海的足跡・足跡點數 ×1,000", "zh-CN": "海的足迹・足迹点數 ×1,000", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "拾光之路：釣魚、捕蟲、趕海與採集勞動，推進魚／蟲／海／勞動足跡。", "zh-CN": "拾光之路：钓鱼、捕虫、趕海与采集劳动，推进鱼/虫/海/劳动足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-56"}, "採礦的大師": {"name": {"zh-TW": "採礦的大師", "zh-CN": "采矿的大师", "en": "Achievement 57", "ja": "実績57"}, "path": {"zh-TW": "拾光之路", "zh-CN": "拾光之路", "en": "Memory Path", "ja": "拾光の道"}, "cond": {"zh-TW": "用鎬斧敲礦獲得礦石每（15、30、80、160、300）次獲得", "zh-CN": "用鎬斧敲矿获得矿石每（15、30、80、160、300）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "勞動足跡・足跡點數 ×100／×200／×300／×400／×500", "zh-CN": "劳动足迹・足迹点數 ×100/×200/×300/×400/×500", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "拾光之路：釣魚、捕蟲、趕海與採集勞動，推進魚／蟲／海／勞動足跡。", "zh-CN": "拾光之路：钓鱼、捕虫、趕海与采集劳动，推进鱼/虫/海/劳动足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-57"}, "釣魚的大師": {"name": {"zh-TW": "釣魚的大師", "zh-CN": "钓鱼的大师", "en": "Achievement 58", "ja": "実績58"}, "path": {"zh-TW": "拾光之路", "zh-CN": "拾光之路", "en": "Memory Path", "ja": "拾光の道"}, "cond": {"zh-TW": "在星球上釣魚每（25、50、100、200、350）次獲得", "zh-CN": "在星球上钓鱼每（25、50、100、200、350）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "魚的足跡・足跡點數 ×200／×300／×300／×500／×500", "zh-CN": "鱼的足迹・足迹点數 ×200/×300/×300/×500/×500", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "拾光之路：釣魚、捕蟲、趕海與採集勞動，推進魚／蟲／海／勞動足跡。", "zh-CN": "拾光之路：钓鱼、捕虫、趕海与采集劳动，推进鱼/虫/海/劳动足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-58"}, "伐木的大師": {"name": {"zh-TW": "伐木的大師", "zh-CN": "伐木的大师", "en": "Achievement 59", "ja": "実績59"}, "path": {"zh-TW": "拾光之路", "zh-CN": "拾光之路", "en": "Memory Path", "ja": "拾光の道"}, "cond": {"zh-TW": "在星球上伐木每（25、50、100、200、300）次獲得", "zh-CN": "在星球上伐木每（25、50、100、200、300）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "勞動足跡・足跡點數 ×100／×200／×300／×400／×500", "zh-CN": "劳动足迹・足迹点數 ×100/×200/×300/×400/×500", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "拾光之路：釣魚、捕蟲、趕海與採集勞動，推進魚／蟲／海／勞動足跡。", "zh-CN": "拾光之路：钓鱼、捕虫、趕海与采集劳动，推进鱼/虫/海/劳动足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-59"}, "飛流星捕手": {"name": {"zh-TW": "飛流星捕手", "zh-CN": "飞流星捕手", "en": "Achievement 60", "ja": "実績60"}, "path": {"zh-TW": "拾光之路", "zh-CN": "拾光之路", "en": "Memory Path", "ja": "拾光の道"}, "cond": {"zh-TW": "用捕蟲網捕獲飛流星每（6、12、24）次獲得", "zh-CN": "用捕虫网捕获飞流星每（6、12、24）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "勞動足跡・足跡點數 ×100／×200／×300", "zh-CN": "劳动足迹・足迹点數 ×100/×200/×300", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "拾光之路：釣魚、捕蟲、趕海與採集勞動，推進魚／蟲／海／勞動足跡。", "zh-CN": "拾光之路：钓鱼、捕虫、趕海与采集劳动，推进鱼/虫/海/劳动足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-60"}, "趕海的大師": {"name": {"zh-TW": "趕海的大師", "zh-CN": "趕海的大师", "en": "Achievement 61", "ja": "実績61"}, "path": {"zh-TW": "拾光之路", "zh-CN": "拾光之路", "en": "Memory Path", "ja": "拾光の道"}, "cond": {"zh-TW": "趕海獲得趕海生物每（25、50、100、200、350）次獲得", "zh-CN": "趕海获得趕海生物每（25、50、100、200、350）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "海的足跡・足跡點數 ×200／×300／×400／×500／×500", "zh-CN": "海的足迹・足迹点數 ×200/×300/×400/×500/×500", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "拾光之路：釣魚、捕蟲、趕海與採集勞動，推進魚／蟲／海／勞動足跡。", "zh-CN": "拾光之路：钓鱼、捕虫、趕海与采集劳动，推进鱼/虫/海/劳动足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-61"}, "趕海生物收藏家": {"name": {"zh-TW": "趕海生物收藏家", "zh-CN": "趕海生物收藏家", "en": "Achievement 62", "ja": "実績62"}, "path": {"zh-TW": "拾光之路", "zh-CN": "拾光之路", "en": "Memory Path", "ja": "拾光の道"}, "cond": {"zh-TW": "捐贈趕海生物每（5、10、15、20、25）次獲得", "zh-CN": "捐贈趕海生物每（5、10、15、20、25）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "海的足跡・足跡點數 ×200／×300／×400／×500／×500", "zh-CN": "海的足迹・足迹点數 ×200/×300/×400/×500/×500", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "拾光之路：釣魚、捕蟲、趕海與採集勞動，推進魚／蟲／海／勞動足跡。", "zh-CN": "拾光之路：钓鱼、捕虫、趕海与采集劳动，推进鱼/虫/海/劳动足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-62"}, "昆蟲收藏家": {"name": {"zh-TW": "昆蟲收藏家", "zh-CN": "昆虫收藏家", "en": "Achievement 63", "ja": "実績63"}, "path": {"zh-TW": "拾光之路", "zh-CN": "拾光之路", "en": "Memory Path", "ja": "拾光の道"}, "cond": {"zh-TW": "捐贈昆蟲每（10、15、20、25、30）次獲得", "zh-CN": "捐贈昆虫每（10、15、20、25、30）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "蟲的足跡・足跡點數 ×200／×300／×300／×500／×500", "zh-CN": "虫的足迹・足迹点數 ×200/×300/×300/×500/×500", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "拾光之路：釣魚、捕蟲、趕海與採集勞動，推進魚／蟲／海／勞動足跡。", "zh-CN": "拾光之路：钓鱼、捕虫、趕海与采集劳动，推进鱼/虫/海/劳动足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-63"}, "漂流打撈員": {"name": {"zh-TW": "漂流打撈員", "zh-CN": "漂流打捞员", "en": "Achievement 64", "ja": "実績64"}, "path": {"zh-TW": "拾光之路", "zh-CN": "拾光之路", "en": "Memory Path", "ja": "拾光の道"}, "cond": {"zh-TW": "打撈海邊的漂流星每（2、10、20）次獲得", "zh-CN": "打捞海边的漂流星每（2、10、20）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "勞動足跡・足跡點數 ×100／×200／×300", "zh-CN": "劳动足迹・足迹点數 ×100/×200/×300", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "拾光之路：釣魚、捕蟲、趕海與採集勞動，推進魚／蟲／海／勞動足跡。", "zh-CN": "拾光之路：钓鱼、捕虫、趕海与采集劳动，推进鱼/虫/海/劳动足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-64"}, "挖掘的大師": {"name": {"zh-TW": "挖掘的大師", "zh-CN": "挖掘的大师", "en": "Achievement 65", "ja": "実績65"}, "path": {"zh-TW": "拾光之路", "zh-CN": "拾光之路", "en": "Memory Path", "ja": "拾光の道"}, "cond": {"zh-TW": "用鏟子挖掘獲得物品每（10、20、30、40、50）次獲得", "zh-CN": "用鏟子挖掘获得物品每（10、20、30、40、50）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "勞動足跡・足跡點數 ×100／×200／×300／×400／×500", "zh-CN": "劳动足迹・足迹点數 ×100/×200/×300/×400/×500", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "拾光之路：釣魚、捕蟲、趕海與採集勞動，推進魚／蟲／海／勞動足跡。", "zh-CN": "拾光之路：钓鱼、捕虫、趕海与采集劳动，推进鱼/虫/海/劳动足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-65"}, "辛勤的大師": {"name": {"zh-TW": "辛勤的大師", "zh-CN": "辛勤的大师", "en": "Achievement 66", "ja": "実績66"}, "path": {"zh-TW": "拾光之路", "zh-CN": "拾光之路", "en": "Memory Path", "ja": "拾光の道"}, "cond": {"zh-TW": "消耗力氣每（50、200、500、1000、1500）點獲得", "zh-CN": "消耗力气每（50、200、500、1000、1500）点获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "勞動足跡・足跡點數 ×100／×200／×300／×300／×500", "zh-CN": "劳动足迹・足迹点數 ×100/×200/×300/×300/×500", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "拾光之路：釣魚、捕蟲、趕海與採集勞動，推進魚／蟲／海／勞動足跡。", "zh-CN": "拾光之路：钓鱼、捕虫、趕海与采集劳动，推进鱼/虫/海/劳动足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-66"}, "魚的收藏家": {"name": {"zh-TW": "魚的收藏家", "zh-CN": "鱼的收藏家", "en": "Achievement 67", "ja": "実績67"}, "path": {"zh-TW": "拾光之路", "zh-CN": "拾光之路", "en": "Memory Path", "ja": "拾光の道"}, "cond": {"zh-TW": "捐贈魚類每（15、30、45、60、75）次獲得", "zh-CN": "捐贈鱼类每（15、30、45、60、75）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "魚的足跡・足跡點數 ×200／×300／×400／×500／×500", "zh-CN": "鱼的足迹・足迹点數 ×200/×300/×400/×500/×500", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "拾光之路：釣魚、捕蟲、趕海與採集勞動，推進魚／蟲／海／勞動足跡。", "zh-CN": "拾光之路：钓鱼、捕虫、趕海与采集劳动，推进鱼/虫/海/劳动足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-67"}, "「野咖啡」訪客": {"name": {"zh-TW": "「野咖啡」訪客", "zh-CN": "「野咖啡」訪客", "en": "Achievement 68", "ja": "実績68"}, "path": {"zh-TW": "外出之路", "zh-CN": "外出之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "進入「野咖啡」咖啡館每（1）次獲得", "zh-CN": "进入「野咖啡」咖啡馆每（1）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "社交足跡・足跡點數 ×200", "zh-CN": "社交足迹・足迹点數 ×200", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "外出之路：星海旅行與社交，推進旅行／社交足跡。", "zh-CN": "外出之路：星海旅行与社交，推进旅行/社交足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-68"}, "拜訪的心意": {"name": {"zh-TW": "拜訪的心意", "zh-CN": "拜訪的心意", "en": "Achievement 69", "ja": "実績69"}, "path": {"zh-TW": "外出之路", "zh-CN": "外出之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "為星空好友留下友情驚喜禮盒每（3、15、30）次獲得", "zh-CN": "为星空好友留下友情惊喜礼盒每（3、15、30）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "社交足跡・足跡點數 ×200／×200／×300", "zh-CN": "社交足迹・足迹点數 ×200/×200/×300", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "外出之路：星海旅行與社交，推進旅行／社交足跡。", "zh-CN": "外出之路：星海旅行与社交，推进旅行/社交足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-69"}, "好奇反應客": {"name": {"zh-TW": "好奇反應客", "zh-CN": "好奇反應客", "en": "Achievement 70", "ja": "実績70"}, "path": {"zh-TW": "外出之路", "zh-CN": "外出之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "學會更多動作表情每（8、12、16）種獲得", "zh-CN": "学会更多动作表情每（8、12、16）种获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "社交足跡・足跡點數 ×200／×200／×300", "zh-CN": "社交足迹・足迹点數 ×200/×200/×300", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "外出之路：星海旅行與社交，推進旅行／社交足跡。", "zh-CN": "外出之路：星海旅行与社交，推进旅行/社交足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-70"}, "奇遇海生物": {"name": {"zh-TW": "奇遇海生物", "zh-CN": "奇遇海生物", "en": "Achievement 71", "ja": "実績71"}, "path": {"zh-TW": "外出之路", "zh-CN": "外出之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "捕獲星嶼的趕海生物每（15、30、50、100、200）次獲得", "zh-CN": "捕获星屿的趕海生物每（15、30、50、100、200）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "旅行足跡・足跡點數 ×100／×200／×200／×300／×300", "zh-CN": "旅行足迹・足迹点數 ×100/×200/×200/×300/×300", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "外出之路：星海旅行與社交，推進旅行／社交足跡。", "zh-CN": "外出之路：星海旅行与社交，推进旅行/社交足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-71"}, "奇遇星嶼蟲": {"name": {"zh-TW": "奇遇星嶼蟲", "zh-CN": "奇遇星屿虫", "en": "Achievement 72", "ja": "実績72"}, "path": {"zh-TW": "外出之路", "zh-CN": "外出之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "捕捉星嶼的昆蟲每（15、30、50、100、200）次獲得", "zh-CN": "捕捉星屿的昆虫每（15、30、50、100、200）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "旅行足跡・足跡點數 ×100／×200／×200／×300／×300", "zh-CN": "旅行足迹・足迹点數 ×100/×200/×200/×300/×300", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "外出之路：星海旅行與社交，推進旅行／社交足跡。", "zh-CN": "外出之路：星海旅行与社交，推进旅行/社交足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-72"}, "奇遇星嶼魚": {"name": {"zh-TW": "奇遇星嶼魚", "zh-CN": "奇遇星屿鱼", "en": "Achievement 73", "ja": "実績73"}, "path": {"zh-TW": "外出之路", "zh-CN": "外出之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "釣上星嶼的魚每（15、30、50、100、200）次獲得", "zh-CN": "钓上星屿的鱼每（15、30、50、100、200）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "旅行足跡・足跡點數 ×100／×200／×300／×300／×300", "zh-CN": "旅行足迹・足迹点數 ×100/×200/×300/×300/×300", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "外出之路：星海旅行與社交，推進旅行／社交足跡。", "zh-CN": "外出之路：星海旅行与社交，推进旅行/社交足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-73"}, "群星的訪客": {"name": {"zh-TW": "群星的訪客", "zh-CN": "群星的訪客", "en": "Achievement 74", "ja": "実績74"}, "path": {"zh-TW": "外出之路", "zh-CN": "外出之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "友人到訪星球每（1）次獲得", "zh-CN": "友人到訪星球每（1）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "社交足跡・足跡點數 ×200", "zh-CN": "社交足迹・足迹点數 ×200", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "外出之路：星海旅行與社交，推進旅行／社交足跡。", "zh-CN": "外出之路：星海旅行与社交，推进旅行/社交足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-74"}, "攝影的大師": {"name": {"zh-TW": "攝影的大師", "zh-CN": "攝影的大师", "en": "Achievement 75", "ja": "実績75"}, "path": {"zh-TW": "外出之路", "zh-CN": "外出之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "拍攝照片每（5、25、50）次獲得", "zh-CN": "拍攝照片每（5、25、50）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "社交足跡・足跡點數 ×200／×300／×300", "zh-CN": "社交足迹・足迹点數 ×200/×300/×300", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "外出之路：星海旅行與社交，推進旅行／社交足跡。", "zh-CN": "外出之路：星海旅行与社交，推进旅行/社交足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-75"}, "樹膠拾遺者": {"name": {"zh-TW": "樹膠拾遺者", "zh-CN": "樹胶拾遺者", "en": "Achievement 76", "ja": "実績76"}, "path": {"zh-TW": "外出之路", "zh-CN": "外出之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "獲得樹膠每（5、20、40、70、130）次獲得", "zh-CN": "获得樹胶每（5、20、40、70、130）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "旅行足跡・足跡點數 ×100／×200／×300／×300／×300", "zh-CN": "旅行足迹・足迹点數 ×100/×200/×300/×300/×300", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "外出之路：星海旅行與社交，推進旅行／社交足跡。", "zh-CN": "外出之路：星海旅行与社交，推进旅行/社交足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-76"}, "穩定的星錨": {"name": {"zh-TW": "穩定的星錨", "zh-CN": "稳定的星錨", "en": "Achievement 77", "ja": "実績77"}, "path": {"zh-TW": "外出之路", "zh-CN": "外出之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "使用星錨星海旅行每（2、5、10、20、30）次獲得", "zh-CN": "使用星錨星海旅行每（2、5、10、20、30）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "旅行足跡・足跡點數 ×200／×300／×300／×400／×400", "zh-CN": "旅行足迹・足迹点數 ×200/×300/×300/×400/×400", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "外出之路：星海旅行與社交，推進旅行／社交足跡。", "zh-CN": "外出之路：星海旅行与社交，推进旅行/社交足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-77"}, "西薇的手氣": {"name": {"zh-TW": "西薇的手氣", "zh-CN": "西薇的手气", "en": "Achievement 78", "ja": "実績78"}, "path": {"zh-TW": "外出之路", "zh-CN": "外出之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "參與禮帽魔術大轉盤每（10、50、100）次獲得", "zh-CN": "参与礼帽魔术大转盘每（10、50、100）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "社交足跡・足跡點數 ×100／×300／×300", "zh-CN": "社交足迹・足迹点數 ×100/×300/×300", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "外出之路：星海旅行與社交，推進旅行／社交足跡。", "zh-CN": "外出之路：星海旅行与社交，推进旅行/社交足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-78"}, "鮮花贈友人": {"name": {"zh-TW": "鮮花贈友人", "zh-CN": "鲜花贈友人", "en": "Achievement 79", "ja": "実績79"}, "path": {"zh-TW": "外出之路", "zh-CN": "外出之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "贈送花卉每（2、10、20）次獲得", "zh-CN": "贈送花卉每（2、10、20）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "社交足跡・足跡點數 ×200／×200／×300", "zh-CN": "社交足迹・足迹点數 ×200/×200/×300", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "外出之路：星海旅行與社交，推進旅行／社交足跡。", "zh-CN": "外出之路：星海旅行与社交，推进旅行/社交足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-79"}, "星空的友呼": {"name": {"zh-TW": "星空的友呼", "zh-CN": "星空的友呼", "en": "Achievement 80", "ja": "実績80"}, "path": {"zh-TW": "外出之路", "zh-CN": "外出之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "前往友人的星球每（1）次獲得", "zh-CN": "前往友人的星球每（1）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "社交足跡・足跡點數 ×200", "zh-CN": "社交足迹・足迹点數 ×200", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "外出之路：星海旅行與社交，推進旅行／社交足跡。", "zh-CN": "外出之路：星海旅行与社交，推进旅行/社交足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-80"}, "友呼遠方來": {"name": {"zh-TW": "友呼遠方來", "zh-CN": "友呼远方来", "en": "Achievement 81", "ja": "実績81"}, "path": {"zh-TW": "外出之路", "zh-CN": "外出之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "在友呼中添加好友每（1、3、5）位獲得", "zh-CN": "在友呼中添加好友每（1、3、5）位获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "社交足跡・足跡點數 ×200／×300／×500", "zh-CN": "社交足迹・足迹点數 ×200/×300/×500", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "外出之路：星海旅行與社交，推進旅行／社交足跡。", "zh-CN": "外出之路：星海旅行与社交，推进旅行/社交足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-81"}, "遇見特等蟲": {"name": {"zh-TW": "遇見特等蟲", "zh-CN": "遇見特等虫", "en": "Achievement 82", "ja": "実績82"}, "path": {"zh-TW": "外出之路", "zh-CN": "外出之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "捕捉星嶼金色特等品質的蟲每（1）次獲得", "zh-CN": "捕捉星屿金色特等品质的虫每（1）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "旅行足跡・足跡點數 ×800", "zh-CN": "旅行足迹・足迹点數 ×800", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "外出之路：星海旅行與社交，推進旅行／社交足跡。", "zh-CN": "外出之路：星海旅行与社交，推进旅行/社交足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-82"}, "遇見特等海": {"name": {"zh-TW": "遇見特等海", "zh-CN": "遇見特等海", "en": "Achievement 83", "ja": "実績83"}, "path": {"zh-TW": "外出之路", "zh-CN": "外出之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "捕獲星嶼金色特等品質的趕海生物每（1）次獲得", "zh-CN": "捕获星屿金色特等品质的趕海生物每（1）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "旅行足跡・足跡點數 ×800", "zh-CN": "旅行足迹・足迹点數 ×800", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "外出之路：星海旅行與社交，推進旅行／社交足跡。", "zh-CN": "外出之路：星海旅行与社交，推进旅行/社交足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-83"}, "遇見特等魚": {"name": {"zh-TW": "遇見特等魚", "zh-CN": "遇見特等鱼", "en": "Achievement 84", "ja": "実績84"}, "path": {"zh-TW": "外出之路", "zh-CN": "外出之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "釣起星嶼金色特等品質的魚每（1）次獲得", "zh-CN": "钓起星屿金色特等品质的鱼每（1）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "旅行足跡・足跡點數 ×800", "zh-CN": "旅行足迹・足迹点數 ×800", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "外出之路：星海旅行與社交，推進旅行／社交足跡。", "zh-CN": "外出之路：星海旅行与社交，推进旅行/社交足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-84"}, "招待的心意": {"name": {"zh-TW": "招待的心意", "zh-CN": "招待的心意", "en": "Achievement 85", "ja": "実績85"}, "path": {"zh-TW": "外出之路", "zh-CN": "外出之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "上架見面禮每（3、6、15）次獲得", "zh-CN": "上架見面礼每（3、6、15）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "社交足跡・足跡點數 ×200／×200／×300", "zh-CN": "社交足迹・足迹点數 ×200/×200/×300", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "外出之路：星海旅行與社交，推進旅行／社交足跡。", "zh-CN": "外出之路：星海旅行与社交，推进旅行/社交足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-85"}, "真摯的友誼": {"name": {"zh-TW": "真摯的友誼", "zh-CN": "真摯的友誼", "en": "Achievement 86", "ja": "実績86"}, "path": {"zh-TW": "外出之路", "zh-CN": "外出之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "與其他人結為摯友每（1、3、5）位獲得", "zh-CN": "与其他人结为摯友每（1、3、5）位获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "社交足跡・足跡點數 ×200／×200／×200", "zh-CN": "社交足迹・足迹点數 ×200/×200/×200", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "外出之路：星海旅行與社交，推進旅行／社交足跡。", "zh-CN": "外出之路：星海旅行与社交，推进旅行/社交足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-86"}, "創想的大師": {"name": {"zh-TW": "創想的大師", "zh-CN": "创想的大师", "en": "Achievement 87", "ja": "実績87"}, "path": {"zh-TW": "星建之路", "zh-CN": "星建之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "打造家具每（5、10、20、30、40）件獲得", "zh-CN": "打造家具每（5、10、20、30、40）件获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "家裝足跡・足跡點數 ×200／×200／×300／×300／×400", "zh-CN": "家裝足迹・足迹点數 ×200/×200/×300/×300/×400", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "星建之路：房屋與星球佈置，推進家裝／房屋／星建／萬象足跡。", "zh-CN": "星建之路：房屋与星球佈置，推进家裝/房屋/星建/万象足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-87"}, "地板的藝術": {"name": {"zh-TW": "地板的藝術", "zh-CN": "地板的艺术", "en": "Achievement 88", "ja": "実績88"}, "path": {"zh-TW": "星建之路", "zh-CN": "星建之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "裝飾地板類家具每（5）次獲得", "zh-CN": "裝饰地板类家具每（5）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "家裝足跡・足跡點數 ×200", "zh-CN": "家裝足迹・足迹点數 ×200", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "星建之路：房屋與星球佈置，推進家裝／房屋／星建／萬象足跡。", "zh-CN": "星建之路：房屋与星球佈置，推进家裝/房屋/星建/万象足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-88"}, "家具收藏家": {"name": {"zh-TW": "家具收藏家", "zh-CN": "家具收藏家", "en": "Achievement 89", "ja": "実績89"}, "path": {"zh-TW": "星建之路", "zh-CN": "星建之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "家中家具數量每（10、20、30）件獲得", "zh-CN": "家中家具數量每（10、20、30）件获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "房屋足跡・足跡點數 ×100／×200／×300", "zh-CN": "房屋足迹・足迹点數 ×100/×200/×300", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "星建之路：房屋與星球佈置，推進家裝／房屋／星建／萬象足跡。", "zh-CN": "星建之路：房屋与星球佈置，推进家裝/房屋/星建/万象足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-89"}, "家裝之星": {"name": {"zh-TW": "家裝之星", "zh-CN": "家裝之星", "en": "Achievement 90", "ja": "実績90"}, "path": {"zh-TW": "星建之路", "zh-CN": "星建之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "房屋評分每達到（380、480、580）獲得", "zh-CN": "房屋评分每达到（380、480、580）获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "房屋足跡・足跡點數 ×100／×200／×300", "zh-CN": "房屋足迹・足迹点數 ×100/×200/×300", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "星建之路：房屋與星球佈置，推進家裝／房屋／星建／萬象足跡。", "zh-CN": "星建之路：房屋与星球佈置，推进家裝/房屋/星建/万象足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-90"}, "祈願流星雨": {"name": {"zh-TW": "祈願流星雨", "zh-CN": "祈愿流星雨", "en": "Achievement 91", "ja": "実績91"}, "path": {"zh-TW": "星建之路", "zh-CN": "星建之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "和友鄰觀賞第一次流星雨並許下願望每（1）次獲得", "zh-CN": "和友鄰观赏第一次流星雨并许下愿望每（1）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "星建足跡・足跡點數 ×300", "zh-CN": "星建足迹・足迹点數 ×300", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "星建之路：房屋與星球佈置，推進家裝／房屋／星建／萬象足跡。", "zh-CN": "星建之路：房屋与星球佈置，推进家裝/房屋/星建/万象足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-91"}, "牆紙的藝術": {"name": {"zh-TW": "牆紙的藝術", "zh-CN": "墙纸的艺术", "en": "Achievement 92", "ja": "実績92"}, "path": {"zh-TW": "星建之路", "zh-CN": "星建之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "裝飾牆紙類家具每（5）次獲得", "zh-CN": "裝饰墙纸类家具每（5）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "家裝足跡・足跡點數 ×200", "zh-CN": "家裝足迹・足迹点數 ×200", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "星建之路：房屋與星球佈置，推進家裝／房屋／星建／萬象足跡。", "zh-CN": "星建之路：房屋与星球佈置，推进家裝/房屋/星建/万象足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-92"}, "喬遷新房屋": {"name": {"zh-TW": "喬遷新房屋", "zh-CN": "喬遷新房屋", "en": "Achievement 93", "ja": "実績93"}, "path": {"zh-TW": "星建之路", "zh-CN": "星建之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "第一次升級房屋每（1）次獲得", "zh-CN": "第一次升级房屋每（1）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "房屋足跡・足跡點數 ×300", "zh-CN": "房屋足迹・足迹点數 ×300", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "星建之路：房屋與星球佈置，推進家裝／房屋／星建／萬象足跡。", "zh-CN": "星建之路：房屋与星球佈置，推进家裝/房屋/星建/万象足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-93"}, "橋塹規劃師": {"name": {"zh-TW": "橋塹規劃師", "zh-CN": "橋塹規劃师", "en": "Achievement 94", "ja": "実績94"}, "path": {"zh-TW": "星建之路", "zh-CN": "星建之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "在星球裝飾橋樑或斜坡每（3、7、12）次獲得", "zh-CN": "在星球裝饰橋樑或斜坡每（3、7、12）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "星建足跡・足跡點數 ×200／×300／×300", "zh-CN": "星建足迹・足迹点數 ×200/×300/×300", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "星建之路：房屋與星球佈置，推進家裝／房屋／星建／萬象足跡。", "zh-CN": "星建之路：房屋与星球佈置，推进家裝/房屋/星建/万象足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-94"}, "完美的家園": {"name": {"zh-TW": "完美的家園", "zh-CN": "完美的家园", "en": "Achievement 95", "ja": "実績95"}, "path": {"zh-TW": "星建之路", "zh-CN": "星建之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "將居住房屋建造為完美小別墅每（1）次獲得", "zh-CN": "將居住房屋建造为完美小别墅每（1）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "房屋足跡・足跡點數 ×300", "zh-CN": "房屋足迹・足迹点數 ×300", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "星建之路：房屋與星球佈置，推進家裝／房屋／星建／萬象足跡。", "zh-CN": "星建之路：房屋与星球佈置，推进家裝/房屋/星建/万象足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-95"}, "萬象建築師": {"name": {"zh-TW": "萬象建築師", "zh-CN": "万象建筑师", "en": "Achievement 96", "ja": "実績96"}, "path": {"zh-TW": "星建之路", "zh-CN": "星建之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "建造完成萬象館每（1）次獲得", "zh-CN": "建造完成万象馆每（1）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "萬象足跡・足跡點數 ×300", "zh-CN": "万象足迹・足迹点數 ×300", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "星建之路：房屋與星球佈置，推進家裝／房屋／星建／萬象足跡。", "zh-CN": "星建之路：房屋与星球佈置，推进家裝/房屋/星建/万象足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-96"}, "柵欄規劃師": {"name": {"zh-TW": "柵欄規劃師", "zh-CN": "柵栏規劃师", "en": "Achievement 97", "ja": "実績97"}, "path": {"zh-TW": "星建之路", "zh-CN": "星建之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "收集更多柵欄每（50）個獲得", "zh-CN": "收集更多柵栏每（50）个获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "星建足跡・足跡點數 ×200", "zh-CN": "星建足迹・足迹点數 ×200", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "星建之路：房屋與星球佈置，推進家裝／房屋／星建／萬象足跡。", "zh-CN": "星建之路：房屋与星球佈置，推进家裝/房屋/星建/万象足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-97"}, "爪爪的紀念": {"name": {"zh-TW": "爪爪的紀念", "zh-CN": "爪爪的纪念", "en": "Achievement 98", "ja": "実績98"}, "path": {"zh-TW": "星建之路", "zh-CN": "星建之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "在萬禮館兌換紀念品每（5、20、50）次獲得", "zh-CN": "在万礼馆兑换纪念品每（5、20、50）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "萬象足跡・足跡點數 ×300／×300／×400", "zh-CN": "万象足迹・足迹点數 ×300/×300/×400", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "星建之路：房屋與星球佈置，推進家裝／房屋／星建／萬象足跡。", "zh-CN": "星建之路：房屋与星球佈置，推进家裝/房屋/星建/万象足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-98"}, "農市操盤手": {"name": {"zh-TW": "農市操盤手", "zh-CN": "農市操盘手", "en": "Achievement 99", "ja": "実績99"}, "path": {"zh-TW": "星球之路", "zh-CN": "星球之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "在其他星球出售作物每（200、500、1000）次獲得", "zh-CN": "在其他星球出售作物每（200、500、1000）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "購物足跡・足跡點數 ×200／×300／×400", "zh-CN": "購物足迹・足迹点數 ×200/×300/×400", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "星球之路：商店、收藏與露卡樹，推進購物／星球／裝扮足跡。", "zh-CN": "星球之路：商店、收藏与露卡樹，推进購物/星球/裝扮足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-99"}, "穿搭愛好者": {"name": {"zh-TW": "穿搭愛好者", "zh-CN": "穿搭爱好者", "en": "Achievement 100", "ja": "実績100"}, "path": {"zh-TW": "星球之路", "zh-CN": "星球之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "擁有服裝數量每達到（5、10、20、30、50）件獲得", "zh-CN": "拥有服裝數量每达到（5、10、20、30、50）件获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "裝扮足跡・足跡點數 ×200／×300／×300／×300／×400", "zh-CN": "裝扮足迹・足迹点數 ×200/×300/×300/×300/×400", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "星球之路：商店、收藏與露卡樹，推進購物／星球／裝扮足跡。", "zh-CN": "星球之路：商店、收藏与露卡樹，推进購物/星球/裝扮足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-100"}, "瘋狂絡米購": {"name": {"zh-TW": "瘋狂絡米購", "zh-CN": "瘋狂络米購", "en": "Achievement 101", "ja": "実績101"}, "path": {"zh-TW": "星球之路", "zh-CN": "星球之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "兌換絡米商品每（3、20、50）次獲得", "zh-CN": "兑换络米商品每（3、20、50）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "購物足跡・足跡點數 ×100／×200／×300", "zh-CN": "購物足迹・足迹点數 ×100/×200/×300", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "星球之路：商店、收藏與露卡樹，推進購物／星球／裝扮足跡。", "zh-CN": "星球之路：商店、收藏与露卡樹，推进購物/星球/裝扮足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-101"}, "格連的老主顧": {"name": {"zh-TW": "格連的老主顧", "zh-CN": "格連的老主顾", "en": "Achievement 102", "ja": "実績102"}, "path": {"zh-TW": "星球之路", "zh-CN": "星球之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "在格連的商店購物每（10、30、50、100、200）次獲得", "zh-CN": "在格連的商店購物每（10、30、50、100、200）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "購物足跡・足跡點數 ×100／×200／×300／×400／×500", "zh-CN": "購物足迹・足迹点數 ×100/×200/×300/×400/×500", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "星球之路：商店、收藏與露卡樹，推進購物／星球／裝扮足跡。", "zh-CN": "星球之路：商店、收藏与露卡樹，推进購物/星球/裝扮足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-102"}, "恐龍的重現": {"name": {"zh-TW": "恐龍的重現", "zh-CN": "恐龙的重現", "en": "Achievement 103", "ja": "実績103"}, "path": {"zh-TW": "星球之路", "zh-CN": "星球之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "穿上「棲夢恐龍睡衣」每（1）次獲得", "zh-CN": "穿上「棲梦恐龙睡衣」每（1）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "裝扮足跡・足跡點數 ×300", "zh-CN": "裝扮足迹・足迹点數 ×300", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "星球之路：商店、收藏與露卡樹，推進購物／星球／裝扮足跡。", "zh-CN": "星球之路：商店、收藏与露卡樹，推进購物/星球/裝扮足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-103"}, "露卡改造家": {"name": {"zh-TW": "露卡改造家", "zh-CN": "露卡改造家", "en": "Achievement 104", "ja": "実績104"}, "path": {"zh-TW": "星球之路", "zh-CN": "星球之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "收集「露卡」果實每（2、4、6）個獲得", "zh-CN": "收集「露卡」果實每（2、4、6）个获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "星球足跡・足跡點數 ×100／×200／×300", "zh-CN": "星球足迹・足迹点數 ×100/×200/×300", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "星球之路：商店、收藏與露卡樹，推進購物／星球／裝扮足跡。", "zh-CN": "星球之路：商店、收藏与露卡樹，推进購物/星球/裝扮足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-104"}, "冒煙的計算器": {"name": {"zh-TW": "冒煙的計算器", "zh-CN": "冒煙的計算器", "en": "Achievement 105", "ja": "実績105"}, "path": {"zh-TW": "星球之路", "zh-CN": "星球之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "在格連商店花費碎錢每（400、2000、4000、8000、18000）獲得", "zh-CN": "在格連商店花費碎钱每（400、2000、4000、8000、18000）获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "購物足跡・足跡點數 ×100／×200／×300／×500／×500", "zh-CN": "購物足迹・足迹点數 ×100/×200/×300/×500/×500", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "星球之路：商店、收藏與露卡樹，推進購物／星球／裝扮足跡。", "zh-CN": "星球之路：商店、收藏与露卡樹，推进購物/星球/裝扮足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-105"}, "每日熱心人": {"name": {"zh-TW": "每日熱心人", "zh-CN": "每日热心人", "en": "Achievement 106", "ja": "実績106"}, "path": {"zh-TW": "星球之路", "zh-CN": "星球之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "完成當季每日足跡每（3、15、50）次獲得", "zh-CN": "完成当季每日足迹每（3、15、50）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "星球足跡・足跡點數 ×200／×200／×400", "zh-CN": "星球足迹・足迹点數 ×200/×200/×400", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "星球之路：商店、收藏與露卡樹，推進購物／星球／裝扮足跡。", "zh-CN": "星球之路：商店、收藏与露卡樹，推进購物/星球/裝扮足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-106"}, "奇蹟搭配師": {"name": {"zh-TW": "奇蹟搭配師", "zh-CN": "奇蹟搭配师", "en": "Achievement 107", "ja": "実績107"}, "path": {"zh-TW": "星球之路", "zh-CN": "星球之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "第一次擁有金色特等品質服裝每（1）次獲得", "zh-CN": "第一次拥有金色特等品质服裝每（1）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "裝扮足跡・足跡點數 ×500", "zh-CN": "裝扮足迹・足迹点數 ×500", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "星球之路：商店、收藏與露卡樹，推進購物／星球／裝扮足跡。", "zh-CN": "星球之路：商店、收藏与露卡樹，推进購物/星球/裝扮足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-107"}, "沙灘美化師": {"name": {"zh-TW": "沙灘美化師", "zh-CN": "沙灘美化师", "en": "Achievement 108", "ja": "実績108"}, "path": {"zh-TW": "星球之路", "zh-CN": "星球之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "出售沙灘拾取物每（10、40、80、160、250）次獲得", "zh-CN": "出售沙灘拾取物每（10、40、80、160、250）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "購物足跡・足跡點數 ×100／×200／×300／×400／×500", "zh-CN": "購物足迹・足迹点數 ×100/×200/×300/×400/×500", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "星球之路：商店、收藏與露卡樹，推進購物／星球／裝扮足跡。", "zh-CN": "星球之路：商店、收藏与露卡樹，推进購物/星球/裝扮足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-108"}, "萬象收藏家": {"name": {"zh-TW": "萬象收藏家", "zh-CN": "万象收藏家", "en": "Achievement 109", "ja": "実績109"}, "path": {"zh-TW": "星球之路", "zh-CN": "星球之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "萬象收藏每達到（30、50、100）獲得", "zh-CN": "万象收藏每达到（30、50、100）获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "星球足跡・足跡點數 ×200／×300／×400", "zh-CN": "星球足迹・足迹点數 ×200/×300/×400", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "星球之路：商店、收藏與露卡樹，推進購物／星球／裝扮足跡。", "zh-CN": "星球之路：商店、收藏与露卡樹，推进購物/星球/裝扮足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-109"}, "養成露卡樹": {"name": {"zh-TW": "養成露卡樹", "zh-CN": "养成露卡樹", "en": "Achievement 110", "ja": "実績110"}, "path": {"zh-TW": "星球之路", "zh-CN": "星球之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "露卡樹升級至十五級每（1）次獲得", "zh-CN": "露卡樹升级至十五级每（1）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "星球足跡・足跡點數 ×500", "zh-CN": "星球足迹・足迹点數 ×500", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "星球之路：商店、收藏與露卡樹，推進購物／星球／裝扮足跡。", "zh-CN": "星球之路：商店、收藏与露卡樹，推进購物/星球/裝扮足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-110"}, "創想的饋贈": {"name": {"zh-TW": "創想的饋贈", "zh-CN": "创想的馈贈", "en": "Achievement 111", "ja": "実績111"}, "path": {"zh-TW": "友鄰之路", "zh-CN": "友鄰之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "在友鄰交互事件中獲得創想卡每（10）次獲得", "zh-CN": "在友鄰交互事件中获得创想卡每（10）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "友鄰足跡・足跡點數 ×300", "zh-CN": "友鄰足迹・足迹点數 ×300", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "友鄰之路：友鄰互動與親密度，推進友鄰足跡。", "zh-CN": "友鄰之路：友鄰互动与親密度，推进友鄰足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-111"}, "廣廈千萬間": {"name": {"zh-TW": "廣廈千萬間", "zh-CN": "广廈千万间", "en": "Achievement 112", "ja": "実績112"}, "path": {"zh-TW": "友鄰之路", "zh-CN": "友鄰之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "為定居友鄰升級房屋每（2、3、4、5、6）次獲得", "zh-CN": "为定居友鄰升级房屋每（2、3、4、5、6）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "友鄰足跡・足跡點數 ×300／×300／×300／×300／×300", "zh-CN": "友鄰足迹・足迹点數 ×300/×300/×300/×300/×300", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "友鄰之路：友鄰互動與親密度，推進友鄰足跡。", "zh-CN": "友鄰之路：友鄰互动与親密度，推进友鄰足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-112"}, "親密的友鄰": {"name": {"zh-TW": "親密的友鄰", "zh-CN": "親密的友鄰", "en": "Achievement 113", "ja": "実績113"}, "path": {"zh-TW": "友鄰之路", "zh-CN": "友鄰之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "提升與友鄰的親密度每（1、2、3、4、6）次獲得", "zh-CN": "提升与友鄰的親密度每（1、2、3、4、6）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "友鄰足跡・足跡點數 ×200／×300／×300／×300／×300", "zh-CN": "友鄰足迹・足迹点數 ×200/×300/×300/×300/×300", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "友鄰之路：友鄰互動與親密度，推進友鄰足跡。", "zh-CN": "友鄰之路：友鄰互动与親密度，推进友鄰足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-113"}, "熱鬧的星街": {"name": {"zh-TW": "熱鬧的星街", "zh-CN": "热闹的星街", "en": "Achievement 114", "ja": "実績114"}, "path": {"zh-TW": "友鄰之路", "zh-CN": "友鄰之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "迎接入住的友鄰每（3、4、6）位獲得", "zh-CN": "迎接入住的友鄰每（3、4、6）位获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "友鄰足跡・足跡點數 ×100／×300／×300", "zh-CN": "友鄰足迹・足迹点數 ×100/×300/×300", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "友鄰之路：友鄰互動與親密度，推進友鄰足跡。", "zh-CN": "友鄰之路：友鄰互动与親密度，推进友鄰足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-114"}, "星嶼的邂逅": {"name": {"zh-TW": "星嶼的邂逅", "zh-CN": "星屿的邂逅", "en": "Achievement 115", "ja": "実績115"}, "path": {"zh-TW": "友鄰之路", "zh-CN": "友鄰之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "在星海中偶遇友鄰每（5、10、20）次獲得", "zh-CN": "在星海中偶遇友鄰每（5、10、20）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "友鄰足跡・足跡點數 ×200／×300／×400", "zh-CN": "友鄰足迹・足迹点數 ×200/×300/×400", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "友鄰之路：友鄰互動與親密度，推進友鄰足跡。", "zh-CN": "友鄰之路：友鄰互动与親密度，推进友鄰足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-115"}, "友鄰的安居": {"name": {"zh-TW": "友鄰的安居", "zh-CN": "友鄰的安居", "en": "Achievement 116", "ja": "実績116"}, "path": {"zh-TW": "友鄰之路", "zh-CN": "友鄰之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "為定居友鄰建造房屋每（2、3、4、5、6）次獲得", "zh-CN": "为定居友鄰建造房屋每（2、3、4、5、6）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "友鄰足跡・足跡點數 ×200／×200／×200／×200／×200", "zh-CN": "友鄰足迹・足迹点數 ×200/×200/×200/×200/×200", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "友鄰之路：友鄰互動與親密度，推進友鄰足跡。", "zh-CN": "友鄰之路：友鄰互动与親密度，推进友鄰足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-116"}, "友善的鄰居": {"name": {"zh-TW": "友善的鄰居", "zh-CN": "友善的鄰居", "en": "Achievement 117", "ja": "実績117"}, "path": {"zh-TW": "友鄰之路", "zh-CN": "友鄰之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "與友鄰閒聊每（20、50、100、150、200）次獲得", "zh-CN": "与友鄰閒聊每（20、50、100、150、200）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "友鄰足跡・足跡點數 ×100／×200／×300／×300／×400", "zh-CN": "友鄰足迹・足迹点數 ×100/×200/×300/×300/×400", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "友鄰之路：友鄰互動與親密度，推進友鄰足跡。", "zh-CN": "友鄰之路：友鄰互动与親密度，推进友鄰足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-117"}, "贈禮的大師": {"name": {"zh-TW": "贈禮的大師", "zh-CN": "贈礼的大师", "en": "Achievement 118", "ja": "実績118"}, "path": {"zh-TW": "友鄰之路", "zh-CN": "友鄰之路", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "對友鄰贈送禮物每（2、5、10、20、30）次獲得", "zh-CN": "對友鄰贈送礼物每（2、5、10、20、30）次获得", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "友鄰足跡・足跡點數 ×100／×200／×300／×300／×300", "zh-CN": "友鄰足迹・足迹点數 ×100/×200/×300/×300/×300", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "友鄰之路：友鄰互動與親密度，推進友鄰足跡。", "zh-CN": "友鄰之路：友鄰互动与親密度，推进友鄰足迹。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-118"}, "同好的肯定": {"name": {"zh-TW": "同好的肯定", "zh-CN": "同好的肯定", "en": "Achievement 119", "ja": "実績119"}, "path": {"zh-TW": "其他成就", "zh-CN": "其他成就", "en": "Path", "ja": "道"}, "cond": {"zh-TW": "在小街角主題活動中被他人點讚", "zh-CN": "在小街角主题活动中被他人点讚", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "reward": {"zh-TW": "其他成就・獎勵以遊戲內為準", "zh-CN": "其他成就・獎励以游戲內为准", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "desc": {"zh-TW": "活動或特殊條件成就。", "zh-CN": "活动或特殊條件成就。", "en": "Complete the related milestones described in the Traditional Chinese text for this achievement.", "ja": "この実績の条件は、繁体字中国語の原文に従って達成してください。"}, "id": "ach-119"}};
+
+["zh-TW","zh-CN","en","ja"].forEach(function(lang){
+  if (!global.I18N_DICT[lang]) global.I18N_DICT[lang] = {};
+  var pack = EXTRA[lang] || {};
+  Object.keys(pack).forEach(function(k){ global.I18N_DICT[lang][k] = pack[k]; });
+});
+
+global.I18N_RECIPES = RECIPES;
+global.I18N_ACHIEVES = ACHIEVES;
+
+function _lang(){
+  try { if (typeof state !== "undefined" && state.lang) return state.lang; } catch(e){}
+  try { return localStorage.getItem("pp_lang") || "zh-TW"; } catch(e){ return "zh-TW"; }
+}
+
+global.i18nRecipe = function(nameTw){
+  var row = (global.I18N_RECIPES || {})[nameTw];
+  if (!row) return null;
+  var lang = _lang();
+  function pick(obj){ return obj ? (obj[lang] || obj["zh-TW"] || "") : ""; }
+  return {
+    name: pick(row.name),
+    tool: pick(row.tool),
+    cat: pick(row.cat),
+    style: pick(row.style),
+    taste: pick(row.taste),
+    region: pick(row.region),
+    desc: pick(row.desc),
+    obtain: pick(row.obtain),
+    effect: pick(row.effect),
+    luck: pick(row.luck),
+    mats: (row.mats||[]).map(function(m){ return { name: pick(m.name), qty: m.qty }; }),
+    stam: row.stam, lv: row.lv, luckStam: row.luckStam, isMiracle: row.isMiracle, id: row.id
+  };
+};
+
+global.i18nAchieve = function(nameTw){
+  var row = (global.I18N_ACHIEVES || {})[nameTw];
+  if (!row) return null;
+  var lang = _lang();
+  function pick(obj){ return obj ? (obj[lang] || obj["zh-TW"] || "") : ""; }
+  return {
+    name: pick(row.name),
+    path: pick(row.path),
+    cond: pick(row.cond),
+    reward: pick(row.reward),
+    desc: pick(row.desc),
+    id: row.id
+  };
+};
+
+global.i18nRecipeHay = function(nameTw){
+  var row = (global.I18N_RECIPES || {})[nameTw];
+  if (!row || !row.name) return String(nameTw||"").toLowerCase();
+  var n = row.name;
+  return [n["zh-TW"],n["zh-CN"],n["en"],n["ja"]].filter(Boolean).join(" ").toLowerCase();
+};
+
+global.i18nAchieveHay = function(nameTw){
+  var row = (global.I18N_ACHIEVES || {})[nameTw];
+  if (!row || !row.name) return String(nameTw||"").toLowerCase();
+  var n = row.name;
+  return [n["zh-TW"],n["zh-CN"],n["en"],n["ja"]].filter(Boolean).join(" ").toLowerCase();
+};
+
+console.info("[i18n-part3] recipes=", Object.keys(RECIPES).length, "achieves=", Object.keys(ACHIEVES).length);
+})(typeof window !== "undefined" ? window : this);
+
