@@ -3486,6 +3486,10 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
 <script src="plants.js?v=3"></script>
 <script src="tips.js?v=3"></script>
 <script src="guide_data.js?v=3"></script>
+<script src="i18n-part1.js"></script>
+<script src="i18n-part2.js"></script>
+<script src="i18n-part3.js"></script>
+
 
 <script>
 
@@ -11595,6 +11599,29 @@ window.addEventListener('load', function(){
   <div class="fab-tab-grid" id="fabTabGrid"></div>
 </div>
 
+<script>
+
+/* --- I18N_DICT bridge: prefer external dictionaries without touching DB data --- */
+(function(){
+  try {
+    var _origT = (typeof t === 'function') ? t : null;
+    window.t = function(key, fallback){
+      try {
+        if (window.I18N_DICT && typeof window.i18nT === 'function') {
+          var v = window.i18nT(key);
+          if (v && v !== key) return v;
+        }
+      } catch(e){}
+      if (_origT) {
+        var o = _origT(key, fallback);
+        if (o && o !== key) return o;
+      }
+      return (fallback != null) ? fallback : key;
+    };
+  } catch(e) { console.warn('i18n bridge', e); }
+})();
+
+</script>
 </body>
 </html>
 <!-- (註：內容由 AI 生成) -->
