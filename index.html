@@ -1428,6 +1428,26 @@ details[open] > .collapse-sum::before{transform:rotate(90deg)}
   color:#c4b5fd !important;
   border-color:#a78bfa !important;
 }
+/* Expired gift-code cards */
+#codeGrid .card.code-expired,
+#cnCodeGrid .card.code-expired{
+  background:#e5e7eb !important;
+  border-color:#9ca3af !important;
+  filter:saturate(0.55);
+  opacity:0.92;
+}
+[data-theme="dark"] #codeGrid .card.code-expired,
+[data-theme="dark"] #cnCodeGrid .card.code-expired{
+  background:#374151 !important;
+  border-color:#4b5563 !important;
+  filter:saturate(0.4);
+}
+.code-expired-label,
+#codeGrid .card.code-expired .kv b,
+#codeGrid .card.code-expired .code-status{
+  color:#dc2626 !important;
+  font-weight:900 !important;
+}
 .npc-skill-tags{ display:inline-flex; flex-wrap:wrap; gap:6px; margin-left:8px; vertical-align:middle; }
 .npc-skill-tag{
   display:inline-flex; align-items:center; gap:3px; font-size:0.6562rem; font-weight:800;
@@ -3481,7 +3501,7 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 
-<script src="codes.js?v=3"></script>
+<script src="codes.js?v=4"></script>
 <script src="islands.js?v=3"></script>
 <script src="plants.js?v=3"></script>
 <script src="tips.js?v=3"></script>
@@ -5780,19 +5800,22 @@ for (let i = 0; i < 871; i++){
 DB.outfitSets = OUTFIT_SETS.slice();
 
 
-// ---------- 兌換碼 13 ----------
+// ---------- 兌換碼（國際服 + 國服） ----------
 /* CODE_DATA moved to external js */
 
 CODE_DATA.forEach((c, i) => {
+  const expStr = c[1] || '';
+  const d = (typeof parseDate === 'function') ? parseDate(expStr) : null;
+  const expired = !!(d && d.getTime() <= Date.now());
   DB.codes.push({
     id: 'cd-' + (i + 1),
     code: c[0],
-    expiry: c[1],
+    expiry: expStr,
     source: c[2],
     rewards: c[3],
-    note: c[3].length ? '' : '獎勵內容：沒有資料（兌換後在遊戲內郵件箱領取）。',
-    available: true,
-    isNew: !!c[4]
+    note: (c[3] && c[3].length) ? '' : '獎勵內容：沒有資料（兌換後在遊戲內郵件箱領取）。',
+    available: !expired,
+    isNew: !expired && !!c[4]
   });
 });
 
@@ -6710,7 +6733,7 @@ function renderCodes(){
     if (isCN){
       sumEl.innerHTML = '🇨🇳 國服兌換碼 <b>' + (DB.codesCN || []).length + '</b> 組（已標記 <b>' + claimedCN + '</b>）。國際服序號與此不通用。';
     } else {
-      sumEl.innerHTML = '🌍 國際服 / 台港澳服 <b>' + (DB.codes || []).length + '</b> 組、已領取 <b>' + claimedIntl + '</b> 組。最後核對：2026-12-08。';
+      sumEl.innerHTML = '🌍 國際服 / 台港澳服 <b>' + (DB.codes || []).length + '</b> 組、已領取 <b>' + claimedIntl + '</b> 組。最後核對：2026-12-24。';
     }
   }
 
@@ -6737,18 +6760,31 @@ function renderCodes(){
 
   const codeGrid = $('#codeGrid');
   if (codeGrid){
-    codeGrid.innerHTML = (DB.codes || []).map(c => {
+    const list = (DB.codes || []).slice().sort(function(a, b){
+      const ae = (a.available === false) || (typeof expiryLabel === 'function' && expiryLabel(a.expiry) === '已過期');
+      const be = (b.available === false) || (typeof expiryLabel === 'function' && expiryLabel(b.expiry) === '已過期');
+      if (ae === be) return 0;
+      return ae ? 1 : -1; // expired last
+    });
+    codeGrid.innerHTML = list.map(c => {
       const isClaimed = !!state.codes[c.id];
+      const expText = expiryLabel(c.expiry);
+      const isExpired = (c.available === false) || expText === '已過期';
       const redeemUrl = 'https://hoyoverse.com?code=' + encodeURIComponent(c.code);
       const codeLink = '<a href="' + redeemUrl + '" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:2px">' + esc(c.code) + '</a>';
-      const newBadge = c.isNew ? '<span class="code-new-badge">🍑 新</span>' : '';
-      return '<article class="card" data-id="' + esc(c.id) + '" style="position:relative;overflow:visible' + (isClaimed ? ';opacity:.72' : '') + '">' +
+      // Never show 新 badge on expired cards
+      const newBadge = (!isExpired && c.isNew) ? '<span class="code-new-badge">🍑 新</span>' : '';
+      const expCls = isExpired ? ' code-expired' : '';
+      const expHtml = isExpired
+        ? ('<b class="code-expired-label">' + esc(expText) + '</b>')
+        : ('<b>' + esc(expText) + '</b>');
+      return '<article class="card' + expCls + '" data-id="' + esc(c.id) + '" style="position:relative;overflow:visible' + (isClaimed ? ';opacity:.72' : '') + '">' +
         newBadge +
         '<h3>🎟️ ' + codeLink + '</h3>' +
         (c.rewards && c.rewards.length
           ? '<div class="tags" style="margin-top:6px">' + c.rewards.map(r => tag((r.icon || '🎁') + ' ' + r.name + ' ×' + r.qty, 'gold')).join('') + '</div>'
           : '<div class="desc">' + esc(c.note || '兌換後在遊戲內郵件箱領取獎勵。') + '</div>') +
-        '<div class="kv" style="margin-top:7px"><span>期限</span><b>' + esc(expiryLabel(c.expiry)) + '</b></div>' +
+        '<div class="kv" style="margin-top:7px"><span>期限</span>' + expHtml + '</div>' +
         '<div class="kv"><span>來源</span><b>' + esc(c.source || '玩家整理') + '</b></div>' +
         '<div class="card-actions">' +
           '<button class="mini-btn" type="button" data-copy-code="' + esc(c.id) + '">📋 一鍵複製</button>' +
@@ -9230,12 +9266,21 @@ function sanitizeSite(){
     arr.forEach(o => nullFields(o, F[k]));
   });
 
-  // 兌換碼：使用者已確認 CODE_DATA 內 13 組全部正確，一律保留、不得清空或改寫
+  // 兌換碼：使用者已確認 CODE_DATA 內國際服兌換碼全部正確，一律保留、不得清空或改寫
   // （清空會讓「多汁禮包碼」分頁變空，故鎖定欄位：不套用任何 null 化規則）
-  DB.codes = CODE_DATA.map((c, i) => (DB.codes.find(x => x.code === c[0]) || {
-    id: 'cd-' + (i + 1), code: c[0], expiry: c[1], source: c[2], rewards: c[3].slice(),
-    note: '', available: true
-  }));
+  DB.codes = CODE_DATA.map((c, i) => {
+    const prev = (DB.codes || []).find(x => x.code === c[0]);
+    const expStr = c[1] || '';
+    const d = (typeof parseDate === 'function') ? parseDate(expStr) : null;
+    const expired = !!(d && d.getTime() <= Date.now());
+    return prev ? Object.assign(prev, {
+      expiry: expStr, source: c[2], rewards: (c[3] || []).slice(),
+      available: !expired, isNew: !expired && !!c[4]
+    }) : {
+      id: 'cd-' + (i + 1), code: c[0], expiry: expStr, source: c[2], rewards: (c[3] || []).slice(),
+      note: '', available: !expired, isNew: !expired && !!c[4]
+    };
+  });
 
   // 成就／課題：清空未經證實的條件與獎勵
   // ACHIEVE_DATA kept (conditions & rewards from in-game public info)
