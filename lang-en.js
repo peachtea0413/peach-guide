@@ -3,6 +3,9 @@
 "use strict";
 var LANG = "en";
 var DICT = {
+  "種果王記得要把合成作物澆水喔，否則果王不會出現。": "Remember to water your combined crops when growing Dreamy Fruit Kings, otherwise the Fruit King will not appear.",
+  "高階顏色的花如要雜交不要採摘，否則品質會下降，甚至退化成普通顏色。": "Do not harvest high-tier colored flowers if you want to crossbreed them, otherwise their quality will drop and they may even revert to common colors.",
+
   " && Array.isArray(DB.gacha)) DB.gacha.length = 0;\\n\\n  // 友鄰資料以 友鄰檔案覆寫（生日／職業／喜愛／好感／反感）\\n  (DB.npcs || []).forEach(n => {\\n    const w = WIKI_NPCS.find(x => x.name === n.name);\\n    if (!w) return;\\n    n.birthday = w.birthday || ": " && Array.isArray(DB.gacha)) DB.gacha.length = 0;\n\n  // neighbors資料以 neighbors檔案覆寫（生日／職業／喜愛／affinity／反感）\n  (DB.npcs || []).forEach(n => {\n    const w = WIKI_NPCS.find(x => x.name === n.name);\n    if (!w) return;\n    n.birthday = w.birthday || ",
   " + ex.content;\\n    }\\n  });\\n})();\\n\\n/* 百科僅保留非食譜／非食材／非生物條目 */\\n(function pruneWikiOverlaps(){\\n  const recipes = new Set((DB.recipes || []).map(r => r.name));\\n  const ingredients = new Set((DB.ingredients || []).map(i => i.name));\\n  const creatures = new Set((DB.creatures || []).map(c => c.name));\\n  (DB.recipes || []).forEach(r => (r.mats || []).forEach(m => { if (m && m.name) ingredients.add(m.name); }));\\n  DB.wiki = (DB.wiki || []).filter(w => {\\n    const n = w.name || ": "EN:  + ex.content;\n    }\n  });\n})();\n\n/* 百科僅保留非食譜／非食材／非生物條目 */\n(function pruneWikiOverlaps(){\n  const recipes = new Set((DB.recipes || []).map(r => r.name));\n  const ingredients = new Set((DB.ingredients || []).map(i => i.name));\n  const creatures = new Set((DB.creatures || []).map(c => c.name));\n  (DB.recipes || []).forEach(r => (r.mats || []).forEach(m => { if (m && m.name) ingredients.add(m.name); }));\n  DB.wiki = (DB.wiki || []).filter(w => {\n    const n = w.name || ",
   " + n;\\n  used.add(candidate);\\n  return candidate;\\n}\\n\\n\\n// ============================================================\\n// I18N · 四語即時翻譯（純前端）\\n// ============================================================\\nconst I18N = {\\n  ": "EN:  + n;\n  used.add(candidate);\n  return candidate;\n}\n\n\n// ============================================================\n// I18N · 四語即時翻譯（純前端）\n// ============================================================\nconst I18N = {\n  ",
@@ -6511,7 +6514,7 @@ var DICT = {
   "非官方": "Unofficial",
   "非官方玩家攻略": "Unofficial player guide",
   "非常兇的河魨，可能有毒，不要把手指伸到它嘴邊。": "EN: 非常兇的河魨，可能有毒，不要把手指伸到它嘴邊。",
-  "非生物／食材／食譜才會進百科": "Non-creatures / ingredients / recipes go to Encyclopedia",
+  "非生物／食材／食譜才會進百科": "Non-creatures / Non-ingredients / Non-recipes will go to Wiki",
   "非生物／食材／食谱才会进百科": "EN: 非生物／食材／食谱才会进百科",
   "革鰺": "Special Dish",
   "鞋子": "Shoes",

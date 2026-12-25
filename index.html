@@ -4876,6 +4876,23 @@ function t(key, vars){
 const T = t;   // 別名：卡片與篩選器統一呼叫
 
 
+var __i18nWalkTimer = null;
+var __i18nWalkScheduled = false;
+function scheduleI18nWalk(fn){
+  if (__i18nWalkScheduled) return;
+  __i18nWalkScheduled = true;
+  var run = function(){
+    __i18nWalkScheduled = false;
+    __i18nWalkTimer = null;
+    try { fn(); } catch (e) { console.error('i18n walk', e); }
+  };
+  if (typeof requestAnimationFrame === 'function') {
+    requestAnimationFrame(function(){ setTimeout(run, 50); });
+  } else {
+    clearTimeout(__i18nWalkTimer);
+    __i18nWalkTimer = setTimeout(run, 50);
+  }
+}
 function applyI18n(){
   const lang = state.lang || 'zh-TW';
   document.documentElement.lang = lang === 'zh-CN' ? 'zh-Hans' : (lang === 'zh-TW' ? 'zh-Hant' : (lang === 'ko' ? 'ko' : lang));
@@ -4985,13 +5002,13 @@ function applyI18n(){
     // Chips use L() at render time, so a single renderTab in setLang is enough.
 
   
-  // --- Enhanced i18n: placeholders + whitespace-normalized text walk + number templates ---
+    // --- Enhanced i18n: placeholders immediate; TreeWalker debounced ---
   try {
     (function(){
       var lang = state.lang || 'zh-TW';
       function norm(x){ return String(x == null ? '' : x).replace(/\s+/g, ' ').trim(); }
 
-      // 1) All input/textarea placeholders
+      // 1) All input/textarea placeholders (sync — cheap)
       document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(function(el){
         try {
           if (!el.dataset.phOrig) el.dataset.phOrig = el.getAttribute('placeholder') || '';
@@ -5000,7 +5017,6 @@ function applyI18n(){
             el.setAttribute('placeholder', orig);
           } else {
             var tr = (typeof L === 'function') ? L(orig) : orig;
-            // also try data-i18n-placeholder key
             var pk = el.getAttribute('data-i18n-placeholder');
             if (pk && typeof t === 'function') {
               var tv = t(pk);
@@ -5011,63 +5027,59 @@ function applyI18n(){
         } catch (ePh) {}
       });
 
-      // 2) Text-node walker (skip script/style/code; skip nodes already handled by data-i18n)
-      if (lang === 'zh-TW' || lang === 'zh-Hant') {
-        // restore any previously rewritten text nodes
-        document.querySelectorAll('[data-i18n-text-orig]').forEach(function(el){
-          try {
-            if (el.childNodes.length === 1 && el.childNodes[0].nodeType === 3) {
-              el.childNodes[0].nodeValue = el.getAttribute('data-i18n-text-orig');
-            } else if (el.childNodes.length === 0) {
-              el.textContent = el.getAttribute('data-i18n-text-orig');
-            }
-          } catch (eR) {}
-        });
-        return;
-      }
-
-      var root = document.body;
-      if (!root || !document.createTreeWalker) return;
-      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-        acceptNode: function(node){
-          if (!node || node.nodeValue == null) return NodeFilter.FILTER_REJECT;
-          if (!norm(node.nodeValue)) return NodeFilter.FILTER_REJECT;
-          var p = node.parentElement;
-          if (!p) return NodeFilter.FILTER_REJECT;
-          var tag = (p.tagName || '').toUpperCase();
-          if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'CODE' || tag === 'PRE') return NodeFilter.FILTER_REJECT;
-          if (p.isContentEditable) return NodeFilter.FILTER_REJECT;
-          if (p.closest && (p.closest('[data-no-i18n]') || p.closest('script') || p.closest('style'))) return NodeFilter.FILTER_REJECT;
-          // leave pure data-i18n single-text elements to the attribute path (already applied)
-          if (p.hasAttribute && p.hasAttribute('data-i18n') && p.childNodes.length === 1) return NodeFilter.FILTER_REJECT;
-          // only touch nodes that still contain CJK (source language)
-          if (!/[\u4e00-\u9fff]/.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
-          return NodeFilter.FILTER_ACCEPT;
+      // 2) Text-node walker — debounced to avoid repeated full-document scans
+      scheduleI18nWalk(function(){
+        var lang2 = state.lang || 'zh-TW';
+        if (lang2 === 'zh-TW' || lang2 === 'zh-Hant') {
+          document.querySelectorAll('[data-i18n-text-orig]').forEach(function(el){
+            try {
+              if (el.childNodes.length === 1 && el.childNodes[0].nodeType === 3) {
+                el.childNodes[0].nodeValue = el.getAttribute('data-i18n-text-orig');
+              } else if (el.childNodes.length === 0) {
+                el.textContent = el.getAttribute('data-i18n-text-orig');
+              }
+            } catch (eR) {}
+          });
+          return;
         }
-      });
-
-      var batch = [];
-      while (walker.nextNode()) batch.push(walker.currentNode);
-      batch.forEach(function(node){
-        try {
-          var raw = node.nodeValue;
-          var n = norm(raw);
-          if (!n) return;
-          var tr = (typeof L === 'function') ? L(n) : n;
-          if (!tr || tr === n) {
-            // try original raw
-            tr = (typeof L === 'function') ? L(raw) : raw;
+        var root = document.body;
+        if (!root || !document.createTreeWalker) return;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode: function(node){
+            if (!node || node.nodeValue == null) return NodeFilter.FILTER_REJECT;
+            if (!String(node.nodeValue).replace(/\s+/g, ' ').trim()) return NodeFilter.FILTER_REJECT;
+            var p = node.parentElement;
+            if (!p) return NodeFilter.FILTER_REJECT;
+            var tag = (p.tagName || '').toUpperCase();
+            if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'CODE' || tag === 'PRE') return NodeFilter.FILTER_REJECT;
+            if (p.isContentEditable) return NodeFilter.FILTER_REJECT;
+            if (p.closest && (p.closest('[data-no-i18n]') || p.closest('script') || p.closest('style'))) return NodeFilter.FILTER_REJECT;
+            if (p.hasAttribute && p.hasAttribute('data-i18n') && p.childNodes.length === 1) return NodeFilter.FILTER_REJECT;
+            if (!/[\u4e00-\u9fff]/.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
           }
-          if (!tr || tr === n || tr === raw) return; // no translation hit
-          var p = node.parentElement;
-          if (p && !p.getAttribute('data-i18n-text-orig')) {
-            p.setAttribute('data-i18n-text-orig', raw);
-          }
-          // preserve leading/trailing whitespace of the original text node
-          var lead = (raw.match(/^\s*/) || [''])[0];
-          var trail = (raw.match(/\s*$/) || [''])[0];
-          node.nodeValue = lead + tr + trail;
-        } catch (eN) {}
+        });
+        var batch = [];
+        while (walker.nextNode()) batch.push(walker.currentNode);
+        batch.forEach(function(node){
+          try {
+            var raw = node.nodeValue;
+            var n = String(raw == null ? '' : raw).replace(/\s+/g, ' ').trim();
+            if (!n) return;
+            var tr = (typeof L === 'function') ? L(n) : n;
+            if (!tr || tr === n) {
+              tr = (typeof L === 'function') ? L(raw) : raw;
+            }
+            if (!tr || tr === n || tr === raw) return;
+            var p = node.parentElement;
+            if (p && !p.getAttribute('data-i18n-text-orig')) {
+              p.setAttribute('data-i18n-text-orig', raw);
+            }
+            var lead = (raw.match(/^\s*/) || [''])[0];
+            var trail = (raw.match(/\s*$/) || [''])[0];
+            node.nodeValue = lead + tr + trail;
+          } catch (eN) {}
+        });
       });
     })();
   } catch (eWalk) { console.error('applyI18n walk', eWalk); }
@@ -5079,23 +5091,20 @@ function applyI18n(){
 
 
 
-function setLang(lang){
+function applyLangNow(lang){
   if (!I18N[lang]) {
-    // allow lang packs that register after bootstrap (e.g. ko)
     if (window.I18N_DICT && window.I18N_DICT[lang]) {
       I18N[lang] = Object.assign({}, window.I18N_DICT[lang]);
     } else if (window.I18N && window.I18N[lang]) {
       I18N[lang] = window.I18N[lang];
-    } else {
-      return;
     }
   }
   state.lang = lang;
   saveState();
+  try { localStorage.setItem('pp_lang', lang); } catch (e0) {}
   // Re-render dynamic data, then apply static i18n
   renderTab(state.activeTab || 'guide');
   applyI18n();
-  // Force privacy button label to match current language (never leave English on zh-TW UI)
   try {
     const c = typeof getPrivacyCopy === 'function' ? getPrivacyCopy() : null;
     const topBtn = document.getElementById('privacyBtn');
@@ -5105,7 +5114,38 @@ function setLang(lang){
       if (pcm && !pcm.hidden) fillPrivacyConsentModal();
     }
   } catch (e) {}
-  toast(LANG_LABELS[lang] + (lang==='en'?' selected':' 已切換'));
+}
+
+function setLang(lang){
+  if (!lang) return;
+  var allowed = { 'zh-TW':1, 'zh-CN':1, 'en':1, 'ja':1, 'ko':1 };
+  if (!allowed[lang]) return;
+
+  function finish(){
+    applyLangNow(lang);
+    try {
+      toast((LANG_LABELS && LANG_LABELS[lang]) ? (LANG_LABELS[lang] + (lang==='en'?' selected':' 已切換')) : lang);
+    } catch (e2) {}
+  }
+
+  // zh-TW: no external pack required
+  if (lang === 'zh-TW') {
+    finish();
+    return;
+  }
+
+  // On-demand load pack once, then apply
+  if (typeof window.loadLangPack === 'function') {
+    window.loadLangPack(lang).then(function(){
+      finish();
+    }).catch(function(err){
+      console.warn('lang pack load failed', lang, err);
+      // still switch UI shell so labels/data-i18n keys can fall back
+      finish();
+    });
+  } else {
+    finish();
+  }
 }
 
 function setFontSize(val){
@@ -5181,7 +5221,7 @@ function loadState(){
 state = loadState();
 // Force Traditional Chinese as default; never auto-detect browser language
 (function(){
-  const allowed = { 'zh-TW':1, 'zh-CN':1, 'en':1, 'ja':1 };
+  const allowed = { 'zh-TW':1, 'zh-CN':1, 'en':1, 'ja':1, 'ko':1 };
   if (!state.lang || !allowed[state.lang]) state.lang = 'zh-TW';
   // On first visit (privacy not agreed yet), always start in zh-TW
   try {
@@ -5189,6 +5229,29 @@ state = loadState();
       state.lang = 'zh-TW';
     }
   } catch (e) { state.lang = 'zh-TW'; }
+  // Prefer pp_lang if present (explicit user choice)
+  try {
+    var pp = localStorage.getItem('pp_lang');
+    if (pp && allowed[pp] && localStorage.getItem('privacy_agreed') === 'true') state.lang = pp;
+  } catch (e2) {}
+})();
+// Deferred: if restored language needs a pack, load it after first paint
+(function(){
+  function bootLang(){
+    var lang = (state && state.lang) || 'zh-TW';
+    if (lang === 'zh-TW') return;
+    if (typeof window.loadLangPack === 'function') {
+      window.loadLangPack(lang).then(function(){
+        if (typeof applyLangNow === 'function') applyLangNow(lang);
+        else if (typeof applyI18n === 'function') applyI18n();
+      }).catch(function(){});
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function(){ setTimeout(bootLang, 0); });
+  } else {
+    setTimeout(bootLang, 0);
+  }
 })();
 if (!state.fontSize) state.fontSize = 100;
 if (!Array.isArray(state.custom)) state.custom = [];
@@ -7003,7 +7066,7 @@ function photoSlot(slot, label, hint){
   const data = (state.photos && state.photos[slot]) || '';
   return '<div class="photo-slot-wrap">' +
     '<button class="photo-slot' + (photoTarget === slot ? ' active' : '') + '" type="button" data-photo-select="' + slot + '" aria-label="選取' + esc(label) + '圖片框">' +
-      (data ? '<img src="' + esc(data) + '" alt="' + esc(label) + '">' : '<span class="ph-empty"><span class="cam">📷</span><b>點此放入你的圖片</b><small>' + esc(hint || '上傳或按 Ctrl+V 貼上') + '</small></span>') +
+      (data ? '<img loading="lazy" decoding="async" src="' + esc(data) + '" alt="' + esc(label) + '">' : '<span class="ph-empty"><span class="cam">📷</span><b>點此放入你的圖片</b><small>' + esc(hint || '上傳或按 Ctrl+V 貼上') + '</small></span>') +
       '<span class="ph-label">' + esc(label) + '</span>' +
     '</button>' +
     '<div class="photo-tools"><button type="button" data-pick-photo="' + slot + '">＋ 上傳圖片</button>' +
@@ -7093,7 +7156,7 @@ function guideEscapeHTML(){
     '<article class="card" data-pg="' + i + '">' +
       '<h3>' + esc(g.title) + '</h3>' +
       '<div class="desc">' + esc(g.body) + '</div>' +
-      (g.image ? '<div style="margin-top:8px"><img src="' + esc(g.image) + '" alt="" style="max-width:100%;border-radius:12px"></div>' : '') +
+      (g.image ? '<div style="margin-top:8px"><img loading="lazy" decoding="async" src="' + esc(g.image) + '" alt="" style="max-width:100%;border-radius:12px"></div>' : '') +
       '<div class="card-actions"><button class="mini-btn danger" type="button" data-del-pg="' + i + '">' + L('刪除') + '</button></div>' +
     '</article>'
   ).join('');
@@ -7111,7 +7174,7 @@ function guideEscapeHTML(){
           '<div class="crab-step"><span class="n">4</span><b>' + L('注意事項') + '</b><p>' + L('⚠ 仍可能因距離或驚動失敗；雨天／夜間出沒種類不同，以圖鑑為準。') + '</p></div>' +
         '</div>' +
         '<div class="guide-crab-img" style="margin-top:12px">' +
-          '<img src="./01.png" alt="拍照抓蟹海洋生物逃課攻略" class="guide-full-img" data-lightbox="1" data-fallback="./01.jpg" />' +
+          '<img loading="lazy" decoding="async" src="./01.png" alt="拍照抓蟹海洋生物逃課攻略" class="guide-full-img" data-lightbox="1" data-fallback="./01.jpg" />' +
         '</div>' +
       '</article>' +
       '<div class="section-head" style="margin-top:18px"><h2>📝 ' + L('我的個人逃課攻略') + '</h2><p>' + L('點下方按鈕新增文字攻略（僅存在本機瀏覽器）。') + '</p></div>' +
@@ -7154,6 +7217,8 @@ function renderGuide(){
           '<li><b>' + L('對 NPC 做動作有專屬彩蛋') + '</b>：' + L('在友鄰旁邊使用「躺下」動作或揮舞「捕蟲網」，每個 NPC 都會觸發截然不同的驚訝或吐槽台詞；深夜任務欄出現休息提醒後跟 NPC 對話，還會有深夜限定台詞。') + '</li>' +
           '<li><b>' + L('堆雪人隱藏互動（冬天限定）') + '</b>：' + L('地上滾出的小雪球按 R 可以輕輕放下，把 2 個大雪球推在一起就能組合成雪人。') + '</li>' +
           '<li><b>' + L('區域植物負載上限與蘑菇機制') + '</b>：' + L('地圖同一個區塊擺太多植物會有負載上限；種樹時要注意保留周圍空地，否則樹下無法自然生成蘑菇。') + '</li>' +
+          '<li>' + L('種果王記得要把合成作物澆水喔，否則果王不會出現。') + '</li>' +
+          '<li>' + L('高階顏色的花如要雜交不要採摘，否則品質會下降，甚至退化成普通顏色。') + '</li>' +
         '</ul>' +
       '</div>' +
       '<div class="knowledge-card hot">' +
@@ -12329,11 +12394,72 @@ window.addEventListener('load', function(){
 </script>
 
 
-<script src="lang-zh-TW.js"></script>
-<script src="lang-zh-CN.js"></script>
-<script src="lang-en.js"></script>
-<script src="lang-ja.js"></script>
-<script src="lang-ko.js"></script>
+<!-- Language packs: on-demand only (see loadLangPack). zh-TW uses inline I18N defaults. -->
+<script>
+(function(){
+  var LANG_FILES = {
+    'zh-CN': 'lang-zh-CN.js',
+    'en': 'lang-en.js',
+    'ja': 'lang-ja.js',
+    'ko': 'lang-ko.js',
+    'zh-TW': 'lang-zh-TW.js'
+  };
+  var loading = {};
+  var loaded = { 'zh-TW': true }; // default UI is Traditional Chinese (inline)
+
+  window.__langPackLoaded = loaded;
+
+  window.loadLangPack = function(lang){
+    return new Promise(function(resolve, reject){
+      try {
+        if (!lang || lang === 'zh-TW' || lang === 'zh-Hant') {
+          loaded['zh-TW'] = true;
+          resolve('zh-TW');
+          return;
+        }
+        if (loaded[lang]) { resolve(lang); return; }
+        // Already present from a previous inject
+        if (window.I18N_DICT && window.I18N_DICT[lang] && Object.keys(window.I18N_DICT[lang]).length > 10) {
+          loaded[lang] = true;
+          if (typeof I18N !== 'undefined') {
+            I18N[lang] = Object.assign(I18N[lang] || {}, window.I18N_DICT[lang]);
+          }
+          resolve(lang);
+          return;
+        }
+        if (loading[lang]) {
+          loading[lang].then(resolve, reject);
+          return;
+        }
+        var src = LANG_FILES[lang];
+        if (!src) { resolve(lang); return; }
+        loading[lang] = new Promise(function(res, rej){
+          var s = document.createElement('script');
+          s.src = src;
+          s.async = true;
+          s.onload = function(){
+            loaded[lang] = true;
+            try {
+              if (typeof I18N !== 'undefined' && window.I18N_DICT && window.I18N_DICT[lang]) {
+                I18N[lang] = Object.assign(I18N[lang] || {}, window.I18N_DICT[lang]);
+              } else if (typeof I18N !== 'undefined' && window.I18N && window.I18N[lang]) {
+                I18N[lang] = window.I18N[lang];
+              }
+            } catch (e1) {}
+            res(lang);
+          };
+          s.onerror = function(){
+            delete loading[lang];
+            rej(new Error('Failed to load ' + src));
+          };
+          document.head.appendChild(s);
+        });
+        loading[lang].then(resolve, reject);
+      } catch (e) { reject(e); }
+    });
+  };
+})();
+</script>
 </body>
 
 </html>
