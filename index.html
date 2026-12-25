@@ -4706,30 +4706,79 @@ function L(text){
   var s = String(text);
   try {
     var lang = (typeof state !== 'undefined' && state.lang) ? state.lang : 'zh-TW';
-    if (lang === 'zh-TW') return s;
+    if (lang === 'zh-TW' || lang === 'zh-Hant') return s;
+
+    function norm(x){
+      return String(x == null ? '' : x).replace(/\s+/g, ' ').trim();
+    }
+    var n = norm(s);
+
     var tgt = (window.I18N && window.I18N[lang]) || (window.I18N_DICT && window.I18N_DICT[lang]) || {};
-    // direct key: phrase stored as key in target dict
+    var rev = (window.I18N_REVERSE && window.I18N_REVERSE[lang]) || {};
+
+    // 1) exact / normalized direct lookup
     if (tgt[s]) return tgt[s];
+    if (tgt[n]) return tgt[n];
+    if (rev[s]) return rev[s];
+    if (rev[n]) return rev[n];
     if (tgt['kind.' + s]) return tgt['kind.' + s];
-    // dotted key via t()
+
+    // 2) dotted key via t()
     if (typeof t === 'function' && s.indexOf('.') > 0) {
       var byKey = t(s);
       if (byKey && byKey !== s) return byKey;
     }
-    if (window.I18N_REVERSE && window.I18N_REVERSE[lang] && window.I18N_REVERSE[lang][s]) {
-      return window.I18N_REVERSE[lang][s];
-    }
     if (typeof LABEL_I18N !== 'undefined' && LABEL_I18N[lang] && LABEL_I18N[lang][s]) {
       return LABEL_I18N[lang][s];
     }
+    // reverse from zh-TW semantic keys
     var tw = (window.I18N && window.I18N['zh-TW']) || (window.I18N_DICT && window.I18N_DICT['zh-TW']) || {};
     for (var k in tw) {
-      if (tw[k] === s && tgt[k]) return tgt[k];
+      if (!Object.prototype.hasOwnProperty.call(tw, k)) continue;
+      if (norm(tw[k]) === n && tgt[k]) return tgt[k];
+    }
+    // normalized scan of reverse map keys (capped)
+    try {
+      var keys = Object.keys(rev);
+      for (var i = 0; i < keys.length; i++) {
+        if (norm(keys[i]) === n) return rev[keys[i]];
+      }
+    } catch (e1) {}
+
+    // 3) Dynamic number / status templates (English)
+    if (lang === 'en') {
+      var out = n;
+      var replaced = false;
+      // "剩 7 天" / "剩7天"
+      out = out.replace(/剩\s*(\d+)\s*天/g, function(_, d){ replaced = true; return d + 'd left'; });
+      // "已領取 3 組" / "已領取3組"
+      out = out.replace(/已領取\s*(\d+)\s*組/g, function(_, d){ replaced = true; return 'Claimed ' + d; });
+      // "18 組" standing alone or after region
+      out = out.replace(/(\d+)\s*組/g, function(_, d){ replaced = true; return d + ' codes'; });
+      // Label fragments
+      var labelMap = [
+        [/最後核對\s*[:：]/g, 'Last checked: '],
+        [/期限未公布/g, 'Expiration TBA'],
+        [/已過期/g, 'Expired'],
+        [/標記已領取/g, 'Mark Claimed'],
+        [/已領取/g, 'Claimed'],
+        [/一鍵複製/g, 'Copy'],
+        [/期限\s*[:：]?/g, 'Expires '],
+        [/來源\s*[:：]?/g, 'Source '],
+        [/(^|\s)新(\s|$)/g, '$1New$2']
+      ];
+      for (var j = 0; j < labelMap.length; j++) {
+        var before = out;
+        out = out.replace(labelMap[j][0], labelMap[j][1]);
+        if (out !== before) replaced = true;
+      }
+      if (replaced) return out;
     }
   } catch (e) {}
   return s;
 }
 window.L = L;
+
 window.LABEL_I18N = LABEL_I18N;
 
 
@@ -4826,7 +4875,95 @@ function applyI18n(){
     // Note: setLang already calls renderTab before applyI18n; avoid recursive re-entry here.
     // Chips use L() at render time, so a single renderTab in setLang is enough.
 
-  } catch (e) { console.error('applyI18n extra', e); }
+  
+  // --- Enhanced i18n: placeholders + whitespace-normalized text walk + number templates ---
+  try {
+    (function(){
+      var lang = state.lang || 'zh-TW';
+      function norm(x){ return String(x == null ? '' : x).replace(/\s+/g, ' ').trim(); }
+
+      // 1) All input/textarea placeholders
+      document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(function(el){
+        try {
+          if (!el.dataset.phOrig) el.dataset.phOrig = el.getAttribute('placeholder') || '';
+          var orig = el.dataset.phOrig;
+          if (lang === 'zh-TW' || lang === 'zh-Hant') {
+            el.setAttribute('placeholder', orig);
+          } else {
+            var tr = (typeof L === 'function') ? L(orig) : orig;
+            // also try data-i18n-placeholder key
+            var pk = el.getAttribute('data-i18n-placeholder');
+            if (pk && typeof t === 'function') {
+              var tv = t(pk);
+              if (tv && tv !== pk) tr = tv;
+            }
+            el.setAttribute('placeholder', tr);
+          }
+        } catch (ePh) {}
+      });
+
+      // 2) Text-node walker (skip script/style/code; skip nodes already handled by data-i18n)
+      if (lang === 'zh-TW' || lang === 'zh-Hant') {
+        // restore any previously rewritten text nodes
+        document.querySelectorAll('[data-i18n-text-orig]').forEach(function(el){
+          try {
+            if (el.childNodes.length === 1 && el.childNodes[0].nodeType === 3) {
+              el.childNodes[0].nodeValue = el.getAttribute('data-i18n-text-orig');
+            } else if (el.childNodes.length === 0) {
+              el.textContent = el.getAttribute('data-i18n-text-orig');
+            }
+          } catch (eR) {}
+        });
+        return;
+      }
+
+      var root = document.body;
+      if (!root || !document.createTreeWalker) return;
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode: function(node){
+          if (!node || node.nodeValue == null) return NodeFilter.FILTER_REJECT;
+          if (!norm(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+          var p = node.parentElement;
+          if (!p) return NodeFilter.FILTER_REJECT;
+          var tag = (p.tagName || '').toUpperCase();
+          if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'CODE' || tag === 'PRE') return NodeFilter.FILTER_REJECT;
+          if (p.isContentEditable) return NodeFilter.FILTER_REJECT;
+          if (p.closest && (p.closest('[data-no-i18n]') || p.closest('script') || p.closest('style'))) return NodeFilter.FILTER_REJECT;
+          // leave pure data-i18n single-text elements to the attribute path (already applied)
+          if (p.hasAttribute && p.hasAttribute('data-i18n') && p.childNodes.length === 1) return NodeFilter.FILTER_REJECT;
+          // only touch nodes that still contain CJK (source language)
+          if (!/[\u4e00-\u9fff]/.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+
+      var batch = [];
+      while (walker.nextNode()) batch.push(walker.currentNode);
+      batch.forEach(function(node){
+        try {
+          var raw = node.nodeValue;
+          var n = norm(raw);
+          if (!n) return;
+          var tr = (typeof L === 'function') ? L(n) : n;
+          if (!tr || tr === n) {
+            // try original raw
+            tr = (typeof L === 'function') ? L(raw) : raw;
+          }
+          if (!tr || tr === n || tr === raw) return; // no translation hit
+          var p = node.parentElement;
+          if (p && !p.getAttribute('data-i18n-text-orig')) {
+            p.setAttribute('data-i18n-text-orig', raw);
+          }
+          // preserve leading/trailing whitespace of the original text node
+          var lead = (raw.match(/^\s*/) || [''])[0];
+          var trail = (raw.match(/\s*$/) || [''])[0];
+          node.nodeValue = lead + tr + trail;
+        } catch (eN) {}
+      });
+    })();
+  } catch (eWalk) { console.error('applyI18n walk', eWalk); }
+
+} catch (e) { console.error('applyI18n extra', e); }
 }
 
 
@@ -6962,12 +7099,21 @@ function parseDate(str){
 }
 function expiryLabel(str){
   const d = parseDate(str);
-  if (!d) return '期限未公布';
+  if (!d) return (typeof L==='function'?L('期限未公布'):'期限未公布');
   const now = new Date();
   const diff = d.getTime() - now.getTime();
-  if (diff <= 0) return '已過期';
+  if (diff <= 0) return (typeof L==='function'?L('已過期'):'已過期');
   const days = Math.ceil(diff / 86400000);
-  return str.replace(/\s*前\s*$/, '') + ' 前（剩 ' + days + ' 天）';
+  // Keep Chinese source shape for pattern L() / walker: "日期 前（剩 N 天）"
+  var base = str.replace(/\s*前\s*$/, '');
+  var zh = base + ' 前（剩 ' + days + ' 天）';
+  if (typeof L === 'function' && (state.lang||'zh-TW') !== 'zh-TW') {
+    // Prefer pattern: try full string then fall back to "Xd left"
+    var tr = L(zh);
+    if (tr && tr !== zh) return tr;
+    return base + ' (' + days + 'd left)';
+  }
+  return zh;
 }
 function renderCodes(){
   if (!VIEW.codes) VIEW.codes = { server: 'intl' };
@@ -7003,12 +7149,12 @@ function renderCodes(){
     // Dynamic last-check time from document.lastModified (HKT), same as hero banner
     var lastCheck = (typeof formatFileModifiedHKT === 'function' ? formatFileModifiedHKT() : '') || '';
     var lastCheckHtml = lastCheck
-      ? ('最後核對：<span class="redeem-last-updated">' + lastCheck + '</span>。')
-      : ('最後核對：<span class="redeem-last-updated"></span>');
+      ? (L('最後核對：') + '<span class="redeem-last-updated">' + lastCheck + '</span>.')
+      : (L('最後核對：') + '<span class="redeem-last-updated"></span>');
     if (isCN){
-      sumEl.innerHTML = '🇨🇳 國服兌換碼 <b>' + (DB.codesCN || []).length + '</b> 組（已標記 <b>' + claimedCN + '</b>）。國際服序號與此不通用。' + lastCheckHtml;
+      sumEl.innerHTML = L('🇨🇳 國服兌換碼') + ' <b>' + (DB.codesCN || []).length + '</b> ' + L('組') + '（' + L('已標記') + ' <b>' + claimedCN + '</b>）。' + L('國際服序號與此不通用。') + lastCheckHtml;
     } else {
-      sumEl.innerHTML = '🌍 國際服 / 台港澳服 <b>' + (DB.codes || []).length + '</b> 組、已領取 <b>' + claimedIntl + '</b> 組。' + lastCheckHtml;
+      sumEl.innerHTML = L('🌍 國際服 / 台港澳服') + ' <b>' + (DB.codes || []).length + '</b> ' + L('組') + '、' + L('已領取') + ' <b>' + claimedIntl + '</b> ' + L('組') + '。' + lastCheckHtml;
     }
   }
 
@@ -7018,8 +7164,8 @@ function renderCodes(){
     const cnList = (DB.codesCN || []).slice().map(function(c){
       const expRaw = c.expiry || '以公告為準';
       const expText = (typeof expiryLabel === 'function' && c.expiry) ? expiryLabel(c.expiry) : expRaw;
-      const isExpired = (expText === '已過期') || (String(expRaw).indexOf('已過期') >= 0) || (c.available === false);
-      const isUndated = !c.expiry || expText === '期限未公布' || expRaw === '以公告為準';
+      const isExpired = (expText === '已過期' || expText === 'Expired' || (typeof L==='function' && expText === L('已過期'))) || (String(expRaw).indexOf('已過期') >= 0) || (c.available === false);
+      const isUndated = !c.expiry || expText === '期限未公布' || expText === 'Expiration TBA' || (typeof L==='function' && expText === L('期限未公布')) || expRaw === '以公告為準';
       return Object.assign({}, c, { _expText: expText, _isExpired: isExpired, _isUndated: isUndated });
     }).sort(function(a, b){
       function rank(x){
@@ -7039,7 +7185,7 @@ function renderCodes(){
       const note = String(c.note || '國服專用，以遊戲內郵件為準。').replace(/TapTap|Bilibili|B站|米遊社|好遊快爆|微博|4399/gi, '官方／社群');
       const redeemUrl = 'https://hoyoverse.com?code=' + encodeURIComponent(c.code);
       const codeLink = '<a href="' + redeemUrl + '" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:2px">' + esc(c.code) + '</a>';
-      const newBadge = (!c._isExpired && c.isNew) ? '<span class="code-new-badge">🍑 新</span>' : '';
+      const newBadge = (!c._isExpired && c.isNew) ? ('<span class="code-new-badge">🍑 ' + L('新') + '</span>') : '';
       const expHtml = c._isExpired
         ? '<b style="color:#dc2626;font-weight:700">已過期</b>'
         : '<b>' + esc(c._expText || c.expiry || '以公告為準') + '</b>';
@@ -7052,10 +7198,10 @@ function renderCodes(){
         newBadge +
         '<h3>🇨🇳 ' + codeLink + '</h3>' +
         '<div class="desc">' + esc(note) + '</div>' +
-        '<div class="kv"><span>期限</span>' + expHtml + '</div>' +
+        '<div class="kv"><span>' + L('期限') + '</span>' + expHtml + '</div>' +
         '<div class="card-actions">' +
           '<button class="mini-btn" type="button" data-copy-code="' + esc(c.id) + '">📋 一鍵複製</button>' +
-          '<button class="mini-btn" type="button" data-claim-code="' + esc(c.id) + '">' + (isClaimed ? '✓ 已領取' : '標記已領取') + '</button>' +
+          '<button class="mini-btn" type="button" data-claim-code="' + esc(c.id) + '">' + (isClaimed ? L('✓ 已領取') : L('標記已領取')) + '</button>' +
         '</div></article>';
     }).join('') || emptyBox('目前沒有國服碼。');
   }
@@ -7086,7 +7232,7 @@ function renderCodes(){
       const isClaimed = !!state.codes[c.id];
       const redeemUrl = 'https://hoyoverse.com?code=' + encodeURIComponent(c.code);
       const codeLink = '<a href="' + redeemUrl + '" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:2px">' + esc(c.code) + '</a>';
-      const newBadge = (!c._isExpired && c.isNew) ? '<span class="code-new-badge">🍑 新</span>' : '';
+      const newBadge = (!c._isExpired && c.isNew) ? ('<span class="code-new-badge">🍑 ' + L('新') + '</span>') : '';
       const expHtml = c._isExpired
         ? '<b style="color:#dc2626;font-weight:700">已過期</b>'
         : '<b>' + esc(c._expText) + '</b>';
@@ -7098,13 +7244,13 @@ function renderCodes(){
         newBadge +
         '<h3>🎟️ ' + codeLink + '</h3>' +
         (c.rewards && c.rewards.length
-          ? '<div class="tags" style="margin-top:6px">' + c.rewards.map(r => tag((r.icon || '🎁') + ' ' + r.name + ' ×' + r.qty, 'gold')).join('') + '</div>'
-          : '<div class="desc">' + esc(c.note || '兌換後在遊戲內郵件箱領取獎勵。') + '</div>') +
-        '<div class="kv" style="margin-top:7px"><span>期限</span>' + expHtml + '</div>' +
-        '<div class="kv"><span>來源</span><b>' + esc(c.source || '玩家整理') + '</b></div>' +
+          ? '<div class="tags" style="margin-top:6px">' + c.rewards.map(r => tag((r.icon || '🎁') + ' ' + L(String(r.name||'')) + ' ×' + r.qty, 'gold')).join('') + '</div>'
+          : '<div class="desc">' + esc(L(c.note || '兌換後在遊戲內郵件箱領取獎勵。')) + '</div>') +
+        '<div class="kv" style="margin-top:7px"><span>' + L('期限') + '</span>' + expHtml + '</div>' +
+        '<div class="kv"><span>' + L('來源') + '</span><b>' + esc(L(c.source || '玩家整理')) + '</b></div>' +
         '<div class="card-actions">' +
           '<button class="mini-btn" type="button" data-copy-code="' + esc(c.id) + '">📋 一鍵複製</button>' +
-          '<button class="mini-btn" type="button" data-claim-code="' + esc(c.id) + '">' + (isClaimed ? '✅ 已領取' : '標記已領取') + '</button>' +
+          '<button class="mini-btn" type="button" data-claim-code="' + esc(c.id) + '">' + (isClaimed ? L('✅ 已領取') : L('標記已領取')) + '</button>' +
           (c.custom ? '<button class="mini-btn danger" type="button" data-del-custom="' + esc(c.id) + '">刪除</button>' : '') +
         '</div></article>';
     }).join('');
@@ -7857,35 +8003,35 @@ function jumpCategoryTerm(term){
 
 
 function giftCard(n){
-  const line = (label, arr, cls) => '<div class="gift-line"><span class="lab">' + label + '</span>' + (arr && arr.length ? arr.map(x => wikiTag(x, cls)).join('') : '<span class="tag">尚無資料</span>') + '</div>';
+  const line = (label, arr, cls) => '<div class="gift-line"><span class="lab">' + label + '</span>' + (arr && arr.length ? arr.map(x => wikiTag(x, cls)).join('') : '<span class="tag">' + L('尚無資料') + '</span>') + '</div>';
   const hg = HOST_GUIDE[n.name];
   const hostBlock = hg
     ? ('<div class="host-guide"><div class="hg-title">' + (typeof t==='function'?t('ui.hostGuideTitle'):'🍽️ 作客宴請指南') + '</div>' +
-       '<div class="hg-row"><b class="hg-ok">🍽️ 作客推薦：</b>' + linkifyHost(hg.ok) + '</div>' +
-       '<div class="hg-row"><b class="hg-no">🚫 作客避雷：</b>' + linkifyHost(hg.no) + '</div></div>')
+       '<div class="hg-row"><b class="hg-ok">' + L('🍽️ 作客推薦：') + '</b>' + linkifyHost(hg.ok) + '</div>' +
+       '<div class="hg-row"><b class="hg-no">' + L('🚫 作客避雷：') + '</b>' + linkifyHost(hg.no) + '</div></div>')
     : '';
   const specialTip = n.special
     ? ('<div class="npc-encounter-tip">💡 ' + esc(n.special) + '</div>')
     : '';
   const skillTags = (n.skillOk || n.skillNo)
     ? ('<span class="npc-skill-tags">' +
-        (n.skillOk ? '<span class="npc-skill-tag ok">擅長：' + esc(n.skillOk) + '</span>' : '') +
-        (n.skillNo ? '<span class="npc-skill-tag no">不擅長：' + esc(n.skillNo) + '</span>' : '') +
+        (n.skillOk ? '<span class="npc-skill-tag ok">' + L('擅長：') + esc(n.skillOk) + '</span>' : '') +
+        (n.skillNo ? '<span class="npc-skill-tag no">' + L('不擅長：') + esc(n.skillNo) + '</span>' : '') +
       '</span>')
     : '';
   const roleBlock = (n.homeRole || n.travelRole)
     ? ('<div class="npc-role-block">' +
-        (n.homeRole ? '<div><b>🏠 自家星球：</b>' + esc(n.homeRole) + '</div>' : '') +
-        (n.travelRole ? '<div><b>🌊 星海旅行（同行）：</b>' + esc(n.travelRole) + '</div>' : '') +
+        (n.homeRole ? '<div><b>' + L('🏠 自家星球：') + '</b>' + esc(n.homeRole) + '</div>' : '') +
+        (n.travelRole ? '<div><b>' + L('🌊 星海旅行（同行）：') + '</b>' + esc(n.travelRole) + '</div>' : '') +
       '</div>')
     : '';
   return '<article class="card npc-card" data-id="' + esc(n.id) + '" data-skill-ok="' + esc(n.skillOk || '') + '" data-skill-no="' + esc(n.skillNo || '') + '">' +
-    '<div class="npc-head"><span class="npc-avatar-big">' + n.emoji + '</span><div><h3>' + esc(n.name) + (n.job ? ' <small style="font-weight:700;color:var(--muted)">｜' + esc(n.job) + '</small>' : '') + '</h3>' + specialTip +
-    '<div class="birthday" style="display:flex;align-items:center;flex-wrap:wrap;gap:6px">🎂 ' + esc(n.birthday) + skillTags + '</div></div></div>' +
-    line('❤️ 喜愛 300%', n.loves, 'gold') +
-    line('💛 好感 200%', n.likes, '') +
-    line('😡 反感（退回）', n.hates, 'red') +
-    '<div class="npc-note"><b>🎁 平常送：</b>' + linkifyHost(n.normal) + '</div>' +
+    '<div class="npc-head"><span class="npc-avatar-big">' + n.emoji + '</span><div><h3>' + esc(L(String(n.name||''))) + (n.job ? ' <small style="font-weight:700;color:var(--muted)">｜' + esc(L(String(n.job||''))) + '</small>' : '') + '</h3>' + specialTip +
+    '<div class="birthday" style="display:flex;align-items:center;flex-wrap:wrap;gap:6px">🎂 ' + esc(L(String(n.birthday||''))) + skillTags + '</div></div></div>' +
+    line(L('❤️ 喜愛 300%'), n.loves, 'gold') +
+    line(L('💛 好感 200%'), n.likes, '') +
+    line(L('😡 反感（退回）'), n.hates, 'red') +
+    '<div class="npc-note"><b>' + L('🎁 平常送：') + '</b>' + linkifyHost(n.normal) + '</div>' +
     roleBlock +
     '<div class="desc">💡 ' + linkifyHost(n.quote || n.desc || '') + '</div>' +
     hostBlock +
@@ -7989,7 +8135,7 @@ function renderGifts(){
   document.querySelectorAll('[data-npc-skill]').forEach(function(b){
     b.classList.toggle('active', (b.getAttribute('data-npc-skill') || '') === skill);
   });
-  $('#giftGrid').innerHTML = list.map(giftCard).join('') || emptyBox('沒有符合的友鄰。');
+  $('#giftGrid').innerHTML = list.map(giftCard).join('') || emptyBox(L('沒有符合的友鄰。'));
   if (typeof renderHostBanquetGuide === 'function') renderHostBanquetGuide();
   if (typeof renderReverse === 'function') renderReverse();
 }
@@ -8657,7 +8803,7 @@ function furnitureCard(f){
     '<div class="kv" style="margin-top:7px"><span>材質</span><b>' + esc(matLabel) + '</b></div>' +
     '<div class="kv"><span>顏色</span><b>' + dots + ' ' + esc(colorLabel) + '</b></div>' +
     '<div class="kv"><span>佔地</span><b>' + esc(f.size || '待補充') + '</b></div>' +
-    '<div class="kv"><span>來源</span><b>' + esc(src) + '</b></div>' +
+    '<div class="kv"><span>' + L('來源') + '</span><b>' + esc(src) + '</b></div>' +
     '<div class="kv"><span>製作材料</span><b>' + (isDiy ? matsHtml : '無（非製作取得）') + '</b></div>' +
     (f.desc ? '<div class="desc">' + esc(f.desc) + '</div>' : '') +
     (isDiy ? '<div class="card-actions"><button class="mini-btn" type="button" data-add-cart="' + esc(f.id) + '">＋ 加入計算</button></div>' : '') +
@@ -8781,7 +8927,7 @@ function renderOutfits(){
       '</div>' +
       '<div class="tags" style="margin-top:6px">' + qualityTag(o.quality) + tag(o.source || '待補充') + tag(o.color || '待補充') + tag(o.style || o.setStyle || '待補充') + '</div>' +
       '<div class="kv" style="margin-top:6px"><span>品質</span><b>' + esc(o.quality || '待補充') + '</b></div>' +
-      '<div class="kv"><span>來源</span><b>' + esc(o.source || '待補充') + '</b></div>' +
+      '<div class="kv"><span>' + L('來源') + '</span><b>' + esc(o.source || '待補充') + '</b></div>' +
       '<div class="kv"><span>顏色</span><b>' + esc(o.color || '待補充') + '</b></div>' +
       '<div class="kv"><span>風格</span><b>' + esc(o.style || o.setStyle || '待補充') + '</b></div>' +
       '<div class="kv"><span>所屬套裝</span><b>' + setLabel + (o.set && o.setPieces ? '（約 ' + o.setPieces + ' 件）' : '') + '</b></div>' +
