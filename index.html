@@ -1404,14 +1404,32 @@ details[open] > .collapse-sum::before{transform:rotate(90deg)}
   position:relative;
   overflow:visible !important;
 }
+/* New badge: flow in header row, never overlap title/status */
+.code-card-head{
+  display:flex !important;
+  flex-wrap:wrap !important;
+  align-items:center !important;
+  gap:6px 8px !important;
+  margin-bottom:6px;
+  padding-right:0 !important;
+}
+.code-card-head h3{
+  margin:0 !important;
+  flex:1 1 auto;
+  min-width:0;
+  line-height:1.35;
+  word-break:break-word;
+}
 .code-new-badge{
-  position:absolute !important;
-  top:-12px !important;
-  right:-10px !important;
-  z-index:10 !important;
+  position:static !important;
+  top:auto !important;
+  right:auto !important;
+  z-index:1 !important;
   display:inline-flex !important;
   align-items:center;
   gap:3px;
+  flex:0 0 auto;
+  order:2;
   font-size:0.6875rem !important;
   font-weight:900 !important;
   color:#7c3aed !important;
@@ -1422,6 +1440,26 @@ details[open] > .collapse-sum::before{transform:rotate(90deg)}
   box-shadow:0 2px 6px rgba(0,0,0,0.12) !important;
   line-height:1.3;
   pointer-events:none;
+  white-space:nowrap;
+}
+.event-card h3,
+#eventGrid .card h3,
+#snowEventGrid .card h3{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  line-height:1.35;
+  word-break:break-word;
+}
+.event-card .sub,
+#eventGrid .card .sub,
+#snowEventGrid .card .sub{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  line-height:1.4;
 }
 [data-theme="dark"] .code-new-badge{
   background:#1e1136 !important;
@@ -6670,7 +6708,42 @@ function focusEntityRow(name, gridSel){
     setTimeout(() => aim.classList.remove('flash'), 1400);
   }
 }
+function resolveEntitySourceName(name){
+  // Map translated display text back to original Chinese data names
+  var raw = String(name || '').trim();
+  if (!raw) return raw;
+  try {
+    var lang = (typeof state !== 'undefined' && state.lang) ? state.lang : 'zh-TW';
+    if (lang === 'zh-TW' || lang === 'zh-Hant') return raw;
+    // If already matches a recipe/creature/ingredient Chinese name, keep it
+    var nm0 = (typeof normName === 'function') ? normName(raw) : raw.toLowerCase();
+    if ((DB.recipes || []).some(function(r){ return normName(r.name) === nm0; })) return raw;
+    if ((DB.creatures || []).some(function(c){ return normName(c.name) === nm0; })) return raw;
+    if ((DB.ingredients || []).some(function(i){ return normName(i.name) === nm0; })) return raw;
+    // Reverse lookup: English value → Chinese key in I18N_REVERSE / DICT
+    var rev = (window.I18N_REVERSE && window.I18N_REVERSE[lang]) || {};
+    // Direct reverse map may be Chinese→EN; invert scan for EN→Chinese
+    for (var k in rev) {
+      if (!Object.prototype.hasOwnProperty.call(rev, k)) continue;
+      if (String(rev[k]) === raw) return k;
+    }
+    var dict = (window.I18N_DICT && window.I18N_DICT[lang]) || (window.I18N && window.I18N[lang]) || {};
+    for (var k2 in dict) {
+      if (!Object.prototype.hasOwnProperty.call(dict, k2)) continue;
+      if (String(dict[k2]) === raw && /[\u4e00-\u9fff]/.test(k2)) return k2;
+    }
+    // Recipe alt names (name_en / name.en)
+    var hit = (DB.recipes || []).find(function(r){
+      var en = r.name_en || (r.name && r.name.en) || r.en || '';
+      return en && String(en).toLowerCase() === raw.toLowerCase();
+    });
+    if (hit) return (typeof hit.name === 'string') ? hit.name : (hit.name && hit.name['zh-TW']) || raw;
+  } catch (e) {}
+  return raw;
+}
 function jumpToEntity(name){
+  // Prefer original Chinese source name for data matching
+  name = resolveEntitySourceName(name);
   const nm = normName(name);
   if (!nm) return;
   if (isColorName(nm)) return;                    // 顏色膠囊不跳轉
@@ -6744,10 +6817,14 @@ function jumpToWikiName(name){ jumpToEntity(name); }
 
 function entityTag(text, cls){
   const nm = normName(text);
-  if (isColorName(nm)) return '<span class="tag ' + (cls || '') + '">' + esc(text) + '</span>';
+  const label = (typeof L === 'function') ? (L(String(text||'')) || text) : text;
+  if (isColorName(nm)) return '<span class="tag ' + (cls || '') + '">' + esc(label) + '</span>';
   const t = findEntityTarget(nm);
-  const tip = t ? ('點擊查看' + ({wiki:'百科',recipes:'食譜',ingredients:'食材',plants:'種植圖鑑',creatures:'生物圖鑑'}[t.tab] || '')) : '點擊查看條目';
-  return '<span class="tag wiki-tag ' + (cls || '') + '" data-entity-name="' + esc(text) + '" title="' + tip + '">' + esc(text) + '</span>';
+  const tipMap = {wiki:'百科',recipes:'食譜',ingredients:'食材',plants:'種植圖鑑',creatures:'生物圖鑑'};
+  const tipZh = t ? ('點擊查看' + (tipMap[t.tab] || '')) : '點擊查看條目';
+  const tip = (typeof L === 'function') ? (L(tipZh) || tipZh) : tipZh;
+  // data-entity-name keeps original Chinese for jumpToEntity resolution
+  return '<span class="tag wiki-tag ' + (cls || '') + '" data-entity-name="' + esc(text) + '" title="' + tip + '">' + esc(label) + '</span>';
 }
 function wikiTag(text, cls){ return entityTag(text, cls); }
 
@@ -7021,7 +7098,7 @@ function renderGuide(){
   const topicsEl = $('#guideTopics');
   if (topicsEl){
     topicsEl.innerHTML = GUIDE_TOPICS.map(t =>
-      '<button class="chip' + ((VIEW.guide.topic||'newbie') === t[0] ? ' active' : '') + '" type="button" data-guide-topic="' + t[0] + '">' + t[1] + '</button>'
+      '<button class="chip' + ((VIEW.guide.topic||'newbie') === t[0] ? ' active' : '') + '" type="button" data-guide-topic="' + t[0] + '">' + L(t[1]) + '</button>'
     ).join('');
   }
   let newbie = '';
@@ -7155,16 +7232,21 @@ function expiryLabel(str){
   const diff = d.getTime() - now.getTime();
   if (diff <= 0) return (typeof L==='function'?L('已過期'):'已過期');
   const days = Math.ceil(diff / 86400000);
-  // Keep Chinese source shape for pattern L() / walker: "日期 前（剩 N 天）"
-  var base = str.replace(/\s*前\s*$/, '');
-  var zh = base + ' 前（剩 ' + days + ' 天）';
-  if (typeof L === 'function' && (state.lang||'zh-TW') !== 'zh-TW') {
-    // Prefer pattern: try full string then fall back to "Xd left"
-    var tr = L(zh);
-    if (tr && tr !== zh) return tr;
+  var base = String(str || '').replace(/\s*前\s*$/, '').trim();
+  var lang = (typeof state !== 'undefined' && state.lang) ? state.lang : 'zh-TW';
+  if (lang === 'en') {
     return base + ' (' + days + 'd left)';
   }
-  return zh;
+  if (lang === 'ja') {
+    return base + '（残り' + days + '日）';
+  }
+  if (lang === 'ko') {
+    return base + ' (' + days + '일 남음)';
+  }
+  if (lang === 'zh-CN') {
+    return base + ' 前（剩 ' + days + ' 天）';
+  }
+  return base + ' 前（剩 ' + days + ' 天）';
 }
 function renderCodes(){
   if (!VIEW.codes) VIEW.codes = { server: 'intl' };
@@ -7238,16 +7320,15 @@ function renderCodes(){
       const codeLink = '<a href="' + redeemUrl + '" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:2px">' + esc(c.code) + '</a>';
       const newBadge = (!c._isExpired && c.isNew) ? ('<span class="code-new-badge">🍑 ' + L('新') + '</span>') : '';
       const expHtml = c._isExpired
-        ? '<b style="color:#dc2626;font-weight:700">已過期</b>'
-        : '<b>' + esc(c._expText || c.expiry || '以公告為準') + '</b>';
+        ? '<b style="color:#dc2626;font-weight:700">' + L('已過期') + '</b>'
+        : '<b>' + esc(L(String(c._expText || c.expiry || '以公告為準'))) + '</b>';
       const grayStyle = c._isExpired
         ? 'background:#e5e7eb;border-color:#9ca3af;box-shadow:none;'
         : '';
       const claimedStyle = isClaimed ? 'opacity:.72;' : '';
       const styleAttr = (claimedStyle || grayStyle) ? (' style="' + claimedStyle + grayStyle + '"') : '';
       return '<article class="card' + (c._isExpired ? ' code-expired' : '') + '" data-id="' + esc(c.id) + '"' + styleAttr + '>' +
-        newBadge +
-        '<h3>🇨🇳 ' + codeLink + '</h3>' +
+        '<div class="code-card-head">' + newBadge + '<h3>🇨🇳 ' + codeLink + '</h3></div>' +
         '<div class="desc">' + esc(note) + '</div>' +
         '<div class="kv"><span>' + L('期限') + '</span>' + expHtml + '</div>' +
         '<div class="card-actions">' +
@@ -7285,15 +7366,14 @@ function renderCodes(){
       const codeLink = '<a href="' + redeemUrl + '" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:2px">' + esc(c.code) + '</a>';
       const newBadge = (!c._isExpired && c.isNew) ? ('<span class="code-new-badge">🍑 ' + L('新') + '</span>') : '';
       const expHtml = c._isExpired
-        ? '<b style="color:#dc2626;font-weight:700">已過期</b>'
+        ? '<b style="color:#dc2626;font-weight:700">' + L('已過期') + '</b>'
         : '<b>' + esc(c._expText) + '</b>';
       const grayStyle = c._isExpired
         ? ';background:#e5e7eb;border-color:#9ca3af;box-shadow:none'
         : '';
       const claimedStyle = isClaimed ? ';opacity:.72' : '';
       return '<article class="card' + (c._isExpired ? ' code-expired' : '') + '" data-id="' + esc(c.id) + '" style="position:relative;overflow:visible' + claimedStyle + grayStyle + '">' +
-        newBadge +
-        '<h3>🎟️ ' + codeLink + '</h3>' +
+        '<div class="code-card-head">' + newBadge + '<h3>🎟️ ' + codeLink + '</h3></div>' +
         (c.rewards && c.rewards.length
           ? '<div class="tags" style="margin-top:6px">' + c.rewards.map(r => tag((r.icon || '🎁') + ' ' + L(String(r.name||'')) + ' ×' + r.qty, 'gold')).join('') + '</div>'
           : '<div class="desc">' + esc(L(c.note || '兌換後在遊戲內郵件箱領取獎勵。')) + '</div>') +
@@ -7393,12 +7473,12 @@ function renderEvents(){
       const cardsHtml = snowList.length
         ? '<div class="grid" style="margin-bottom:18px">' + snowList.map(function(e){
             return '<article class="card event-card" data-skip-decorate="1" data-id="' + esc(e.id) + '">' +
-              '<h3>' + esc(e.name) + '</h3>' +
-              '<div class="sub">' + esc(e.date || '') + ' · <span class="tag">' + esc(e.status || '奇季限定') + '</span></div>' +
-              '<div class="kv"><span>活動期間</span><b>' + esc(e.date || '待補充') + '</b></div>' +
-              '<div class="kv"><span>活動獎勵</span><b>' + esc(e.reward || '待補充') + '</b></div>' +
-              '<div class="kv"><span>參與／兌換方式</span><b>' + esc(e.how || e.desc || '待補充') + '</b></div>' +
-              '<div class="desc"><b>活動說明</b><br>' + esc(e.desc || '') + '</div>' +
+              '<h3>' + esc(L(String(e.name || ''))) + '</h3>' +
+              '<div class="sub">' + esc(L(String(e.date || ''))) + ' · <span class="tag">' + esc(L(e.status || '奇季限定')) + '</span></div>' +
+              '<div class="kv"><span>' + L('活動期間') + '</span><b>' + esc(L(String(e.date || '待補充'))) + '</b></div>' +
+              '<div class="kv"><span>' + L('活動獎勵') + '</span><b>' + esc(L(String(e.reward || '待補充'))) + '</b></div>' +
+              '<div class="kv"><span>' + L('參與／兌換方式') + '</span><b>' + esc(L(String(e.how || e.desc || '待補充'))) + '</b></div>' +
+              '<div class="desc"><b>' + L('活動說明') + '</b><br>' + esc(L(String(e.desc || ''))) + '</div>' +
             '</article>';
           }).join('') + '</div>'
         : '';
@@ -7409,12 +7489,12 @@ function renderEvents(){
   const list = (DB.events || []).filter(function(e){ return e.cat !== 'snow'; });
   const html = list.map(function(e){
     return '<article class="card event-card" data-skip-decorate="1" data-id="' + esc(e.id) + '">' +
-      '<h3>📣 ' + esc(e.name) + '</h3>' +
-      '<div class="sub">' + esc(e.date || '') + ' · <span class="tag">' + esc(e.status || '') + '</span></div>' +
-      '<div class="kv"><span>活動期間</span><b>' + esc(e.date || '待補充') + '</b></div>' +
-      '<div class="kv"><span>活動獎勵</span><b>' + esc(e.reward || '待補充') + '</b></div>' +
-      '<div class="kv"><span>參與／兌換方式</span><b>' + esc(e.how || e.desc || '待補充') + '</b></div>' +
-      '<div class="desc"><b>活動說明</b><br>' + esc(e.desc || '') + '</div>' +
+      '<h3>📣 ' + esc(L(String(e.name || ''))) + '</h3>' +
+      '<div class="sub">' + esc(L(String(e.date || ''))) + ' · <span class="tag">' + esc(L(String(e.status || ''))) + '</span></div>' +
+      '<div class="kv"><span>' + L('活動期間') + '</span><b>' + esc(L(String(e.date || '待補充'))) + '</b></div>' +
+      '<div class="kv"><span>' + L('活動獎勵') + '</span><b>' + esc(L(String(e.reward || '待補充'))) + '</b></div>' +
+      '<div class="kv"><span>' + L('參與／兌換方式') + '</span><b>' + esc(L(String(e.how || e.desc || '待補充'))) + '</b></div>' +
+      '<div class="desc"><b>' + L('活動說明') + '</b><br>' + esc(L(String(e.desc || ''))) + '</div>' +
     '</article>';
   }).join('') || emptyBox('目前沒有官方活動資料。');
   if (grid){
@@ -7495,8 +7575,10 @@ function recipeMatches(){
         } catch(_m){ matsStr = ''; }
         var tagsStr = '';
         try { tagsStr = Array.isArray(r.tags) ? r.tags.join(' ') : String(r.tags || ''); } catch(_t){ tagsStr = ''; }
+        var nameEn = r.name_en || (r.name && r.name.en) || r.en || '';
+        var nameL = (typeof L === 'function' && r.name) ? L(String(r.name)) : '';
         var hay = [
-          r.name, r.tool, r.cat, r.effect, r.taste, r.style, r.desc, r.obtain, r.note, r.source,
+          r.name, nameEn, nameL, r.tool, r.cat, r.effect, r.taste, r.style, r.desc, r.obtain, r.note, r.source,
           tagsStr, matsStr
         ].map(function(x){ return String(x == null ? '' : x); }).join(' ');
         var hayL = hay.toLowerCase();
@@ -7813,12 +7895,12 @@ const GIFT_LEGEND = [
   ['😡 反感','會直接退回，別送。']
 ];
 function renderGiftLegend(){
-  $('#giftLegend').innerHTML = GIFT_LEGEND.map(g => '<div class="legend-card' + (String(g[0]).indexOf('避免連續') >= 0 ? ' highlight-rule' : '') + '"><b>' + g[0] + '</b>' + g[1] + '</div>').join('');
+  $('#giftLegend').innerHTML = GIFT_LEGEND.map(g => '<div class="legend-card' + (String(g[0]).indexOf('避免連續') >= 0 ? ' highlight-rule' : '') + '"><b>' + L(g[0]) + '</b>' + L(g[1]) + '</div>').join('');
 }
 function renderNpcChips(){
   $('#npcChips').innerHTML =
-    '<button class="chip npc-chip' + (VIEW.gifts.npc === '全部' ? ' active' : '') + '" type="button" data-k="gifts.npc" data-v="全部">👥 全部友鄰 <b>' + DB.npcs.length + '</b></button>' +
-    DB.npcs.map(n => '<button class="chip npc-chip' + (VIEW.gifts.npc === n.name ? ' active' : '') + '" type="button" data-k="gifts.npc" data-v="' + esc(n.name) + '"><span class="npc-avatar">' + n.emoji + '</span>' + esc(n.name) + '</button>').join('');
+    '<button class="chip npc-chip' + (VIEW.gifts.npc === '全部' ? ' active' : '') + '" type="button" data-k="gifts.npc" data-v="全部">👥 ' + L('全部友鄰') + ' <b>' + DB.npcs.length + '</b></button>' +
+    DB.npcs.map(n => '<button class="chip npc-chip' + (VIEW.gifts.npc === n.name ? ' active' : '') + '" type="button" data-k="gifts.npc" data-v="' + esc(n.name) + '"><span class="npc-avatar">' + n.emoji + '</span>' + esc(L(String(n.name||''))) + '</button>').join('');
 }
 /* duplicate HOST_GUIDE removed */
 
@@ -7951,25 +8033,34 @@ function linkifyHost(text){
   const terms = HOST_LINK_TERMS.filter(function(t){
     if (!t || seen[t]) return false; seen[t] = 1; return true;
   }).sort(function(a,b){ return b.length - a.length; });
-  if (!terms.length) return esc(raw);
+  // Translate non-link segments via L when possible
+  function trSeg(s){
+    if (!s) return '';
+    if (typeof L === 'function') {
+      var v = L(s);
+      if (v && v !== s) return esc(v);
+    }
+    return esc(s);
+  }
+  if (!terms.length) return trSeg(raw);
   const re = new RegExp('(' + terms.map(escapeRegExp).join('|') + ')', 'g');
   const parts = [];
   let last = 0, m;
   while ((m = re.exec(raw)) !== null){
-    // 防護：若匹配落在上一段之後才處理（RegExp 已保證）
     if (m.index < last) continue;
-    if (m.index > last) parts.push(esc(raw.slice(last, m.index)));
+    if (m.index > last) parts.push(trSeg(raw.slice(last, m.index)));
     const term = m[1];
-    // data-wiki-name 存「顯示詞」；實際跳轉由 CATEGORY_JUMP 或 jumpToEntity 處理
+    // data-wiki-name / data-cat-jump ALWAYS store original Chinese for reliable lookup
+    const label = (typeof L === 'function') ? (L(term) || term) : term;
     if (CATEGORY_JUMP[term]){
-      parts.push('<a href="#" class="wiki-jump cat-jump" data-cat-jump="' + esc(term) + '">' + esc(term) + '</a>');
+      parts.push('<a href="#" class="wiki-jump cat-jump" data-cat-jump="' + esc(term) + '">' + esc(label) + '</a>');
     } else {
-      parts.push('<a href="#" class="wiki-jump" data-wiki-name="' + esc(term) + '">' + esc(term) + '</a>');
+      parts.push('<a href="#" class="wiki-jump" data-wiki-name="' + esc(term) + '">' + esc(label) + '</a>');
     }
     last = m.index + term.length;
-    re.lastIndex = last; // 強制從匹配結束處繼續，防止重疊回退
+    re.lastIndex = last;
   }
-  if (last < raw.length) parts.push(esc(raw.slice(last)));
+  if (last < raw.length) parts.push(trSeg(raw.slice(last)));
   return parts.join('');
 }
 function resetCreatureFilters(){
