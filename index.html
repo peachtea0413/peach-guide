@@ -3301,40 +3301,138 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
       <h2 data-i18n="shops.h2">🏪 桃價還價雜貨鋪 <em>· 商店價目與高價收購</em></h2>
       <p>整理雜貨店／種子店等買入價，以及高經濟作物的出手時機。收購價會隨時段波動，請以遊戲內為準。</p>
     </div>
+    
     <div class="subtabs" id="shopSubtabs" style="margin-bottom:12px">
-      <button class="subtab active" type="button" data-shop-sub="buy">🛒 商店買入</button>
-      <button class="subtab" type="button" data-shop-sub="sell">💰 高價收購專區</button>
+      <button class="subtab active" type="button" data-shop-sub="buy" data-i18n="shops.priceRef">🏷️ 商品價格參考</button>
+      <button class="subtab" type="button" data-shop-sub="sell" data-i18n="shops.sellGuide">💰 高價收購專區</button>
     </div>
     <div id="shopBuyPanel">
-      <div class="panel">
-        <div class="panel-title">🛒 常見商店商品（參考）</div>
-        <div class="table-wrap" style="margin-top:10px">
-          <table>
-            <thead><tr><th>商店</th><th>商品</th><th>買入價</th><th>備註</th></tr></thead>
-            <tbody id="shopBuyBody">
-              <tr><td>種子店</td><td>小麥種子</td><td>🪙 低價</td><td>前期穩產主食</td></tr>
-              <tr><td>種子店</td><td>番茄／辣椒種子</td><td>🪙 中價</td><td>經濟作物，適合衝售價</td></tr>
-              <tr><td>雜貨店</td><td>基礎肥料</td><td>🪙 低價</td><td>大面積田首選</td></tr>
-              <tr><td>雜貨店</td><td>魚餌／工具耗材</td><td>🪙 視等級</td><td>探索與釣魚必備</td></tr>
-              <tr><td>牧場相關</td><td>鮮奶／雞蛋</td><td>🪙 日更限量</td><td>早上購買較新鮮</td></tr>
+      <div class="panel shop-price-ref-panel" style="background:#ffffff;border:1px solid #e9d5ff;border-radius:16px;overflow:hidden">
+        <div class="panel-title" data-i18n="shops.priceRefTitle" style="background:linear-gradient(135deg,#f3e8ff,#ede9fe);color:#5b21b6;margin:0;padding:12px 16px;border-bottom:1px solid #e9d5ff">🏷️ 商品價格參考</div>
+        <div class="table-wrap shop-price-scroll" style="margin:0;overflow-x:auto;-webkit-overflow-scrolling:touch">
+          <table class="shop-price-table" style="width:100%;border-collapse:collapse;min-width:720px;font-size:0.875rem">
+            <thead>
+              <tr style="background:linear-gradient(135deg,#f3e8ff,#ede9fe);color:#5b21b6">
+                <th style="padding:10px 12px;text-align:left;font-weight:700">類別</th>
+                <th style="padding:10px 12px;text-align:left;font-weight:700">品質 / 成熟</th>
+                <th style="padding:10px 12px;text-align:left;font-weight:700">商品 / 作物（同價放同一行）</th>
+                <th style="padding:10px 12px;text-align:center;font-weight:700">格連商店價</th>
+                <th style="padding:10px 12px;text-align:center;font-weight:700">自家售賣架最高</th>
+                <th style="padding:10px 12px;text-align:center;font-weight:700">農市最高</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background:#fff">
+                <td style="padding:10px 12px">🛒 商店購入</td>
+                <td style="padding:10px 12px">—</td>
+                <td style="padding:10px 12px">🥚 雞蛋 / 🥩 肉 / 🥛 奶</td>
+                <td style="padding:10px 12px;text-align:center"><span style="display:inline-block;background:#f3e8ff;color:#5b21b6;font-weight:800;padding:2px 10px;border-radius:999px">10</span><div style="font-size:0.7rem;color:#7c3aed;margin-top:2px">買入價</div></td>
+                <td style="padding:10px 12px;text-align:center">—</td>
+                <td style="padding:10px 12px;text-align:center">—</td>
+              </tr>
+              <tr style="background:#faf5ff">
+                <td style="padding:10px 12px">💰 賣出參考</td>
+                <td style="padding:10px 12px">瘦小 · 1天</td>
+                <td style="padding:10px 12px">🔥 火龍果、🌶️ 辣椒、🧄 大蒜、🌾 小麥、🍚 水稻</td>
+                <td style="padding:10px 12px;text-align:center"><span style="display:inline-block;background:#f3e8ff;color:#5b21b6;font-weight:800;padding:2px 10px;border-radius:999px">6</span></td>
+                <td style="padding:10px 12px;text-align:center"><span style="display:inline-block;background:#fef3c7;color:#b45309;font-weight:800;padding:2px 10px;border-radius:999px">9</span></td>
+                <td style="padding:10px 12px;text-align:center"><span style="display:inline-block;background:#fef9c3;color:#a16207;font-weight:800;padding:2px 10px;border-radius:999px">12</span></td>
+              </tr>
+              <tr style="background:#fff">
+                <td style="padding:10px 12px">💰 賣出參考</td>
+                <td style="padding:10px 12px">瘦小 · 2天 ＋ 一般 · 1天</td>
+                <td style="padding:10px 12px"><b>瘦小</b>：🍍 鳳梨、🍓 草莓、🍈 甜瓜、🥑 酪梨、百香果、🍅 番茄、🥒 小黃瓜、🥕 胡蘿蔔、🍆 茄子、🥔 馬鈴薯、🥬 高麗菜、🌽 玉米<br><b>一般</b>：🔥 火龍果、🌶️ 辣椒、🧄 大蒜、🌾 小麥、🍚 水稻</td>
+                <td style="padding:10px 12px;text-align:center"><span style="display:inline-block;background:#f3e8ff;color:#5b21b6;font-weight:800;padding:2px 10px;border-radius:999px">12</span></td>
+                <td style="padding:10px 12px;text-align:center"><span style="display:inline-block;background:#fef3c7;color:#b45309;font-weight:800;padding:2px 10px;border-radius:999px">18</span></td>
+                <td style="padding:10px 12px;text-align:center"><span style="display:inline-block;background:#fef9c3;color:#a16207;font-weight:800;padding:2px 10px;border-radius:999px">24</span></td>
+              </tr>
+              <tr style="background:#faf5ff">
+                <td style="padding:10px 12px">💰 賣出參考</td>
+                <td style="padding:10px 12px">一般 · 2天</td>
+                <td style="padding:10px 12px">🍍 鳳梨、🍓 草莓、🍈 甜瓜、🥑 酪梨、百香果、🍅 番茄、🥒 小黃瓜、🥕 胡蘿蔔、🍆 茄子、🥔 馬鈴薯、🥬 高麗菜、🌽 玉米</td>
+                <td style="padding:10px 12px;text-align:center"><span style="display:inline-block;background:#f3e8ff;color:#5b21b6;font-weight:800;padding:2px 10px;border-radius:999px">24</span></td>
+                <td style="padding:10px 12px;text-align:center"><span style="display:inline-block;background:#fef3c7;color:#b45309;font-weight:800;padding:2px 10px;border-radius:999px">36</span></td>
+                <td style="padding:10px 12px;text-align:center"><span style="display:inline-block;background:#fef9c3;color:#a16207;font-weight:800;padding:2px 10px;border-radius:999px">48</span></td>
+              </tr>
+              <tr style="background:#fff">
+                <td style="padding:10px 12px">💰 賣出參考</td>
+                <td style="padding:10px 12px">🔮 奇異 · 1天 ＋ ✨ 豐碩 · 1天</td>
+                <td style="padding:10px 12px">🔥 火龍果、🌶️ 辣椒、🧄 大蒜、🌾 小麥、🍚 水稻</td>
+                <td style="padding:10px 12px;text-align:center"><span style="display:inline-block;background:#f3e8ff;color:#5b21b6;font-weight:800;padding:2px 10px;border-radius:999px">25</span></td>
+                <td style="padding:10px 12px;text-align:center"><span style="display:inline-block;background:#fef3c7;color:#b45309;font-weight:800;padding:2px 10px;border-radius:999px">37</span><div style="font-size:0.65rem;color:#a16207">(37.5)</div></td>
+                <td style="padding:10px 12px;text-align:center"><span style="display:inline-block;background:#fef9c3;color:#a16207;font-weight:800;padding:2px 10px;border-radius:999px">50</span></td>
+              </tr>
+              <tr style="background:#faf5ff">
+                <td style="padding:10px 12px">💰 賣出參考</td>
+                <td style="padding:10px 12px">🔮 奇異 · 2天 ＋ ✨ 豐碩 · 2天</td>
+                <td style="padding:10px 12px">🍍 鳳梨、🍓 草莓、🍈 甜瓜、🥑 酪梨、百香果、🍅 番茄、🥒 小黃瓜、🥕 胡蘿蔔、🍆 茄子、🥔 馬鈴薯、🥬 高麗菜、🌽 玉米</td>
+                <td style="padding:10px 12px;text-align:center"><span style="display:inline-block;background:#f3e8ff;color:#5b21b6;font-weight:800;padding:2px 10px;border-radius:999px">50</span></td>
+                <td style="padding:10px 12px;text-align:center"><span style="display:inline-block;background:#fef3c7;color:#b45309;font-weight:800;padding:2px 10px;border-radius:999px">75</span></td>
+                <td style="padding:10px 12px;text-align:center"><span style="display:inline-block;background:#fef9c3;color:#a16207;font-weight:800;padding:2px 10px;border-radius:999px">100</span></td>
+              </tr>
+              <tr style="background:#fff">
+                <td style="padding:10px 12px">💰 賣出參考</td>
+                <td style="padding:10px 12px">👑 夢幻果王 · 1天</td>
+                <td style="padding:10px 12px">🔥 火龍果、🌶️ 辣椒、🧄 大蒜、🌾 小麥、🍚 水稻</td>
+                <td style="padding:10px 12px;text-align:center"><span style="display:inline-block;background:#f3e8ff;color:#5b21b6;font-weight:800;padding:2px 10px;border-radius:999px">150</span></td>
+                <td style="padding:10px 12px;text-align:center"><span style="display:inline-block;background:#fef3c7;color:#b45309;font-weight:800;padding:2px 10px;border-radius:999px">225</span></td>
+                <td style="padding:10px 12px;text-align:center"><span style="display:inline-block;background:#fef9c3;color:#a16207;font-weight:800;padding:2px 10px;border-radius:999px">300</span></td>
+              </tr>
+              <tr style="background:#faf5ff">
+                <td style="padding:10px 12px">💰 賣出參考</td>
+                <td style="padding:10px 12px">🌈 煥彩果王 · 1天（225款）</td>
+                <td style="padding:10px 12px">🔥 火龍果、🌶️ 辣椒、🧄 大蒜、🌾 小麥、🍚 水稻</td>
+                <td style="padding:10px 12px;text-align:center"><span style="display:inline-block;background:#f3e8ff;color:#5b21b6;font-weight:800;padding:2px 10px;border-radius:999px">225</span></td>
+                <td style="padding:10px 12px;text-align:center"><span style="display:inline-block;background:#fef3c7;color:#b45309;font-weight:800;padding:2px 10px;border-radius:999px">337</span><div style="font-size:0.65rem;color:#a16207">(337.5)</div></td>
+                <td style="padding:10px 12px;text-align:center"><span style="display:inline-block;background:#fef9c3;color:#a16207;font-weight:800;padding:2px 10px;border-radius:999px">450</span></td>
+              </tr>
+              <tr style="background:#fff">
+                <td style="padding:10px 12px">💰 賣出參考</td>
+                <td style="padding:10px 12px">🌈 煥彩果王 · 1天（270款）</td>
+                <td style="padding:10px 12px">🔥 火龍果、🌶️ 辣椒、🧄 大蒜、🌾 小麥、🍚 水稻</td>
+                <td style="padding:10px 12px;text-align:center"><span style="display:inline-block;background:#f3e8ff;color:#5b21b6;font-weight:800;padding:2px 10px;border-radius:999px">270</span></td>
+                <td style="padding:10px 12px;text-align:center"><span style="display:inline-block;background:#fef3c7;color:#b45309;font-weight:800;padding:2px 10px;border-radius:999px">405</span></td>
+                <td style="padding:10px 12px;text-align:center"><span style="display:inline-block;background:#fef9c3;color:#a16207;font-weight:800;padding:2px 10px;border-radius:999px">540</span></td>
+              </tr>
+              <tr style="background:#faf5ff">
+                <td style="padding:10px 12px">💰 賣出參考</td>
+                <td style="padding:10px 12px">👑 夢幻果王 · 2天</td>
+                <td style="padding:10px 12px">🍍 鳳梨、🍓 草莓、🍈 甜瓜、🥑 酪梨、百香果、🍅 番茄、🥒 小黃瓜、🥕 胡蘿蔔、🍆 茄子、🥔 馬鈴薯、🥬 高麗菜、🌽 玉米</td>
+                <td style="padding:10px 12px;text-align:center"><span style="display:inline-block;background:#f3e8ff;color:#5b21b6;font-weight:800;padding:2px 10px;border-radius:999px">300</span></td>
+                <td style="padding:10px 12px;text-align:center"><span style="display:inline-block;background:#fef3c7;color:#b45309;font-weight:800;padding:2px 10px;border-radius:999px">450</span></td>
+                <td style="padding:10px 12px;text-align:center"><span style="display:inline-block;background:#fef9c3;color:#a16207;font-weight:800;padding:2px 10px;border-radius:999px">600</span></td>
+              </tr>
+              <tr style="background:#fff">
+                <td style="padding:10px 12px">💰 賣出參考</td>
+                <td style="padding:10px 12px">🌈 煥彩果王 · 2天（450款）</td>
+                <td style="padding:10px 12px">🍍 鳳梨、🍓 草莓、🍈 甜瓜、🥑 酪梨、百香果、🍅 番茄、🥒 小黃瓜、🥕 胡蘿蔔、🍆 茄子、🥔 馬鈴薯、🥬 高麗菜、🌽 玉米</td>
+                <td style="padding:10px 12px;text-align:center"><span style="display:inline-block;background:#f3e8ff;color:#5b21b6;font-weight:800;padding:2px 10px;border-radius:999px">450</span></td>
+                <td style="padding:10px 12px;text-align:center"><span style="display:inline-block;background:#fef3c7;color:#b45309;font-weight:800;padding:2px 10px;border-radius:999px">675</span></td>
+                <td style="padding:10px 12px;text-align:center"><span style="display:inline-block;background:#fef9c3;color:#a16207;font-weight:800;padding:2px 10px;border-radius:999px">900</span></td>
+              </tr>
+              <tr style="background:#faf5ff">
+                <td style="padding:10px 12px">💰 賣出參考</td>
+                <td style="padding:10px 12px">🌈 煥彩果王 · 2天（540款）</td>
+                <td style="padding:10px 12px">🍍 鳳梨、🍓 草莓、🍈 甜瓜、🥑 酪梨、百香果、🍅 番茄、🥒 小黃瓜、🥕 胡蘿蔔、🍆 茄子、🥔 馬鈴薯、🥬 高麗菜、🌽 玉米</td>
+                <td style="padding:10px 12px;text-align:center"><span style="display:inline-block;background:#f3e8ff;color:#5b21b6;font-weight:800;padding:2px 10px;border-radius:999px">540</span></td>
+                <td style="padding:10px 12px;text-align:center"><span style="display:inline-block;background:#fef3c7;color:#b45309;font-weight:800;padding:2px 10px;border-radius:999px">810</span></td>
+                <td style="padding:10px 12px;text-align:center"><span style="display:inline-block;background:#fef9c3;color:#a16207;font-weight:800;padding:2px 10px;border-radius:999px">1080</span></td>
+              </tr>
             </tbody>
           </table>
+        </div>
+        <div class="crop-groups-card" style="margin:14px 16px 16px;padding:14px 16px;background:linear-gradient(135deg,#faf5ff,#ffffff);border:1px solid #e9d5ff;border-radius:14px">
+          <div style="font-weight:800;color:#5b21b6;margin-bottom:8px" data-i18n="shops.cropGroupsTitle">📋 兩組作物名單（方便核對）</div>
+          <div style="margin-bottom:6px"><span style="font-weight:700;color:#6d28d9">🌿 2天作物（12種）</span>：鳳梨、草莓、甜瓜、酪梨、百香果、番茄、小黃瓜、胡蘿蔔、茄子、馬鈴薯、高麗菜、玉米</div>
+          <div><span style="font-weight:700;color:#6d28d9">🌱 1天作物（5種）</span>：火龍果、辣椒、大蒜、小麥、水稻</div>
         </div>
       </div>
     </div>
+
     <div id="shopSellPanel" hidden>
       <div class="panel">
         <div class="panel-title">📈 農市高價收購時機（每日 12:00 / 20:00 刷新）</div>
-        <p class="note" style="margin-top:8px">每日 12:00 與 20:00 刷新農市收購價（每項每日限售 50 個），建議比對好友星球價格，挑 +90%～+100% 高價時集中出售（當期農市高價作物請直接賣掉，不要做成料理）。</p>
-        <div class="table-wrap" style="margin-top:10px">
-          <table>
-            <thead><tr><th>物品</th><th>高價標準</th><th>備註</th></tr></thead>
-            <tbody>
-              <tr><td>辣椒、小麥、水稻</td><td>100% 滿價收購約 24 碎錢</td><td>前期最穩定的經濟作物，湊滿 50 個找高價好友島一口氣拋售</td></tr>
-              <tr><td>特殊高價作物（蘑菇等）</td><td>異星特產高價約 20 碎錢</td><td>自家特產拿去不同特產的好友島出售，單價翻倍</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <p class="note" style="margin-top:8px">每日 12:00 與 20:00 刷新農市收購價（每項每日限售 50 個）。建議比對好友星球價格，挑接近滿價時集中出售；當期農市高價作物可直接賣掉，不一定要做成料理。實際收購價請以遊戲內為準。</p>
       </div>
       <div class="panel" style="margin-top:14px">
         <div class="panel-title">♻️ 基礎素材與多餘水果「最高性價比處理指南」</div>
@@ -3342,9 +3440,9 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
           <table>
             <thead><tr><th>物品名稱</th><th>直接單賣</th><th>最高性價比處理方式（不單賣做什麼）</th></tr></thead>
             <tbody>
-              <tr><td>雜草</td><td>1 碎錢（極虧）</td><td>① 做成雜草家具再賣（10 個雜草賣 12 碎錢，多賺 20%）② 倉庫常備 50～80 個供友鄰建房與支線任務</td></tr>
+              <tr><td>雜草</td><td>單賣極虧</td><td>① 做成雜草家具再賣（比單賣划算）② 倉庫常備若干供友鄰建房與支線任務</td></tr>
               <tr><td>碎木／原木</td><td>極低（不建議單賣）</td><td>① 每天先問格連「當日高價收購家具」，用多餘木材批量製作後賣出 ② 原木（李子／蘋果樹）留作房屋升級與建設</td></tr>
-              <tr><td>多餘水果（蘋果／李子／芒果）</td><td>2～4 碎錢</td><td>① 搭配隨手採的花朵煮成「和煦花果茶」（恢復 30 體力，成本最低的砍樹挖礦體力藥）② 搭配高價魚類烹飪成料理，靠熟練度倍率增值出售</td></tr>
+              <tr><td>多餘水果（蘋果／李子／芒果）</td><td>單賣偏低</td><td>① 搭配隨手採的花朵煮成「和煦花果茶」（高效率回體力）② 搭配高價魚類烹飪成料理，靠熟練度倍率增值出售</td></tr>
               <tr><td>魚類／海岸生物</td><td>視星級而定</td><td>① 最高星級／最大尺寸／煥彩先留著捐萬象館 ② 其餘留給高熟練度食譜煮成「時魚湯、蒸海鮮」再賣，或交 StarDash 外送訂單</td></tr>
             </tbody>
           </table>
@@ -3609,9 +3707,16 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
 <script src="plants.js?v=3"></script>
 <script src="tips.js?v=3"></script>
 <script>
-/* i18n-aware tip formatter (keeps tips.js data intact) */
+/* i18n-aware tip formatter: zh-TW always uses pure Chinese from tips.js data;
+   other languages translate via lang-*.js only. */
 (function(){
-  function kindLabel(k){
+  function currentLang(){
+    try {
+      return (window.state && state.lang) || localStorage.getItem('pp_lang') || 'zh-TW';
+    } catch(e){ return 'zh-TW'; }
+  }
+  function kindLabel(k, lang){
+    if (lang === 'zh-TW' || lang === 'zh-Hant') return k + '知識';
     var map = { '冷':'tip.kind.cold', '溫':'tip.kind.warm', '熱':'tip.kind.hot' };
     var key = map[k];
     if (key && typeof t === 'function') {
@@ -3620,14 +3725,14 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
     }
     return k;
   }
-  function trTipText(text){
+  function trTipText(text, lang){
     if (!text) return text;
+    if (lang === 'zh-TW' || lang === 'zh-Hant') return text; // never translate default Chinese source
     if (typeof t === 'function') {
       var v = t(text);
       if (v && v !== text) return v;
     }
     try {
-      var lang = (window.state && state.lang) || (localStorage.getItem('pp_lang')) || 'zh-TW';
       var rev = window.I18N_REVERSE && window.I18N_REVERSE[lang];
       if (rev && rev[text]) return rev[text];
       var dict = window.I18N_DICT && window.I18N_DICT[lang];
@@ -3636,16 +3741,24 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
     return text;
   }
   window.formatKnowledgeTip = function(item){
+    var lang = currentLang();
     if (!item) {
-      return (typeof t==='function' ? t('tip.knowPrefix') : '你知道嗎?') + ' …';
+      if (lang === 'zh-TW' || lang === 'zh-Hant') return '你知道嗎? …';
+      return (typeof t==='function' ? t('tip.knowPrefix') : 'Did you know?') + ' …';
     }
-    var prefix = (typeof t==='function' ? t('tip.knowPrefix') : '你知道嗎?');
-    var kind = kindLabel(item.kind);
-    var body = trTipText(item.text);
+    var prefix = (lang === 'zh-TW' || lang === 'zh-Hant')
+      ? '你知道嗎?'
+      : (typeof t==='function' ? t('tip.knowPrefix') : 'Did you know?');
+    var kind = kindLabel(item.kind, lang);
+    var body = trTipText(item.text, lang);
+    if (lang === 'zh-TW' || lang === 'zh-Hant') {
+      return prefix + ' (' + item.kind + ')知識:' + body;
+    }
     return prefix + ' (' + kind + ') ' + body;
   };
 })();
 </script>
+
 
 <script src="guide_data.js?v=3"></script>
 <script src="i18n.js"></script>
