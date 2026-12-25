@@ -2234,7 +2234,7 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
     <details class="guide-collapse-block panel" id="terrainGuidePanel" style="margin-top:14px;scroll-margin-top:100px">
       <summary class="guide-sum">
         <span>⛰️ 地形編輯秘技與「不破壞生態」快速採集規劃</span>
-        <span class="collapse-hint">點擊展開／收合</span>
+        <span class="collapse-hint" data-i18n="ui.clickExpand">點擊展開／收合</span>
       </summary>
       <div class="collapse-body">
         <p class="note" style="margin-top:8px">地形改造能大幅提升日常採集效率，但稀有魚蟲多綁定原生高山、瀑布與河流棲地——請用「保留生態＋集中動線」雙軌思維規劃自家星球。</p>
@@ -2291,7 +2291,7 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
       <summary>
         <span class="tg-arrow" aria-hidden="true">▸</span>
         <span>🌊 谷地潮汐與趕海時刻表（每日固定退潮窗口）</span>
-        <span class="tg-hint">點擊展開／收合</span>
+        <span class="tg-hint" data-i18n="ui.clickExpand">點擊展開／收合</span>
       </summary>
       <div class="time-guide-body">
         <div class="tide-grid">
@@ -2322,7 +2322,7 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
       <summary>
         <span class="tg-arrow" aria-hidden="true">▸</span>
         <span>⏰ 全遊戲關鍵時間攻略（每日重置與刷新時間表）</span>
-        <span class="tg-hint">點擊展開／收合</span>
+        <span class="tg-hint" data-i18n="ui.clickExpand">點擊展開／收合</span>
       </summary>
       <div class="time-guide-body">
         <div class="table-wrap">
@@ -2372,7 +2372,7 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
         </div>
       </div>
       <div class="chips" id="wikiCats" style="margin-top:8px"></div>
-      <div class="filter-clear-row"><button type="button" class="btn-clear-filters" data-clear-view="wiki">↺ 清空所有已選標籤</button></div>
+      <div class="filter-clear-row"><button type="button" class="btn-clear-filters" data-clear-view="wiki" data-i18n="ui.clearFilters">↺ 清空所有已選標籤</button></div>
       <div id="wikiDevicePanel" class="note" hidden style="margin-top:10px"></div>
     </div>
     <div class="grid" id="wikiGrid" style="margin-top:12px"></div>
@@ -2456,7 +2456,7 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
         <span class="count">共 <b id="recipeCountTop">0</b> 道料理</span>
       </div>
       <div class="filter-line"><span class="filter-label" data-i18n="r2.tool">廚具</span><div class="chips" id="recipeTools"></div>
-      <div class="filter-clear-row"><button type="button" class="btn-clear-filters" data-clear-view="recipes">↺ 清空所有已選標籤</button></div></div>
+      <div class="filter-clear-row"><button type="button" class="btn-clear-filters" data-clear-view="recipes" data-i18n="ui.clearFilters">↺ 清空所有已選標籤</button></div></div>
       <div class="filter-line"><span class="filter-label" data-i18n="r2.cat">分類</span><div class="chips" id="recipeCats"></div></div>
       <div class="filter-line"><span class="filter-label" data-i18n="r2.lv">廚師等級</span><div class="chips" id="recipeLevels"></div></div>
       <div class="filter-line"><span class="filter-label" data-i18n="r2.effect">效果</span><div class="chips" id="recipeEffects"></div></div>
@@ -2465,7 +2465,7 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
       </div>
       <div class="filter-line"><span class="filter-label"></span>
         <div class="chips" id="recipeMoreWrap">
-          <button class="chip status" type="button" data-action="toggle-all-ingredients" id="toggleAllIngredientsBtn" style="color:#5b3a82;background:linear-gradient(180deg,#f3e8ff,#ede4ff);border:1px solid rgba(124,58,237,.35);font-weight:800">展開全部食材 <b>(0)</b> ▼</button>
+          <button class="chip status" type="button" data-action="toggle-all-ingredients" id="toggleAllIngredientsBtn" style="color:#5b3a82;background:linear-gradient(180deg,#f3e8ff,#ede4ff);border:1px solid rgba(124,58,237,.35);font-weight:800" data-i18n-dynamic="ui.expandAllIng">展開全部食材 <b>(0)</b> ▼</button>
         </div>
       </div>
       <div class="chips" id="recipeMoreIngredients" hidden style="margin-top:6px;display:none"></div>
@@ -2531,7 +2531,7 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
     <div class="panel">
       <div class="toolbar" style="margin-bottom:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
         <input class="search-input" id="giftSearch" data-view="gifts" type="search" placeholder="搜尋友鄰、擅長／不擅長、自家星球／星海旅行…" style="flex:1 1 220px;min-width:160px">
-        <button type="button" class="btn ghost small" id="giftClearFilters" data-action="clear-gift-filters" title="清空搜尋與所有已選標籤">↺ 清空所有已選標籤</button>
+        <button type="button" class="btn ghost small" id="giftClearFilters" data-action="clear-gift-filters" title="清空搜尋與所有已選標籤" data-i18n="ui.clearFilters">↺ 清空所有已選標籤</button>
       </div>
       <div class="chips" id="npcChips"></div>
       <div class="filter-line" style="margin-top:10px">
@@ -2560,7 +2560,7 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
         <li><b>雜草</b>：綿朵莉專屬喜愛 300%，路邊隨手拔直接送！｜<span class="warn">⚠️ 避雷：哈佩諾討厭雜草／泥土相關，千萬別誤送</span></li>
         <li><b>DIY 木製小物／戶外運動器材</b>：蠻蠻喜愛 300%、伊佐奇／薩飛里／鶴玉好感 200%｜<span class="warn">⚠️ 避雷：幾乎無衝突，最省木材</span></li>
       </ul>
-      <h4>🍽️ 作客宴請・性價比之選（一菜多吃萬用菜單）</h4>
+      <h4 data-i18n="ui.hostBanquet">🍽️ 作客宴請・性價比之選（一菜多吃萬用菜單）</h4>
       <ul>
         <li><b>零成本萬用茶飲：《和煦花果茶》或《馥郁瓜果茶》</b>（鮮花／水果 ×2）
           <br><span class="ok">✅ 適用</span>：雲果、鶴玉、蠻蠻、納蕾娜、緹卡、綿朵莉（通吃大半友鄰）
@@ -2616,7 +2616,7 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
     </div>
     <div class="panel">
       <div class="chips" id="creatureTypes"></div>
-      <div class="filter-clear-row"><button type="button" class="btn-clear-filters" data-clear-view="creatures">↺ 清空所有已選標籤</button></div>
+      <div class="filter-clear-row"><button type="button" class="btn-clear-filters" data-clear-view="creatures" data-i18n="ui.clearFilters">↺ 清空所有已選標籤</button></div>
       <div class="toolbar" style="margin-top:10px">
         <input class="search-input" id="creatureSearch" data-view="creatures" type="search" placeholder="搜尋生物名字（遊戲簡中、英文名也行），例如：錦鯉、蝴蝶、Blue Crab">
         <span class="count">已收集 <b id="creatureCollected">0</b>/<b id="creatureTotal">0</b></span>
@@ -2649,7 +2649,7 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
       <summary>
         <span class="tg-arrow" aria-hidden="true">▸</span>
         <span>🎒 星海奇遇防卡關：島上找得到 vs 必須預先預留的物資</span>
-        <span class="tg-hint">點擊展開／收合</span>
+        <span class="tg-hint" data-i18n="ui.clickExpand">點擊展開／收合</span>
       </summary>
       <div class="time-guide-body">
         <div class="pack-block pack-ok">
@@ -2711,7 +2711,7 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
     <!-- ===== 全域共同資訊區 ===== -->
         <div class="panel islet-global" id="isletGlobal">
       <details class="collapse-block" open>
-        <summary class="collapse-sum">🌐 全域共同資訊區 <span class="collapse-hint">點擊展開／收合</span></summary>
+        <summary class="collapse-sum">🌐 全域共同資訊區 <span class="collapse-hint" data-i18n="ui.clickExpand">點擊展開／收合</span></summary>
         <div class="collapse-body">
           <div id="dewdropSection" class="global-block">
             <h3>💧 星嶼露珠（星之雫）</h3>
@@ -2767,7 +2767,7 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
 
     <div class="panel" id="isletMapPanel" style="margin-top:12px">
       <details class="collapse-block">
-        <summary class="collapse-sum">🗺️ 星海地圖符號排版圖 <span class="collapse-hint">點擊展開／收合</span></summary>
+        <summary class="collapse-sum">🗺️ 星海地圖符號排版圖 <span class="collapse-hint" data-i18n="ui.clickExpand">點擊展開／收合</span></summary>
         <div class="collapse-body">
           <p class="note">圖例：<b>[★]</b> 代表一階初始星嶼；<b>[二階]</b> 代表探索滿 8 個一階星嶼後解鎖的二階星嶼。</p>
           <pre class="map-ascii">🌌 【塔法 T31 區】
@@ -2880,11 +2880,11 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
         <span class="cg-arrow" aria-hidden="true">▸</span>
         <span data-i18n="cropGuide.title">🧬 純農作物種植與異變培育全攻略</span>
         <span class="tag gold" data-i18n="cropGuide.badge">豐碩・奇異・夢幻果王</span>
-        <span class="hint">點擊展開／收合</span>
+        <span class="hint" data-i18n="ui.clickExpand">點擊展開／收合</span>
       </summary>
       <div class="crop-guide-body">
       <details class="collapse-block cg-sec">
-        <summary class="collapse-sum"><span>📌 攻略導言（玩法總覽）</span><span class="collapse-hint">點擊展開／收合</span></summary>
+        <summary class="collapse-sum"><span>📌 攻略導言（玩法總覽）</span><span class="collapse-hint" data-i18n="ui.clickExpand">點擊展開／收合</span></summary>
         <div class="collapse-body">
                   <p class="crop-lead">在《星布谷地》中，純農作物（蔬菜與穀物類）的核心玩法在於<strong>「品種選擇與收益最大化」</strong>與<strong>「空間佈局觸發作物異變」</strong>。以下依序說明開荒作物推薦、三種異變培育陣型，以及實用的田地管理技巧。</p>
 
@@ -2892,7 +2892,7 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
       </details>
 
       <details class="collapse-block cg-sec">
-        <summary class="collapse-sum"><span data-i18n="cropGuide.sec1">一、農作物推薦（開荒衝等與賺錢首選）</span><span class="collapse-hint">點擊展開／收合</span></summary>
+        <summary class="collapse-sum"><span data-i18n="cropGuide.sec1">一、農作物推薦（開荒衝等與賺錢首選）</span><span class="collapse-hint" data-i18n="ui.clickExpand">點擊展開／收合</span></summary>
         <div class="collapse-body">
                   <ul>
                     <li><strong>開荒衝經驗首選（水稻、小麥）：</strong>兩者皆為 <strong>1 天成熟</strong>，第一天播種、第二天凌晨即可收成。此類短週期作物不支援加速肥料，建議搭配<strong>「生長肥料」</strong>使單格產出三個作物，能極速提升農學等級並解鎖後續功能。</li>
@@ -2909,7 +2909,7 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
       </details>
 
       <details class="collapse-block cg-sec">
-        <summary class="collapse-sum"><span data-i18n="cropGuide.sec2">二、農作物「異變」培育機制總覽</span><span class="collapse-hint">點擊展開／收合</span></summary>
+        <summary class="collapse-sum"><span data-i18n="cropGuide.sec2">二、農作物「異變」培育機制總覽</span><span class="collapse-hint" data-i18n="ui.clickExpand">點擊展開／收合</span></summary>
         <div class="collapse-body">
                   <p>主線任務很快會要求玩家提交異變作物。若全部農田僅採單一普通排列，將難以觸發突變，必須依靠<strong>特定空間擺法</strong>與<strong>高頻率澆水</strong>來提高異變機率。</p>
                   <div class="table-wrap">
@@ -2941,7 +2941,7 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
       </details>
 
       <details class="collapse-block cg-sec">
-        <summary class="collapse-sum"><span data-i18n="cropGuide.sec3">三、種田擺位示意圖</span><span class="collapse-hint">點擊展開／收合</span></summary>
+        <summary class="collapse-sum"><span data-i18n="cropGuide.sec3">三、種田擺位示意圖</span><span class="collapse-hint" data-i18n="ui.clickExpand">點擊展開／收合</span></summary>
         <div class="collapse-body">
                   <h4>1. 「豐碩作物（巨大）」3×3 九宮格陣型</h4>
                   <p><strong>符號：</strong><code>[番]</code>＝番茄（可替換為任何同一款農作物）。</p>
@@ -2996,7 +2996,7 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
                   </div>
 
                   <details class="collapse-block" style="margin-top:12px">
-                    <summary class="collapse-sum">📋 文字版符號陣型（可複製貼到群組）<span class="collapse-hint">點擊展開／收合</span></summary>
+                    <summary class="collapse-sum">📋 文字版符號陣型（可複製貼到群組）<span class="collapse-hint" data-i18n="ui.clickExpand">點擊展開／收合</span></summary>
                     <div class="collapse-body">
                       <pre class="grid-diagram">[番] [番] [番]
           [番] [番] [番]
@@ -3013,7 +3013,7 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
                     </div>
                   </details>
 
-                  <button type="button" class="adv-plot-toggle" data-adv-toggle="crop11" aria-expanded="false">📐 展開 11×11 農作物大田塊進階示意圖 ▼</button>
+                  <button type="button" class="adv-plot-toggle" data-adv-toggle="crop11" aria-expanded="false" data-i18n="ui.expandCrop11">📐 展開 11×11 農作物大田塊進階示意圖 ▼</button>
                   <div class="adv-plot-panel" id="advCrop11" hidden>
                     <div class="adv-plot-pair">
                       <div>
@@ -3044,7 +3044,7 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
       </details>
 
       <details class="collapse-block cg-sec">
-        <summary class="collapse-sum"><span data-i18n="cropGuide.sec4">四、必知種田流程與防坑技巧</span><span class="collapse-hint">點擊展開／收合</span></summary>
+        <summary class="collapse-sum"><span data-i18n="cropGuide.sec4">四、必知種田流程與防坑技巧</span><span class="collapse-hint" data-i18n="ui.clickExpand">點擊展開／收合</span></summary>
         <div class="collapse-body">
                   <div class="crop-tip">
                     <strong>關鍵防坑提醒：</strong>田間出現紫色「豐碩」或「奇異」作物時，<strong>千萬不要直接用手採摘</strong>（直接採摘會變成一次性果實）。務必切換<strong>鏟子將整株作物連根挖起</strong>存入背包，才能放入 2×2 陣型中無限次循環誘發「夢幻果王」。
@@ -3061,7 +3061,7 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
     </details>
 
     <details class="panel" id="flowerBreedPanel" data-plant-target="flowers-hybrids" style="margin-bottom:12px">
-      <summary class="panel-title collapse-sum" style="font-size:0.9062rem;padding:0"><span>🌸 花卉育種與雜交指南</span><span class="tag gold">完整配方總表</span><span class="collapse-hint">點擊展開／收合</span></summary>
+      <summary class="panel-title collapse-sum" style="font-size:0.9062rem;padding:0"><span>🌸 花卉育種與雜交指南</span><span class="tag gold">完整配方總表</span><span class="collapse-hint" data-i18n="ui.clickExpand">點擊展開／收合</span></summary>
       <p class="note" style="margin-top:8px">異色：不同色相鄰並留空格給新芽；同色自交：同色相鄰／棋盤格。每日澆水（雨天更佳）。稀有色請立刻隔離繁殖。</p>
       <div class="table-wrap" style="margin-top:10px; overflow-x:auto">
         <table class="breed-table">
@@ -3122,7 +3122,7 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
           </div>
         </article>
 
-      <button type="button" class="adv-plot-toggle" data-adv-toggle="flower11" aria-expanded="false">📐 展開 11×11 花卉雜交大田塊進階示意圖 ▼</button>
+      <button type="button" class="adv-plot-toggle" data-adv-toggle="flower11" aria-expanded="false" data-i18n="ui.expandFlower11">📐 展開 11×11 花卉雜交大田塊進階示意圖 ▼</button>
       <div class="adv-plot-panel" id="advFlower11" hidden>
         <div class="adv-plot-pair">
           <article class="card breed-layout-card" data-skip-decorate="1">
@@ -3253,7 +3253,7 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
       <div class="filter-line"><span class="filter-label">來源</span><div class="chips" id="outfitSource"></div></div>
       <div class="filter-line"><span class="filter-label">顏色</span><div class="chips" id="outfitColors"></div></div>
       <div class="filter-line"><span class="filter-label">風格</span><div class="chips" id="outfitStyles"></div></div>
-      <div class="filter-clear-row"><button type="button" class="btn-clear-filters" data-clear-view="outfits">↺ 清空所有已選標籤</button></div>
+      <div class="filter-clear-row"><button type="button" class="btn-clear-filters" data-clear-view="outfits" data-i18n="ui.clearFilters">↺ 清空所有已選標籤</button></div>
     </div>
     <div class="result-bar"><span>共 <b id="outfitCount">0</b> 件</span><span>勾選右上角即可計入收集進度</span></div>
     <div class="grid" id="outfitGrid"></div>
@@ -3400,7 +3400,7 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
         <button class="chip" type="button" data-achieve-cat="足跡手冊">足跡手冊</button>
         <button class="chip" type="button" data-achieve-cat="友鄰親密度">友鄰親密度</button>
       </div>
-      <div class="filter-clear-row"><button type="button" class="btn-clear-filters" data-clear-view="achievements">↺ 清空所有已選標籤</button></div>
+      <div class="filter-clear-row"><button type="button" class="btn-clear-filters" data-clear-view="achievements" data-i18n="ui.clearFilters">↺ 清空所有已選標籤</button></div>
       <div class="toolbar">
         <input class="search-input" id="achieveSearch" type="search" placeholder="搜尋成就或稱號關鍵字…">
         <span class="count">共 <b id="achieveCount">0</b> 項</span>
@@ -4633,7 +4633,7 @@ function applyI18n(){
     if (wikiNote && typeof L === 'function') wikiNote.textContent = L('非生物／食材／食譜才會進百科');
     // Translate clear-filter buttons
     document.querySelectorAll('.btn-clear-filters').forEach(function(b){
-      b.textContent = (typeof L === 'function') ? L('↺ 清空所有已選標籤') : b.textContent;
+      b.textContent = (typeof t === 'function') ? t('ui.clearFilters') : ((typeof L === 'function') ? L('↺ 清空所有已選標籤') : b.textContent);
     });
     // Recipe search placeholder + sort options
     const rs = document.getElementById('recipe-local-search-input');
@@ -6716,19 +6716,19 @@ function renderGuide(){
   if (el) {
     el.innerHTML =
       '<details class="guide-collapse-block panel" id="guideNewbieAnchor" open style="scroll-margin-top:100px">' +
-        '<summary class="guide-sum">🧭 新手開荒攻略（新手開荒地）<span class="collapse-hint">點擊展開／收合</span></summary>' +
+        '<summary class="guide-sum">🧭 新手開荒攻略（新手開荒地）<span class="collapse-hint" data-i18n="ui.clickExpand">點擊展開／收合</span></summary>' +
         '<div class="collapse-body">' + newbie + '</div>' +
       '</details>' +
       '<details class="guide-collapse-block panel" id="guideTipsAnchor" open style="scroll-margin-top:100px;margin-top:12px">' +
-        '<summary class="guide-sum">💡 桃告訴你：冷・溫・熱知識<span class="collapse-hint">點擊展開／收合</span></summary>' +
+        '<summary class="guide-sum">💡 桃告訴你：冷・溫・熱知識<span class="collapse-hint" data-i18n="ui.clickExpand">點擊展開／收合</span></summary>' +
         '<div class="collapse-body">' + tipsHTML + '</div>' +
       '</details>' +
       '<details class="guide-collapse-block panel" id="guideEscapeAnchor" open style="scroll-margin-top:100px;margin-top:12px">' +
-        '<summary class="guide-sum">🙈 桃避可恥但有用（逃課攻略）<span class="collapse-hint">點擊展開／收合</span></summary>' +
+        '<summary class="guide-sum">🙈 桃避可恥但有用（逃課攻略）<span class="collapse-hint" data-i18n="ui.clickExpand">點擊展開／收合</span></summary>' +
         '<div class="collapse-body">' + escape + '</div>' +
       '</details>' +
       '<details class="guide-collapse-block panel" id="lukaGrowthPanelWrap" open style="scroll-margin-top:100px;margin-top:12px">' +
-        '<summary class="guide-sum">🌳 星球成長・露卡樹等級獎勵<span class="collapse-hint">點擊展開／收合</span></summary>' +
+        '<summary class="guide-sum">🌳 星球成長・露卡樹等級獎勵<span class="collapse-hint" data-i18n="ui.clickExpand">點擊展開／收合</span></summary>' +
         '<div class="collapse-body">' + lukaHTML + '</div>' +
       '</details>';
   }
@@ -7177,13 +7177,13 @@ function renderRecipeFilters(){
   const allTagsSorted = Object.keys(tagCounts).filter(t => (tagCounts[t] || 0) > 0)
     .sort((a, b) => tagCounts[b] - tagCounts[a]);
   const CAT_DEFS = [
-    { key:'veg',   icon:'🥬', title:'蔬菜與菇類',
+    { key:'veg',   icon:'🥬', titleKey:'ing.cat.veg', title:'蔬菜與菇類',
       match: function(t){ return /蔬菜|胡蘿蔔|番茄|高麗菜|小黃瓜|黃瓜|馬鈴薯|茄子|辣椒|竹筍|大蒜|蘑菇|菇類|洋蔥|南瓜|玉米|蒜|薑|青蔬|捲心|時蔬|地瓜|芋頭|萵苣|菠菜|芹菜|綠蔬/.test(t); } },
-    { key:'fruit', icon:'🍎', title:'水果與鮮花',
+    { key:'fruit', icon:'🍎', titleKey:'ing.cat.fruit', title:'水果與鮮花',
       match: function(t){ return /水果|蘋果|芒果|鳳梨|草莓|甜瓜|藍莓|鮮花|花|黃色水果|紅色水果|綠色水果|奇異果|櫻桃|火龍果|葡萄|柑橘|檸檬|百香|藍莓|桃|莓|瓜|果/.test(t) && !/蔬果或|魚|蝦|貝|肉|奶|蛋|麥|米|穀/.test(t); } },
-    { key:'sea',   icon:'🦐', title:'海鮮與魚類',
+    { key:'sea',   icon:'🦐', titleKey:'ing.cat.sea', title:'海鮮與魚類',
       match: function(t){ return /魚類|海鮮|龍蝦|蝦|蟹|貝類|淡水魚|海魚|海膽|章魚|烏賊|蛤|蠔|蠔|寄居|對蝦|蝦蛄|梭子蟹|海帶|水產|魚/.test(t); } },
-    { key:'other', icon:'🌾', title:'穀物、肉蛋奶與其他',
+    { key:'other', icon:'🌾', titleKey:'ing.cat.other', title:'穀物、肉蛋奶與其他',
       match: function(t){ return true; } }
   ];
   const used = new Set();
@@ -7212,9 +7212,9 @@ function renderRecipeFilters(){
     };
     const headChips = preview.map(chipBtn).join('');
     const restChips = rest.map(chipBtn).join('');
-    const toggleLabel = open ? '收合 ▲' : ('展開 ▼' + (rest.length ? ' <b>(' + rest.length + ')</b>' : ''));
+    const toggleLabel = open ? ((typeof t==='function'?t('ui.collapse'):'收合') + ' ▲') : ((typeof t==='function'?t('ui.expand'):'展開') + ' ▼' + (rest.length ? ' <b>(' + rest.length + ')</b>' : ''));
     return '<div class="ing-cat-row" data-ing-cat="' + c.def.key + '" style="display:flex;flex-wrap:wrap;align-items:center;gap:6px">' +
-      '<span style="font-weight:800;font-size:0.8125rem;color:var(--purple);min-width:7.5rem">' + c.def.icon + ' ' + c.def.title + '</span>' +
+      '<span style="font-weight:800;font-size:0.8125rem;color:var(--purple);min-width:7.5rem">' + c.def.icon + ' ' + (typeof t==='function' && c.def.titleKey ? t(c.def.titleKey) : c.def.title) + '</span>' +
       '<button type="button" class="chip status ing-cat-toggle" data-action="toggle-ing-cat" data-ing-cat="' + c.def.key + '" style="color:#5b3a82;background:linear-gradient(180deg,#f3e8ff,#ede4ff);border:1px solid rgba(124,58,237,.35);font-weight:800;padding:4px 10px;font-size:0.75rem">' + toggleLabel + '</button>' +
       '<div class="chips" style="display:contents">' + headChips + '</div>' +
       '<div class="chips ing-cat-rest" data-ing-cat-rest="' + c.def.key + '" style="display:' + (open ? 'contents' : 'none') + '">' + restChips + '</div>' +
@@ -7230,10 +7230,10 @@ function renderRecipeFilters(){
   const allBtn = document.getElementById('toggleAllIngredientsBtn') || document.querySelector('#recipeMoreWrap [data-action="toggle-all-ingredients"]');
   if (allBtn) {
     if (allExpanded) {
-      allBtn.innerHTML = '收合全部食材 ▲';
+      allBtn.innerHTML = (typeof t==='function'?t('ui.collapseAllIng'):'收合全部食材') + ' ▲';
       allBtn.classList.add('active');
     } else {
-      allBtn.innerHTML = '展開全部食材 <b>(' + collapsedRemain + ')</b> ▼';
+      allBtn.innerHTML = (typeof t==='function'?t('ui.expandAllIng'):'展開全部食材') + ' <b>(' + collapsedRemain + ')</b> ▼';
       allBtn.classList.remove('active');
     }
   }
@@ -7690,7 +7690,7 @@ function giftCard(n){
   const line = (label, arr, cls) => '<div class="gift-line"><span class="lab">' + label + '</span>' + (arr && arr.length ? arr.map(x => wikiTag(x, cls)).join('') : '<span class="tag">尚無資料</span>') + '</div>';
   const hg = HOST_GUIDE[n.name];
   const hostBlock = hg
-    ? ('<div class="host-guide"><div class="hg-title">🍽️ 作客宴請指南</div>' +
+    ? ('<div class="host-guide"><div class="hg-title">' + (typeof t==='function'?t('ui.hostGuideTitle'):'🍽️ 作客宴請指南') + '</div>' +
        '<div class="hg-row"><b class="hg-ok">🍽️ 作客推薦：</b>' + linkifyHost(hg.ok) + '</div>' +
        '<div class="hg-row"><b class="hg-no">🚫 作客避雷：</b>' + linkifyHost(hg.no) + '</div></div>')
     : '';
@@ -7745,7 +7745,7 @@ function renderHostBanquetGuide(){
     return '<li><b>' + dish(name) + '</b><span class="meta">' + esc(meta) + '</span></li>';
   };
   box.innerHTML =
-    '<div class="hbg-title">🍽 作客宴請指南｜對話選項零種田高性價比料理推薦</div>' +
+    '<div class="hbg-title">' + (typeof t==='function'?t('ui.hostBanquetGuide'):'🍽 作客宴請指南｜對話選項零種田高性價比料理推薦') + '</div>' +
     '<p class="hbg-lead">依作客對話八大分類整理的零種田／低成本料理。點料理名可直接跳轉「桃醉大廚神」精準搜尋該食譜。</p>' +
     '<div class="hbg-grid">' +
       '<div class="hbg-cat"><h4>🥣 羹湯</h4><ul>' +
@@ -9819,7 +9819,7 @@ function ensureClearFilterButtons(){
   });
   // Translate remaining clear buttons
   document.querySelectorAll('.btn-clear-filters').forEach(function(b){
-    if (typeof L === 'function') b.textContent = L('↺ 清空所有已選標籤');
+    if (typeof t === 'function') b.textContent = t('ui.clearFilters'); else if (typeof L === 'function') b.textContent = L('↺ 清空所有已選標籤');
   });
 }
 
@@ -11713,14 +11713,14 @@ document.addEventListener('click', function(e){
     panel.removeAttribute('hidden');
     panel.hidden = false;
     btn.setAttribute('aria-expanded', 'true');
-    if (key === 'crop11') btn.textContent = '📐 收合 11×11 農作物大田塊進階示意圖 ▲';
-    else if (key === 'flower11') btn.textContent = '📐 收合 11×11 花卉雜交大田塊進階示意圖 ▲';
+    if (key === 'crop11') btn.textContent = (typeof t==='function'?t('ui.collapseCrop11'):'📐 收合 11×11 農作物大田塊進階示意圖 ▲');
+    else if (key === 'flower11') btn.textContent = (typeof t==='function'?t('ui.collapseFlower11'):'📐 收合 11×11 花卉雜交大田塊進階示意圖 ▲');
   } else {
     panel.setAttribute('hidden', '');
     panel.hidden = true;
     btn.setAttribute('aria-expanded', 'false');
-    if (key === 'crop11') btn.textContent = '📐 展開 11×11 農作物大田塊進階示意圖 ▼';
-    else if (key === 'flower11') btn.textContent = '📐 展開 11×11 花卉雜交大田塊進階示意圖 ▼';
+    if (key === 'crop11') btn.textContent = (typeof t==='function'?t('ui.expandCrop11'):'📐 展開 11×11 農作物大田塊進階示意圖 ▼');
+    else if (key === 'flower11') btn.textContent = (typeof t==='function'?t('ui.expandFlower11'):'📐 展開 11×11 花卉雜交大田塊進階示意圖 ▼');
   }
 });
 
@@ -11829,4 +11829,10 @@ window.addEventListener('load', function(){
 </script>
 </body>
 </html>
+
+<!-- Independent UI language packs (step-1 architecture) -->
+<script src="lang-zh-TW.js"></script>
+<script src="lang-zh-CN.js"></script>
+<script src="lang-en.js"></script>
+<script src="lang-ja.js"></script>
 <!-- (註：內容由 AI 生成) -->
