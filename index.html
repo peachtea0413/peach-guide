@@ -2126,6 +2126,7 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
           <button type="button" data-lang="zh-CN">简体中文</button>
           <button type="button" data-lang="en">English</button>
           <button type="button" data-lang="ja">日本語</button>
+          <button type="button" data-lang="ko">한국어</button>
         </div>
       </div>
       <div class="privacy-btn-wrap">
@@ -3675,6 +3676,7 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
         <button type="button" class="privacy-lang-btn" data-privacy-lang="zh-CN">简体中文</button>
         <button type="button" class="privacy-lang-btn" data-privacy-lang="en">English</button>
         <button type="button" class="privacy-lang-btn" data-privacy-lang="ja">日本語</button>
+        <button type="button" class="privacy-lang-btn" data-privacy-lang="ko">한국어</button>
       </div>
       <button type="button" class="privacy-consent-close" id="privacyConsentClose" aria-label="Close" hidden>✕</button>
     </div>
@@ -3979,6 +3981,44 @@ const PRIVACY_I18N = {
     h4:'4. 連絡先',
     p4:'ご質問や著作権に関するご連絡は peacht0413@gmail.com まで。'
   }
+,
+  'ko': {
+    'card.pending': '데이터 준비 중',
+    'card.stam': '체력 회복',
+    'card.cookLv': '요리 레벨',
+    'card.flavor': '조미',
+    'card.mats': '필요 재료',
+    'card.effect': '특수 효과',
+    'card.obtain': '레시피 획득',
+    'card.desc': '설명',
+    'card.prep': '＋ 준비',
+    'card.cond': '획득 조건',
+    'card.reward': '보상',
+    'card.loc': '출현 장소',
+    'card.timeWeather': '시간대／날씨',
+    'card.size': '체장',
+    'ui.all': '전체',
+    'ui.searchRecipe': '요리 이름 또는 재료 검색, 예: 토마토, 케이크, 랍스터',
+    'ui.searchCreature': '생물 이름 또는 도감 번호 검색 (예: 095, Blue Crab)',
+    'ui.searchAchieve': '업적, 칭호, 발자국 또는 보상 검색…',
+    'ui.recipesCount': '요리 {n}개',
+    'ui.achieveCount': '{n}개 항목',
+    'ui.prepTitle': '🧺 요리 재료 계산기',
+    'ui.prepClear': '재료 비우기',
+    'ui.noAchieve': '일치하는 업적／칭호가 없습니다.',
+    'ui.fabJump': '빠른 이동',
+    'ui.fabTop': '맨 위로',
+    btn:'개인정보 처리방침', back:'← 공략 메인으로', title:'📜 개인정보 처리방침 및 이용약관',
+    lead:'【기본 동의 고지】본 웹사이트를 열람하거나 이용하시면, 본 개인정보 처리방침 및 이용약관의 모든 내용을 읽고 이해하며 동의한 것으로 간주됩니다.',
+    h1:'1. 순수 로컬 저장 (서버 수집 없음)',
+    p1:'본 사이트는 순수 프론트엔드 정적 공략 도구로, 어떠한 개인정보도 서버에 수집·추적·업로드하지 않습니다. 도감 체크, 재료 계산, 사용자 메모와 인터페이스 설정은 100% 개인 브라우저의 로컬 저장소(LocalStorage)에만 보관됩니다. 브라우저 캐시를 지우거나 기기를 바꾸면 기록이 초기화됩니다.',
+    h2:'2. 제3자 외부 링크',
+    p2:'본 사이트는 외부 플랫폼 링크나 추천을 두지 않습니다. 다른 웹사이트를 직접 열 경우 해당 사이트의 개인정보 처리방침이 적용됩니다.',
+    h3:'3. 저작권 및 면책',
+    p3:'본 사이트(별빛 골짜기 공략)는 비공식 플레이어 제작 공략 사이트로, 비상업적 참고용이며 게임 개발사·퍼블리셔 및 운영팀과 공식 관련이 없습니다. 《별빛 골짜기》(Petit Planet) 관련 명칭, 상표와 아트 저작권은 각 권리자에게 있습니다. 사이트 자료는 참고용이며, 실제 수치와 이벤트는 게임 내 공지를 기준으로 하세요.',
+    h4:'4. 제작자 연락',
+    p4:'문의 또는 저작권 관련 통지는 peacht0413@gmail.com 으로 이메일 해 주세요.'
+  },
 };
 function getPrivacyCopy(){
   const lang = (typeof state !== 'undefined' && state.lang) ? state.lang : 'zh-TW';
@@ -4042,7 +4082,8 @@ const PRIVACY_AGREE_BTN = {
   'zh-TW': '我已同意並返回主頁',
   'zh-CN': '我已同意并返回主页',
   'en': 'I Agree & Return to Home',
-  'ja': '同意してホームに戻る'
+  'ja': '同意してホームに戻る',
+  'ko': '동의하고 메인으로 돌아가기'
 };
 
 function hasPrivacyAgreed(){
@@ -4057,7 +4098,7 @@ function fillPrivacyConsentModal(){
   const modal = document.getElementById('privacyConsentModal');
   if (!modal) return;
   const c = (typeof getPrivacyCopy === 'function') ? getPrivacyCopy() : null;
-  const lang = (typeof state !== 'undefined' && state.lang && ['zh-TW','zh-CN','en','ja'].indexOf(state.lang)>=0) ? state.lang : 'zh-TW';
+  const lang = (typeof state !== 'undefined' && state.lang && ['zh-TW','zh-CN','en','ja','ko'].indexOf(state.lang)>=0) ? state.lang : 'zh-TW';
   if (typeof state !== 'undefined') state.lang = lang;
   if (!c) return;
   const title = document.getElementById('privacyConsentTitle');
@@ -4512,7 +4553,8 @@ const I18N = {
   }
 };
 
-const LANG_LABELS = { 'zh-TW':'繁體中文', 'zh-CN':'简体中文', 'en':'English', 'ja':'日本語' };
+const LANG_LABELS = { 'zh-TW':'繁體中文', 'zh-CN':'简体中文', 'en':'English', 'ja':'日本語', 'ko':'한국어' };
+try { if (typeof I18N !== 'undefined' && !I18N['ko']) I18N['ko'] = {}; } catch (eKo) {}
 
 // 簡易繁→簡對照（常用字，覆蓋 UI 與玩家自訂中文）
 const T2S_MAP = {
@@ -4794,7 +4836,7 @@ const T = t;   // 別名：卡片與篩選器統一呼叫
 
 function applyI18n(){
   const lang = state.lang || 'zh-TW';
-  document.documentElement.lang = lang === 'zh-CN' ? 'zh-Hans' : (lang === 'zh-TW' ? 'zh-Hant' : lang);
+  document.documentElement.lang = lang === 'zh-CN' ? 'zh-Hans' : (lang === 'zh-TW' ? 'zh-Hant' : (lang === 'ko' ? 'ko' : lang));
   const label = $('#langLabel');
   if (label) label.textContent = LANG_LABELS[lang] || lang;
   $$('#langMenu button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
@@ -4971,7 +5013,16 @@ function applyI18n(){
 
 
 function setLang(lang){
-  if (!I18N[lang]) return;
+  if (!I18N[lang]) {
+    // allow lang packs that register after bootstrap (e.g. ko)
+    if (window.I18N_DICT && window.I18N_DICT[lang]) {
+      I18N[lang] = Object.assign({}, window.I18N_DICT[lang]);
+    } else if (window.I18N && window.I18N[lang]) {
+      I18N[lang] = window.I18N[lang];
+    } else {
+      return;
+    }
+  }
   state.lang = lang;
   saveState();
   // Re-render dynamic data, then apply static i18n
@@ -12162,6 +12213,7 @@ window.addEventListener('load', function(){
 <script src="lang-zh-CN.js"></script>
 <script src="lang-en.js"></script>
 <script src="lang-ja.js"></script>
+<script src="lang-ko.js"></script>
 </body>
 
 </html>
