@@ -1,6 +1,6 @@
 /* lang-zh-CN.js — Petit Planet UI dictionary (zh-CN)
-   Full-sentence translations only. Offline-safe.
-   Load via <script src="lang-zh-CN.js"></script> (or bundled). */
+   Merged from i18n-ui / i18n-part1 / i18n + step-1 keys.
+   Offline: <script src="lang-zh-CN.js"></script> */
 (function (global) {
 "use strict";
 var LANG = "zh-CN";
@@ -27,7 +27,7 @@ var DICT = {
   "creatures.lead": "鱼类、昆虫、赶海生物；可搜索名称或游戏编号。",
   "daily.h2": "⏰ 蜜桃社畜打卡钟",
   "events.h2": "🎊 过期就烂限时活动",
-  "filter.cat": "分类",
+  "filter.cat": "料理分类",
   "filter.tool": "烹饪工具",
   "furniture.h2": "🪑 桃冶性情装潢",
   "gifts.h2": "💌 桃好全星系NPC · 友邻图鉴",
@@ -39,11 +39,22 @@ var DICT = {
   "hero.title1": "星布谷地",
   "ing.cat.animal": "畜产／蛋奶",
   "ing.cat.crop": "农作物",
+  "ing.cat.fruit": "水果与鲜花",
   "ing.cat.other": "其他／加工",
+  "ing.cat.sea": "海鲜与鱼类",
   "ing.cat.seafood": "水产／海鲜",
+  "ing.cat.veg": "蔬菜与菇类",
   "ingredients.h2": "🧺 桃之助找食材",
   "islets.h2": "🪐 桃逛星屿",
   "lang.label": "简体中文",
+  "mat.adhesive": "粘着剂",
+  "mat.beach": "海滩",
+  "mat.branch": "树枝",
+  "mat.ore": "矿石",
+  "mat.special": "特殊素材",
+  "mat.weed": "野草",
+  "mat.wood": "木材",
+  "mat.woodBranchOre": "木材 / 树枝 / 矿石",
   "miracle": "奇迹",
   "npc.bio": "性格与背景",
   "npc.birthday": "生日",
@@ -129,7 +140,23 @@ var DICT = {
   "ui.fabJump": "快速跳页",
   "ui.fabSheetTitle": "🧭 快速切换分页",
   "ui.fabTop": "回到顶部",
+  "ui.fert.basic": "🌱 基础肥料",
+  "ui.fert.basic.desc": "提升一般作物品质机率，适合大面积田地日常使用。",
+  "ui.fert.basic.sub": "商店购买 · 低成本",
+  "ui.fert.basic.tag": "快速成长推荐",
+  "ui.fert.fast": "⚡ 速成肥料",
+  "ui.fert.fast.desc": "缩短成熟时间，适合赶季节作物或补种空缺田格。",
+  "ui.fert.fast.sub": "活动／商店",
+  "ui.fert.fast.tag": "省时间",
+  "ui.fert.quality": "✨ 品质肥料",
+  "ui.fert.quality.desc": "提高「奇异／丰硕」出现率，想冲果王时优先使用。",
+  "ui.fert.quality.sub": "园艺等级解锁",
+  "ui.fert.quality.tag": "高性价比",
+  "ui.fert.tip": "最高性价比建议：前期大面积用基础肥料稳产量；锁定目标作物再改品质肥料冲果王；赶活动截止再用速成肥料。",
+  "ui.fertilizerZone": "🧪 肥料系统专区",
   "ui.flavor": "调味",
+  "ui.gatherCount": "共 {n} 项素材",
+  "ui.gatherManual": "🪵 采集素材手册",
   "ui.hostBanquet": "🍽️ 作客宴请・性价比之选（一菜多吃万用菜单）",
   "ui.hostBanquetGuide": "🍽 作客宴请指南｜对话选项零种田高性价比料理推荐",
   "ui.hostGuideTitle": "🍽️ 作客宴请指南",
@@ -156,13 +183,24 @@ var DICT = {
   "ui.size": "体长",
   "ui.stamRestore": "恢复体力",
   "ui.timeWeather": "时段／天气",
+  "ui.valueGuide": "性价比攻略",
+  "ui.viewTimeGuide": "查看全游戏关键时间攻略 →",
   "weather.any": "任意天气",
   "weather.rain": "雨天",
   "weather.snow": "下雪",
   "wiki.h2": "📖 桃空心思百科",
-  "ing.cat.veg": "蔬菜与菇类",
-  "ing.cat.fruit": "水果与鲜花",
-  "ing.cat.sea": "海鲜与鱼类",
+  "gather.note": "纯采集材料图鉴：木材、树枝、矿石、黏着剂、野草、海滩与特殊素材。请使用下方「综合搜索栏」搜索名称、取得地点或用途。兑换券与活动代币请至《桃空心思百科》。",
+  "kind.木材": "木材",
+  "kind.樹枝": "树枝",
+  "kind.礦石": "矿石",
+  "kind.黏著劑": "黏着剂",
+  "kind.野草": "野草",
+  "kind.海灘": "海滩",
+  "kind.特殊素材": "特殊素材",
+  "樹枝": "树枝",
+  "礦石": "矿石",
+  "黏著劑": "黏着剂",
+  "海灘": "海滩",
 };
 if (!global.I18N_DICT) global.I18N_DICT = {};
 if (!global.I18N_DICT[LANG]) global.I18N_DICT[LANG] = {};
@@ -173,4 +211,14 @@ Object.assign(global.UI[LANG], DICT);
 if (!global.I18N) global.I18N = {};
 if (!global.I18N[LANG]) global.I18N[LANG] = {};
 Object.assign(global.I18N[LANG], DICT);
+// reverse map: zh-TW phrase -> this lang (for L/t free-text)
+if (!global.I18N_REVERSE) global.I18N_REVERSE = {};
+if (!global.I18N_REVERSE[LANG]) global.I18N_REVERSE[LANG] = {};
+(function(){
+  var tw = (global.I18N_DICT && global.I18N_DICT["zh-TW"]) || {};
+  Object.keys(DICT).forEach(function(k){
+    var src = tw[k];
+    if (src && DICT[k]) global.I18N_REVERSE[LANG][src] = DICT[k];
+  });
+})();
 })(typeof window !== "undefined" ? window : this);

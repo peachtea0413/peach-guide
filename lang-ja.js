@@ -1,6 +1,6 @@
 /* lang-ja.js — Petit Planet UI dictionary (ja)
-   Full-sentence translations only. Offline-safe.
-   Load via <script src="lang-ja.js"></script> (or bundled). */
+   Merged from i18n-ui / i18n-part1 / i18n + step-1 keys.
+   Offline: <script src="lang-ja.js"></script> */
 (function (global) {
 "use strict";
 var LANG = "ja";
@@ -27,7 +27,7 @@ var DICT = {
   "creatures.lead": "魚類・昆虫・潮干狩り生物。名前や図鑑番号で検索できます。",
   "daily.h2": "⏰ デイリーチェック",
   "events.h2": "🎊 期間限定イベント",
-  "filter.cat": "分類",
+  "filter.cat": "料理分類",
   "filter.tool": "調理道具",
   "furniture.h2": "🪑 家具",
   "gifts.h2": "💌 隣人NPC",
@@ -39,11 +39,22 @@ var DICT = {
   "hero.title1": "プチプラネット",
   "ing.cat.animal": "畜産／卵乳",
   "ing.cat.crop": "作物",
+  "ing.cat.fruit": "果物と花",
   "ing.cat.other": "その他／加工",
+  "ing.cat.sea": "海鮮と魚類",
   "ing.cat.seafood": "水産／海鮮",
+  "ing.cat.veg": "野菜とキノコ",
   "ingredients.h2": "🧺 食材",
   "islets.h2": "🪐 星島",
   "lang.label": "日本語",
+  "mat.adhesive": "接着剤",
+  "mat.beach": "ビーチ",
+  "mat.branch": "枝",
+  "mat.ore": "鉱石",
+  "mat.special": "特殊素材",
+  "mat.weed": "雑草",
+  "mat.wood": "木材",
+  "mat.woodBranchOre": "木材 / 枝 / 鉱石",
   "miracle": "ミラクル",
   "npc.bio": "性格と背景",
   "npc.birthday": "誕生日",
@@ -108,7 +119,7 @@ var DICT = {
   "type.sea": "潮干狩り生物",
   "ui.achieveCount": "全 {n} 件",
   "ui.all": "すべて",
-  "ui.clearFilters": "↺ フィルターをリセット",
+  "ui.clearFilters": "↺ フィルター解除",
   "ui.clearedFilters": "フィルターをすべてクリアしました",
   "ui.clickExpand": "クリックで展開／折りたたみ",
   "ui.close": "閉じる",
@@ -129,7 +140,23 @@ var DICT = {
   "ui.fabJump": "クイック移動",
   "ui.fabSheetTitle": "🧭 タブ切替",
   "ui.fabTop": "先頭へ",
+  "ui.fert.basic": "🌱 基礎肥料",
+  "ui.fert.basic.desc": "一般作物の品質確率を上げる。大面積の日常栽培に最適。",
+  "ui.fert.basic.sub": "ショップ購入 · 低コスト",
+  "ui.fert.basic.tag": "成長推奨",
+  "ui.fert.fast": "⚡ 速成肥料",
+  "ui.fert.fast.desc": "成熟時間を短縮。季節作物や空き区画の補植に。",
+  "ui.fert.fast.sub": "イベント／ショップ",
+  "ui.fert.fast.tag": "時短",
+  "ui.fert.quality": "✨ 品質肥料",
+  "ui.fert.quality.desc": "「奇異／豊碩」出現率アップ。果王狙い時に優先。",
+  "ui.fert.quality.sub": "園芸レベルで解放",
+  "ui.fert.quality.tag": "高コスパ",
+  "ui.fert.tip": "コスパのコツ：序盤は基礎肥料で大面積を安定させ、狙い作物は品質肥料、締切前のみ速成肥料。",
+  "ui.fertilizerZone": "🧪 肥料システム",
   "ui.flavor": "味付け",
+  "ui.gatherCount": "全 {n} 種の素材",
+  "ui.gatherManual": "🪵 採集素材ハンドブック",
   "ui.hostBanquet": "🍽️ おもてなし宴会・コスパ一択（一皿多用途）",
   "ui.hostBanquetGuide": "🍽 おもてなし宴会ガイド｜会話選択・ゼロ栽培の高コスパ料理",
   "ui.hostGuideTitle": "🍽️ おもてなし宴会ガイド",
@@ -156,13 +183,25 @@ var DICT = {
   "ui.size": "体長",
   "ui.stamRestore": "スタミナ回復",
   "ui.timeWeather": "時間帯／天気",
+  "ui.valueGuide": "コスパ攻略",
+  "ui.viewTimeGuide": "全ゲームの重要時間ガイドを見る →",
   "weather.any": "天気不問",
   "weather.rain": "雨",
   "weather.snow": "雪",
   "wiki.h2": "📖 百科",
-  "ing.cat.veg": "野菜とキノコ",
-  "ing.cat.fruit": "果物と花",
-  "ing.cat.sea": "海鮮と魚類",
+  "gather.note": "採集素材図鑑：木材・枝・鉱石・接着剤・雑草・ビーチ・特殊素材。下の検索欄で名称・入手場所・用途を検索。引換券・イベント通貨は百科へ。",
+  "kind.木材": "木材",
+  "kind.樹枝": "枝",
+  "kind.礦石": "鉱石",
+  "kind.黏著劑": "接着剤",
+  "kind.野草": "雑草",
+  "kind.海灘": "ビーチ",
+  "kind.特殊素材": "特殊素材",
+  "樹枝": "枝",
+  "礦石": "鉱石",
+  "黏著劑": "接着剤",
+  "野草": "雑草",
+  "海灘": "ビーチ",
 };
 if (!global.I18N_DICT) global.I18N_DICT = {};
 if (!global.I18N_DICT[LANG]) global.I18N_DICT[LANG] = {};
@@ -173,4 +212,14 @@ Object.assign(global.UI[LANG], DICT);
 if (!global.I18N) global.I18N = {};
 if (!global.I18N[LANG]) global.I18N[LANG] = {};
 Object.assign(global.I18N[LANG], DICT);
+// reverse map: zh-TW phrase -> this lang (for L/t free-text)
+if (!global.I18N_REVERSE) global.I18N_REVERSE = {};
+if (!global.I18N_REVERSE[LANG]) global.I18N_REVERSE[LANG] = {};
+(function(){
+  var tw = (global.I18N_DICT && global.I18N_DICT["zh-TW"]) || {};
+  Object.keys(DICT).forEach(function(k){
+    var src = tw[k];
+    if (src && DICT[k]) global.I18N_REVERSE[LANG][src] = DICT[k];
+  });
+})();
 })(typeof window !== "undefined" ? window : this);

@@ -1,6 +1,6 @@
 /* lang-en.js — Petit Planet UI dictionary (en)
-   Full-sentence translations only. Offline-safe.
-   Load via <script src="lang-en.js"></script> (or bundled). */
+   Merged from i18n-ui / i18n-part1 / i18n + step-1 keys.
+   Offline: <script src="lang-en.js"></script> */
 (function (global) {
 "use strict";
 var LANG = "en";
@@ -39,11 +39,22 @@ var DICT = {
   "hero.title1": "Petit Planet",
   "ing.cat.animal": "Livestock / dairy",
   "ing.cat.crop": "Crops",
+  "ing.cat.fruit": "Fruits & flowers",
   "ing.cat.other": "Other / processed",
+  "ing.cat.sea": "Seafood & fish",
   "ing.cat.seafood": "Seafood",
+  "ing.cat.veg": "Veggies & mushrooms",
   "ingredients.h2": "🧺 Ingredients",
   "islets.h2": "🪐 Islets",
   "lang.label": "English",
+  "mat.adhesive": "Adhesive",
+  "mat.beach": "Beach",
+  "mat.branch": "Branch",
+  "mat.ore": "Ore",
+  "mat.special": "Special",
+  "mat.weed": "Weed",
+  "mat.wood": "Wood",
+  "mat.woodBranchOre": "Wood / Branch / Ore",
   "miracle": "Miracle",
   "npc.bio": "Personality & Background",
   "npc.birthday": "Birthday",
@@ -108,7 +119,7 @@ var DICT = {
   "type.sea": "Shore Creatures",
   "ui.achieveCount": "{n} items",
   "ui.all": "All",
-  "ui.clearFilters": "↺ Clear all filters",
+  "ui.clearFilters": "↺ Clear filters",
   "ui.clearedFilters": "All filters cleared",
   "ui.clickExpand": "Click to expand / collapse",
   "ui.close": "Close",
@@ -129,7 +140,23 @@ var DICT = {
   "ui.fabJump": "Quick Jump",
   "ui.fabSheetTitle": "🧭 Switch Tab",
   "ui.fabTop": "Back to Top",
+  "ui.fert.basic": "🌱 Basic Fertilizer",
+  "ui.fert.basic.desc": "Raises general crop quality chance. Best for large fields day to day.",
+  "ui.fert.basic.sub": "Shop · low cost",
+  "ui.fert.basic.tag": "Growth boost",
+  "ui.fert.fast": "⚡ Speed Fertilizer",
+  "ui.fert.fast.desc": "Shortens grow time. Use for seasonal rush or filling empty plots.",
+  "ui.fert.fast.sub": "Event / shop",
+  "ui.fert.fast.tag": "Time saver",
+  "ui.fert.quality": "✨ Quality Fertilizer",
+  "ui.fert.quality.desc": "Raises Odd / Plump rates. Use when pushing for Fruit King.",
+  "ui.fert.quality.sub": "Unlock with gardening rank",
+  "ui.fert.quality.tag": "High value",
+  "ui.fert.tip": "Best value tip: use Basic on large fields early; switch to Quality for target crops; use Speed only when racing deadlines.",
+  "ui.fertilizerZone": "🧪 Fertilizer Guide",
   "ui.flavor": "Flavor",
+  "ui.gatherCount": "{n} materials",
+  "ui.gatherManual": "🪵 Gathering Handbook",
   "ui.hostBanquet": "🍽️ Host banquet · best value (one dish, many uses)",
   "ui.hostBanquetGuide": "🍽 Host banquet guide · zero-farming high value dishes",
   "ui.hostGuideTitle": "🍽️ Host banquet guide",
@@ -144,7 +171,7 @@ var DICT = {
   "ui.obtain": "How to Unlock",
   "ui.pending": "TBA",
   "ui.prepAdd": "+ Prep",
-  "ui.prepClear": "Clear prep",
+  "ui.prepClear": "Clear Prep",
   "ui.prepHint": "Tap “+ Prep” on a card to add ingredients",
   "ui.prepTitle": "🧺 Cooking Prep Calculator",
   "ui.prepTitleShort": "🧺 Cooking prep calculator",
@@ -156,13 +183,27 @@ var DICT = {
   "ui.size": "Size",
   "ui.stamRestore": "Stamina Restore",
   "ui.timeWeather": "Time / Weather",
+  "ui.valueGuide": "Best value",
+  "ui.viewTimeGuide": "View all key time guides →",
   "weather.any": "Any Weather",
   "weather.rain": "Rain",
   "weather.snow": "Snow",
   "wiki.h2": "📖 Wiki",
-  "ing.cat.veg": "Veggies & mushrooms",
-  "ing.cat.fruit": "Fruits & flowers",
-  "ing.cat.sea": "Seafood & fish",
+  "gather.note": "Gathering materials: wood, branches, ore, adhesive, weeds, beach finds and specials. Use the search bar for name, source or use. Vouchers & event tokens are in Wiki.",
+  "kind.木材": "Wood",
+  "kind.樹枝": "Branch",
+  "kind.礦石": "Ore",
+  "kind.黏著劑": "Adhesive",
+  "kind.野草": "Weed",
+  "kind.海灘": "Beach",
+  "kind.特殊素材": "Special",
+  "木材": "Wood",
+  "樹枝": "Branch",
+  "礦石": "Ore",
+  "黏著劑": "Adhesive",
+  "野草": "Weed",
+  "海灘": "Beach",
+  "特殊素材": "Special",
 };
 if (!global.I18N_DICT) global.I18N_DICT = {};
 if (!global.I18N_DICT[LANG]) global.I18N_DICT[LANG] = {};
@@ -173,4 +214,14 @@ Object.assign(global.UI[LANG], DICT);
 if (!global.I18N) global.I18N = {};
 if (!global.I18N[LANG]) global.I18N[LANG] = {};
 Object.assign(global.I18N[LANG], DICT);
+// reverse map: zh-TW phrase -> this lang (for L/t free-text)
+if (!global.I18N_REVERSE) global.I18N_REVERSE = {};
+if (!global.I18N_REVERSE[LANG]) global.I18N_REVERSE[LANG] = {};
+(function(){
+  var tw = (global.I18N_DICT && global.I18N_DICT["zh-TW"]) || {};
+  Object.keys(DICT).forEach(function(k){
+    var src = tw[k];
+    if (src && DICT[k]) global.I18N_REVERSE[LANG][src] = DICT[k];
+  });
+})();
 })(typeof window !== "undefined" ? window : this);

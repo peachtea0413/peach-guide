@@ -2838,7 +2838,7 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
 
         <div class="jump-banner" id="plantTimeBanner">
       <div class="jb-text">⏰ 農作物每日 06:00 進行成熟結算，農市收購價則於每日 12:00、20:00 刷新波動！</div>
-      <button class="jb-btn" type="button" data-jump-time="key" onclick="window.openTimeGuidePanel&&window.openTimeGuidePanel('key');return false;">查看全遊戲關鍵時間攻略 →</button>
+      <button class="jb-btn" type="button" data-jump-time="key" onclick="window.openTimeGuidePanel&&window.openTimeGuidePanel('key');return false;" data-i18n="ui.viewTimeGuide">查看全遊戲關鍵時間攻略 →</button>
     </div>
 <!-- ============ 純農作物種植與異變培育全攻略 ============ -->
     <div class="plant-layout">
@@ -2847,20 +2847,20 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
 
     
     <div id="plantMaterialPanel" data-plant-target="materials" class="panel" style="margin-bottom:12px">
-      <div class="panel-title">🪵 採集素材手冊 <span class="spacer"></span><span class="count">共 <b id="materialCount">0</b> 項素材</span></div>
-      <p class="note" style="margin-top:8px">純採集材料圖鑑：木材、樹枝、礦石、黏著劑、野草、海灘與特殊素材。請使用下方「綜合搜尋欄」搜尋名稱、取得地點或用途。兌換券與活動代幣請至《桃空心思百科》。</p>
+      <div class="panel-title"><span data-i18n="ui.gatherManual">🪵 採集素材手冊</span> <span class="spacer"></span><span class="count"><span data-i18n="ui.gatherCount" data-i18n-n="materialCount">共 <b id="materialCount">0</b> 項素材</span></span></div>
+      <p class="note" style="margin-top:8px" data-i18n="gather.note">純採集材料圖鑑：木材、樹枝、礦石、黏著劑、野草、海灘與特殊素材。請使用下方「綜合搜尋欄」搜尋名稱、取得地點或用途。兌換券與活動代幣請至《桃空心思百科》。</p>
       <div class="filter-line" style="margin-top:8px"><span class="filter-label">類型</span><div class="chips" id="materialTypes"></div></div>
     </div>
 <div class="panel" id="fertilizerPanel" data-plant-target="fertilizer" style="margin-bottom:12px">
-      <div class="panel-title">🧪 肥料系統專區 <span class="spacer"></span><span class="tag gold">性價比攻略</span></div>
+      <div class="panel-title"><span data-i18n="ui.fertilizerZone">🧪 肥料系統專區</span> <span class="spacer"></span><span class="tag gold" data-i18n="ui.valueGuide">性價比攻略</span></div>
       <p class="note" style="margin-top:8px">施肥可提升果實品質與生長效率；雨天仍需留意缺肥狀態。以下整理常見肥料類型（以遊戲內說明為準）。</p>
       <div class="grid" style="margin-top:10px">
-        <article class="card"><h3>🌱 基礎肥料</h3><div class="sub">商店購買 · 低成本</div><div class="desc">提升一般作物品質機率，適合大面積田地日常使用。</div><div class="tags"><span class="tag green">快速成長推薦</span></div></article>
-        <article class="card"><h3>✨ 品質肥料</h3><div class="sub">園藝等級解鎖</div><div class="desc">提高「奇異／豐碩」出現率，想衝果王時優先使用。</div><div class="tags"><span class="tag gold">高性價比</span></div></article>
-        <article class="card"><h3>⚡ 速成肥料</h3><div class="sub">活動／商店</div><div class="desc">縮短成熟時間，適合趕季節作物或補種空缺田格。</div><div class="tags"><span class="tag blue">省時間</span></div></article>
+        <article class="card"><h3 data-i18n="ui.fert.basic">🌱 基礎肥料</h3><div class="sub" data-i18n="ui.fert.basic.sub">商店購買 · 低成本</div><div class="desc" data-i18n="ui.fert.basic.desc">提升一般作物品質機率，適合大面積田地日常使用。</div><div class="tags"><span class="tag green" data-i18n="ui.fert.basic.tag">快速成長推薦</span></div></article>
+        <article class="card"><h3 data-i18n="ui.fert.quality">✨ 品質肥料</h3><div class="sub" data-i18n="ui.fert.quality.sub">園藝等級解鎖</div><div class="desc" data-i18n="ui.fert.quality.desc">提高「奇異／豐碩」出現率，想衝果王時優先使用。</div><div class="tags"><span class="tag gold" data-i18n="ui.fert.quality.tag">高性價比</span></div></article>
+        <article class="card"><h3 data-i18n="ui.fert.fast">⚡ 速成肥料</h3><div class="sub" data-i18n="ui.fert.fast.sub">活動／商店</div><div class="desc" data-i18n="ui.fert.fast.desc">縮短成熟時間，適合趕季節作物或補種空缺田格。</div><div class="tags"><span class="tag blue" data-i18n="ui.fert.fast.tag">省時間</span></div></article>
         <article class="card"><h3>🌸 花肥／花粉輔助</h3><div class="sub">花房／雜交</div><div class="desc">花卉雜交時可提升成功率（夜間＋花粉更佳）。</div><div class="tags"><span class="tag">雜交加成</span></div></article>
       </div>
-      <p class="note" style="margin-top:10px"><b>最高性價比建議：</b>前期大面積用基礎肥料穩產量；鎖定目標作物再改品質肥料衝果王；趕活動截止再用速成肥料。</p>
+      <p class="note" style="margin-top:10px" data-i18n="ui.fert.tip">最高性價比建議：前期大面積用基礎肥料穩產量；鎖定目標作物再改品質肥料衝果王；趕活動截止再用速成肥料。</p>
     </div>
         <div class="panel" id="plantCropPanel" style="margin-bottom:12px">
       <div class="toolbar">
@@ -4551,13 +4551,31 @@ Object.keys(LABEL_I18N.en).forEach(function(k){ LABEL_I18N['zh-TW'][k] = k; });
 
 function L(text){
   if (text == null || text === '') return '';
-  const lang = (typeof state !== 'undefined' && state.lang) ? state.lang : 'zh-TW';
-  const dict = LABEL_I18N[lang] || LABEL_I18N['zh-TW'];
-  if (dict[text] != null) return dict[text];
-  // strip leading emoji/symbols for lookup
-  const m = String(text).match(/^([💜💛🎲↺\s]*)(.+)$/);
-  if (m && dict[m[2]] != null) return (m[1] || '') + dict[m[2]];
-  return text;
+  var s = String(text);
+  try {
+    var lang = (typeof state !== 'undefined' && state.lang) ? state.lang : 'zh-TW';
+    if (lang === 'zh-TW') return s;
+    var tgt = (window.I18N && window.I18N[lang]) || (window.I18N_DICT && window.I18N_DICT[lang]) || {};
+    // direct key: phrase stored as key in target dict
+    if (tgt[s]) return tgt[s];
+    if (tgt['kind.' + s]) return tgt['kind.' + s];
+    // dotted key via t()
+    if (typeof t === 'function' && s.indexOf('.') > 0) {
+      var byKey = t(s);
+      if (byKey && byKey !== s) return byKey;
+    }
+    if (window.I18N_REVERSE && window.I18N_REVERSE[lang] && window.I18N_REVERSE[lang][s]) {
+      return window.I18N_REVERSE[lang][s];
+    }
+    if (typeof LABEL_I18N !== 'undefined' && LABEL_I18N[lang] && LABEL_I18N[lang][s]) {
+      return LABEL_I18N[lang][s];
+    }
+    var tw = (window.I18N && window.I18N['zh-TW']) || (window.I18N_DICT && window.I18N_DICT['zh-TW']) || {};
+    for (var k in tw) {
+      if (tw[k] === s && tgt[k]) return tgt[k];
+    }
+  } catch (e) {}
+  return s;
 }
 window.L = L;
 window.LABEL_I18N = LABEL_I18N;
@@ -8328,9 +8346,9 @@ function renderMaterials(){
   const _mg = $('#materialGrid'); if (!_mg) return;
   _mg.innerHTML = list.map(m =>
     '<article class="card plant-card" data-id="' + esc(m.id) + '">' +
-      '<span class="card-kind">' + esc(m.type) + '</span>' +
+      '<span class="card-kind">' + esc(typeof L==='function'?L(m.type):m.type) + '</span>' +
       '<h3>🪵 ' + esc(m.name) + (m.en ? ' <span class="mat-en">' + esc(m.en) + '</span>' : '') + '</h3>' +
-      '<div class="sub">' + esc(m.type) + '</div>' +
+      '<div class="sub">' + esc(typeof L==='function'?L(m.type):m.type) + '</div>' +
       '<div class="kv"><span>取得</span><b>' + esc(m.source) + '</b></div>' +
       '<div class="kv"><span>用途</span><b>' + esc(m.use) + '</b></div>' +
       '<div class="desc">' + esc(m.desc) + '</div>' +
@@ -11793,7 +11811,7 @@ window.addEventListener('load', function(){
 <!-- 全站右下角懸浮：↑ 頂部 ＋ ☰ 快速跳頁 ＋ 底部 3 欄宮格抽屜 -->
 <div class="fab-stack" id="fabStack" aria-label="快速導覽" style="display:flex;visibility:visible;opacity:1">
   <button type="button" class="fab-top" id="fabTopBtn" title="回到頂部" aria-label="回到頂部">↑</button>
-  <button type="button" class="fab-jump" id="fabJumpBtn" title="快速跳頁" aria-label="快速跳頁">☰<span class="fab-label"> 快速跳頁</span></button>
+  <button type="button" class="fab-jump" id="fabJumpBtn" title="快速跳頁" aria-label="快速跳頁" data-i18n-fab="ui.fabJump">☰<span class="fab-label" data-i18n="ui.fabJump"> 快速跳頁</span></button>
 </div>
 <div class="fab-sheet-mask" id="fabSheetMask" hidden></div>
 <div class="fab-sheet" id="fabSheet" role="dialog" aria-modal="true" aria-labelledby="fabSheetTitle" hidden>
@@ -11827,12 +11845,12 @@ window.addEventListener('load', function(){
 })();
 
 </script>
-</body>
-</html>
 
-<!-- Independent UI language packs (step-1 architecture) -->
+
 <script src="lang-zh-TW.js"></script>
 <script src="lang-zh-CN.js"></script>
 <script src="lang-en.js"></script>
 <script src="lang-ja.js"></script>
-<!-- (註：內容由 AI 生成) -->
+</body>
+
+</html>
