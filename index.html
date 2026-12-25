@@ -2174,7 +2174,7 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
     <div class="hero-content">
       <div class="hero-eyebrow-row">
         <div class="eyebrow" data-i18n="hero.eyebrow">🍑 非官方玩家攻略 · 圖鑑 · 小工具 · 可自定義</div>
-        <button type="button" class="hero-snow-btn" data-action="goto-snow-guide">❄️ 限定沐雪季攻略 ➔</button>
+        <button type="button" class="hero-snow-btn" data-action="goto-snow-guide">❄️ <span data-i18n="hero.snowGuide">限定沐雪季攻略</span> ➔</button>
       </div>
       <h1><span data-i18n="hero.title1">星布谷地</span></h1>
       <p class="lead" data-i18n="hero.lead">把食譜、友鄰、生物、花卉、樹木、家具、穿搭、兌換碼與每日清單通通收進同一個抽屜：可搜尋、可篩選、可備料計算，也能隨手新增自己的圖鑑筆記。以遊戲內正式資料與公開測試整理為準；所有進度只存在你的瀏覽器。</p>
@@ -2183,8 +2183,8 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
       <p class="hero-rand-tip" id="heroRandTip" role="button" tabindex="0" title="點擊換下一則" style="margin:0.4rem 0 0;font-size:0.75rem;line-height:1.55;opacity:.95;font-weight:700;cursor:pointer;max-width:42rem">你知道嗎? …</p>
     </div>
     <div class="hero-credit" id="heroCredit">
-      <div id="heroCreditLine">由 Twitch <a href="https://www.twitch.tv/peachtea0413" target="_blank" rel="noopener noreferrer">有毒多汁水蜜桃(peachtea0413)</a> 製作</div>
-      <div id="heroUpdatedLine">最後更新時間（香港時間）：<span id="heroUpdatedTime">2026-12-12 07:31</span></div>
+      <div id="heroCreditLine"><span data-i18n="hero.credit.prefix">由 Twitch</span> <a href="https://www.twitch.tv/peachtea0413" target="_blank" rel="noopener noreferrer"><span data-i18n="hero.credit.name">有毒多汁水蜜桃(peachtea0413)</span></a> <span data-i18n="hero.credit.suffix">製作</span></div>
+      <div id="heroUpdatedLine"><span data-i18n="hero.updated.label">最後更新時間（香港時間）：</span><span id="heroUpdatedTime">2026-12-12 07:31</span></div>
     </div>
   </section>
 
@@ -2210,10 +2210,10 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
 
   <!-- 攻略左側固定導覽：放在 view 外層，避免父層 overflow / display 影響 fixed -->
   <nav class="guide-sticky-nav" id="guideStickyNav" aria-label="攻略快速導覽" hidden>
-      <button type="button" class="guide-sticky-btn" data-guide-scroll="guideNewbieAnchor">新手開荒地</button>
-      <button type="button" class="guide-sticky-btn" data-guide-scroll="guideTipsAnchor">冷溫熱知識</button>
-      <button type="button" class="guide-sticky-btn" data-guide-scroll="guideEscapeAnchor">逃課攻略</button>
-      <button type="button" class="guide-sticky-btn" data-guide-scroll="lukaGrowthPanel">露卡樹等級獎勵</button>
+      <button type="button" class="guide-sticky-btn" data-guide-scroll="guideNewbieAnchor" data-i18n="guide.sticky.newbie">新手開荒地</button>
+      <button type="button" class="guide-sticky-btn" data-guide-scroll="guideTipsAnchor" data-i18n="guide.sticky.tips">冷溫熱知識</button>
+      <button type="button" class="guide-sticky-btn" data-guide-scroll="guideEscapeAnchor" data-i18n="guide.sticky.escape">逃課攻略</button>
+      <button type="button" class="guide-sticky-btn" data-guide-scroll="lukaGrowthPanel" data-i18n="guide.sticky.luka">露卡樹等級獎勵</button>
   </nav>
 
   <!-- ============ 綜合攻略 ============ -->
@@ -3608,6 +3608,45 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
 <script src="islands.js?v=3"></script>
 <script src="plants.js?v=3"></script>
 <script src="tips.js?v=3"></script>
+<script>
+/* i18n-aware tip formatter (keeps tips.js data intact) */
+(function(){
+  function kindLabel(k){
+    var map = { '冷':'tip.kind.cold', '溫':'tip.kind.warm', '熱':'tip.kind.hot' };
+    var key = map[k];
+    if (key && typeof t === 'function') {
+      var v = t(key);
+      if (v && v !== key) return v;
+    }
+    return k;
+  }
+  function trTipText(text){
+    if (!text) return text;
+    if (typeof t === 'function') {
+      var v = t(text);
+      if (v && v !== text) return v;
+    }
+    try {
+      var lang = (window.state && state.lang) || (localStorage.getItem('pp_lang')) || 'zh-TW';
+      var rev = window.I18N_REVERSE && window.I18N_REVERSE[lang];
+      if (rev && rev[text]) return rev[text];
+      var dict = window.I18N_DICT && window.I18N_DICT[lang];
+      if (dict && dict[text]) return dict[text];
+    } catch(e){}
+    return text;
+  }
+  window.formatKnowledgeTip = function(item){
+    if (!item) {
+      return (typeof t==='function' ? t('tip.knowPrefix') : '你知道嗎?') + ' …';
+    }
+    var prefix = (typeof t==='function' ? t('tip.knowPrefix') : '你知道嗎?');
+    var kind = kindLabel(item.kind);
+    var body = trTipText(item.text);
+    return prefix + ' (' + kind + ') ' + body;
+  };
+})();
+</script>
+
 <script src="guide_data.js?v=3"></script>
 <script src="i18n.js"></script>
 <script>
@@ -11596,10 +11635,22 @@ function getFabTabsFromNav(){
       var name = (nameEl.textContent || '').replace(/\s+/g, ' ').trim();
       if (name.length > 8) {
         var shortMap = {
-          guide:'新手攻略', events:'限時活動', codes:'禮包碼', gifts:'友鄰 NPC',
-          shops:'雜貨鋪', creatures:'生物圖鑑', plants:'種植', recipes:'食譜',
-          ingredients:'食材', wiki:'百科', islets:'星嶼', furniture:'家具',
-          outfits:'穿搭', achievements:'成就', daily:'每日', progress:'桃逃圖鑑'
+          guide: (typeof t==='function'?t('tab.short.guide'):'新手攻略'),
+          events: (typeof t==='function'?t('tab.short.events'):'限時活動'),
+          codes: (typeof t==='function'?t('tab.short.codes'):'禮包碼'),
+          gifts: (typeof t==='function'?t('tab.short.gifts'):'友鄰 NPC'),
+          shops: (typeof t==='function'?t('tab.short.shops'):'雜貨鋪'),
+          creatures: (typeof t==='function'?t('tab.short.creatures'):'生物圖鑑'),
+          plants: (typeof t==='function'?t('tab.short.plants'):'種植'),
+          recipes: (typeof t==='function'?t('tab.short.recipes'):'食譜'),
+          ingredients: (typeof t==='function'?t('tab.short.ingredients'):'食材'),
+          wiki: (typeof t==='function'?t('tab.short.wiki'):'百科'),
+          islets: (typeof t==='function'?t('tab.short.islets'):'星嶼'),
+          furniture: (typeof t==='function'?t('tab.short.furniture'):'家具'),
+          outfits: (typeof t==='function'?t('tab.short.outfits'):'穿搭'),
+          achievements: (typeof t==='function'?t('tab.short.achievements'):'成就'),
+          daily: (typeof t==='function'?t('tab.short.daily'):'每日'),
+          progress: (typeof t==='function'?t('tab.short.progress'):'桃逃圖鑑')
         };
         name = shortMap[tab] || name.slice(0, 8);
       }
@@ -11607,23 +11658,24 @@ function getFabTabsFromNav(){
     });
   } catch (e) {}
   if (!list.length) {
+    var _tt = (typeof t==='function') ? t : function(k){return k;};
     list = [
-      {tab:'guide', icon:'🍑', name:'新手攻略'},
-      {tab:'events', icon:'🎊', name:'限時活動'},
-      {tab:'codes', icon:'🎟️', name:'禮包碼'},
-      {tab:'gifts', icon:'💌', name:'友鄰 NPC'},
-      {tab:'shops', icon:'🏪', name:'雜貨鋪'},
-      {tab:'creatures', icon:'🦋', name:'生物圖鑑'},
-      {tab:'plants', icon:'🌱', name:'種植'},
-      {tab:'recipes', icon:'👨‍🍳', name:'食譜'},
-      {tab:'ingredients', icon:'🍑', name:'食材'},
-      {tab:'wiki', icon:'📖', name:'百科'},
-      {tab:'islets', icon:'🪐', name:'星嶼'},
-      {tab:'furniture', icon:'🪑', name:'家具'},
-      {tab:'outfits', icon:'👗', name:'穿搭'},
-      {tab:'achievements', icon:'🎫', name:'成就'},
-      {tab:'daily', icon:'📝', name:'每日'},
-      {tab:'progress', icon:'🏆', name:'桃逃圖鑑'}
+      {tab:'guide', icon:'🍑', name:_tt('tab.short.guide')},
+      {tab:'events', icon:'🎊', name:_tt('tab.short.events')},
+      {tab:'codes', icon:'🎟️', name:_tt('tab.short.codes')},
+      {tab:'gifts', icon:'💌', name:_tt('tab.short.gifts')},
+      {tab:'shops', icon:'🏪', name:_tt('tab.short.shops')},
+      {tab:'creatures', icon:'🦋', name:_tt('tab.short.creatures')},
+      {tab:'plants', icon:'🌱', name:_tt('tab.short.plants')},
+      {tab:'recipes', icon:'🍳', name:_tt('tab.short.recipes')},
+      {tab:'ingredients', icon:'🥕', name:_tt('tab.short.ingredients')},
+      {tab:'wiki', icon:'📖', name:_tt('tab.short.wiki')},
+      {tab:'islets', icon:'🏝️', name:_tt('tab.short.islets')},
+      {tab:'furniture', icon:'🪑', name:_tt('tab.short.furniture')},
+      {tab:'outfits', icon:'👗', name:_tt('tab.short.outfits')},
+      {tab:'achievements', icon:'🏆', name:_tt('tab.short.achievements')},
+      {tab:'daily', icon:'✅', name:_tt('tab.short.daily')},
+      {tab:'progress', icon:'📒', name:_tt('tab.short.progress')}
     ];
   }
   return list;
@@ -11816,7 +11868,7 @@ window.addEventListener('load', function(){
 <div class="fab-sheet-mask" id="fabSheetMask" hidden></div>
 <div class="fab-sheet" id="fabSheet" role="dialog" aria-modal="true" aria-labelledby="fabSheetTitle" hidden>
   <div class="fab-sheet-head">
-    <h3 id="fabSheetTitle">🧭 快速切換分頁</h3>
+    <h3 id="fabSheetTitle" data-i18n="ui.fabSheetTitle">🧭 快速切換分頁</h3>
     <button type="button" class="fab-sheet-close" id="fabSheetClose" aria-label="關閉">✕</button>
   </div>
   <div class="fab-tab-grid" id="fabTabGrid"></div>
