@@ -1404,14 +1404,20 @@ details[open] > .collapse-sum::before{transform:rotate(90deg)}
   position:relative;
   overflow:visible !important;
 }
-/* New badge: flow in header row, never overlap title/status */
+/* New badge floats top-right; card reserves space so it never covers status text */
+#codeGrid .card,
+#cnCodeGrid .card{
+  position:relative !important;
+  padding-top:1.1rem !important;
+  overflow:visible !important;
+}
 .code-card-head{
   display:flex !important;
   flex-wrap:wrap !important;
-  align-items:center !important;
+  align-items:flex-start !important;
   gap:6px 8px !important;
   margin-bottom:6px;
-  padding-right:0 !important;
+  padding-right:4.5rem !important; /* room for floating New badge */
 }
 .code-card-head h3{
   margin:0 !important;
@@ -1421,15 +1427,13 @@ details[open] > .collapse-sum::before{transform:rotate(90deg)}
   word-break:break-word;
 }
 .code-new-badge{
-  position:static !important;
-  top:auto !important;
-  right:auto !important;
-  z-index:1 !important;
+  position:absolute !important;
+  top:0.35rem !important;
+  right:0.45rem !important;
+  z-index:5 !important;
   display:inline-flex !important;
   align-items:center;
   gap:3px;
-  flex:0 0 auto;
-  order:2;
   font-size:0.6875rem !important;
   font-weight:900 !important;
   color:#7c3aed !important;
@@ -2456,7 +2460,7 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
   <section class="view" id="view-events" data-view="events">
     <div class="section-head">
       <h2 data-i18n="events.h2">🎊 過期就爛限時活動 <em>· 🍑 趁沒爛快肝活動</em></h2>
-      <p>限時活動、聯名合作與節慶任務；先看獎勵再決定要不要肝。沐雪季可切換子標籤查看。</p>
+      <p data-i18n-text="events.lead">限時活動、聯名合作與節慶任務；先看獎勵再決定要不要肝。沐雪季可切換子標籤查看。</p>
     </div>
     <div class="subtabs" id="eventSubtabs" style="margin-bottom:12px">
       <button class="subtab active" type="button" data-event-sub="official">🎊 官方活動</button>
@@ -4898,6 +4902,17 @@ function applyI18n(){
     const key = el.getAttribute('data-i18n-placeholder');
     el.placeholder = t(key);
   });
+  // Plain text blocks marked data-i18n-text (Chinese source → L())
+  document.querySelectorAll('[data-i18n-text]').forEach(function(el){
+    try {
+      if (!el.dataset.i18nTextOrig) el.dataset.i18nTextOrig = el.textContent;
+      var orig = el.dataset.i18nTextOrig;
+      var lang = state.lang || 'zh-TW';
+      if (lang === 'zh-TW' || lang === 'zh-Hant') el.textContent = orig;
+      else el.textContent = (typeof L === 'function') ? L(orig) : orig;
+    } catch (eT) {}
+  });
+
   const gs = $('#globalSearch');
   if (gs) gs.placeholder = t('search.ph');
   const themeBtn = $('#themeBtn');
@@ -4930,6 +4945,20 @@ function applyI18n(){
     }
     const wikiNote = document.getElementById('heroWikiNote');
     if (wikiNote && typeof L === 'function') wikiNote.textContent = L('非生物／食材／食譜才會進百科');
+    // Hero credit: hide redundant suffix word in English
+    try {
+      var suf = document.querySelector('#heroCreditLine [data-i18n="hero.credit.suffix"]');
+      if (suf && typeof t === 'function') {
+        var sv = t('hero.credit.suffix');
+        suf.textContent = (sv === 'hero.credit.suffix') ? '' : sv;
+        if ((state.lang||'') === 'en' && (!sv || sv === '製作' || sv === '制作')) suf.textContent = '';
+      }
+      var pref = document.querySelector('#heroCreditLine [data-i18n="hero.credit.prefix"]');
+      if (pref && (state.lang||'') === 'en') pref.textContent = 'Created by';
+      var cname = document.querySelector('#heroCreditLine [data-i18n="hero.credit.name"]');
+      if (cname && (state.lang||'') === 'en') cname.textContent = 'Toxic Juicy Peach (peachtea0413)';
+    } catch (eCred) {}
+
     // Translate clear-filter buttons
     document.querySelectorAll('.btn-clear-filters').forEach(function(b){
       b.textContent = (typeof t === 'function') ? t('ui.clearFilters') : ((typeof L === 'function') ? L('↺ 清空所有已選標籤') : b.textContent);
@@ -7035,15 +7064,15 @@ const GUIDE_CONTENT = {
 function guideNewbieHTML(){
   return (
     '<div class="panel" id="newbiePanel" hidden>' +
-      '<div class="guide-route-head"><h3>🗓️ 新手開荒避坑指南｜前七天</h3><span class="route-badge">Day 1–7</span><span class="route-badge">國際服公測</span></div>' +
-      '<p class="note">以下整理自玩家實測與公開攻略習慣，版本不同以遊戲內為準。能升就升，卡住不必硬衝。</p>' +
+      '<div class="guide-route-head"><h3>' + L('🗓️ 新手開荒避坑指南｜前七天') + '</h3><span class="route-badge">Day 1–7</span><span class="route-badge">' + L('國際服公測') + '</span></div>' +
+      '<p class="note">' + L('以下整理自玩家實測與公開攻略習慣，版本不同以遊戲內為準。能升就升，卡住不必硬衝。') + '</p>' +
       '<div class="day-grid">' +
-        '<article class="day-card"><span class="dnum">DAY 1</span><h4>開荒、種植、煮鍋</h4><p>跟主線拿工具，種下露卡樹並澆水，解鎖基礎烹飪與田地。</p><span class="must">今天重點：<b>露卡樹升級、田地擴張、種下第一批作物</b></span></article>' +
-        '<article class="day-card"><span class="dnum">DAY 2</span><h4>星海、每日任務</h4><p>開啟星海相關內容，完成每日任務養成節奏。</p><span class="must">今天重點：<b>釣魚／捉蟲入門、跑完每日</b></span></article>' +
-        '<article class="day-card"><span class="dnum">DAY 3–4</span><h4>訂單與體力</h4><p>星訂單與料理回體，避免把稀有食材當雜物賣掉。</p><span class="must">今天重點：<b>看收購價再賣、留稀有材料</b></span></article>' +
-        '<article class="day-card"><span class="dnum">DAY 5–7</span><h4>友鄰、圖鑑、活動中心</h4><p>解鎖活動中心後優先「致種星人的一封信」「種星成長禮」「樹下七日七盞茶」。</p><span class="must">今天重點：<b>完成奇蹟花車廣播故事備忘 → 開活動中心</b></span></article>' +
+        '<article class="day-card"><span class="dnum">DAY 1</span><h4>' + L('開荒、種植、煮鍋') + '</h4><p>' + L('跟主線拿工具，種下露卡樹並澆水，解鎖基礎烹飪與田地。') + '</p><span class="must">' + L('今天重點：') + '<b>' + L('露卡樹升級、田地擴張、種下第一批作物') + '</b></span></article>' +
+        '<article class="day-card"><span class="dnum">DAY 2</span><h4>' + L('星海、每日任務') + '</h4><p>' + L('開啟星海相關內容，完成每日任務養成節奏。') + '</p><span class="must">' + L('今天重點：') + '<b>' + L('釣魚／捉蟲入門、跑完每日') + '</b></span></article>' +
+        '<article class="day-card"><span class="dnum">DAY 3–4</span><h4>' + L('訂單與體力') + '</h4><p>' + L('星訂單與料理回體，避免把稀有食材當雜物賣掉。') + '</p><span class="must">' + L('今天重點：') + '<b>' + L('看收購價再賣、留稀有材料') + '</b></span></article>' +
+        '<article class="day-card"><span class="dnum">DAY 5–7</span><h4>' + L('友鄰、圖鑑、活動中心') + '</h4><p>' + L('解鎖活動中心後優先「致種星人的一封信」「種星成長禮」「樹下七日七盞茶」。') + '</p><span class="must">' + L('今天重點：') + '<b>' + L('完成奇蹟花車廣播故事備忘 → 開活動中心') + '</b></span></article>' +
       '</div>' +
-      '<div class="guide-callout" style="margin-top:12px"><span class="ico">💌</span><div><b>送禮小提醒：</b>大部分水果都是泛用禮物很方便，但送最愛禮物好感加倍！</div></div>' +
+      '<div class="guide-callout" style="margin-top:12px"><span class="ico">💌</span><div><b>' + L('送禮小提醒：') + '</b>' + L('大部分水果都是泛用禮物很方便，但送最愛禮物好感加倍！') + '</div></div>' +
     '</div>'
   );
 }
@@ -7065,28 +7094,28 @@ function guideEscapeHTML(){
       '<h3>' + esc(g.title) + '</h3>' +
       '<div class="desc">' + esc(g.body) + '</div>' +
       (g.image ? '<div style="margin-top:8px"><img src="' + esc(g.image) + '" alt="" style="max-width:100%;border-radius:12px"></div>' : '') +
-      '<div class="card-actions"><button class="mini-btn danger" type="button" data-del-pg="' + i + '">刪除</button></div>' +
+      '<div class="card-actions"><button class="mini-btn danger" type="button" data-del-pg="' + i + '">' + L('刪除') + '</button></div>' +
     '</article>'
   ).join('');
   return (
     '<div class="panel" style="margin-top:14px">' +
-      '<div class="guide-route-head"><h3>🙈 桃避可恥但有用：常用逃課攻略</h3><span class="route-badge">玩家實測</span></div>' +
+      '<div class="guide-route-head"><h3>' + L('🙈 桃避可恥但有用：常用逃課攻略') + '</h3><span class="route-badge">' + L('玩家實測') + '</span></div>' +
       '<article class="day-card" style="margin-top:12px">' +
-        '<span class="dnum">📸 必看</span>' +
-        '<h4>用拍照自拍功能抓蟹與海洋生物不會逃跑</h4>' +
-        '<p>趕海／抓蟹時若直接衝過去，生物常會逃走。改用<strong>相機自拍視角</strong>靠近；解除拍照後不移動不會嚇到動物，可能適應解除方向將會事半功倍。</p>' +
+        '<span class="dnum">📸 ' + L('必看') + '</span>' +
+        '<h4>' + L('用拍照自拍功能抓蟹與海洋生物不會逃跑') + '</h4>' +
+        '<p>' + L('趕海／抓蟹時若直接衝過去，生物常會逃走。改用相機自拍視角靠近；解除拍照後不移動不會嚇到動物，可能適應解除方向將會事半功倍。') + '</p>' +
         '<div class="crab-steps">' +
-          '<div class="crab-step"><span class="n">1</span><b>打開相機</b><p>進入拍照模式，切到<strong>自拍／前置視角</strong>。</p></div>' +
-          '<div class="crab-step"><span class="n">2</span><b>慢慢靠近</b><p>用自拍畫面對準螃蟹或海洋生物，避免角色正面衝刺。</p></div>' +
-          '<div class="crab-step"><span class="n">3</span><b>鎖定捕捉</b><p>距離夠近後結束拍照或依遊戲提示執行捕捉。</p></div>' +
-          '<div class="crab-step"><span class="n">4</span><b>注意事項</b><p>⚠ 仍可能因距離或驚動失敗；雨天／夜間出沒種類不同，以圖鑑為準。</p></div>' +
+          '<div class="crab-step"><span class="n">1</span><b>' + L('打開相機') + '</b><p>' + L('進入拍照模式，切到自拍／前置視角。') + '</p></div>' +
+          '<div class="crab-step"><span class="n">2</span><b>' + L('慢慢靠近') + '</b><p>' + L('用自拍畫面對準螃蟹或海洋生物，避免角色正面衝刺。') + '</p></div>' +
+          '<div class="crab-step"><span class="n">3</span><b>' + L('鎖定捕捉') + '</b><p>' + L('距離夠近後結束拍照或依遊戲提示執行捕捉。') + '</p></div>' +
+          '<div class="crab-step"><span class="n">4</span><b>' + L('注意事項') + '</b><p>' + L('⚠ 仍可能因距離或驚動失敗；雨天／夜間出沒種類不同，以圖鑑為準。') + '</p></div>' +
         '</div>' +
         '<div class="guide-crab-img" style="margin-top:12px">' +
           '<img src="./01.png" alt="拍照抓蟹海洋生物逃課攻略" class="guide-full-img" data-lightbox="1" data-fallback="./01.jpg" />' +
         '</div>' +
       '</article>' +
-      '<div class="section-head" style="margin-top:18px"><h2>📝 我的個人逃課攻略</h2><p>點下方按鈕新增文字攻略（僅存在本機瀏覽器）。</p></div>' +
-      '<div class="grid" id="personalGuideGrid">' + (personal || '<div class="empty"><span class="big">📝</span>還沒有個人攻略，點下方按鈕新增。</div>') + '</div>' +
+      '<div class="section-head" style="margin-top:18px"><h2>📝 ' + L('我的個人逃課攻略') + '</h2><p>' + L('點下方按鈕新增文字攻略（僅存在本機瀏覽器）。') + '</p></div>' +
+      '<div class="grid" id="personalGuideGrid">' + (personal || '<div class="empty"><span class="big">📝</span>' + L('還沒有個人攻略，點下方按鈕新增。') + '</div>') + '</div>' +
       '<div class="bottom-add"><button class="btn" type="button" data-action="open-personal-guide">➕ 新增個人攻略</button></div>' +
     '</div>'
   );
@@ -7110,29 +7139,29 @@ function renderGuide(){
   const tipsHTML = '<div class="panel" id="guideTipsPanel" style="margin-top:0.75rem">' +
     '<div class="knowledge-grid">' +
       '<div class="knowledge-card cold">' +
-        '<h4>❄️ 冷知識</h4>' +
+        '<h4>' + L('❄️ 冷知識') + '</h4>' +
         '<ul class="guide-tips-list">' +
-          '<li><b>送禮回饋與創想卡機制</b>：友鄰回贈物品或家具創想卡時，若選擇「已經擁有」或「拒絕收下」，有機會改為回收該卡片並改送碎錢或其他資源。</li>' +
-          '<li><b>3 星稀有生物免費展示櫃</b>：抓到 3 星昆蟲或魚類想炫耀又怕佔背包？按 E 打開背包直接「丟在地上」，只要不開放訪客採集權限，好友拿不走也不會刷新消失。</li>' +
+          '<li><b>' + L('送禮回饋與創想卡機制') + '</b>：' + L('友鄰回贈物品或家具創想卡時，若選擇「已經擁有」或「拒絕收下」，有機會改為回收該卡片並改送碎錢或其他資源。') + '</li>' +
+          '<li><b>' + L('3 星稀有生物免費展示櫃') + '</b>：' + L('抓到 3 星昆蟲或魚類想炫耀又怕佔背包？按 E 打開背包直接「丟在地上」，只要不開放訪客採集權限，好友拿不走也不會刷新消失。') + '</li>' +
         '</ul>' +
       '</div>' +
       '<div class="knowledge-card warm">' +
-        '<h4>♨️ 溫知識</h4>' +
+        '<h4>' + L('♨️ 溫知識') + '</h4>' +
         '<ul class="guide-tips-list">' +
-          '<li><b>多餘創想卡用途</b>：重複獲得或閒置多餘的家具創想卡不要浪費，可以留著找 <a href="#" class="npc-jump" data-action="goto-npc" data-npc-name="綿朵莉" style="color:var(--purple);text-decoration:underline;text-underline-offset:2px;font-weight:800">羊羊NPC（綿朵莉）</a> 兌換獎勵。</li>' +
-          '<li><b>重複送禮好感遞減</b>：連續兩天贈送同一位友鄰完全相同的禮物，會降低好感度加成，建議每天輪替不同喜好的物品贈送。</li>' +
-          '<li><b>閱讀友鄰背景故事領碎錢</b>：打開友鄰檔案把每個角色的「背景故事（Backstory）」完整滑到底讀完，系統會直接獎勵碎錢。</li>' +
-          '<li><b>對 NPC 做動作有專屬彩蛋</b>：在友鄰旁邊使用「躺下」動作或揮舞「捕蟲網」，每個 NPC 都會觸發截然不同的驚訝或吐槽台詞；深夜任務欄出現休息提醒後跟 NPC 對話，還會有深夜限定台詞。</li>' +
-          '<li><b>堆雪人隱藏互動（冬天限定）</b>：地上滾出的小雪球按 R 可以輕輕放下，把 2 個大雪球推在一起就能組合成雪人。</li>' +
-          '<li><b>區域植物負載上限與蘑菇機制</b>：地圖同一個區塊擺太多植物會有負載上限；種樹時要注意保留周圍空地，否則樹下無法自然生成蘑菇。</li>' +
+          '<li><b>' + L('多餘創想卡用途') + '</b>：' + L('重複獲得或閒置多餘的家具創想卡不要浪費，可以留著找') + ' <a href="#" class="npc-jump" data-action="goto-npc" data-npc-name="綿朵莉" style="color:var(--purple);text-decoration:underline;text-underline-offset:2px;font-weight:800">' + L('羊羊NPC（綿朵莉）') + '</a> ' + L('兌換獎勵。') + '</li>' +
+          '<li><b>' + L('重複送禮好感遞減') + '</b>：' + L('連續兩天贈送同一位友鄰完全相同的禮物，會降低好感度加成，建議每天輪替不同喜好的物品贈送。') + '</li>' +
+          '<li><b>' + L('閱讀友鄰背景故事領碎錢') + '</b>：' + L('打開友鄰檔案把每個角色的「背景故事（Backstory）」完整滑到底讀完，系統會直接獎勵碎錢。') + '</li>' +
+          '<li><b>' + L('對 NPC 做動作有專屬彩蛋') + '</b>：' + L('在友鄰旁邊使用「躺下」動作或揮舞「捕蟲網」，每個 NPC 都會觸發截然不同的驚訝或吐槽台詞；深夜任務欄出現休息提醒後跟 NPC 對話，還會有深夜限定台詞。') + '</li>' +
+          '<li><b>' + L('堆雪人隱藏互動（冬天限定）') + '</b>：' + L('地上滾出的小雪球按 R 可以輕輕放下，把 2 個大雪球推在一起就能組合成雪人。') + '</li>' +
+          '<li><b>' + L('區域植物負載上限與蘑菇機制') + '</b>：' + L('地圖同一個區塊擺太多植物會有負載上限；種樹時要注意保留周圍空地，否則樹下無法自然生成蘑菇。') + '</li>' +
         '</ul>' +
       '</div>' +
       '<div class="knowledge-card hot">' +
-        '<h4>🔥 熱知識</h4>' +
+        '<h4>' + L('🔥 熱知識') + '</h4>' +
         '<ul class="guide-tips-list">' +
-          '<li><b>異變花與果王培育關鍵</b>：想要培育稀有 <a href="#" class="wiki-jump" data-guide-topic="flower-breed">異變花</a> 或農作物 <a href="#" class="wiki-jump" data-guide-topic="crop">果王</a>，必須依規定相鄰擺放且<strong>每日持續澆水</strong>維持濕潤（缺水會導致無法觸發變異），邀請好友或友鄰幫忙澆水還能大幅提升變異機率。<strong>培育成功後千萬不能採摘，因為一旦採摘就會降低稀有度。</strong></li>' +
-          '<li><b>無限體力「時魚湯」公式</b>：釣 2 條魚（僅消耗 4 點體力）拿去煮湯變成「時魚湯」，喝下可直接恢復 40 點體力，淨賺 36 點體力實現永動機！</li>' +
-          '<li><b>雜草與花朵可做肥料</b>：拔下的雜草與花朵別丟，能製作肥料。此外可以用灌木叢圍著樹木的其中一邊來限制蘑菇生長方向，並利用星球編輯功能批量撿起收穫。</li>' +
+          '<li><b>' + L('異變花與果王培育關鍵') + '</b>：' + L('想要培育稀有') + ' <a href="#" class="wiki-jump" data-guide-topic="flower-breed">' + L('異變花') + '</a> ' + L('或農作物') + ' <a href="#" class="wiki-jump" data-guide-topic="crop">' + L('果王') + '</a>，' + L('必須依規定相鄰擺放且每日持續澆水維持濕潤（缺水會導致無法觸發變異），邀請好友或友鄰幫忙澆水還能大幅提升變異機率。培育成功後千萬不能採摘，因為一旦採摘就會降低稀有度。') + '</li>' +
+          '<li><b>' + L('無限體力「時魚湯」公式') + '</b>：' + L('釣 2 條魚（僅消耗 4 點體力）拿去煮湯變成「時魚湯」，喝下可直接恢復 40 點體力，淨賺 36 點體力實現永動機！') + '</li>' +
+          '<li><b>' + L('雜草與花朵可做肥料') + '</b>：' + L('拔下的雜草與花朵別丟，能製作肥料。此外可以用灌木叢圍著樹木的其中一邊來限制蘑菇生長方向，並利用星球編輯功能批量撿起收穫。') + '</li>' +
         '</ul>' +
       '</div>' +
     '</div></div>';
@@ -7151,15 +7180,15 @@ function renderGuide(){
   if (el) {
     el.innerHTML =
       '<details class="guide-collapse-block panel" id="guideNewbieAnchor" open style="scroll-margin-top:100px">' +
-        '<summary class="guide-sum">🧭 新手開荒攻略（新手開荒地）<span class="collapse-hint" data-i18n="ui.clickExpand">點擊展開／收合</span></summary>' +
+        '<summary class="guide-sum">' + L('🧭 新手開荒攻略（新手開荒地）') + '<span class="collapse-hint">' + L('點擊展開／收合') + '</span></summary>' +
         '<div class="collapse-body">' + newbie + '</div>' +
       '</details>' +
       '<details class="guide-collapse-block panel" id="guideTipsAnchor" open style="scroll-margin-top:100px;margin-top:12px">' +
-        '<summary class="guide-sum">💡 桃告訴你：冷・溫・熱知識<span class="collapse-hint" data-i18n="ui.clickExpand">點擊展開／收合</span></summary>' +
+        '<summary class="guide-sum">' + L('💡 桃告訴你：冷・溫・熱知識') + '<span class="collapse-hint">' + L('點擊展開／收合') + '</span></summary>' +
         '<div class="collapse-body">' + tipsHTML + '</div>' +
       '</details>' +
       '<details class="guide-collapse-block panel" id="guideEscapeAnchor" open style="scroll-margin-top:100px;margin-top:12px">' +
-        '<summary class="guide-sum">🙈 桃避可恥但有用（逃課攻略）<span class="collapse-hint" data-i18n="ui.clickExpand">點擊展開／收合</span></summary>' +
+        '<summary class="guide-sum">' + L('🙈 桃避可恥但有用（逃課攻略）') + '<span class="collapse-hint">' + L('點擊展開／收合') + '</span></summary>' +
         '<div class="collapse-body">' + escape + '</div>' +
       '</details>' +
       '<details class="guide-collapse-block panel" id="lukaGrowthPanelWrap" open style="scroll-margin-top:100px;margin-top:12px">' +
@@ -10468,7 +10497,7 @@ function downloadBackup(){
 async function copyText(text, okMessage){
   try {
     await navigator.clipboard.writeText(text);
-    toast(okMessage || '已複製到剪貼簿。');
+    toast(okMessage || ((typeof L==='function')?L('已複製到剪貼簿。'):'已複製到剪貼簿。'));
   } catch(e){
     const ta = document.createElement('textarea');
     ta.value = text;
@@ -10476,7 +10505,7 @@ async function copyText(text, okMessage){
     ta.style.opacity = '0';
     document.body.appendChild(ta);
     ta.select();
-    try { document.execCommand('copy'); toast(okMessage || '已複製到剪貼簿。'); }
+    try { document.execCommand('copy'); toast(okMessage || ((typeof L==='function')?L('已複製到剪貼簿。'):'已複製到剪貼簿。')); }
     catch(err){ toast('複製失敗，請手動選取。'); }
     ta.remove();
   }
@@ -11179,8 +11208,8 @@ function bindEvents(){
             document.body.appendChild(ta); ta.select();
             document.execCommand('copy'); ta.remove();
           }
-          copyBtn.textContent = '✅ 已複製！';
-          if (typeof toast === 'function') toast('已複製：' + code);
+          copyBtn.textContent = L('✅ 已複製！');
+          if (typeof toast === 'function') toast(L('已複製：') + code);
           setTimeout(function(){ copyBtn.textContent = prev || '📋 一鍵複製'; }, 2000);
         } catch (err) {
           if (typeof toast === 'function') toast('複製失敗，請手動選取。');
@@ -11398,8 +11427,8 @@ function bindEvents(){
       e.preventDefault();
       try {
         const code = typeof encodeBackup === 'function' ? encodeBackup() : '';
-        if (typeof copyText === 'function') copyText(code, '已複製備份代碼');
-        else if (navigator.clipboard) navigator.clipboard.writeText(code).then(function(){ if(typeof toast==='function') toast('已複製備份代碼'); });
+        if (typeof copyText === 'function') copyText(code, L('已複製備份代碼'));
+        else if (navigator.clipboard) navigator.clipboard.writeText(code).then(function(){ if(typeof toast==='function') toast(L('已複製備份代碼')); });
       } catch(err){ console.error(err); if(typeof toast==='function') toast('複製失敗'); }
       return;
     }
