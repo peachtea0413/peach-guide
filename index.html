@@ -2542,7 +2542,7 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
     </div>
     <div class="npc-info-board" id="npcInfoBoard">
       <div class="panel">
-        <div class="panel-title">🎂 友鄰生日（牽星日）與雙倍好感提醒</div>
+        <div class="panel-title" data-i18n-text="npc.bday.title">🎂 友鄰生日（牽星日）與雙倍好感提醒</div>
         <p class="note" style="margin-top:8px"><b>核心規則：</b>友鄰生日（牽星日）當天贈送「喜愛 300%」禮物，可獲得<strong>雙倍親密度加成</strong>。建議提前 1～2 天備好對應指定禮物。</p>
         <ul class="npc-bday-list">
           <li><span class="mon">2 月</span>🐺 熱貝爾 2/9 · ♨️ 鶴玉 2/15 · 🥋 蠻蠻 2/22</li>
@@ -2555,7 +2555,7 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
         </ul>
       </div>
       <div class="panel">
-        <div class="panel-title">🎲 友鄰每日專屬互動與小遊戲一覽</div>
+        <div class="panel-title" data-i18n-text="npc.daily.title">🎲 友鄰每日專屬互動與小遊戲一覽</div>
         <p class="note" style="margin-top:8px">提升親密度／定居後解鎖的日常互動，巡島時順手觸發可額外拿資源或好感。</p>
         <ul class="npc-game-list">
           <li><b>🐺 熱貝爾</b>：好運猜石小遊戲（猜對得流金石）。定居且羈絆 6 級後加快家園礦點刷新。</li>
@@ -4962,6 +4962,17 @@ function applyI18n(){
     }
     const wikiNote = document.getElementById('heroWikiNote');
     if (wikiNote && typeof L === 'function') wikiNote.textContent = L('非生物／食材／食譜才會進百科');
+    // Hero updated label (data-i18n may miss if key not dotted-resolved)
+    try {
+      var updLabel = document.querySelector('#heroUpdatedLine [data-i18n="hero.updated.label"]');
+      if (updLabel) {
+        var ul = (typeof t === 'function') ? t('hero.updated.label') : null;
+        if (!ul || ul === 'hero.updated.label') ul = (typeof L === 'function') ? L('最後更新時間（香港時間）：') : '最後更新時間（香港時間）：';
+        if ((state.lang||'') === 'en') ul = (typeof L === 'function' && L('最後更新時間（香港時間）：') !== '最後更新時間（香港時間）：') ? L('最後更新時間（香港時間）：') : 'Last Updated (HKT): ';
+        updLabel.textContent = ul;
+      }
+      if (typeof renderHeroRandTip === 'function') renderHeroRandTip(false);
+    } catch (eHero) {}
     // Hero credit: hide redundant suffix word in English
     try {
       var suf = document.querySelector('#heroCreditLine [data-i18n="hero.credit.suffix"]');
