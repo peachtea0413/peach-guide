@@ -5007,9 +5007,15 @@ function t(key, vars){
   const lang = state.lang || 'zh-TW';
   // Prefer the full pack mounted by lang-*.js on window.I18N_DICT / I18N_REVERSE
   var pack = (window.I18N_DICT && window.I18N_DICT[lang]) || null;
-  var dict = pack || I18N[lang] || I18N['zh-TW'] || {};
-  var base = (window.I18N_DICT && window.I18N_DICT['zh-TW']) || I18N['zh-TW'] || {};
-  let s = dict[key] || base[key] || key;
+  var inline = I18N[lang] || {};
+  var inlineTW = I18N['zh-TW'] || {};
+  var dict = pack || inline || inlineTW || {};
+  var base = (window.I18N_DICT && window.I18N_DICT['zh-TW']) || inlineTW || {};
+  // Important: if pack exists but misses key, still fall through to inline I18N
+  let s = (pack && pack[key] != null && pack[key] !== '') ? pack[key]
+        : (inline[key] != null && inline[key] !== '' ? inline[key]
+        : (base[key] != null && base[key] !== '' ? base[key]
+        : (inlineTW[key] != null ? inlineTW[key] : key)));
   // reverse: Chinese phrase → translation
   if ((s === key) && pack && /[\u4e00-\u9fff]/.test(String(key))) {
     if (pack[key]) s = pack[key];
@@ -6664,16 +6670,35 @@ DB.outfitSets = OUTFIT_SETS.slice();
 /* CODE_DATA moved to external js */
 
 CODE_DATA.forEach((c, i) => {
+  var expStr = String(c[1] || '');
+  var expired = false;
+  try {
+    if (/已過期/.test(expStr)) expired = true;
+    else if (!/未公布|以公告|永久|長期/.test(expStr)) {
+      var m = expStr.match(/(\d{4})[\/年.-](\d{1,2})[\/月.-](\d{1,2})/);
+      if (m) {
+        var end = new Date(parseInt(m[1],10), parseInt(m[2],10)-1, parseInt(m[3],10), 23, 59, 59);
+        if (!isNaN(end.getTime()) && Date.now() > end.getTime()) expired = true;
+      }
+    }
+  } catch (e0) {}
   DB.codes.push({
     id: 'cd-' + (i + 1),
     code: c[0],
-    expiry: c[1],
+    expiry: expired ? '已過期' : c[1],
     source: c[2],
     rewards: c[3],
     note: c[3].length ? '' : '獎勵內容：沒有資料（兌換後在遊戲內郵件箱領取）。',
-    available: true,
-    isNew: !!c[4]
+    available: !expired,
+    isNew: !expired && !!c[4]
   });
+});
+// Active / unknown-deadline first, expired last
+DB.codes.sort(function(a, b){
+  var ae = a.available === false ? 1 : 0;
+  var be = b.available === false ? 1 : 0;
+  if (ae !== be) return ae - be;
+  return 0;
 });
 
 // 國服平台碼：不混入國際服統計，只作跨服玩家備用
