@@ -2132,6 +2132,155 @@ background:linear-gradient(135deg,rgba(124,58,237,0.18),rgba(251,146,60,0.18));
 color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
 
 </style>
+
+<script>
+/* Early language-pack bootstrap: load saved non-zh-TW pack; resolve only when DICT is ready */
+(function(){
+  try {
+    var LANG_FILES = {
+      'zh-CN': 'lang-zh-CN.js',
+      'en': 'lang-en.js',
+      'ja': 'lang-ja.js',
+      'ko': 'lang-ko.js'
+    };
+    window.__langPackLoaded = window.__langPackLoaded || { 'zh-TW': true };
+    window.__langPackLoading = window.__langPackLoading || {};
+
+    function dictReady(lang){
+      try {
+        var d = (window.I18N_DICT && window.I18N_DICT[lang]) || null;
+        if (d && typeof d === 'object' && Object.keys(d).length > 50) return true;
+        d = (window.I18N && window.I18N[lang]) || (window.UI && window.UI[lang]) || (window.I18N_DATA && window.I18N_DATA[lang]) || null;
+        return !!(d && typeof d === 'object' && Object.keys(d).length > 50);
+      } catch (e) { return false; }
+    }
+
+    function mergeDict(lang){
+      try {
+        var src = null;
+        var candidates = [];
+        if (window.I18N_DICT && window.I18N_DICT[lang]) candidates.push(window.I18N_DICT[lang]);
+        if (window.I18N && window.I18N[lang]) candidates.push(window.I18N[lang]);
+        if (window.UI && window.UI[lang]) candidates.push(window.UI[lang]);
+        if (window.I18N_DATA && window.I18N_DATA[lang]) candidates.push(window.I18N_DATA[lang]);
+        // Pick the largest candidate (the 2.2MB pack)
+        candidates.forEach(function(c){
+          if (!c || typeof c !== 'object') return;
+          if (!src || Object.keys(c).length > Object.keys(src).length) src = c;
+        });
+        if (!src || Object.keys(src).length < 10) return false;
+
+        if (!window.I18N_DICT) window.I18N_DICT = {};
+        window.I18N_DICT[lang] = Object.assign({}, window.I18N_DICT[lang] || {}, src);
+        if (!window.I18N) window.I18N = {};
+        window.I18N[lang] = Object.assign({}, window.I18N[lang] || {}, src);
+        if (!window.UI) window.UI = {};
+        window.UI[lang] = Object.assign({}, window.UI[lang] || {}, src);
+        try {
+          if (typeof I18N !== 'undefined') {
+            I18N[lang] = Object.assign(I18N[lang] || {}, src);
+          }
+        } catch (eLex) {}
+
+        if (!window.I18N_REVERSE) window.I18N_REVERSE = {};
+        if (!window.I18N_REVERSE[lang]) window.I18N_REVERSE[lang] = {};
+        Object.keys(src).forEach(function(k){
+          if (/[\u4e00-\u9fff]/.test(k) && src[k]) window.I18N_REVERSE[lang][k] = src[k];
+        });
+        return Object.keys(window.I18N_DICT[lang]).length > 50;
+      } catch (e) { return false; }
+    }
+
+    window.__i18nDictReady = dictReady;
+    window.__i18nMergeDict = mergeDict;
+
+    window.loadLangPack = function(lang){
+      return new Promise(function(resolve, reject){
+        try {
+          if (!lang || lang === 'zh-TW' || lang === 'zh-Hant') {
+            window.__langPackLoaded['zh-TW'] = true;
+            resolve('zh-TW');
+            return;
+          }
+          // Already have a real dictionary in memory
+          if (dictReady(lang)) {
+            mergeDict(lang);
+            window.__langPackLoaded[lang] = true;
+            resolve(lang);
+            return;
+          }
+          // In-flight load
+          if (window.__langPackLoading[lang]) {
+            window.__langPackLoading[lang].then(resolve, reject);
+            return;
+          }
+          var src = LANG_FILES[lang];
+          if (!src) { resolve(lang); return; }
+
+          window.__langPackLoading[lang] = new Promise(function(res, rej){
+            var s = document.createElement('script');
+            s.src = src + (src.indexOf('?') >= 0 ? '&' : '?') + 'v=' + Date.now();
+            s.async = true;
+            s.onload = function(){
+              // Wait until dict is actually populated (script body executed)
+              var tries = 0;
+              (function waitDict(){
+                tries++;
+                if (dictReady(lang) || mergeDict(lang) && dictReady(lang)) {
+                  mergeDict(lang);
+                  window.__langPackLoaded[lang] = true;
+                  delete window.__langPackLoading[lang];
+                  res(lang);
+                  return;
+                }
+                if (tries < 40) {
+                  setTimeout(waitDict, 50);
+                } else {
+                  // give up but still resolve so UI can fall back
+                  console.warn('[i18n] dict not ready after load:', lang);
+                  delete window.__langPackLoading[lang];
+                  res(lang);
+                }
+              })();
+            };
+            s.onerror = function(){
+              delete window.__langPackLoading[lang];
+              console.warn('[i18n] failed to load', src);
+              rej(new Error('Failed to load ' + src));
+            };
+            (document.head || document.documentElement).appendChild(s);
+          });
+          window.__langPackLoading[lang].then(resolve, reject);
+        } catch (e) { reject(e); }
+      });
+    };
+
+    // Detect preferred lang from localStorage
+    var preferred = 'zh-TW';
+    try {
+      var pp = localStorage.getItem('pp_lang');
+      if (pp && /^(zh-TW|zh-CN|en|ja|ko)$/.test(pp)) preferred = pp;
+      var stateKeys = ['peach_valley_guide_v2', 'pp_state', 'petit_planet_state', 'PP_STATE'];
+      for (var si = 0; si < stateKeys.length; si++) {
+        try {
+          var raw = localStorage.getItem(stateKeys[si]);
+          if (!raw) continue;
+          var m = raw.match(/"lang"\s*:\s*"(zh-TW|zh-CN|en|ja|ko)"/);
+          if (m) { preferred = m[1]; break; }
+        } catch (e2) {}
+      }
+      if (pp && /^(zh-TW|zh-CN|en|ja|ko)$/.test(pp)) preferred = pp;
+    } catch (e3) {}
+
+    window.__preferredLang = preferred;
+    // Kick off early async load (do NOT mark loaded until dictReady)
+    if (preferred && preferred !== 'zh-TW' && preferred !== 'zh-Hant') {
+      window.loadLangPack(preferred).catch(function(){});
+    }
+  } catch (eEarly) { console.warn('early i18n', eEarly); }
+})();
+</script>
+
 </head>
 <body>
 
@@ -3792,7 +3941,11 @@ color:var(--purple,#7c3aed);border:1px solid rgba(124,58,237,0.25);}
     }
     var prefix = (lang === 'zh-TW' || lang === 'zh-Hant')
       ? '你知道嗎?'
-      : (typeof t==='function' ? t('tip.knowPrefix') : 'Did you know?');
+      : (function(){
+          var p = (typeof t==='function' ? t('tip.knowPrefix') : 'Did you know?');
+          if (!p || p === 'tip.knowPrefix') p = 'Did you know?';
+          return p;
+        })();
     var kind = kindLabel(item.kind, lang);
     var body = trTipText(item.text, lang);
     if (lang === 'zh-TW' || lang === 'zh-Hant') {
@@ -4789,7 +4942,7 @@ function L(text){
   if (text == null || text === '') return '';
   var s = String(text);
   try {
-    var lang = (typeof state !== 'undefined' && state.lang) ? state.lang : 'zh-TW';
+    var lang = (typeof state !== 'undefined' && state.lang) ? state.lang : (window.__preferredLang || 'zh-TW');
     if (lang === 'zh-TW' || lang === 'zh-Hant') return s;
 
     function norm(x){
@@ -4797,70 +4950,54 @@ function L(text){
     }
     var n = norm(s);
 
-    var tgt = (window.I18N && window.I18N[lang]) || (window.I18N_DICT && window.I18N_DICT[lang]) || {};
-    var rev = (window.I18N_REVERSE && window.I18N_REVERSE[lang]) || {};
+    // 1) Primary source: lang-*.js mounts DICT on window.I18N_DICT[lang]
+    var pack = (window.I18N_DICT && window.I18N_DICT[lang]) || null;
+    var rev  = (window.I18N_REVERSE && window.I18N_REVERSE[lang]) || {};
+    // Fallback hosts
+    if (!pack || Object.keys(pack).length < 10) {
+      pack = (window.I18N && window.I18N[lang]) ||
+             (window.I18N_DATA && window.I18N_DATA[lang]) ||
+             (window.UI && window.UI[lang]) ||
+             (typeof I18N !== 'undefined' && I18N[lang]) ||
+             null;
+    }
+    if (!pack) return s;
 
-    // 1) exact / normalized direct lookup
-    if (tgt[s]) return tgt[s];
-    if (tgt[n]) return tgt[n];
+    // Keep local const I18N in sync so t() / older callers see the pack
+    try {
+      if (typeof I18N !== 'undefined') {
+        I18N[lang] = Object.assign(I18N[lang] || {}, pack);
+      }
+    } catch (eSync) {}
+
+    // Lookup order: exact → normalized → reverse map → pack[n]
+    if (pack[s]) return pack[s];
+    if (pack[n]) return pack[n];
     if (rev[s]) return rev[s];
     if (rev[n]) return rev[n];
-    if (tgt['kind.' + s]) return tgt['kind.' + s];
 
-    // 2) dotted key via t()
-    if (typeof t === 'function' && s.indexOf('.') > 0) {
-      var byKey = t(s);
-      if (byKey && byKey !== s) return byKey;
-    }
-    if (typeof LABEL_I18N !== 'undefined' && LABEL_I18N[lang] && LABEL_I18N[lang][s]) {
-      return LABEL_I18N[lang][s];
-    }
-    // reverse from zh-TW semantic keys
-    var tw = (window.I18N && window.I18N['zh-TW']) || (window.I18N_DICT && window.I18N_DICT['zh-TW']) || {};
-    for (var k in tw) {
-      if (!Object.prototype.hasOwnProperty.call(tw, k)) continue;
-      if (norm(tw[k]) === n && tgt[k]) return tgt[k];
-    }
-    // normalized scan of reverse map keys (capped)
+    // Number templates (剩 X 天 / X 組 …)
     try {
-      var keys = Object.keys(rev);
-      for (var i = 0; i < keys.length; i++) {
-        if (norm(keys[i]) === n) return rev[keys[i]];
-      }
-    } catch (e1) {}
-
-    // 3) Dynamic number / status templates (English)
-    if (lang === 'en') {
-      var out = n;
-      var replaced = false;
-      // "剩 7 天" / "剩7天"
-      out = out.replace(/剩\s*(\d+)\s*天/g, function(_, d){ replaced = true; return d + 'd left'; });
-      // "已領取 3 組" / "已領取3組"
-      out = out.replace(/已領取\s*(\d+)\s*組/g, function(_, d){ replaced = true; return 'Claimed ' + d; });
-      // "18 組" standing alone or after region
-      out = out.replace(/(\d+)\s*組/g, function(_, d){ replaced = true; return d + ' codes'; });
-      // Label fragments
-      var labelMap = [
-        [/最後核對\s*[:：]/g, 'Last checked: '],
-        [/期限未公布/g, 'Expiration TBA'],
-        [/已過期/g, 'Expired'],
-        [/標記已領取/g, 'Mark Claimed'],
-        [/已領取/g, 'Claimed'],
-        [/一鍵複製/g, 'Copy'],
-        [/期限\s*[:：]?/g, 'Expires '],
-        [/來源\s*[:：]?/g, 'Source '],
-        [/(^|\s)新(\s|$)/g, '$1New$2']
+      var patterns = [
+        { re: /^剩\s*(\d+)\s*天$/, to: function(m){ return m[1] + ' days left'; } },
+        { re: /^已領取\s*(\d+)\s*組$/, to: function(m){ return 'Claimed ' + m[1]; } },
+        { re: /^(\d+)\s*組$/, to: function(m){ return m[1] + ' codes'; } }
       ];
-      for (var j = 0; j < labelMap.length; j++) {
-        var before = out;
-        out = out.replace(labelMap[j][0], labelMap[j][1]);
-        if (out !== before) replaced = true;
+      if (lang === 'en') {
+        for (var i = 0; i < patterns.length; i++) {
+          var mm = n.match(patterns[i].re);
+          if (mm) return patterns[i].to(mm);
+        }
       }
-      if (replaced) return out;
-    }
-  } catch (e) {}
-  return s;
+    } catch (ePat) {}
+
+    // Partial: if whole string not found, try token replace for known long keys is too heavy — return original
+    return s;
+  } catch (e) {
+    return s;
+  }
 }
+
 window.L = L;
 
 window.LABEL_I18N = LABEL_I18N;
@@ -4868,8 +5005,18 @@ window.LABEL_I18N = LABEL_I18N;
 
 function t(key, vars){
   const lang = state.lang || 'zh-TW';
-  const dict = I18N[lang] || I18N['zh-TW'];
-  let s = dict[key] || I18N['zh-TW'][key] || key;
+  // Prefer the full pack mounted by lang-*.js on window.I18N_DICT / I18N_REVERSE
+  var pack = (window.I18N_DICT && window.I18N_DICT[lang]) || null;
+  var dict = pack || I18N[lang] || I18N['zh-TW'] || {};
+  var base = (window.I18N_DICT && window.I18N_DICT['zh-TW']) || I18N['zh-TW'] || {};
+  let s = dict[key] || base[key] || key;
+  // reverse: Chinese phrase → translation
+  if ((s === key) && pack && /[\u4e00-\u9fff]/.test(String(key))) {
+    if (pack[key]) s = pack[key];
+    else if (window.I18N_REVERSE && window.I18N_REVERSE[lang] && window.I18N_REVERSE[lang][key]) {
+      s = window.I18N_REVERSE[lang][key];
+    }
+  }
   if (vars) Object.keys(vars).forEach(k => { s = s.replace('{'+k+'}', vars[k]); });
   return s;
 }
@@ -4904,9 +5051,53 @@ function applyI18n(){
     if (!key) return;
     // 跳過含動態數字子節點的標籤，避免把 #reverseCount 洗掉
     if (key === 'reverse.count' || el.querySelector('#reverseCount')) return;
+    // 繁中硬基準：切回 zh-TW 必還原，避免韓文等外語殘留在 sticky / tabs
+    var HARD_TW = {
+      'guide.sticky.newbie': '新手開荒地',
+      'guide.sticky.tips': '冷溫熱知識',
+      'guide.sticky.escape': '逃課攻略',
+      'guide.sticky.luka': '露卡樹等級獎勵',
+      'hero.snowGuide': '限定沐雪季攻略',
+      'tab.guide': '本該桃過的坑',
+      'tab.events': '過期就爛限時活動',
+      'tab.codes': '多汁禮包碼',
+      'tab.gifts': '桃好全星系NPC',
+      'tab.shops': '桃價還價雜貨鋪',
+      'tab.creatures': '荒野大桃殺',
+      'tab.plants': '桃心桃肺種花草',
+      'tab.recipes': '桃醉大廚神',
+      'tab.ingredients': '桃之助找食材',
+      'tab.wiki': '桃空心思百科',
+      'tab.islets': '桃逛星嶼',
+      'tab.furniture': '桃冶性情裝潢',
+      'tab.outfits': '桃氣滿分穿搭',
+      'tab.achievements': '桃李滿門榮譽榜',
+      'tab.daily': '蜜桃社畜打卡鐘',
+      'tab.progress': '桃逃圖鑑'
+    };
+    if (HARD_TW[key]) el.dataset.i18nDefault = HARD_TW[key];
+    else if (!el.dataset.i18nDefault) {
+      try {
+        var cur0 = (el.textContent || '').trim();
+        if (/[\u4e00-\u9fff]/.test(cur0)) el.dataset.i18nDefault = cur0;
+      } catch (e0) {}
+    }
+    const langNow = (typeof state !== 'undefined' && state.lang) ? state.lang : (typeof currentLang === 'function' ? currentLang() : 'zh-TW');
+    if (langNow === 'zh-TW' || langNow === 'zh-Hant') {
+      var def = el.dataset.i18nDefault || '';
+      var tw = null;
+      try {
+        if (window.I18N_DICT && window.I18N_DICT['zh-TW'] && window.I18N_DICT['zh-TW'][key]) tw = window.I18N_DICT['zh-TW'][key];
+        else if (window.UI && window.UI['zh-TW'] && window.UI['zh-TW'][key]) tw = window.UI['zh-TW'][key];
+      } catch (e1) {}
+      el.textContent = (tw && tw !== key) ? tw : (def || el.textContent);
+      return;
+    }
     const html = t(key);
-    // 若翻譯結果仍是 key 本身且像路徑，略過避免露出 guide.h2
-    if (html === key && key.indexOf('.') !== -1 && !(I18N['zh-TW']||{})[key]) return;
+    if (html === key && key.indexOf('.') !== -1 && !(I18N['zh-TW']||{})[key]) {
+      if (el.dataset.i18nDefault) el.textContent = el.dataset.i18nDefault;
+      return;
+    }
     el.textContent = html;
   });
   // 反查筆數標籤在切換語言後重繪
@@ -5103,19 +5294,58 @@ function applyI18n(){
 
 
 function applyLangNow(lang){
-  if (!I18N[lang]) {
-    if (window.I18N_DICT && window.I18N_DICT[lang]) {
-      I18N[lang] = Object.assign({}, window.I18N_DICT[lang]);
-    } else if (window.I18N && window.I18N[lang]) {
-      I18N[lang] = window.I18N[lang];
+  // Merge pack into all known dict hosts BEFORE any L()/render
+  try {
+    if (typeof window.__i18nMergeDict === 'function') window.__i18nMergeDict(lang);
+  } catch (eM) {}
+  // Always pull the largest available pack into local const I18N
+  (function syncLocalI18N(){
+    var best = null, bestN = 0;
+    var hosts = [
+      window.I18N_DICT && window.I18N_DICT[lang],
+      window.I18N && window.I18N[lang],
+      window.UI && window.UI[lang],
+      window.I18N_DATA && window.I18N_DATA[lang]
+    ];
+    hosts.forEach(function(h){
+      if (!h || typeof h !== 'object') return;
+      var n = Object.keys(h).length;
+      if (n > bestN) { best = h; bestN = n; }
+    });
+    if (best && bestN > 0) {
+      try { I18N[lang] = Object.assign(I18N[lang] || {}, best); } catch (eS) {}
+      try {
+        if (!window.I18N_DICT) window.I18N_DICT = {};
+        window.I18N_DICT[lang] = Object.assign({}, window.I18N_DICT[lang] || {}, best);
+      } catch (eD) {}
     }
+  })();
+  if (window.I18N_DICT && window.I18N_DICT[lang]) {
+    try { I18N[lang] = Object.assign(I18N[lang] || {}, window.I18N_DICT[lang]); } catch (e1) {}
+  } else if (window.I18N && window.I18N[lang]) {
+    try { I18N[lang] = Object.assign(I18N[lang] || {}, window.I18N[lang]); } catch (e2) {}
+  } else if (window.I18N_DATA && window.I18N_DATA[lang]) {
+    try { I18N[lang] = Object.assign(I18N[lang] || {}, window.I18N_DATA[lang]); } catch (e3) {}
   }
   state.lang = lang;
   saveState();
   try { localStorage.setItem('pp_lang', lang); } catch (e0) {}
-  // Re-render dynamic data, then apply static i18n
-  renderTab(state.activeTab || 'guide');
-  applyI18n();
+
+  // 1) Rebuild every dynamic card that uses L()
+  try {
+    if (typeof renderTab === 'function') renderTab(state.activeTab || 'guide');
+  } catch (eR) { console.warn('renderTab', eR); }
+  try { if (typeof renderNpcChips === 'function') renderNpcChips(); } catch (e1) {}
+  try { if (typeof renderEvents === 'function' && (state.activeTab === 'events')) renderEvents(); } catch (e2) {}
+  try { if (typeof renderHeroRandTip === 'function') renderHeroRandTip(true); } catch (e3) {}
+  try { if (typeof updateHeroModifiedTime === 'function') updateHeroModifiedTime(); } catch (e4) {}
+
+  // 2) Full static + TreeWalker pass (data-i18n, placeholders, text nodes)
+  try {
+    if (typeof applyI18n === 'function') applyI18n();
+  } catch (eA) { console.warn('applyI18n', eA); }
+
+  // 3) Privacy / chrome labels
   try {
     const c = typeof getPrivacyCopy === 'function' ? getPrivacyCopy() : null;
     const topBtn = document.getElementById('privacyBtn');
@@ -5125,6 +5355,18 @@ function applyLangNow(lang){
       if (pcm && !pcm.hidden) fillPrivacyConsentModal();
     }
   } catch (e) {}
+
+  // 4) Second pass next frame: catches late DOM inserts from renderTab
+  try {
+    requestAnimationFrame(function(){
+      try { if (typeof applyI18n === 'function') applyI18n(); } catch (e5) {}
+      try { if (typeof renderHeroRandTip === 'function') renderHeroRandTip(false); } catch (e6) {}
+    });
+  } catch (e7) {
+    setTimeout(function(){
+      try { if (typeof applyI18n === 'function') applyI18n(); } catch (e8) {}
+    }, 60);
+  }
 }
 
 function setLang(lang){
@@ -5133,10 +5375,26 @@ function setLang(lang){
   if (!allowed[lang]) return;
 
   function finish(){
-    applyLangNow(lang);
-    try {
-      toast((LANG_LABELS && LANG_LABELS[lang]) ? (LANG_LABELS[lang] + (lang==='en'?' selected':' 已切換')) : lang);
-    } catch (e2) {}
+    // Final guard: if non-TW, wait a tick for dict to appear
+    var go = function(){
+      applyLangNow(lang);
+      try {
+        toast((LANG_LABELS && LANG_LABELS[lang]) ? (LANG_LABELS[lang] + (lang==='en'?' selected':' 已切換')) : lang);
+      } catch (e2) {}
+    };
+    if (lang === 'zh-TW' || lang === 'zh-Hant') { go(); return; }
+    if (typeof window.__i18nDictReady === 'function' && window.__i18nDictReady(lang)) { go(); return; }
+    // brief poll if onload fired but merge still settling
+    var n = 0;
+    (function poll(){
+      n++;
+      if (typeof window.__i18nMergeDict === 'function') window.__i18nMergeDict(lang);
+      if ((typeof window.__i18nDictReady === 'function' && window.__i18nDictReady(lang)) || n > 30) {
+        go();
+      } else {
+        setTimeout(poll, 50);
+      }
+    })();
   }
 
   // zh-TW: no external pack required
@@ -5145,13 +5403,12 @@ function setLang(lang){
     return;
   }
 
-  // On-demand load pack once, then apply
+  // On-demand load pack — only finish after script.onload + dictReady
   if (typeof window.loadLangPack === 'function') {
     window.loadLangPack(lang).then(function(){
       finish();
     }).catch(function(err){
       console.warn('lang pack load failed', lang, err);
-      // still switch UI shell so labels/data-i18n keys can fall back
       finish();
     });
   } else {
@@ -5249,10 +5506,11 @@ state = loadState();
 // Deferred: if restored language needs a pack, load it after first paint
 (function(){
   function bootLang(){
-    var lang = (state && state.lang) || 'zh-TW';
-    if (lang === 'zh-TW') return;
+    var lang = (state && state.lang) || window.__preferredLang || 'zh-TW';
+    if (lang === 'zh-TW' || lang === 'zh-Hant') return;
     if (typeof window.loadLangPack === 'function') {
       window.loadLangPack(lang).then(function(){
+        try { if (typeof window.__i18nMergeDict === 'function') window.__i18nMergeDict(lang); } catch (e) {}
         if (typeof applyLangNow === 'function') applyLangNow(lang);
         else if (typeof applyI18n === 'function') applyI18n();
       }).catch(function(){});
@@ -12405,72 +12663,7 @@ window.addEventListener('load', function(){
 </script>
 
 
-<!-- Language packs: on-demand only (see loadLangPack). zh-TW uses inline I18N defaults. -->
-<script>
-(function(){
-  var LANG_FILES = {
-    'zh-CN': 'lang-zh-CN.js',
-    'en': 'lang-en.js',
-    'ja': 'lang-ja.js',
-    'ko': 'lang-ko.js',
-    'zh-TW': 'lang-zh-TW.js'
-  };
-  var loading = {};
-  var loaded = { 'zh-TW': true }; // default UI is Traditional Chinese (inline)
-
-  window.__langPackLoaded = loaded;
-
-  window.loadLangPack = function(lang){
-    return new Promise(function(resolve, reject){
-      try {
-        if (!lang || lang === 'zh-TW' || lang === 'zh-Hant') {
-          loaded['zh-TW'] = true;
-          resolve('zh-TW');
-          return;
-        }
-        if (loaded[lang]) { resolve(lang); return; }
-        // Already present from a previous inject
-        if (window.I18N_DICT && window.I18N_DICT[lang] && Object.keys(window.I18N_DICT[lang]).length > 10) {
-          loaded[lang] = true;
-          if (typeof I18N !== 'undefined') {
-            I18N[lang] = Object.assign(I18N[lang] || {}, window.I18N_DICT[lang]);
-          }
-          resolve(lang);
-          return;
-        }
-        if (loading[lang]) {
-          loading[lang].then(resolve, reject);
-          return;
-        }
-        var src = LANG_FILES[lang];
-        if (!src) { resolve(lang); return; }
-        loading[lang] = new Promise(function(res, rej){
-          var s = document.createElement('script');
-          s.src = src;
-          s.async = true;
-          s.onload = function(){
-            loaded[lang] = true;
-            try {
-              if (typeof I18N !== 'undefined' && window.I18N_DICT && window.I18N_DICT[lang]) {
-                I18N[lang] = Object.assign(I18N[lang] || {}, window.I18N_DICT[lang]);
-              } else if (typeof I18N !== 'undefined' && window.I18N && window.I18N[lang]) {
-                I18N[lang] = window.I18N[lang];
-              }
-            } catch (e1) {}
-            res(lang);
-          };
-          s.onerror = function(){
-            delete loading[lang];
-            rej(new Error('Failed to load ' + src));
-          };
-          document.head.appendChild(s);
-        });
-        loading[lang].then(resolve, reject);
-      } catch (e) { reject(e); }
-    });
-  };
-})();
-</script>
+<!-- Language packs loaded on-demand via window.loadLangPack (defined in <head>). -->
 </body>
 
 </html>
