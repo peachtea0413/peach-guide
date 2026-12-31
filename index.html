@@ -1172,18 +1172,35 @@
     </div>
     <div id="shopBuyPanel">
       <div class="panel">
-        <div class="panel-title">🛒 常見商店商品（參考）</div>
+        <div class="panel-title">📊 價格參考</div>
         <div class="table-wrap" style="margin-top:10px">
           <table>
-            <thead><tr><th>商店</th><th>商品</th><th>買入價</th><th>備註</th></tr></thead>
+            <thead><tr><th>商店／分類</th><th>商品</th><th>價格</th><th>備註</th></tr></thead>
             <tbody id="shopBuyBody">
-              <tr><td>種子店</td><td>小麥種子</td><td>🪙 低價</td><td>前期穩產主食</td></tr>
-              <tr><td>種子店</td><td>番茄／辣椒種子</td><td>🪙 中價</td><td>經濟作物，適合衝售價</td></tr>
-              <tr><td>雜貨店</td><td>基礎肥料</td><td>🪙 低價</td><td>大面積田首選</td></tr>
-              <tr><td>雜貨店</td><td>魚餌／工具耗材</td><td>🪙 視等級</td><td>探索與釣魚必備</td></tr>
-              <tr><td>牧場相關</td><td>鮮奶／雞蛋</td><td>🪙 日更限量</td><td>早上購買較新鮮</td></tr>
+              <tr><td>🌱 種子店（首列置頂）</td><td>🌾 小麥種子</td><td>買入 2 碎錢</td><td>初期直接解鎖，前期穩產主食</td></tr>
+              <tr><td>🍄 跨島特產（限定高價）</td><td>🍄 原生特產蘑菇（白蘑菇、香菇等本島原生菇類）</td><td>本島 2 ➔ 跨島限定 20 碎錢</td><td>⭐ 需賣往「原生蘑菇品種不同」的其他島嶼／好友格連商店才有限定 20 元高價</td></tr>
+              <tr><td>🌾 1日熟作物（收1次）</td><td>🌱 1日熟 － 瘦小（小麥、水稻、辣椒、大蒜、火龍果）</td><td>3 ～ 12 碎錢</td><td>農市最低～最高收購價</td></tr>
+              <tr><td>🌾 1日熟作物（收1次）</td><td>🌿 1日熟 － 普通（小麥、水稻、辣椒、大蒜、火龍果）</td><td>6 ～ 24 碎錢</td><td>💡 與「2日熟－瘦小」價錢完全一樣（賣格連固定 12）</td></tr>
+              <tr><td>🌾 1日熟作物（收1次）</td><td>✨ 1日熟 － 奇異 / 豐碩（小麥、水稻、辣椒、大蒜、火龍果）</td><td>12 ～ 48 碎錢</td><td>💡 與「2日熟－普通」價錢完全一樣（最高上限 48）</td></tr>
+              <tr><td>🌾 1日熟作物（收1次）</td><td>👑 1日熟 － 夢幻果王（小麥、水稻、辣椒、大蒜、火龍果）</td><td>75 ～ 300 碎錢</td><td>組合種植變異產出</td></tr>
+              <tr><td>🌾 1日熟作物（收1次）</td><td>🌈 1日熟 － 煥彩果王（小麥、水稻、辣椒、大蒜、火龍果）</td><td>一般 113～450 ／ 頂價 135～540 碎錢</td><td>稀有頂價色：小麥、水稻為「青雲」，辣椒為「藍霜」</td></tr>
+              <tr><td>🪴 2日熟作物（連收3次）</td><td>🌱 2日熟 － 瘦小（番茄、甜瓜、馬鈴薯、鳳梨、高麗菜、玉米、草莓、小黃瓜、胡蘿蔔、茄子、藍莓、百香果）</td><td>6 ～ 24 碎錢</td><td>💡 與「1日熟－普通」價錢完全一樣</td></tr>
+              <tr><td>🪴 2日熟作物（連收3次）</td><td>🌿 2日熟 － 普通（番茄、甜瓜、馬鈴薯、鳳梨、高麗菜、玉米、草莓、小黃瓜、胡蘿蔔、茄子、藍莓、百香果）</td><td>12 ～ 48 碎錢</td><td>💡 與「1日熟－奇異/豐碩」價錢完全一樣（一般作物最高上限 48，賣格連固定 24）</td></tr>
+              <tr><td>🪴 2日熟作物（連收3次）</td><td>✨ 2日熟 － 奇異 / 豐碩（番茄、甜瓜、馬鈴薯、鳳梨、高麗菜、玉米、草莓、小黃瓜、胡蘿蔔、茄子、藍莓、百香果）</td><td>25 ～ 100 碎錢</td><td>高單價變異作物（最高上限 100）</td></tr>
+              <tr><td>🪴 2日熟作物（連收3次）</td><td>👑 2日熟 － 夢幻果王（番茄、甜瓜、馬鈴薯、鳳梨、高麗菜、玉米、草莓、小黃瓜、胡蘿蔔、茄子、藍莓、百香果）</td><td>150 ～ 600 碎錢</td><td>大型高價果王</td></tr>
+              <tr><td>🪴 2日熟作物（連收3次）</td><td>🌈 2日熟 － 煥彩果王（番茄、甜瓜、馬鈴薯、鳳梨、高麗菜、玉米、草莓、小黃瓜、胡蘿蔔、茄子、藍莓、百香果）</td><td>一般 225～900 ／ 頂價 270～1080 碎錢</td><td>稀有頂價色：紫霓（番茄、馬鈴薯）、藍霜（甜瓜、草莓）、翠雨（鳳梨）、黃霧（高麗菜、胡蘿蔔）、青雲（玉米）、熾陽（小黃瓜、茄子）</td></tr>
+              <tr><td>🌱 種子店（露卡樹2級）</td><td>🌶️ 水稻種子、辣椒種子</td><td>買入 2 ～ 5 碎錢</td><td>1 日熟經濟作物種子</td></tr>
+              <tr><td>🌱 種子店（收穫20作物）</td><td>🍅 番茄種子</td><td>買入 5 ～ 10 碎錢</td><td>2 日熟基礎作物種子</td></tr>
+              <tr><td>🌱 種子店（收穫40作物）</td><td>🥔 馬鈴薯種子、胡蘿蔔種子、鳳梨種子</td><td>買入 10 ～ 20 碎錢</td><td>2 日熟中階作物種子</td></tr>
+              <tr><td>🌱 種子店（進階解鎖）</td><td>🌽 甜瓜種子、玉米種子、高麗菜種子、茄子種子</td><td>買入 20 ～ 30 碎錢</td><td>需收穫 40 作物＋2 奇異／豐碩解鎖</td></tr>
+              <tr><td>🌱 種子店（收穫60作物）</td><td>🍓 小黃瓜種子、草莓種子</td><td>買入 30 ～ 50 碎錢</td><td>2 日熟高單價果蔬種子</td></tr>
             </tbody>
           </table>
+        </div>
+        <div class="panel" style="margin-top:14px;box-shadow:none;border:1px dashed var(--line);">
+          <div class="panel-title">🌱 今日農市可售農作物總覽（共 17 種）</div>
+          <p class="note" style="margin-top:8px"><b>⚡ 1 日成熟農作物（共 5 種｜收成 1 次）</b><br>🌾 小麥　🌾 水稻　🌶️ 辣椒　🧄 大蒜（星嶼探索）　🐉 火龍果（星嶼探索）</p>
+          <p class="note" style="margin-top:6px"><b>🌿 2 日成熟農作物（共 12 種｜可連收 3 次）</b><br>🍅 番茄　🍈 甜瓜　🥔 馬鈴薯　🍍 鳳梨　🥬 高麗菜　🌽 玉米　🍓 草莓　🥒 小黃瓜　🥕 胡蘿蔔　🍆 茄子　🫐 藍莓　🥭 百香果</p>
         </div>
       </div>
     </div>
@@ -1497,6 +1514,11 @@
 <script src="lang-en.js"></script>
 <script src="lang-ja.js"></script>
 <script src="codes.js"></script>
+<script src="guide_data.js"></script>
+<script src="islands.js"></script>
+<script src="plants.js"></script>
+<script src="data-npc-recipe.js"></script>
+<script src="data-dex.js"></script>
 <script src="app.js"></script>
 
 </body>

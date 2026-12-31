@@ -5183,21 +5183,28 @@ function renderIngredients(){
   const gridEl = $('#ingredientGrid');
   if (!gridEl) { console.warn('ingredientGrid missing'); return; }
   gridEl.innerHTML = list.slice(0, VIEW.ingredients.page).map(i => {
-    // Recipes that actually consume this ingredient (material match first, then tag/name match).
-    const used = DB.recipes.filter(r => {
-      if ((r.mats || []).some(m => m && m.name && (m.name === i.name || m.name.indexOf(i.name) >= 0))) return true;
-      return (r.tags || []).includes(i.name);
-    }).slice(0, 6).map(r => r.name);
+    // Recipes that consume this ingredient (safe lookup — never break the grid)
+    let used = [];
+    try {
+      const recipes = Array.isArray(DB.recipes) ? DB.recipes : [];
+      used = recipes.filter(function(r){
+        if (!r) return false;
+        try {
+          if ((r.mats || []).some(function(m){ return m && m.name && (m.name === i.name || String(m.name).indexOf(i.name) >= 0); })) return true;
+          return (r.tags || []).indexOf(i.name) >= 0;
+        } catch (_e) { return false; }
+      }).slice(0, 6).map(function(r){ return r.name; }).filter(Boolean);
+    } catch (_e) { used = []; }
     const usedHtml = used.length
-      ? used.map(n => '<span class="wiki-tag" data-entity-name="' + esc(n) + '" title="查食譜">' + esc(n) + '</span>').join('、')
+      ? used.map(function(n){ return '<span class="wiki-tag" data-entity-name="' + esc(n) + '" title="查食譜">' + esc(n) + '</span>'; }).join('、')
       : '多道隱藏食譜';
-    // Compact card: icon + name + type badge (top-right), then obtain / used-in rows only.
+    // Compact card: icon + name + type badge, then obtain / used-in
     return '<article class="card" data-id="' + esc(i.id) + '" data-skip-decorate="1">' +
-      '<span class="card-kind">' + esc(i.type) + '</span>' +
+      '<span class="card-kind">' + esc(i.type || '') + '</span>' +
       '<h3><span class="ing-icon" aria-hidden="true">' + esc(i.icon || '🍑') + '</span> <span class="wiki-tag" data-entity-name="' + esc(i.name) + '" title="查食材">' + esc(i.name) + '</span></h3>' +
-      '<div class="kv kv-stack"><span>取得</span><b>' + esc(i.source) + '</b></div>' +
+      '<div class="kv kv-stack"><span>取得</span><b>' + esc(i.source || '待補充') + '</b></div>' +
       '<div class="kv kv-stack"><span>可用於</span><b>' + usedHtml + '</b></div>' +
-      cardActions(i) +
+      (typeof cardActions === 'function' ? cardActions(i) : '') +
     '</article>';
   }).join('') || emptyBox('找不到這種食材。');
   const moreEl = $('#ingredientMore'); if (moreEl) moreEl.innerHTML = pageButtons(list, VIEW.ingredients.page, 'ingredients');
@@ -5899,7 +5906,8 @@ function sanitizeSite(){
     // Ingredients keep their obtain text; never null out source here.
     ingredients:[],
     npcs:      [],  // 保留平常送／小知識／偶遇資料，勿清空
-    islets:    ['reward','puzzle','guide','eco','produce','note'],
+    // Islets: keep reward/puzzle/guide/eco/produce/note from islands.js (never wipe)
+    islets:    [],
     events:    [],  // keep event date/reward/desc/how
     achievements: [],
     daily:     ['time','reward','desc']
@@ -7874,6 +7882,17 @@ document.addEventListener('DOMContentLoaded', function(){
 
   try {
     if (typeof sanitizeSite === 'function') sanitizeSite();
+  /* rebind ingredients after sanitize — keep 68 cards */
+  try {
+    if ((!DB.ingredients || !DB.ingredients.length) && typeof INGREDIENT_DEFS !== 'undefined' && INGREDIENT_DEFS.length) {
+      DB.ingredients = INGREDIENT_DEFS.map(function(d, i){
+        return { id:'ing-'+(i+1), name:d[0], type:d[1], icon:d[2], source:d[3], level:'', price:null, desc:'', note:'' };
+      });
+    }
+    if (window.ISLET_DATA && window.ISLET_DATA.length) {
+      DB.islets = window.ISLET_DATA.map(function(d){ return Object.assign({ type:'islet' }, d); });
+    }
+  } catch (_re) {}
     if (typeof applyNpcRotation === 'function') applyNpcRotation();
     if (typeof bindEvents === 'function') bindEvents();
     try { if (typeof wireTopActions === 'function') wireTopActions(); } catch (_w) {}
