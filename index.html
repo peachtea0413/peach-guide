@@ -1532,7 +1532,7 @@ html[data-theme="dark"] #privacyConsentModal .privacy-consent-card p{
     </div>
     <div class="hero-credit" id="heroCredit">
       <div id="heroCreditLine">由 Twitch <a href="https://www.twitch.tv/peachtea0413" target="_blank" rel="noopener noreferrer">有毒多汁水蜜桃(peachtea0413)</a> 製作</div>
-      <div id="heroUpdatedLine">最後更新時間（香港時間）：2026-12-10 07:57</div>
+      <div id="heroUpdatedLine" data-no-i18n="1">最後更新時間（香港時間）：—</div>
     </div>
   </section>
 
@@ -3512,6 +3512,39 @@ function t(key, vars){
 const T = t;   // 別名：卡片與篩選器統一呼叫
 
 
+// Hero "last updated" stamp: always from document.lastModified → Asia/Hong_Kong
+// Never store a fixed calendar date in i18n dictionaries.
+var __HERO_UPDATE_HKT = null;
+function getHeroUpdateStampHkt(){
+  if (__HERO_UPDATE_HKT) return __HERO_UPDATE_HKT;
+  try {
+    var d = new Date(document.lastModified || Date.now());
+    if (isNaN(d.getTime())) d = new Date();
+    var parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Hong_Kong',
+      year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', hour12: false
+    }).formatToParts(d);
+    var get = function(t){ for (var i=0;i<parts.length;i++){ if (parts[i].type===t) return parts[i].value; } return ''; };
+    __HERO_UPDATE_HKT = get('year') + '-' + get('month') + '-' + get('day') + ' ' + get('hour') + ':' + get('minute');
+  } catch (e) {
+    var n = new Date();
+    __HERO_UPDATE_HKT = n.getFullYear() + '-' + String(n.getMonth()+1).padStart(2,'0') + '-' + String(n.getDate()).padStart(2,'0') + ' ' + String(n.getHours()).padStart(2,'0') + ':' + String(n.getMinutes()).padStart(2,'0');
+  }
+  return __HERO_UPDATE_HKT;
+}
+function updateHeroUpdatedLine(){
+  var upd = document.getElementById('heroUpdatedLine');
+  if (!upd) return;
+  var time = getHeroUpdateStampHkt();
+  var lang = (typeof state !== 'undefined' && state.lang) ? state.lang : 'zh-TW';
+  // Prefix only from language; date always dynamic (never from i18n value strings)
+  if (lang === 'en') upd.textContent = 'Last Updated (HKT): ' + time;
+  else if (lang === 'ja') upd.textContent = '最終更新（香港時間）：' + time;
+  else if (lang === 'zh-CN') upd.textContent = '最后更新时间（香港时间）：' + time;
+  else upd.textContent = '最後更新時間（香港時間）：' + time;
+}
+
 function applyI18n(){
   const lang = state.lang || 'zh-TW';
   document.documentElement.lang = lang === 'zh-CN' ? 'zh-Hans' : (lang === 'zh-TW' ? 'zh-Hant' : lang);
@@ -3577,18 +3610,8 @@ function applyI18n(){
       else if (lang === 'zh-CN') credit.innerHTML = '由 Twitch ' + link + ' 制作';
       else credit.innerHTML = '由 Twitch ' + link + ' 製作';
     }
-    const upd = document.getElementById('heroUpdatedLine');
-    if (upd) {
-      const ts = (upd.textContent || '').replace(/^[^0-9]*/, '') || '';
-      // extract date part
-      const m = (upd.textContent || '').match(/(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2})/);
-      const time = m ? m[1] : '2026-12-10 06:20';
-      const lang = state.lang || 'zh-TW';
-      if (lang === 'en') upd.textContent = 'Last Updated (HKT): ' + time;
-      else if (lang === 'ja') upd.textContent = '最終更新（香港時間）：' + time;
-      else if (lang === 'zh-CN') upd.textContent = '最后更新时间（香港时间）：' + time;
-      else upd.textContent = '最後更新時間（香港時間）：' + time;
-    }
+    // Hero update line: label by language + dynamic HKT stamp (never static i18n date)
+    if (typeof updateHeroUpdatedLine === 'function') updateHeroUpdatedLine();
     const wikiNote = document.getElementById('heroWikiNote');
     if (wikiNote && typeof L === 'function') wikiNote.textContent = L('非生物／食材／食譜才會進百科');
     // Translate clear-filter buttons
@@ -3630,6 +3653,7 @@ function setLang(lang){
   // Re-render dynamic data, then apply static i18n
   renderTab(state.activeTab || 'guide');
   applyI18n();
+  if (typeof updateHeroUpdatedLine === 'function') updateHeroUpdatedLine();
   // Force privacy button label to match current language (never leave English on zh-TW UI)
   try {
     const c = typeof getPrivacyCopy === 'function' ? getPrivacyCopy() : null;
@@ -5508,17 +5532,36 @@ function recipeCard(r){
   const luckHtml = (r.luck)
     ? ('<div class="kv"><span>✨ 運氣好變成</span><b><span class="wiki-tag" data-entity-name="' + esc(r.luck) + '">' + esc(r.luck) + '</span>' + (r.luckStam ? (' · 體力 ' + r.luckStam) : '') + '</b></div>')
     : '';
-  const lvTxt = (r.lv != null && r.lv !== '') ? ('廚藝 ' + r.lv + ' 級') : '待補充';
-  const stamTxt = (r.stam != null && r.stam !== '') ? ('體力 ' + r.stam) : '待補充';
+  const isPend = function(v){
+    if (v == null || v === '') return true;
+    const s = String(v).trim();
+    return !s || s === '待補充' || s === '資料待補充';
+  };
+  // 秘製／祕製：無等級限制
+  const isSecret = (r.cat === '秘製' || r.cat === '祕製');
+  let lvTxt = '';
+  if (isSecret && (r.lv == null || r.lv === '')) {
+    lvTxt = '無等級限制（秘製）';
+  } else if (r.lv != null && r.lv !== '') {
+    lvTxt = (String(r.lv).indexOf('無等級') >= 0 || String(r.lv).indexOf('級') >= 0) ? String(r.lv) : ('廚藝 ' + r.lv + ' 級');
+  }
+  const stamVal = (r.stam != null && r.stam !== '') ? r.stam : r.stamina;
+  const stamTxt = (stamVal != null && stamVal !== '') ? ('體力 ' + stamVal) : '';
+  const tasteTxt = (!isPend(r.taste)) ? String(r.taste) : '';
+  const effShow = (!isPend(effTxt)) ? String(effTxt) : '';
+  const kv = function(label, val){
+    if (isPend(val)) return '';
+    return '<div class="kv"><span>' + label + '</span><b>' + esc(String(val)) + '</b></div>';
+  };
   return '<article class="card recipe-card" data-id="' + esc(r.id) + '">' +
     '<h3><span class="wiki-tag" data-entity-name="' + esc(r.name) + '" title="查食譜">' + esc(r.name) + '</span></h3>' +
-    '<div class="sub">' + (subParts.length ? esc(subParts.join(' · ')) : (hasMats ? '' : pending)) + '</div>' +
+    '<div class="sub">' + (subParts.length ? esc(subParts.join(' · ')) : '') + '</div>' +
     (tagsMeta ? '<div class="recipe-tags">' + tagsMeta + '</div>' : '') +
-    '<div class="kv"><span>恢復體力</span><b>' + esc(String(stamTxt)) + '</b></div>' +
-    '<div class="kv"><span>廚藝等級</span><b>' + esc(String(lvTxt)) + '</b></div>' +
-    '<div class="kv"><span>調味</span><b>' + esc(r.taste || '待補充') + '</b></div>' +
-    '<div class="kv"><span>所需材料</span><b>' + matHtml + '</b></div>' +
-    (effTxt ? '<div class="kv"><span>特殊效果</span><b>' + esc(effTxt) + '</b></div>' : '<div class="kv"><span>特殊效果</span><b>待補充</b></div>') +
+    kv('恢復體力', stamTxt) +
+    kv('廚藝等級', lvTxt) +
+    kv('調味', tasteTxt) +
+    (hasMats ? '<div class="kv"><span>所需材料</span><b>' + matHtml + '</b></div>' : '') +
+    kv('特殊效果', effShow) +
     luckHtml +
     '</article>';
 }
@@ -7336,7 +7379,7 @@ function sanitizeSite(){
 
   // 套用 WIKI_RECIPES 欄位到既有食譜
   (DB.recipes || []).forEach(function(r){
-    const w = WIKI_RECIPES[r.name];
+    const w = WIKI_RECIPES[r.name] || (r.name === '草莓奶蛋糕' ? WIKI_RECIPES['草莓奶油蛋糕'] : null);
     if (!w) return;
     if (w.ing && w.ing.length){
       r.mats = w.ing.map(function(name, i){ return { name: name, qty: (w.ingQty && w.ingQty[i]) || 1 }; });
@@ -7379,6 +7422,42 @@ function sanitizeSite(){
         desc: w.desc || ''
       });
       have.add(name);
+    });
+  })();
+
+  // Known recipe field fills (international TC) — do not wipe other data
+  (function applyKnownRecipeFields(){
+    const byName = {};
+    (DB.recipes || []).forEach(function(r){ if (r && r.name) byName[r.name] = r; });
+    // Alias: 草莓奶蛋糕 ↔ 草莓奶油蛋糕
+    if (byName['草莓奶蛋糕'] && byName['草莓奶油蛋糕']) {
+      const a = byName['草莓奶蛋糕'], b = byName['草莓奶油蛋糕'];
+      ['stam','stamina','lv','taste','effect','effectDetail','tool','cat','style','mats','tags','luck','luckStam','desc'].forEach(function(k){
+        if ((a[k] == null || a[k] === '' || a[k] === '待補充') && b[k] != null && b[k] !== '') a[k] = b[k];
+      });
+    } else if (!byName['草莓奶蛋糕'] && byName['草莓奶油蛋糕']) {
+      byName['草莓奶油蛋糕'].name = '草莓奶蛋糕';
+    }
+    // Explicit known values
+    const FIX = {
+      '草莓奶蛋糕': { stam:50, lv:6, taste:'甜', effect:'快樂傳遞 一階', cat:'招牌' },
+      '草莓奶油蛋糕': { stam:50, lv:6, taste:'甜', effect:'快樂傳遞 一階', cat:'招牌' },
+      '果味爆米花': { stam:50, lv:5, taste:'甜' },
+      '花香蜜瓜派': { stam:70, lv:6, taste:'甜' }
+    };
+    Object.keys(FIX).forEach(function(name){
+      const r = byName[name];
+      if (!r) return;
+      const f = FIX[name];
+      Object.keys(f).forEach(function(k){ r[k] = f[k]; });
+      if (f.stam != null) r.stamina = f.stam;
+    });
+    // All 秘製／祕製: if no lv, mark for display (render uses cat + empty lv)
+    (DB.recipes || []).forEach(function(r){
+      if ((r.cat === '秘製' || r.cat === '祕製') && (r.lv == null || r.lv === '' || r.lv === '待補充')) {
+        r.lv = null; // render shows 無等級限制（秘製）
+        r.lvNote = '無等級限制（秘製）';
+      }
     });
   })();
 
@@ -8869,6 +8948,7 @@ document.addEventListener('DOMContentLoaded', function(){
           else {
             if (typeof state !== 'undefined') state.lang = lang;
             if (typeof applyI18n === 'function') applyI18n();
+    if (typeof updateHeroUpdatedLine === 'function') updateHeroUpdatedLine();
           }
           if (typeof fillPrivacyConsentModal === 'function') fillPrivacyConsentModal();
         });
