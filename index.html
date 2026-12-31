@@ -172,13 +172,38 @@ main{max-width:1240px;margin:0 auto;padding:0 clamp(12px,2.5vw,26px) 64px}
 
 .filter-clear-row{ display:flex; justify-content:flex-end; margin:6px 0 2px; }
 .btn-clear-filters{
-  appearance:none; border:1px solid rgba(167,139,250,.45);
-  background:linear-gradient(180deg,rgba(237,233,254,.95),rgba(221,214,254,.9));
-  color:#5b21b6; font-weight:800; font-size:12px;
-  padding:6px 12px; border-radius:999px; cursor:pointer;
-  box-shadow:0 1px 2px rgba(91,33,182,.08);
+  appearance:none;
+  border:1px solid #C084FC;
+  background:#E9D5FF;
+  color:#4C1D95;
+  font-weight:600;
+  font-size:12px;
+  padding:7px 14px;
+  border-radius:999px;
+  cursor:pointer;
+  box-shadow:0 1px 2px rgba(76,29,149,.10);
+  line-height:1.2;
 }
-.btn-clear-filters:hover{ filter:brightness(1.04); border-color:#8b5cf6; }
+.btn-clear-filters:hover{
+  background:#DDD6FE;
+  border-color:#A855F7;
+  color:#3B0764;
+}
+.filter-clear-row-top{
+  display:flex;
+  justify-content:flex-end;
+  margin-top:8px;
+  margin-bottom:12px;
+}
+.filter-line.recipe-more-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+}
+.filter-line.recipe-more-row .btn-clear-filters{
+  margin-left:auto;
+}
 
 
 .lang-btn-group{ position: relative; width: 100%; }
@@ -1759,8 +1784,10 @@ html[data-theme="dark"] #privacyConsentModal .privacy-consent-card p{
         </select>
         <span class="count">共 <b id="recipeCountTop">0</b> 道料理</span>
       </div>
-      <div class="filter-line"><span class="filter-label" data-i18n="r2.tool">廚具</span><div class="chips" id="recipeTools"></div>
-      <div class="filter-clear-row"><button type="button" class="btn-clear-filters" data-clear-view="recipes">↺ 清空所有已選標籤</button></div></div>
+      <div class="filter-clear-row filter-clear-row-top">
+        <button type="button" class="btn-clear-filters" data-clear-view="recipes">🔄 清空所有已選標籤</button>
+      </div>
+      <div class="filter-line"><span class="filter-label" data-i18n="r2.tool">廚具</span><div class="chips" id="recipeTools"></div></div>
       <div class="filter-line"><span class="filter-label" data-i18n="r2.cat">分類</span><div class="chips" id="recipeCats"></div></div>
       <div class="filter-line"><span class="filter-label" data-i18n="r2.style">類型</span><div class="chips" id="recipeStyles"></div></div>
       <div class="filter-line"><span class="filter-label" data-i18n="r2.lv">廚師等級</span><div class="chips" id="recipeLevels"></div></div>
@@ -1773,7 +1800,9 @@ html[data-theme="dark"] #privacyConsentModal .privacy-consent-card p{
       </div>
       <div class="filter-line"><span class="filter-label"></span><div class="chips" id="recipeMoreWrap"><button class="chip status" type="button" data-action="toggle-more-ingredients">更多食材 <b>(48)</b></button></div></div>
       <div class="chips" id="recipeMoreIngredients" hidden style="margin-top:6px"></div>
-      <div class="filter-line"><span class="filter-label" data-i18n="r2.more">更多</span><div class="chips" id="recipeQuick" style="margin-top:0"></div></div>
+      <div class="filter-line recipe-more-row"><span class="filter-label" data-i18n="r2.more">更多</span><div class="chips" id="recipeQuick" style="margin-top:0"></div>
+        <button type="button" class="btn-clear-filters" data-clear-view="recipes">🔄 清空所有已選標籤</button>
+      </div>
     </div>
 
     <div class="panel" style="margin-top:12px">
@@ -5396,18 +5425,23 @@ function bagHasIngredient(bag, tag){
     if (typeof canonName === 'function') candidates.push(canonName(t0));
     if (typeof aliasesFor === 'function') aliasesFor(t0).forEach(function(a){ candidates.push(a); });
   } catch(e){}
-  // synonym expands
   if (t0 === '鳳梨' || t0 === '菠蘿') candidates.push('鳳梨','菠蘿');
   if (t0 === '酪梨' || t0 === '牛油果') candidates.push('酪梨','牛油果');
   if (t0 === '小黃瓜' || t0 === '黃瓜') candidates.push('小黃瓜','黃瓜');
   if (t0 === '高麗菜' || t0 === '捲心菜' || t0 === '卷心菜') candidates.push('高麗菜','捲心菜','卷心菜');
   if (t0 === '馬鈴薯' || t0 === '土豆') candidates.push('馬鈴薯','土豆');
+  // 蔬菜類／水果類 涵蓋色系品質槽（不再單獨做膠囊）
+  if (t0 === '蔬菜類' || t0 === '蔬菜') candidates.push('蔬菜類','蔬菜','綠色蔬菜','紅色蔬菜','黃色蔬菜');
+  if (t0 === '水果類' || t0 === '水果') candidates.push('水果類','水果','黃色水果','紅色水果','綠色水果','藍色水果','水果/鮮花');
   const set = {};
   candidates.forEach(function(c){ if (c) set[c] = 1; });
   for (let i=0;i<bag.length;i++){
-    const b = bag[i];
+    const b = String(bag[i] || '');
     if (set[b]) return true;
     try { if (typeof canonName === 'function' && set[canonName(b)]) return true; } catch(e){}
+    // 品質括號寫在同一字串時
+    const pure = b.replace(/（[^）]*）/g,'').replace(/\([^)]*\)/g,'').trim();
+    if (pure && set[pure]) return true;
   }
   return false;
 }
@@ -5439,12 +5473,17 @@ function getRecipeDishType(r){
   return '';
 }
 function recipeIsMeat(r){
-  const tags = (r.tags || []).join(' ');
-  const mats = (r.mats || []).map(m => m.name || m).join(' ');
-  const s = tags + ' ' + mats;
-  if (/魚|海鮮|蝦|蟹|貝|龍蝦|海膽|肉|蛋|葷菜|淡水魚|海魚/.test(s)) return true;
-  if (/素菜/.test(s) && !/葷菜|肉|魚|海鮮|蛋/.test(s)) return false;
-  return null; // unknown
+  // true=葷菜, false=素菜. 「素菜/葷菜」泛用槽不單獨判定為葷。
+  const bag = (typeof recipeIngredientBag === 'function') ? recipeIngredientBag(r) : []
+    .concat(r.tags || []).concat((r.mats || []).map(function(m){ return (m && m.name) ? m.name : m; }));
+  const parts = bag.map(function(x){ return String(x || ''); }).filter(function(x){
+    return x && x !== '素菜/葷菜' && x !== '無固定食材';
+  });
+  const s = parts.join(' ');
+  if (/魚|海鮮|蝦|蟹|貝類|貝|龍蝦|海膽|肉|蛋|淡水魚|海魚|葷菜/.test(s)) return true;
+  // 有材料且無動物性 → 素菜
+  if (parts.length) return false;
+  return false; // 無材料也視為可走素菜池（避免素菜永遠 0）
 }
 function recipeMatches(){
   const q = ($('#recipeSearch').value || '').trim().toLowerCase();
@@ -5490,6 +5529,14 @@ function renderRecipeFilters(){
   const effectCounts = countBy(DB.recipes, r => r.effect);
   const tagCounts = {};
   DB.recipes.forEach(r => (r.tags || []).forEach(t => { tagCounts[t] = (tagCounts[t] || 0) + 1; }));
+  // 色系品質槽併入基礎類計數（膠囊不單獨顯示色系）
+  ['綠色蔬菜','紅色蔬菜','黃色蔬菜'].forEach(function(k){
+    if (tagCounts[k]) { tagCounts['蔬菜類'] = (tagCounts['蔬菜類'] || 0) + tagCounts[k]; delete tagCounts[k]; }
+  });
+  ['黃色水果','紅色水果','綠色水果','藍色水果'].forEach(function(k){
+    if (tagCounts[k]) { tagCounts['水果類'] = (tagCounts['水果類'] || 0) + tagCounts[k]; delete tagCounts[k]; }
+  });
+  if (tagCounts['素菜/葷菜']) delete tagCounts['素菜/葷菜'];
   $('#recipeTools').innerHTML =
     chip('全部', VIEW.recipes.tool === '全部', 'recipes.tool', '全部', DB.recipes.filter(r => r.tool).length) +
     ['煮鍋','烤箱','榨汁機','料理台'].filter(t => (toolCounts[t] || 0) > 0).map(t => chip(t, VIEW.recipes.tool === t, 'recipes.tool', t, toolCounts[t] || 0)).join('');
@@ -5520,12 +5567,12 @@ function renderRecipeFilters(){
     chip('全部', VIEW.recipes.effect === '全部', 'recipes.effect', '全部') +
     ['大力敲伐','大力播灑','快速翻土','輕盈潛行','釣魚之力','快樂傳遞'].filter(e => (effectCounts[e] || 0) > 0).map(e => chip(e, VIEW.recipes.effect === e, 'recipes.effect', e, effectCounts[e] || 0)).join('');
   // 「我有材料」五分類（玉米→穀物；穀物與肉蛋奶分開；排除料理類型）
-  const DISH_TYPE_EXCLUDE = new Set(['葷菜','素菜','飲品','燉菜','烤串','主食','炒菜','甜點','甜品','湯羹','炸物','燒烤','羹湯','燉煮料理','熱炒料理','神祕料理','無固定食材']);
-  const GROUP_VEG = ['蔬菜類','綠色蔬菜','紅色蔬菜','黃色蔬菜','菇類','番茄','馬鈴薯','辣椒','竹筍','胡蘿蔔','大蒜','小黃瓜','黃瓜','高麗菜','捲心菜','卷心菜','茄子'];
-  const GROUP_FRUIT = ['水果類','水果/鮮花','黃色水果','紅色水果','綠色水果','藍色水果','鮮花','鳳梨','菠蘿','草莓','甜瓜','蘋果','芒果','藍莓','火龍果','百香果','仙人掌果','李子','酪梨','牛油果'];
+  const DISH_TYPE_EXCLUDE = new Set(['葷菜','素菜','飲品','燉菜','烤串','主食','炒菜','甜點','甜品','湯羹','炸物','燒烤','羹湯','燉煮料理','熱炒料理','神祕料理','無固定食材','素菜/葷菜','綠色蔬菜','紅色蔬菜','黃色蔬菜','黃色水果','紅色水果','綠色水果','藍色水果']);
+  const GROUP_VEG = ['蔬菜類','菇類','番茄','馬鈴薯','辣椒','竹筍','胡蘿蔔','大蒜','小黃瓜','黃瓜','高麗菜','捲心菜','卷心菜','茄子'];
+  const GROUP_FRUIT = ['水果類','水果/鮮花','鮮花','鳳梨','菠蘿','草莓','甜瓜','蘋果','芒果','藍莓','火龍果','百香果','仙人掌果','李子','酪梨','牛油果'];
   const GROUP_SEA = ['魚','海鮮','貝類','蝦','蟹類','龍蝦','淡水魚','海魚','海膽'];
   const GROUP_GRAIN = ['穀物','小麥','稻米','玉米'];
-  const GROUP_MEAT = ['肉','蛋','奶','素菜/葷菜'];
+  const GROUP_MEAT = ['肉','蛋','奶'];
   if (!(VIEW.recipes.tags instanceof Set)) VIEW.recipes.tags = new Set(VIEW.recipes.tags || []);
   function ingChip(t){
     const on = VIEW.recipes.tags.has(t);
@@ -7865,9 +7912,11 @@ function ensureClearFilterButtons(){
   // Also collapse multiple clear buttons inside the same panel block
   document.querySelectorAll('.panel').forEach(function(panel){
     const clears = panel.querySelectorAll('.btn-clear-filters');
-    if (clears.length <= 1) return;
-    // keep the last one only (bottom-right)
-    for (let i=0;i<clears.length-1;i++){
+    // recipes panel: allow 2 (top + bottom); others keep 1
+    const isRecipe = !!(panel.querySelector('#recipeTools') || panel.querySelector('#recipeGrid') || panel.querySelector('#recipeIngredients'));
+    const keep = isRecipe ? 2 : 1;
+    if (clears.length <= keep) return;
+    for (let i=0;i<clears.length-keep;i++){
       const row = clears[i].closest('.filter-clear-row');
       if (row) row.remove(); else clears[i].remove();
     }
