@@ -2494,7 +2494,7 @@ html[data-theme="dark"] #privacyConsentModal .privacy-consent-card p{
     </div>
     <div class="panel">
       <div class="toolbar">
-        <input class="search-input" id="ingredientSearch" data-view="ingredients" type="search" placeholder="搜尋食材、取得地點或用途，例如：番茄、牧場、鮮奶">
+        <input class="search-input" id="ingredientSearch" data-view="ingredients" type="search" placeholder="搜尋食材、取得地點或用途，例如：番茄、鮮奶、蘋果">
         <span class="count">共 <b id="ingredientCount">0</b> 種食材</span>
       </div>
       <div class="chips" id="ingredientTypes"></div>
@@ -3867,77 +3867,61 @@ const DB = {
 
 // ---------- 食材 ----------
 const INGREDIENT_DEFS = [
-  ['小麥','穀物','🌾','農田種植（格連商店購買種子）｜禾夏・塔法皆可栽種'],
-  ['番茄','蔬菜','🍅','農田種植（格連商店購買種子）｜禾夏特產'],
-  ['百香果','水果','🍇','果樹／野外採集｜星海星嶼探索'],
-  ['馬鈴薯','蔬菜','🥔','農田種植（格連商店購買種子）｜塔法特產'],
-  ['胡蘿蔔','蔬菜','🥕','農田種植（格連商店購買種子）｜禾夏特產'],
-  ['南瓜','蔬菜','🎃','農田種植（格連商店購買種子）｜禾夏特產'],
-  ['辣椒','蔬菜','🌶️','農田種植（格連商店購買種子）｜塔法特產'],
-  ['竹筍','蔬菜','🎋','果樹／野外採集｜禾夏星系特產・星海星嶼'],
-  ['蘑菇','菇類','🍄','野外採集｜星海星嶼探索'],
-  ['洋蔥','蔬菜','🧅','農田種植（格連商店購買種子）｜禾夏特產'],
-  ['草莓','水果','🍓','農田種植（格連商店購買種子）｜禾夏特產'],
-  ['藍莓','水果','🫐','果樹／野外採集｜禾夏星系特產・星海星嶼'],
-  ['奇異果','水果','🥝','果樹／野外採集｜禾夏星系特產・星海星嶼'],
-  ['櫻桃','水果','🍒','果樹／野外採集｜禾夏星系特產・星海星嶼'],
-  ['火龍果','水果','🍈','果樹／野外採集｜塔法星系特產・星海星嶼'],
-  ['稻米','穀物','🍚','農田種植（格連商店購買種子）｜禾夏特產'],
-  ['玉米','穀物','🌽','農田種植（格連商店購買種子）｜禾夏特產'],
-  ['鮮奶','乳製品','🥛','牧場飼養取得｜格連商店購買'],
-  ['雞蛋','蛋類','🥚','牧場飼養取得｜格連商店購買'],
-  ['鱸魚','魚類','🐟','釣魚獲得｜河流・平原湖泊'],
-  ['鯉魚','魚類','🐠','釣魚獲得｜河流・山地湖泊'],
-  ['章魚','海鮮','🐙','退潮趕海獲得｜星海星嶼礁岩'],
-  ['蝦','海鮮','🦐','退潮趕海獲得｜潮間帶'],
-  ['龍蝦','海鮮','🦞','退潮趕海獲得｜星海星嶼礁岩'],
-  ['貝類','海鮮','🦪','退潮趕海獲得｜潮間帶・沙灘'],
-  ['海帶','海鮮','🌿','退潮趕海獲得｜近海・潮間帶'],
-  ['牛肉','肉類','🥩','牧場飼養取得｜格連商店購買'],
-  ['豬肉','肉類','🍖','格連商店購買'],
-  ['雞肉','肉類','🍗','格連商店購買'],
-  ['起司','乳製品','🧀','工作台加工製作（鮮奶）｜格連商店購買'],
-  ['奶油','乳製品','🧈','工作台加工製作（鮮奶）｜格連商店購買'],
-  ['蜂蜜','調味','🍯','野外採集｜禾夏花叢・蜂巢'],
-  ['香草','調味','🌿','野外採集｜禾夏・塔法花叢'],
-  ['蒜頭','調味','🧄','農田種植（格連商店購買種子）｜禾夏特產'],
-  ['薑','調味','🫚','農田種植（格連商店購買種子）｜塔法特產'],
-  ['檸檬','水果','🍋','果樹／野外採集｜塔法星系特產'],
-  ['蘋果','水果','🍎','果樹／野外採集｜禾夏星系特產・星海星嶼'],
-  ['柑橘','水果','🍊','果樹／野外採集｜禾夏星系特產'],
-  ['葡萄','水果','🍇','果樹／野外採集｜塔法星系特產'],
-  ['可可','調味','🍫','格連商店購買'],
-  ['咖啡','調味','☕','格連商店購買'],
+  /* grains */
+  ['小麥','穀物','🌾','農田種植（格連商店購買種子）｜禾夏・塔法'],
+  ['稻米','穀物','🍚','農田種植（格連商店購買種子）｜禾夏'],
+  ['玉米','穀物','🌽','農田種植（格連商店購買種子）｜禾夏'],
+  /* vegetables */
+  ['番茄','蔬菜','🍅','農田種植（格連商店購買種子）｜禾夏'],
+  ['馬鈴薯','蔬菜','🥔','農田種植（格連商店購買種子）｜塔法'],
+  ['胡蘿蔔','蔬菜','🥕','農田種植（格連商店購買種子）｜禾夏'],
+  ['辣椒','蔬菜','🌶️','農田種植（格連商店購買種子）｜塔法'],
+  ['高麗菜','蔬菜','🥬','農田種植（格連商店購買種子）｜禾夏（別名：卷心菜）'],
+  ['南瓜','蔬菜','🎃','農田種植（格連商店購買種子）｜禾夏'],
+  ['洋蔥','蔬菜','🧅','農田種植（格連商店購買種子）｜禾夏'],
+  ['竹筍','蔬菜','🎋','野外採集｜禾夏・星海星嶼'],
+  ['大蒜','蔬菜','🧄','農田種植（格連商店購買種子）｜禾夏'],
+  ['小黃瓜','蔬菜','🥒','農田種植（格連商店購買種子）'],
+  ['茄子','蔬菜','🍆','農田種植（格連商店購買種子）'],
+  /* fruits */
+  ['草莓','水果','🍓','農田種植（格連商店購買種子）｜禾夏'],
+  ['藍莓','水果','🫐','果樹採集｜禾夏・星海'],
+  ['火龍果','水果','🐉','果樹採集｜塔法・星海'],
+  ['百香果','水果','🟣','果樹採集｜星海星嶼'],
+  ['蘋果','水果','🍎','果樹採集｜禾夏・星海'],
+  ['甜瓜','水果','🍈','農田種植／果樹｜禾夏'],
+  ['鳳梨','水果','🍍','農田種植／果樹｜塔法（別名：菠蘿）'],
+  ['酪梨','水果','🥑','果樹採集｜塔法（別名：牛油果）'],
+  ['檸檬','水果','🍋','果樹採集｜塔法'],
+  ['芒果','水果','🥭','果樹採集｜塔法'],
+  ['李子','水果','🟣','果樹採集｜禾夏'],
+  ['仙人掌果','水果','🌵','果樹採集｜塔法'],
+  /* mushrooms */
+  ['蘑菇','菇類','🍄','野外採集｜星海星嶼'],
+  ['香菇','菇類','🍄','野外採集｜星海星嶼'],
+  /* protein: single 肉 only; 蛋; 奶 */
+  ['肉','肉類','🥩','格連商店／靈谷雜貨舖購買｜售價 10 碎錢（遊戲唯一肉類，無牛／豬／禽細分）'],
+  ['蛋','蛋類','🥚','格連商店購買'],
+  ['奶','乳製品','🥛','格連商店購買（食譜材料欄位亦寫作「鮮奶／牛奶」）'],
+  /* seafood */
+  ['蝦','海鮮','🦐','退潮趕海｜潮間帶'],
+  ['龍蝦','海鮮','🦞','退潮趕海｜星海礁岩'],
+  ['貝類','海鮮','🦪','退潮趕海｜潮間帶・沙灘'],
+  ['海膽','海鮮','🟣','退潮趕海｜潮間帶'],
+  ['蟹類','海鮮','🦀','退潮趕海｜潮間帶'],
+  ['章魚','海鮮','🐙','退潮趕海｜星海礁岩'],
+  /* other useful */
+  ['薑','調味','🫚','農田種植（格連商店購買種子）｜塔法'],
+  ['蜂蜜','調味','🍯','野外採集｜花叢・蜂巢'],
   ['茶葉','調味','🍵','野外採集｜禾夏茶園'],
-  ['麵粉','穀物','🥖','工作台加工製作（小麥）｜格連商店購買'],
+  ['鮮花','特殊','🌸','農田花圃／野外採集'],
   ['糖','調味','🍬','格連商店購買'],
-  ['鹽','調味','🧂','格連商店購買'],
-  ['醬油','調味','🫙','工作台加工製作｜格連商店購買'],
-  ['醋','調味','🍶','工作台加工製作（穀物發酵）'],
-  ['香菇','菇類','🍄','野外採集｜星海星嶼探索'],
-  ['松露','菇類','🌰','野外採集｜星海星嶼探索（稀有）'],
-  ['魚露','調味','🐟','工作台加工製作（魚類）'],
-  ['海鹽','調味','🧂','退潮趕海獲得｜潮間帶鹽田'],
-  ['辣椒粉','調味','🌶️','工作台加工製作（辣椒）'],
-  ['肉桂','調味','🪵','格連商店購買'],
-  ['薄荷','調味','🌿','野外採集｜禾夏・星海花叢'],
-  ['玫瑰','特殊','🌹','農田種植（花圃）｜禾夏特產'],
-  ['薰衣草','特殊','🌸','農田種植（花圃）｜禾夏特產'],
-  ['星塵','特殊','✨','野外採集｜星海星嶼夜間探索'],
-  ['露芽','特殊','🌱','星海商店購買｜星海星嶼任務獎勵'],
-  ['氣泡水','特殊','🫧','工作台加工製作'],
-  ['冰塊','特殊','🧊','格連商店購買'],
-  ['優格','乳製品','🥣','工作台加工製作（鮮奶）'],
-  ['鮮奶油','乳製品','🍦','工作台加工製作（鮮奶）'],
-  ['果醬','調味','🍯','工作台加工製作（水果＋糖）'],
-  ['堅果','特殊','🥜','野外採集｜禾夏・塔法果樹下'],
-  ['燕麥','穀物','🌾','農田種植（格連商店購買種子）｜塔法特產'],
-  ['藜麥','穀物','🫘','農田種植（格連商店購買種子）｜塔法特產'],
-  ['米酒','調味','🍶','工作台加工製作（稻米）'],
-  ['味噌','調味','🍲','工作台加工製作（穀物發酵）']
+  ['鹽','調味','🧂','格連商店購買']
 ];
 /* [name, type, icon, source] — restored from verified guide data (international TC) */
 const INGREDIENTS = INGREDIENT_DEFS.map(function(d, i){
+  var price = null;
+  if (d[0] === '肉') price = 10;
   return {
     id: 'ing-' + (i + 1),
     name: d[0],
@@ -3946,8 +3930,8 @@ const INGREDIENTS = INGREDIENT_DEFS.map(function(d, i){
     source: d[3] || '',
     level: '',
     desc: d[3] || '',
-    price: null,
-    note: ''
+    price: price,
+    note: (d[0] === '肉' ? '公測唯一肉類食材，無牛／豬／禽細分' : '')
   };
 });
 DB.ingredients = INGREDIENTS;
@@ -3958,7 +3942,7 @@ const VISIBLE_TAG_COUNTS = {
   '魚類':16, '肉':14, '菇類':14, '番茄':11, '海鮮':10, '蛋':10,
   '貝類':8, '馬鈴薯':8, '辣椒':8, '竹筍':7, '蝦類':7, '龍蝦':8
 };
-const HIDDEN_TAGS = ['蜂蜜','香草','奶油','起司','檸檬','茶葉','麵粉','糖','堅果','海帶','豬肉','雞肉'];
+const HIDDEN_TAGS = ['蜂蜜','檸檬','茶葉','糖','薑','鮮花','海膽','蟹類','大蒜','高麗菜','甜瓜','鳳梨','酪梨','芒果','李子','仙人掌果'];
 const RECIPE_TAG_POOL = bagFrom(VISIBLE_TAG_COUNTS).concat(HIDDEN_TAGS);
 const EXTRA_VISIBLE_TAGS = ['草莓','鮮奶'];
 
@@ -4600,7 +4584,7 @@ const WIKI_ITEM_DATA = [
   ['黏土','材料', '河邊與窪地採集取得。', '陶器、磚塊與陶瓷家具的原料。'],
   ['玻璃','材料', '以石英加工製成。', '窗戶、燈具與透明家具的材料。'],
   ['布料','材料', '裁縫店購買，或羊毛加工取得。', '軟裝家具、玩偶與穿搭製作。'],
-  ['皮革','材料', '牧場動物皮加工取得。', '皮革家具、鞋類與包款的材料。'],
+  ['皮革','材料', '商店購買皮革或相關材料取得。', '皮革家具、鞋類與包款的材料。'],
   ['藤草','材料', '野外草叢採集取得。', '編織家具、繩索與藤製擺設的材料。'],
   ['竹子','材料', '竹林採集取得。', '竹製家具、籬笆與東洋風擺設。'],
   ['橡膠','材料', '橡膠樹採集加工取得。', '輪胎、球類與彈性零件的材料。'],
@@ -4731,7 +4715,7 @@ appendCustomToDB();
     ['金屬', '採礦取得鐵礦／銅礦後熔煉成金屬錠。', '金屬家具、工具升級與機械類擺設。'],
     ['塑膠', '雜貨商店購買塑膠原料，或回收塑膠製品後加工。', '現代風家具、玩具與收納容器。'],
     ['布藝', '裁縫店購買布料後加工，或採集羊毛織成布面。', '沙發、窗簾等軟裝家具。'],
-    ['毛絨', '牧場動物毛（羊毛）加工製成，或商店購買絨毛布料。', '玩偶、軟墊與絨毛類家具。'],
+    ['毛絨', '商店購買絨毛布料或相關材料取得。', '玩偶、軟墊與絨毛類家具。'],
     ['毛線', '羊毛紡製而成，或於裁縫店購買現成毛線。', '針織類穿搭與毛線裝飾。'],
     ['紙製', '商店購買紙張，或以植物纖維手工抄製。', '壁紙、紙傘、燈罩等紙系家具。'],
     ['竹製', '採集竹子後加工成竹料與竹片。', '竹系家具與東洋風擺設。'],
@@ -4762,7 +4746,7 @@ appendCustomToDB();
 /* 送禮／裝潢／穿搭常見物品百科補齊（僅補缺失條目，不覆寫既有內容） */
 (function ensureGiftItemWiki(){
   const E = [
-    ['雜草','島上草地、農田與步道邊採集拔除取得；鋤草後會零星掉落。','堆肥與肥料原料、餵食牧場動物，也可作為部分 DIY 的填充素材。','拔草後農田整潔度提升，作物較不易被雜草搶養分。'],
+    ['雜草','島上草地、農田與步道邊採集拔除取得；鋤草後會零星掉落。','堆肥與肥料原料、也可作為部分 DIY 的填充素材。','拔草後農田整潔度提升，作物較不易被雜草搶養分。'],
     ['桃林俠風木人樁','家具城（木系／庭園擺設）購買，或使用木板＋繩子 DIY 製作。','庭院布置、練武主題擺設，可作為送禮與莊園造景。','屬大型擺設，佔 2×2 格，建議放在空地。'],
     ['桃林俠風梅花樁','家具城（木系／庭園擺設）購買，或使用木板＋繩子 DIY 製作。','與木人樁搭配組成練武庭園。','佔 2×2 格，可與木人樁並排擺放。'],
     ['專業放映機','家具城（電器類）購買；活動期間亦可能於兌換商店出現。','戶外放映、庭園夜間布置與拍照背景。','需靠近電源或充電樁才能長時間使用。'],
@@ -4812,7 +4796,7 @@ appendCustomToDB();
     ['戶外布置','以庭園、營地、農牧為主的布置風格分類。','戶外造景與莊園布置。','風格清單見家具頁的場合篩選。'],
     ['運動冒險','以運動、登山、探索為主的穿搭與布置風格分類。','運動風送禮與戶外造景。','風格清單見穿搭頁的風格篩選。'],
     ['浪漫幻想','以夢幻、粉紫、星月元素為主的風格分類。','約會與節慶造型送禮。','風格清單見穿搭頁的風格篩選。'],
-    ['農牧裝飾','以農田、牧場、稻草元素為主的布置分類。','農牧風庭園與莊園造景。','風格清單見家具頁的場合篩選。'],
+    ['農牧裝飾','以農田、稻草元素為主的布置分類。','農牧風庭園與莊園造景。','風格清單見家具頁的場合篩選。'],
     ['學術用品','書房、文具與研究主題的用品分類。','書房布置與學術風送禮。','可搭配書櫃與書法組成套擺放。'],
     ['筆記型電腦','家具城（電器類）或電子商店購買；有紅、灰、白與彩色款式。','桌面擺設、工作與拍照場景道具。','屬裝飾性電器，多數款式無法實際操作。']
   ];
@@ -4946,13 +4930,28 @@ function jumpToEntity(name){
     }, 50);
     return;
   }
-  // 精確食材名 → 桃之助找食材
-  if ((DB.ingredients || []).some(function(i){ return normName(i.name) === nm; })){
+  // 精確／別名食材名 → 桃之助找食材（肉／蛋／奶 等）
+  var ingHit = (DB.ingredients || []).find(function(i){
+    var n = normName(i.name);
+    if (n === nm) return true;
+    if (typeof aliasesFor === 'function') {
+      return aliasesFor(i.name).some(function(a){ return normName(a) === nm; });
+    }
+    return false;
+  });
+  // map beef/pork etc to 肉
+  if (!ingHit && /^(牛肉|豬肉|雞肉|禽肉|鴨肉)$/.test(nm)) {
+    ingHit = (DB.ingredients || []).find(function(i){ return i.name === '肉'; });
+  }
+  if (!ingHit && /^(雞蛋)$/.test(nm)) ingHit = (DB.ingredients || []).find(function(i){ return i.name === '蛋'; });
+  if (!ingHit && /^(鮮奶|牛奶)$/.test(nm)) ingHit = (DB.ingredients || []).find(function(i){ return i.name === '奶'; });
+  if (ingHit){
     switchTab('ingredients', true, true);
     setTimeout(function(){
       const inp = $('#ingredientSearch');
-      if (inp) inp.value = name;
+      if (inp) inp.value = ingHit.name;
       if (typeof renderIngredients === 'function') renderIngredients();
+      setTimeout(function(){ if (typeof focusEntityRow === 'function') focusEntityRow(ingHit.name, '#ingredientGrid'); }, 60);
     }, 40);
     return;
   }
@@ -5440,6 +5439,12 @@ function bagHasIngredient(bag, tag){
   if (t0 === '小黃瓜' || t0 === '黃瓜') candidates.push('小黃瓜','黃瓜');
   if (t0 === '高麗菜' || t0 === '捲心菜' || t0 === '卷心菜') candidates.push('高麗菜','捲心菜','卷心菜');
   if (t0 === '馬鈴薯' || t0 === '土豆') candidates.push('馬鈴薯','土豆');
+  if (t0 === '肉' || t0 === '牛肉' || t0 === '豬肉' || t0 === '雞肉' || t0 === '禽肉') candidates.push('肉','牛肉','豬肉','雞肉','禽肉','葷菜');
+  if (t0 === '蛋' || t0 === '雞蛋') candidates.push('蛋','雞蛋');
+  if (t0 === '奶' || t0 === '鮮奶' || t0 === '牛奶') candidates.push('奶','鮮奶','牛奶');
+  if (t0 === '大蒜' || t0 === '蒜頭') candidates.push('大蒜','蒜頭');
+  if (t0 === '海膽' || t0 === '海胆') candidates.push('海膽','海胆');
+  if (t0 === '蟹類' || t0 === '蟹') candidates.push('蟹類','蟹');
   // 蔬菜類／水果類 涵蓋色系品質槽（不再單獨做膠囊）
   if (t0 === '蔬菜類' || t0 === '蔬菜') candidates.push('蔬菜類','蔬菜','綠色蔬菜','紅色蔬菜','黃色蔬菜');
   if (t0 === '水果類' || t0 === '水果') candidates.push('水果類','水果','黃色水果','紅色水果','綠色水果','藍色水果','水果/鮮花');
@@ -5616,6 +5621,46 @@ function renderRecipeFilters(){
     '<button class="chip' + (VIEW.recipes.rank === '頂級' ? ' active' : '') + '" type="button" data-k="recipes.rank" data-v="頂級">' + L('💛 只看頂級（金）') + '</button>' +
     '<button class="chip" type="button" data-action="recipe-random">' + L('🎲 隨機推薦料理') + '</button>';
 }
+
+/* Suggest related free-cook / miracle / same-base unlock recipes */
+function recipeUnlockHintHtml(r){
+  try {
+    if (!r || !r.name) return '';
+    var bag = (typeof recipeIngredientBag === 'function') ? recipeIngredientBag(r) : [];
+    var bagStr = (bag || []).join(' ');
+    var hints = [];
+    // free-cook series when meat/seafood/veg generic present
+    var hasMeat = /肉|葷菜/.test(bagStr) || (typeof recipeIsMeat === 'function' && recipeIsMeat(r));
+    var hasSea = /海鮮|魚|蝦|蟹|貝|龍蝦|海膽/.test(bagStr);
+    var hasFruit = /水果|鮮花|草莓|蘋果|鳳梨|酪梨|甜瓜/.test(bagStr);
+    var hasGrain = /穀物|小麥|稻米|玉米/.test(bagStr);
+    if (hasMeat || hasSea) {
+      ['家常什錦砂鍋','珍稀什錦砂鍋','夢幻什錦砂鍋','家常什錦燒烤','珍稀什錦燒烤','夢幻什錦燒烤'].forEach(function(n){
+        if (n !== r.name) hints.push(n);
+      });
+    }
+    if (hasFruit || /奶/.test(bagStr)) {
+      ['家常什錦飲','夢幻什錦飲','奇蹟盛宴暢飲桶'].forEach(function(n){ if (n !== r.name) hints.push(n); });
+    }
+    // luck variant already shown separately; still list same-name 夢幻 if base dish
+    if (r.name && r.name.indexOf('夢幻') < 0 && r.name.indexOf('奇蹟') < 0) {
+      var dream = '夢幻' + r.name.replace(/^家常|^珍稀/, '');
+      if ((DB.recipes || []).some(function(x){ return x.name === dream; })) hints.push(dream);
+    }
+    if (r.luck && String(r.luck).trim() && String(r.luck) !== '待補充') {
+      hints.push(String(r.luck));
+    }
+    // dedupe
+    var seen = {};
+    hints = hints.filter(function(n){ if (!n || seen[n] || n === r.name) return false; seen[n]=1; return true; }).slice(0, 8);
+    if (!hints.length) return '';
+    var links = hints.map(function(n){
+      return '<span class="wiki-tag" data-entity-name="' + esc(n) + '" title="查食譜" style="cursor:pointer">' + esc(n) + '</span>';
+    }).join(' ');
+    return '<div class="kv" style="margin-top:6px"><span>可用於解鎖／自由烹飪</span><b style="font-weight:500;line-height:1.6">' + links + '</b></div>';
+  } catch (e) { return ''; }
+}
+
 function recipeCard(r){
   try {
   if (!r) return '';
@@ -5639,8 +5684,9 @@ function recipeCard(r){
           const q = String(m.quality).trim();
           qlab = '（' + (/品質$/.test(q) ? q : (q + '品質')) + '）';
         }
-        const label = m.name + qlab;
-        return '<span class="wiki-tag" data-entity-name="' + esc(m.name) + '" title="查食材">' + esc(label) + '</span> ×' + (m.qty > 1 ? m.qty : 1);
+        var displayName = (typeof canonName === 'function') ? canonName(m.name) : m.name;
+        const label = displayName + qlab;
+        return '<span class="wiki-tag" data-entity-name="' + esc(displayName) + '" title="查食材／跳轉" style="cursor:pointer">' + esc(label) + '</span> ×' + (m.qty > 1 ? m.qty : 1);
       }).join('、')
     : pending;
   const tagsMeta = [
@@ -5682,6 +5728,7 @@ function recipeCard(r){
     (hasMats ? '<div class="kv"><span>所需材料</span><b>' + matHtml + '</b></div>' : '') +
     kv('特殊效果', effShow) +
     luckHtml +
+    (typeof recipeUnlockHintHtml === 'function' ? recipeUnlockHintHtml(r) : '') +
     '</article>';
   } catch (e) {
     try { console.error('recipeCard', r && r.name, e); } catch(_){}
@@ -6722,26 +6769,42 @@ function renderIngredients(){
     if (grid) {
       grid.innerHTML = safeCardMap(list.slice(0, VIEW.ingredients.page || 60), function(i){
         var iname = i.name || '';
+        var aliases = (typeof aliasesFor === 'function') ? aliasesFor(iname).concat([iname]) : [iname];
+        if (iname === '肉') aliases = aliases.concat(['牛肉','豬肉','雞肉','禽肉','葷菜']);
+        if (iname === '蛋') aliases = aliases.concat(['雞蛋']);
+        if (iname === '奶') aliases = aliases.concat(['鮮奶','牛奶']);
+        if (iname === '大蒜') aliases = aliases.concat(['蒜頭']);
+        if (iname === '高麗菜') aliases = aliases.concat(['卷心菜','捲心菜']);
+        if (iname === '蟹類') aliases = aliases.concat(['蟹']);
         var usedAll = (DB.recipes || []).filter(function(r){
           var tags = r.tags || [];
           var mats = (r.mats || []).map(function(m){ return (m && m.name) ? String(m.name) : ''; });
-          if (tags.indexOf(iname) >= 0) return true;
-          if ((r.name || '').indexOf(iname) >= 0) return true;
-          for (var mi = 0; mi < mats.length; mi++) {
-            if (mats[mi].indexOf(iname) >= 0) return true;
+          var bag = (typeof recipeIngredientBag === 'function') ? recipeIngredientBag(r) : mats.concat(tags);
+          for (var ai = 0; ai < aliases.length; ai++) {
+            var a = aliases[ai];
+            if (!a) continue;
+            if (tags.indexOf(a) >= 0) return true;
+            for (var mi = 0; mi < mats.length; mi++) {
+              if (mats[mi].indexOf(a) >= 0) return true;
+            }
+            for (var bi = 0; bi < bag.length; bi++) {
+              if (String(bag[bi]).indexOf(a) >= 0) return true;
+            }
           }
           return false;
         });
-        var usedNames = usedAll.slice(0, 8).map(function(r){ return r.name; });
+        var usedNames = usedAll.slice(0, 10).map(function(r){ return r.name; });
         var usedHtml = usedNames.length
-          ? usedNames.map(function(n){ return '<span class="wiki-tag" data-entity-name="' + esc(n) + '" title="查食譜">' + esc(n) + '</span>'; }).join('、')
-            + (usedAll.length > 8 ? (' 等 ' + usedAll.length + ' 道') : '')
+          ? usedNames.map(function(n){ return '<span class="wiki-tag" data-entity-name="' + esc(n) + '" title="跳轉食譜" style="cursor:pointer">' + esc(n) + '</span>'; }).join(' ')
+            + (usedAll.length > 10 ? (' <span style="opacity:.7">等 ' + usedAll.length + ' 道</span>') : '')
           : '—';
-        return '<article class="card" data-id="' + esc(i.id || iname) + '">' +
+        var priceHtml = (i.price != null) ? ('<div class="kv"><span>售價</span><b>' + esc(String(i.price)) + ' 碎錢</b></div>') : '';
+        return '<article class="card" data-id="' + esc(i.id || iname) + '" data-ing-name="' + esc(iname) + '">' +
           '<h3>' + esc(i.icon || '🍑') + ' <span class="wiki-tag" data-entity-name="' + esc(iname) + '" title="查食材">' + esc(iname) + '</span></h3>' +
           '<div class="sub">' + esc(i.type || '') + (usedAll.length ? (' · 可用於 ' + usedAll.length + ' 道食譜') : '') + '</div>' +
           '<div class="kv"><span>取得方式</span><b>' + esc(i.source || i.desc || '') + '</b></div>' +
-          '<div class="kv"><span>可用於</span><b>' + usedHtml + '</b></div>' +
+          priceHtml +
+          '<div class="kv"><span>可製作食譜</span><b style="line-height:1.7">' + usedHtml + '</b></div>' +
           (typeof cardActions === 'function' ? cardActions(i) : '') +
         '</article>';
       }) || emptyBox('找不到這種食材。');
@@ -6794,7 +6857,7 @@ const GATHER_DEFS = [
   ['未知原石','Unknown Raw Stone','礦石','無法辨識成分的原石，敲開前沒人知道裡面是什麼。','深層礦脈與星嶼裂縫取得。','鑑定後可加工為稀有素材或收藏出售。'],
   ['樹膠','Tree Resin','黏著劑','樹木流出的天然膠質，遇冷會凝固、加熱後恢復黏性。','砍伐樹木時收集、樹幹定點採集取得。','黏著劑、家具修補與 DIY 接合。'],
   ['合成樹膠','Synthetic Resin','黏著劑','以樹膠與化學材料調製而成，黏性更強且乾得更快。','於工作台以樹膠合成取得。','高強度黏著、DIY 組裝與防水修補。'],
-  ['雜草','Weed','野草','隨處可見的野草，拔起來還帶著泥土與草香。','島上草地拔除取得。','肥料、餵食牧場動物與 DIY 填充素材。'],
+  ['雜草','Weed','野草','隨處可見的野草，拔起來還帶著泥土與草香。','島上草地拔除取得。','肥料與 DIY 填充素材。'],
   ['碎貝殼','Shell Fragment','海灘','被海浪磨碎的貝殼碎片，邊緣圓潤，顏色潔白。','沙灘撿拾取得。','飾品、風鈴與鈣質肥料製作。'],
   ['珊瑚枝','Coral Branch','海灘','淺海折斷的珊瑚枝，離水後仍保留著粉橘色澤。','潮間帶採集取得。','海洋風家具、飾品與水族擺設。'],
   ['純淨雪花','Pure Snowflake','特殊素材','未受汙染的雪花結晶，落在掌心不會立刻融化。','雪地星嶼空中接取、雪停後於乾淨雪面採集。','冰系家具、冷飲與節慶佈置。'],
@@ -6995,7 +7058,10 @@ const NAME_CANON = {
   '大花馬齒莧':'松葉牡丹','松葉牡丹':'松葉牡丹',
   '猴麵包樹':'猢猻木','猢猻木':'猢猻木',
   '羅非魚':'吳郭魚','吴郭鱼':'吳郭魚','吳郭魚':'吳郭魚',
-  '臭屁蟲':'步行蟲','椿象':'步行蟲','步甲':'步行蟲','步行蟲':'步行蟲'
+  '臭屁蟲':'步行蟲','椿象':'步行蟲','步甲':'步行蟲','步行蟲':'步行蟲',
+  '牛肉':'肉','豬肉':'肉','雞肉':'肉','禽肉':'肉','鴨肉':'肉','家禽類':'肉',
+  '雞蛋':'蛋','鮮奶':'奶','牛奶':'奶',
+  '蒜頭':'大蒜','海胆':'海膽','蟹':'蟹類'
 };
 // old/common names that should match a canonical display name
 const NAME_ALIASES_OF = {
@@ -7008,7 +7074,13 @@ const NAME_ALIASES_OF = {
   '松葉牡丹':['大花馬齒莧'],
   '猢猻木':['猴麵包樹'],
   '吳郭魚':['羅非魚','吴郭鱼'],
-  '步行蟲':['臭屁蟲','椿象','步甲']
+  '步行蟲':['臭屁蟲','椿象','步甲'],
+  '肉':['牛肉','豬肉','雞肉','禽肉','鴨肉','葷菜'],
+  '蛋':['雞蛋'],
+  '奶':['鮮奶','牛奶'],
+  '大蒜':['蒜頭'],
+  '海膽':['海胆'],
+  '蟹類':['蟹']
 };
 function canonName(s){
   const t = String(s == null ? '' : s).trim();
@@ -7662,8 +7734,10 @@ function sanitizeSite(){
       '穀物類':'穀物','穀物':'穀物',
       '素菜/葷菜':'素菜/葷菜','素菜 / 葷菜':'素菜/葷菜',
       '奶':'奶','鮮奶':'奶',
-      '肉':'肉','葷菜':'葷菜',
-      '蛋':'蛋',
+      '肉':'肉','牛肉':'肉','豬肉':'肉','雞肉':'肉','禽肉':'肉','鴨肉':'肉','家禽':'肉','葷菜':'葷菜',
+      '蛋':'蛋','雞蛋':'蛋',
+      '奶':'奶','鮮奶':'奶','牛奶':'奶',
+      '大蒜':'大蒜','蒜頭':'大蒜',
       '小麥':'小麥','稻米':'稻米','番茄':'番茄','辣椒':'辣椒',
       '胡蘿蔔':'胡蘿蔔','大蒜':'大蒜','黃瓜':'黃瓜','茄子':'茄子','玉米':'玉米',
       '甜瓜':'甜瓜','草莓':'草莓','藍莓':'藍莓','蘋果':'蘋果','芒果':'芒果',
@@ -8508,10 +8582,10 @@ function renderShops(){
     {shop:'🌱 種子店（收穫60作物）', item:'🍓 小黃瓜種子、草莓種子', price:'買入 30 ～ 50 碎錢', note:'2 日熟高單價果蔬種子'},
     {shop:'🏪 雜貨／相關', item:'基礎肥料', price:'低價（以店內為準）', note:'大面積田首選'},
     {shop:'🏪 雜貨／相關', item:'魚餌／工具耗材', price:'視等級', note:'探索與釣魚必備'},
-    {shop:'牧场／相關', item:'鮮奶／雞蛋', price:'日更限量', note:'早上購買較新鮮'}
+    {shop:'🏪 格連商店', item:'鮮奶／雞蛋', price:'日更限量（以店內為準）', note:'僅能於格連商店購買'}
   ];
-  // fix 牧场 typo to 牧場
-  SHOP_BUY[8].shop = '牧場／相關';
+  // dairy via shop only (no ranch in game)
+  SHOP_BUY[8].shop = '🏪 格連商店';
 
   var SHOP_SELL = [
     {cat:'🍄 跨島特產（限定高價）', item:'🍄 原生特產蘑菇（白蘑菇、香菇等本島原生菇類）', price:'本島 2 ➔ 跨島限定 20 碎錢', note:'⭐ 需賣往原生蘑菇品種不同的其他島嶼／好友格連商店'},
